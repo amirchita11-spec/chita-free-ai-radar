@@ -25,4 +25,4 @@ jobs:
       - run: scripts/data-branch.sh checkout
       - run: npm run keepalive -- --data data-branch
       - if: always()
-        run: scripts/data-branch.sh commit "keepalive: ${{ github.event_name }} run ${{ github.run_id }}"
+        run: scripts/data-branch.sh commit "keepalive ${{ github.event_name }} run ${{ github.run_id }}"
