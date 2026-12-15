@@ -1,0 +1,6 @@
+node_modules/
+dist/
+data-branch/
+*.log
+.env
+.env.*

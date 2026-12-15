@@ -1,0 +1,28 @@
+name: scout
+# Daily source scout, 04:30 Tehran = 01:00 UTC (D-014).
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: radar-data
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: scripts/data-branch.sh checkout
+      - run: npm run scout -- --data data-branch
+      - if: always()
+        run: scripts/data-branch.sh commit "scout: ${{ github.event_name }} run ${{ github.run_id }}"
