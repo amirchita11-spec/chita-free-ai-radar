@@ -1,0 +1,128 @@
+// Phase 4 safety rules (SPEC §10, D-074, D-078). Pure functions, no network.
+import { mask } from "../lib/mask.js";
+import { cleanUrl, hostMatches, isPublicUrl } from "../lib/url.js";
+
+/** SPEC §10 rule 4: the fixed warning text for unofficial relay stations. */
+export const RELAY_WARNING_FA = "غیررسمی؛ منبع مدل معلوم نیست؛ اطلاعات شخصی و کد خصوصی نفرستید.";
+export const UNKNOWN_FA = "نامعلوم";
+
+// Rule 1: fake or generated card numbers. A real, paid virtual-card service or "no card needed" is not this.
+const FAKE_CARD: RegExp[] = [
+  /\b(?:card|cc|credit\s*card)\s*gen(?:erator)?\b/i,
+  /\bnamso\b/i,
+  /\bBIN\s*[:#]?\s*\d{4,8}/i,
+  /\b\d{4,6}x{2,}/i,
+  /fake\s+(?:credit\s+)?card/i,
+  /generat\w*\s+(?:a\s+)?(?:fake\s+|virtual\s+)?card\s+numbers?/i,
+  /генератор\w*\s+карт/i,
+  /генер\w*\s+(?:номер\w*|карт\w*)/i,
+  /\bкардинг/i,
+  /卡号生成|生成\S{0,4}卡号|生成虚拟卡号|假卡|黑卡/,
+  /کارت\s*(?:فیک|جعلی|تقلبی)|ساخت\s*(?:شماره\s*)?کارت\s*(?:فیک|جعلی)|جنریتور|\bبین\s*[۰-۹0-9]{4}/,
+];
+
+// Rule 2: asking for a Gmail/Google password or a two-step code.
+const GMAIL_2FA: RegExp[] = [
+  /(?:gmail|google)[^.\n]{0,60}password/i,
+  /password[^.\n]{0,60}(?:2fa|two[- ]factor|verification code|otp)/i,
+  /(?:send|dm|give)[^.\n]{0,40}(?:2fa|two[- ]factor|verification|otp|backup)\s*codes?/i,
+  /пароль[^.\n]{0,60}(?:gmail|google|гугл|код|2fa)/i,
+  /(?:gmail|google|谷歌)[^。\n]{0,30}(?:密码|验证码)/i,
+  /(?:密码|二次验证码|两步验证码)[^。\n]{0,20}(?:发给|私信|提供)/,
+  /(?:رمز|پسورد)[^.\n]{0,40}(?:جیمیل|گوگل)|کد\s*(?:تأیید|تایید)\s*دو\s*مرحله/,
+];
+
+// Rule 3: multi-account hints (checked in code after extraction).
+const MULTI: RegExp[] = [
+  /\b(?:make|create|register|open|sign\s*up)\b[^.\n]{0,30}\b(?:\d+|several|many|multiple|more|extra|alt)\s+(?:gmail\s+|email\s+|new\s+)?accounts?\b/i,
+  /\b(?:multiple|many|several|extra|alt)\s+(?:gmail\s+|email\s+)?accounts?\b/i,
+  /\bdot\s*trick\b/i,
+  /\bstack(?:ing)?\b[^.\n]{0,30}\b(?:credits?|accounts?)\b/i,
+  /\btemp(?:orary)?\s*(?:e-?mail|mail)\b/i,
+  /нескольк\w*\s+акк|мульти\s*акк|много\s+акк|ещё\s+(?:один|акк)|еще\s+(?:один|акк)|временн\w*\s+почт|одноразов\w*\s+почт/i,
+  /多注册|注册多个|多个?号|小号|批量注册|临时邮箱|叠加|换号/,
+  /چند\s*(?:تا\s*)?(?:اکانت|حساب|شماره)|اکانت\s*(?:های\s*)?(?:زیاد|متعدد)|اعتبارها\s*رو\s*جمع/,
+];
+
+export type DropReason = "fake_card" | "gmail_2fa";
+
+/** Keyword layer before any AI call. */
+export function preDrop(text: string): DropReason | null {
+  if (FAKE_CARD.some((re) => re.test(text))) return "fake_card";
+  if (GMAIL_2FA.some((re) => re.test(text))) return "gmail_2fa";
+  return null;
+}
+
+export function hasMultiAccountHint(text: string): boolean {
+  return MULTI.some((re) => re.test(text));
+}
+
+/** A step that is a shell command or code is never shown (no command from a post is ever run or published). */
+export function isCommandStep(step: string): boolean {
+  return /```|\b(?:curl|wget|bash|sh|sudo|npm|pip|powershell|iex|chmod|rm\s+-|eval)\b|\|\s*(?:sh|bash)\b|<script|\$\(|base64\s+-d/i.test(step);
+}
+
+/** Removes multi-account and command steps; keeps the order of the rest. */
+export function safeSteps(steps: string[]): { steps: string[]; removed_multi: number; removed_command: number } {
+  let rm = 0, rc = 0;
+  const out: string[] = [];
+  for (const s of steps) {
+    if (hasMultiAccountHint(s)) { rm++; continue; }
+    if (isCommandStep(s)) { rc++; continue; }
+    out.push(s.trim());
+  }
+  return { steps: out.filter(Boolean), removed_multi: rm, removed_command: rc };
+}
+
+const TG_HOSTS = ["t.me", "telegram.me"];
+const PATH_REF = /\/(?:ref|r|invite|aff|referral)\/[^/?#]+\/?$/i;
+
+/** SPEC §10 rule 5 for any link that reaches the output: tracking and referral parameters removed, Telegram bot
+ * start payloads removed, path-style referral codes dropped; rule 7: public URLs only. Returns null when unsafe. */
+export function cleanOutputLink(raw: string, stripParams: string[]): string | null {
+  const c = cleanUrl(raw, stripParams);
+  if (!c || !isPublicUrl(c)) return null;
+  const u = new URL(c);
+  if (hostMatches(u.hostname, TG_HOSTS)) u.search = "";
+  if (PATH_REF.test(u.pathname)) u.pathname = u.pathname.replace(PATH_REF, "/");
+  for (const k of [...u.searchParams.keys()]) if (/^(?:start|startapp|code|promo|r)$/i.test(k) && /ref|aff|inv|\d{5,}/i.test(u.searchParams.get(k) ?? "")) u.searchParams.delete(k);
+  return u.toString();
+}
+
+/** Post text is data only: keys masked, our fence markers neutralised, size bounded. */
+export function fencePost(text: string, max = 2500): string {
+  return mask(text).replace(/<\/?post[^>]*>/gi, " ").slice(0, max);
+}
+
+/** Text normalisation for the evidence check: whitespace, case, Persian/Arabic digits, zero-width marks. */
+export function norm(s: string): string {
+  return s
+    .replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
+    .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
+    .replace(/[\u200c\u200d\u200e\u200f\ufeff]/g, "")
+    .replace(/[‐-―−]/g, "-")
+    .replace(/[“”«»"']/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+/** True when the quote really appears in the source (rule: every claim has verbatim evidence). */
+export function quoteInSource(quote: string | null | undefined, source: string): boolean {
+  if (!quote) return false;
+  const q = norm(quote);
+  return q.length >= 3 && norm(source).includes(q);
+}
+
+/** Every number in the value must appear in its evidence quote. */
+export function numbersBacked(value: string, quote: string): boolean {
+  const nums = (norm(value).match(/\d[\d,.]*/g) ?? []).map((n) => n.replace(/[,.]+$/, "").replace(/,/g, ""));
+  const q = norm(quote).replace(/,/g, "");
+  return nums.every((n) => q.includes(n));
+}
+
+/** Evidence rule (SPEC §9): "free" needs something concrete — a number, a model name, a key, a duration. */
+export function hasConcreteThing(quote: string): boolean {
+  const q = norm(quote);
+  return /\d/.test(q) || /\b(?:api\s*key|key|ключ|model|модел|[a-z]+-?\d+(?:\.\d+)?[a-z-]*)\b|密钥|模型|کلید|مدل/i.test(q);
+}

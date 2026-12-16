@@ -1,0 +1,193 @@
+// AI service chain (SPEC §9, D-070..D-072, D-081). OpenAI-compatible chat calls with fallback:
+// a missing key, a switched-off service, our own daily cap, a quota or rate error, a server error or a timeout
+// moves to the next link. No tools, no function calling: the model only returns text.
+import { mask } from "../lib/mask.js";
+
+export interface LinkCfg {
+  id: string;
+  base_url: string;
+  key_env: string;
+  model?: string;
+  models?: string[];
+  daily_token_cap?: number | null;
+  optional?: boolean;
+  keepalive_after_days?: number;
+}
+export interface ChainCfg {
+  max_calls_per_run: number;
+  ai_budget_ms: number;
+  call_timeout_ms: number;
+  screen_batch_size: number;
+  ai_enabled?: boolean;
+  screen: LinkCfg[];
+  extract: LinkCfg[];
+}
+export type Stage = "screen" | "extract";
+
+export interface Usage { [service: string]: { [date: string]: { tokens: number; calls: number } } }
+export interface AiStatusUsage { usage: Usage; last_used: Record<string, string>; exhausted: Record<string, string> }
+
+export interface HttpResp { status: number; headers: Headers; text(): Promise<string> }
+export type HttpPost = (url: string, init: { headers: Record<string, string>; body: string; timeoutMs: number }) => Promise<HttpResp>;
+
+export const realPost: HttpPost = async (url, init) => {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), init.timeoutMs);
+  try {
+    const r = await fetch(url, { method: "POST", headers: init.headers, body: init.body, signal: ctl.signal, redirect: "error" });
+    return { status: r.status, headers: r.headers, text: () => r.text() };
+  } finally { clearTimeout(t); }
+};
+
+export class ChainExhausted extends Error { constructor(public tried: string[]) { super(`all AI services failed or skipped: ${tried.join("; ")}`); this.name = "ChainExhausted"; } }
+export class CallCapReached extends Error { constructor() { super("AI call cap for this run reached"); this.name = "CallCapReached"; } }
+export class BudgetReached extends Error { constructor() { super("AI time budget for this run used up"); this.name = "BudgetReached"; } }
+
+export interface ChainOptions {
+  env: Record<string, string | undefined>;
+  post?: HttpPost;
+  now?: () => Date;
+  sleep?: (ms: number) => Promise<void>;
+  disabled?: string[]; // workflow input disable_service (acceptance test 4)
+  state: AiStatusUsage;
+}
+
+export interface ChatResult { text: string; service: string; model: string; tokens: number }
+export interface Msg { role: "system" | "user"; content: string }
+
+const dayOf = (d: Date) => d.toISOString().slice(0, 10);
+/** Gemini's daily quota resets at midnight Pacific; we mark a link exhausted until the next UTC day, which is later. */
+
+export class Chain {
+  calls = 0;
+  readonly start: number;
+  readonly log: string[] = [];
+  private post: HttpPost;
+  private now: () => Date;
+  private sleep: (ms: number) => Promise<void>;
+  private runSkip = new Set<string>(); // rate-limited for this run
+
+  constructor(public cfg: ChainCfg, private o: ChainOptions) {
+    this.post = o.post ?? realPost;
+    this.now = o.now ?? (() => new Date());
+    this.sleep = o.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
+    this.start = this.now().getTime();
+  }
+
+  get state(): AiStatusUsage { return this.o.state; }
+  timeLeft(): number { return this.cfg.ai_budget_ms - (this.now().getTime() - this.start); }
+  callsLeft(): number { return this.cfg.max_calls_per_run - this.calls; }
+
+  private usedToday(id: string): number { return this.o.state.usage[id]?.[dayOf(this.now())]?.tokens ?? 0; }
+  private record(id: string, tokens: number): void {
+    const d = dayOf(this.now());
+    const u = (this.o.state.usage[id] ??= {});
+    const e = (u[d] ??= { tokens: 0, calls: 0 });
+    e.tokens += tokens; e.calls += 1;
+    this.o.state.last_used[id] = this.now().toISOString();
+  }
+
+  /** Why a link is skipped before any request, or null. */
+  skipReason(l: LinkCfg): string | null {
+    if (this.o.disabled?.includes(l.id)) return "switched off for this run";
+    if (!(this.o.env[l.key_env] ?? "").trim()) return "no key";
+    if (this.runSkip.has(l.id)) return "rate limited earlier in this run";
+    const ex = this.o.state.exhausted[l.id];
+    if (ex && ex === dayOf(this.now())) return "daily quota used up";
+    if (l.daily_token_cap && this.usedToday(l.id) >= l.daily_token_cap) return "our daily token cap reached";
+    return null;
+  }
+
+  async chat(stage: Stage, messages: Msg[], maxTokens: number): Promise<ChatResult> {
+    const links = stage === "screen" ? this.cfg.screen : this.cfg.extract;
+    const tried: string[] = [];
+    for (const l of links) {
+      const why = this.skipReason(l);
+      if (why) { tried.push(`${l.id}: ${why}`); continue; }
+      for (const model of l.models ?? (l.model ? [l.model] : [])) {
+        let waited = false;
+        for (;;) {
+          if (this.calls >= this.cfg.max_calls_per_run) throw new CallCapReached();
+          if (this.timeLeft() <= 0) throw new BudgetReached();
+          this.calls++;
+          let r: HttpResp;
+          try {
+            r = await this.post(`${l.base_url}/chat/completions`, {
+              headers: { authorization: `Bearer ${(this.o.env[l.key_env] ?? "").trim()}`, "content-type": "application/json" },
+              body: JSON.stringify({ model, messages, max_tokens: maxTokens, temperature: 0 }),
+              timeoutMs: Math.min(this.cfg.call_timeout_ms, Math.max(1000, this.timeLeft())),
+            });
+          } catch (err) {
+            tried.push(`${l.id}/${model}: ${err instanceof Error && err.name === "AbortError" ? "timeout" : "network error"}`);
+            break;
+          }
+          const body = await r.text();
+          if (r.status === 200) {
+            let text = "", tokens = 0;
+            try {
+              const j = JSON.parse(body) as { choices?: { message?: { content?: string | null } }[]; usage?: { total_tokens?: number } };
+              text = j.choices?.[0]?.message?.content ?? "";
+              tokens = j.usage?.total_tokens ?? Math.ceil((JSON.stringify(messages).length + text.length) / 3);
+            } catch { /* handled below */ }
+            this.record(l.id, tokens);
+            if (!text.trim()) { tried.push(`${l.id}/${model}: empty answer`); break; }
+            return { text, service: l.id, model, tokens };
+          }
+          const code = errorCode(body);
+          if (r.status === 429 && code === "model_concurrency" && !waited) {
+            // D-081: the main service answers "model busy" with retry-after; wait once, then the next model.
+            const ra = Math.min(15, Number(r.headers.get("retry-after") ?? "5") || 5) * 1000;
+            if (ra < this.timeLeft()) { waited = true; await this.sleep(ra); continue; }
+          }
+          if (r.status === 429) {
+            if (/day|daily|per_day|PerDay|RPD|quota/i.test(body) && code !== "model_concurrency") this.o.state.exhausted[l.id] = dayOf(this.now());
+            else if (code !== "model_concurrency") this.runSkip.add(l.id);
+          }
+          tried.push(`${l.id}/${model}: HTTP ${r.status}${code ? ` ${code}` : ""}`);
+          if (r.status === 401 || r.status === 403 || r.status === 402) break; // key or billing problem: next service
+          break;
+        }
+        if (this.o.state.exhausted[l.id] === dayOf(this.now()) || this.runSkip.has(l.id)) break;
+      }
+    }
+    this.log.push(mask(tried.join("; ")));
+    throw new ChainExhausted(tried.map(mask));
+  }
+
+  /** D-036: if the main service has not been used for keepalive_after_days, one tiny request. */
+  async keepalive(): Promise<string | null> {
+    const main = this.cfg.extract.find((l) => l.keepalive_after_days);
+    if (!main) return null;
+    const last = this.o.state.last_used[main.id];
+    const due = !last || this.now().getTime() - Date.parse(last) >= (main.keepalive_after_days ?? 6) * 86_400_000;
+    if (!due || this.skipReason(main)) return null;
+    const one: ChainCfg = { ...this.cfg, extract: [main] };
+    const c = new Chain(one, { ...this.o, state: this.o.state });
+    try { await c.chat("extract", [{ role: "user", content: "Reply with: ok" }], 8); this.calls += c.calls; return `keepalive sent to ${main.id}`; }
+    catch (err) { this.calls += c.calls; return `keepalive failed: ${err instanceof Error ? err.message : String(err)}`; }
+  }
+}
+
+/** Short provider error code word only; never the message. */
+export function errorCode(body: string): string | undefined {
+  try {
+    const e = JSON.parse(body) as { error?: Record<string, unknown> } | Array<{ error?: Record<string, unknown> }>;
+    const err = Array.isArray(e) ? e[0]?.error : e.error;
+    for (const k of ["code", "type", "status"]) {
+      const v = err?.[k];
+      if (typeof v === "string" && /^(?:[a-z][a-z_]{2,39}|[A-Z][A-Z_]{2,39})$/.test(v)) return v;
+    }
+  } catch { /* not JSON */ }
+  return undefined;
+}
+
+/** Pulls the first JSON object or array out of a model answer (models sometimes wrap it in a code fence). */
+export function parseJsonAnswer(text: string): unknown {
+  const t = text.trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "");
+  try { return JSON.parse(t); } catch { /* fall through */ }
+  const a = t.indexOf("["), o = t.indexOf("{");
+  const start = a >= 0 && (o < 0 || a < o) ? a : o;
+  if (start < 0) throw new Error("no JSON in answer");
+  const end = t.lastIndexOf(t[start] === "[" ? "]" : "}");
+  return JSON.parse(t.slice(start, end + 1));
+}

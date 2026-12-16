@@ -205,4 +205,6 @@ export interface Status {
   history: RunRecord[]; // newest first, capped
   sources: Record<string, SourceState>;
   collect?: CollectSummary;
+  /** Phase 4: last AI run, usage counters and recent rejections with reasons (D-074). */
+  ai?: { last: import("../ai/index.js").AiRunSummary | null; state: import("../ai/index.js").AiState };
 }

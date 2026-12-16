@@ -3,7 +3,7 @@
 import { appendFile } from "node:fs/promises";
 import { dataDirFromArgs } from "./lib/cli.js";
 import { createNet } from "./lib/net.js";
-import { loadSources, runRadar } from "./radar.js";
+import { loadChain, loadSources, runRadar } from "./radar.js";
 import { createBrowserRung, createLadder, createSolverRung, dockerSolverDeps } from "./bypass/index.js";
 
 const argv = process.argv;
@@ -15,7 +15,9 @@ const ladder = cfg.settings.bypass_available
   ? createLadder(net, { browser: createBrowserRung(), solver: createSolverRung(dockerSolverDeps(net)) }, cfg.settings.bypass_budget_ms)
   : undefined;
 const t0 = Date.now();
-const { run, status, wrote } = await runRadar({ dataDir: dataDirFromArgs(argv), net, cfg, breakSource, ladder });
+const chain = await loadChain();
+const aiDisabled = (process.env.RADAR_AI_DISABLE ?? "").split(",").map((x) => x.trim()).filter(Boolean);
+const { run, status, wrote } = await runRadar({ dataDir: dataDirFromArgs(argv), net, cfg, breakSource, ladder, chain, env: process.env, aiDisabled });
 
 const c = status.collect;
 const lines = [
@@ -30,6 +32,8 @@ if (c?.bypass) {
 for (const [id, s] of Object.entries(status.sources)) {
   if (s.last_attempt === c?.at && s.state === "ok" && s.rung && s.rung > 1) lines.push(`  ${id}: read at rung ${s.rung}, ${s.last_count} items`);
 }
+const ai = status.ai?.last;
+lines.push(ai ? `ai: ${ai.enabled ? "on" : "off"}; queue ${ai.queue_before}→${ai.queue_after}, screened ${ai.screened} (free ${ai.labels.free}, trial ${ai.labels.trial}, irrelevant ${ai.labels.irrelevant}), dropped fake card ${ai.dropped.fake_card}, gmail/2fa ${ai.dropped.gmail_2fa}, candidates ${ai.extracted}, calls ${ai.calls}${ai.stopped_by ? `, stopped: ${ai.stopped_by}` : ""}` : "ai: off (queue only, waits for the phase 4 evaluation)");
 console.log(lines.join("\n"));
 for (const n of c?.not_read ?? []) {
   const lbl = status.sources[n.id]?.waiting_label;

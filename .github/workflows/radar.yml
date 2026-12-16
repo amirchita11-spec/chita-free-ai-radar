@@ -37,6 +37,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           RADAR_BREAK_SOURCE: ${{ inputs.break_source }}
+          # Phase 4 (used only when ai_enabled is true in config/ai-chain.json; never printed)
+          MAIN_API_KEY: ${{ secrets.MAIN_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       - name: Stop the anti-bot solver (D-066)
         if: ${{ always() }}
         run: docker rm -f radar-solver >/dev/null 2>&1 || true

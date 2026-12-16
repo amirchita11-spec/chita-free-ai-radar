@@ -6,6 +6,18 @@ import { applyRun, readStatus, writeStatus } from "./lib/status.js";
 import { appendRaw, GROUPS_PATH, pruneRaw, readJson, readPages, SEEN_PATH, writeJsonSorted, writePages } from "./lib/store.js";
 import type { Ladder } from "./bypass/index.js";
 import { collectAll, pruneGroups, pruneSeen, type GroupIndex, type SeenIndex } from "./collectors/index.js";
+import { emptyAiState, mergeCandidates, runAi } from "./ai/index.js";
+import type { ChainCfg, HttpPost } from "./ai/chain.js";
+import { toAiItem, updateQueue } from "./ai/queue.js";
+import type { AiItem, Candidate } from "./ai/types.js";
+import { hostOf } from "./lib/url.js";
+
+export const AI_QUEUE_PATH = "state/ai-queue.json";
+export const OFFERS_PATH = "state/offers.json";
+
+export async function loadChain(path = new URL("../../config/ai-chain.json", import.meta.url)): Promise<ChainCfg> {
+  return JSON.parse(await readFile(path, "utf8")) as ChainCfg;
+}
 
 export async function loadSources(path = new URL("../../config/sources.json", import.meta.url)): Promise<SourcesFile> {
   return JSON.parse(await readFile(path, "utf8")) as SourcesFile;
@@ -21,6 +33,11 @@ export interface RadarOptions {
   runId?: string | null;
   /** Phase 3 anti-bot ladder (closed at the end of the run, which also stops the solver). */
   ladder?: Ladder;
+  /** Phase 4: AI chain config; the AI step runs only when ai_enabled is true (off until the evaluation passes). */
+  chain?: ChainCfg;
+  env?: Record<string, string | undefined>;
+  aiDisabled?: string[];
+  aiPost?: HttpPost;
 }
 
 export interface RadarOutcome { run: RunRecord; status: Status; wrote: boolean }
@@ -45,6 +62,25 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
       await writeJsonSorted(o.dataDir, GROUPS_PATH, pruneGroups(r.groups, start, s.seen_retention_days) as Record<string, unknown>);
     }
     status = { ...status, sources: r.states, collect: r.summary };
+    if (!dry && o.chain) {
+      // Phase 4: every new raw item enters the AI queue; the AI step itself is switched on in config (D-076).
+      const srcById = new Map(o.cfg.sources.map((x) => [x.id, x]));
+      const prevQ = await readJson<{ items: AiItem[] }>(o.dataDir, AI_QUEUE_PATH, { items: [] });
+      const q = updateQueue(prevQ.items, r.items.map((i) => toAiItem(i, srcById)), start);
+      let queue = q.queue;
+      const aiState = status.ai?.state ?? emptyAiState();
+      let last = status.ai?.last ?? null;
+      if (o.chain.ai_enabled) {
+        const officialHosts = [...new Set(o.cfg.sources.filter((x) => x.group === "vav").flatMap((x) => [x.provider ?? "", hostOf(x.url) ?? ""]).filter(Boolean))];
+        const res = await runAi({ cfg: o.chain, env: o.env ?? process.env, queue, state: aiState, ctx: { stripParams: s.strip_params, officialHosts, now: start }, persianSources: new Set(), disabled: o.aiDisabled, post: o.aiPost, now });
+        queue = res.queue;
+        last = { ...res.summary, dropped_old: q.dropped_old };
+        const prevOffers = await readJson<{ candidates: Candidate[] }>(o.dataDir, OFFERS_PATH, { candidates: [] });
+        await writeJsonSorted(o.dataDir, OFFERS_PATH, { candidates: mergeCandidates(prevOffers.candidates, res.candidates) } as Record<string, unknown>);
+      }
+      await writeJsonSorted(o.dataDir, AI_QUEUE_PATH, { items: queue } as Record<string, unknown>);
+      status = { ...status, ai: { last, state: aiState } };
+    }
     if (r.summary.sources_ok === 0 && r.summary.sources_failed > 0) result = "failure";
   } catch (err) {
     result = "failure";

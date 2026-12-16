@@ -1,0 +1,31 @@
+name: ai-eval
+# Phase 4 acceptance test on the 30 labelled samples (manual only; runs after the reviewer approved the samples).
+# disable_service switches one service off for the fallback test (acceptance test 4). Prints results, never a key.
+on:
+  workflow_dispatch:
+    inputs:
+      disable_service:
+        description: "Service to switch off for this run"
+        type: choice
+        options: [none, gemini, groq, main]
+        default: none
+permissions:
+  contents: read
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node dist/src/ai/eval.js
+        env:
+          RADAR_AI_DISABLE: ${{ inputs.disable_service }}
+          MAIN_API_KEY: ${{ secrets.MAIN_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
