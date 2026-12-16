@@ -1,0 +1,99 @@
+Rate Limits - Cerebras Inference
+Documentation Index
+Fetch the complete documentation index at: /llms.txt
+Use this file to discover all available pages before exploring further.
+Skip to main content
+Assistant
+Responses are generated using AI and may contain mistakes.
+Cerebras Inference home page
+Docs
+API Reference
+Integrations
+Cookbook
+Search...
+Navigation
+Get Started
+Rate Limits
+Rate Limits
+Learn how rate limits are applied and measured.
+Rate limits ensure fair usage and system stability by regulating how often users and applications can access our API within a specified timeframe. They help protect our service from abuse or misuse and keep your access fair and without slowdowns.
+Cerebras uses a dual-bucket model : every organization has both an uncached token limit and a total token limit . Improving your cache hit rate lets the same uncached limit serve significantly more total tokens — see Uncached vs. Total Tokens below.
+How are rate limits measured?
+We measure rate limits in requests sent and tokens used within a specified timeframe:
+Requests per minute/hour/day (RPM, RPH, RPD)
+Tokens per minute/hour/day (TPM, TPH, TPD)
+Any metric can trigger rate limiting, whichever comes first. For example, you have a rate limit of 50 RPM and 200K TPM. If you submit 50 requests in one minute with just 100 tokens each, you’ll hit your limit even though your total token usage (5,000) is far below the 200K token threshold.
+Rate limits apply at the organization level, not the user level, and vary based on the model.
+Token Rate Limiting
+Before we process a request, we estimate how many tokens it will consume and reserve that amount from your quota:
+We count the input tokens in your prompt.
+We add the expected output tokens:
+If you set max_completion_tokens , we use that value.
+If you don’t set it, we use a default of approximately 16K output tokens.
+If the estimate exceeds your available quota, we rate limit the request before processing begins. After the request completes, we replace the estimate with your actual usage and return any unused tokens to your quota.
+Because the estimate is charged up front, you can receive 429 errors even when your actual usage, as shown in Usage Monitoring , stays under your limit. Unused reserved tokens return to your quota only after each request completes, so the estimates can exhaust your quota while requests are still in flight.
+Example : Your organization has a 100K uncached TPM limit and sends 6–10 requests per minute without setting max_completion_tokens . Each request reserves approximately 16K output tokens plus its input, so you reserve roughly 96K–160K tokens per minute before any output is generated. You hit the limit, even if each response is only a few hundred tokens.
+Best practice : Set max_completion_tokens close to the longest output you expect. If your responses are typically much shorter than 16K tokens, this keeps your reservations small and prevents early rate limiting.
+Quota Replenishment
+Your quota is calculated as:
+Available quota = min(Rate limit, Rate limit + replenished tokens by time − current usage)
+We use the token bucketing algorithm for rate limiting, which means your capacity replenishes continuously rather than resetting at fixed intervals. As you consume tokens or requests, your available capacity automatically refills up to your maximum limit.
+This token bucketing approach ensures smoother API access and prevents the “burst at interval start, then idle” pattern.
+Uncached vs. Total Tokens
+Cerebras enforces two independent token limits per organization:
+Bucket What counts Default
+Uncached TPM Tokens that require full compute (cache misses) Primary limit — the main constraint on throughput
+Total TPM Uncached + cached tokens combined 3× your uncached TPM
+Both limits are enforced independently. A 429 error will indicate which bucket was exceeded.
+Cached tokens don’t count toward your uncached TPM limit, so a higher cache hit rate lets you process far more total tokens within the same uncached limit.
+Example : With a 1M uncached TPM limit, your total limit is 3M TPM. At a 70% cache hit rate, you can effectively process up to 3M total tokens per minute — 1M uncached plus up to 2M cached — all within your standard limits.
+To maximize your effective throughput, see Prompt Caching .
+Limits by Tier
+This provides an overview of general limits, though specific cases may vary. For precise, up-to-date rate limit information applicable to your organization, open the Cloud Console and select Limits in the left nav. See Limits for details.
+Free Trial
+Developer (Pay as You Go)
+These limits apply while you use the $5 in Free Trial credits . Model RPM Uncached TPM Total TPM TPH TPD
+inkling-2-small 1 15 30K 150K 1M 1M
+gpt-oss-120b 5 30K 90K 1M 1M
+qwen-3.8-27b 1 300 150K 750K 2 N/A N/A
+1 Image limits: 2 per request, 10 MiB total request payload 2 The per-minute request and token limits match Pay as You Go. No hourly or daily token caps apply to Qwen 3.8 27B on either tier. Total TPM is temporarily increased from the standard 450K (3× uncached) to 750K (5× uncached).
+Model Uncached TPM Total TPM RPM
+inkling-2-small 1 150K 750K 750
+gpt-oss-120b 500K 1.5M 1K
+qwen-3.8-27b 1 150K 750K 2 300
+1 Image limits: 10 per request, 10 MiB total request payload 2 Temporarily increased from the standard 450K (3× uncached) to 750K (5× uncached).
+Hourly and daily restrictions don’t apply to Developer (Pay as You Go) tier users. You can use as many tokens as needed within your budget.
+Custom Limits
+Shared Inference limits can be customized for your organization. Contact us or reach out to your account representative to discuss your usage profile. For reserved capacity, see Dedicated Inference .
+For image-count and payload limits, see Image Inputs . These limits depend on your plan, endpoint, and organization configuration.
+Notes
+If you exceed your rate limits, you will receive a 429 Too Many Requests error . The error message will indicate whether your uncached or total token limit was exceeded.
+If you have questions about your usage or need higher rate limits, contact us via our website, or reach out to your account representative.
+FAQ
+What is the Free Trial tier?
+New accounts receive $5 in free credits after adding a verified payment method. These credits expire 30 days after they’re granted and can be used across all public models. There is no charge until you choose to purchase additional credits. If you skip adding a payment method at sign-up, Playground and API access remain inactive until you do.
+Which models can I use on the Free Trial?
+Every model in the Shared Inference Model Catalog is available on the Free Trial tier, subject to the per-model Free Trial rate limits listed above. Additional model families listed in Choose a Model are only available through Dedicated Inference .
+Is there a permanently free tier?
+No. The Free Trial is time- and credit-bounded: $5 in credits that expire 30 days after they’re granted. Once your credits are used up or expire, you need to purchase credits (Pay as You Go) to keep using Shared Inference. Cerebras doesn’t currently offer a no-cost tier that renews automatically or a per-model always-free allowance.
+What happens when my Free Trial credits run out or expire?
+API and Playground access stop on the Free Trial tier until you purchase credits. Your API keys, projects, and settings remain intact. A Pay as You Go purchase reactivates access immediately and moves you to the Developer tier. Limits depend on the model; Qwen 3.8 27B has the same request and token rate limits on Free Trial and Pay as You Go.
+How do I get higher rate limits?
+Purchase credits (Pay as You Go) from the Billing tab in the Cloud Console . Your first purchase moves you to the Developer tier with no hourly or daily token caps. Compare the tables above for each model’s per-minute limits. For custom limits or reserved capacity, contact us .
+How do I check my current rate limits?
+Open the Cloud Console and select Limits in the left nav. The page shows each model available to your organization or project with its request and token quotas. The values reflect your plan and any project-level limits, so they can differ from the tables above. See Limits .
+Why do I get 429 errors after purchasing credits?
+Purchasing credits moves you to the Developer tier, but Developer limits still apply per model. Check the following:
+Per-model limits : Each model has its own uncached and total TPM and RPM limits. See the Developer (Pay as You Go) tab above.
+Project-level limits : If an Org Admin set limits on your project, requests are throttled at the project limit even when the org limit isn’t reached. See Configure Rate Limits .
+Estimated output tokens : Your max_completion_tokens value, or approximately 16K tokens if you don’t set it, counts against your quota before the request runs. Set it to match your expected output. See Token Rate Limiting .
+Cache hit rate : Cached tokens don’t count toward your uncached TPM limit. See Prompt Caching .
+The 429 error message indicates which limit was exceeded.
+Why do I get 429 errors when Usage Monitoring shows I'm under my limit?
+Rate limiting checks the estimated tokens for each request before it runs. Usage Monitoring shows the actual tokens used after each request completes. If you don’t set max_completion_tokens , each request reserves approximately 16K output tokens. At several requests per minute, those reservations can use up your quota even when actual output is much smaller. To fix this, set max_completion_tokens close to your expected output length. See Token Rate Limiting for a worked example.
+Where can I see pricing?
+See cerebras.ai/pricing or each model page (for example, OpenAI GPT OSS ) for per-token rates. The Cost tab in Usage Monitoring breaks down your spend by model. Dedicated Endpoint pricing varies by organization — contact us for a quote.
+Was this page helpful?
+Yes No
+⌘ I
+Copy page Copy MCP Server View as Markdown

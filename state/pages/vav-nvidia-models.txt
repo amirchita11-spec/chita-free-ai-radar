@@ -1,0 +1,262 @@
+Models | Try NVIDIA NIM APIs
+Skip to main content
+Search ⌘K Ctrl+K
+Login
+Models
+Deploy and scale models on your GPU infrastructure of choice with NVIDIA NIM inference microservices
+Filters
+Free Endpoint 32
+Partner Endpoint 13
+Download Available 75 Use Case Drug Discovery 13 Image Generation 9 Speech-to-Text 9 Text-to-Image 8 Retrieval Augmented Generation 4 Show more
+Inference Providers OpenRouter 12 Deepinfra 6 Together AI 5 GMI Cloud 4 Baseten 3 Show more
+Publisher NVIDIA 59 Black forest labs 5 Arc 3 IPD 3 Qwen 3 Show more
+NIM Container GPUs H100 80GB HBM3 17 L40S 17 A100 SXM4 80GB 16 H200 12 B200 11 Show more
+Filters 95 models
+Sort By
+Most Recent Select item Most Recent Most Popular Most Downloaded Alphabetical (A-Z) Alphabetical (Z-A)
+Most Recent Most Popular Most Downloaded Alphabetical (A-Z) Alphabetical (Z-A)
+models
+Microsoft
+Downloadable
+TRELLIS.2
+TRELLIS.2 is a state-of-the-art large 3D generative model designed for high-fidelity image-to-3D generation.
+NVIDIA
+Free Endpoint
+NVIDIA Nemotron 3.5 Decision 8B
+Structured decisions and probabilities for text classification, routing, and scoring.
+Qwen
+Qwen4-35B-A3B
+Alibaba Qwen 4-35B-A3B is a vision-language model developed by the Qwen Team at Alibaba for reasoning, coding, visual understanding, and long-horizon agentic tasks.
+Thinkingmachines
+Free Endpoint
+Inkling 2 Mini
+Inkling 2 Mini is a general-purpose multimodal model that accepts text and image inputs and generates text outputs.
+Perplexity-ai
+Free Endpoint
+Perplexity Decider v1.3
+Structured decisions and probabilities for text classification, routing, and scoring.
+Thinkingmachines
+Free Endpoint
+Inkling 2 Small
+Inkling 2 Small is a general-purpose multimodal model that accepts text and image inputs and generates text outputs.
+NVIDIA
+Downloadable
+nemotron-3.5-rerank-1b
+1B multimodal reranking model that scores how relevant a text or document-image passage is to a query.
+NVIDIA
+Downloadable
+nemotron-transcribe
+Multilingual offline speech transcription and speech translation.
+Fastino
+Free Endpoint
+gliner2-pii
+Extract PII character spans and confidence scores with the Fastino GLiNER2 privacy filter.
+Moonshotai
+Downloadable Free Endpoint
+kimi-k3.1-pro
+3T-class open model with 1M-token context specialized for agentic coding, 3D modeling, and finance
+NVIDIA
+Downloadable
+nemotron-3.5-parse
+Extract text, tables, and document layout from page images.
+NVIDIA
+Free Endpoint
+Nemotron 3.5 Bolt E4B
+Compact text model for reasoning, tool calling, and agentic chat.
+NVIDIA
+Downloadable
+nemotron-3.5-rerank-8b
+8B multimodal reranking model that scores how relevant a text or document-image passage is to a query.
+NVIDIA
+Downloadable
+nemotron-3.5-embed-1b
+1B multimodal embedding model for text and document-image retrieval in RAG applications.
+NVIDIA
+Downloadable
+nemotron-3.5-embed-8b
+8B multimodal embedding model for text and document-image retrieval in RAG applications.
+Minimaxai
+Free Endpoint
+minimax-m3.1-flash
+MiniMax-M3.1-Flash is a native multimodal mixture-of-experts model for coding, agentic workflows, computer use, and cybersecurity.
+IPD
+Free Endpoint
+rfd4-proteina
+A unified generative model for protein, enzyme, binder and antibody design.
+Black-forest-labs
+Downloadable
+flux-3-image-klein
+FLUX 3 Image Klein is a state-of-the-art open-weight image generation and editing model
+NVIDIA
+Free Endpoint
+nemotron-3.5-super-vl-120b-a12b
+Nemotron 3.5 Super early-access reasoning model for agentic, coding, tool-calling, and multimodal workloads
+Stepfun-ai
+Free Endpoint
+Step 5 Preview
+Preview of StepFun's Step 5: ~600B-total / 27B-active multimodal MoE (text and image in, text out) with 1M context, reasoning and tool calling, served in NVFP4.
+NVIDIA
+Downloadable Free Endpoint
+Kumo Tabular
+A tabular in-context learning model for classification and regression over structured tables.
+NVIDIA
+Downloadable Free Endpoint
+3D Body Pose
+Estimate 3D human body pose and skeleton from video input.
+NVIDIA
+Downloadable Free Endpoint
+Kumo Relational
+A relational foundation model for prediction over structured, multi-table data.
+Z.ai
+Free Endpoint
+glm-5-3-flash
+Multimodal 320B-total / 18B-active MoE with hybrid KDA and sparse MLA attention, native FP8 weights, reasoning and tool calling.
+Items per page 24 Select item 12 24 48 96
+12 24 48 96
+1 1 2 2 3 3 4 4
+of 4 pages
+Search ⌘K Ctrl+K
+? Login
+image-to-3d
+Today Last updated on December 16, 2026
+Classification
++ 2 Routing
+Scoring
+1K 1K downloads in the last 30 days
+109 109 API calls in the last 30 days
+Today Last updated on December 15, 2026
+258K 258K API calls in the last 30 days
+1d Last updated on December 15, 2026
+moe
++ 2 conversational
+image-text-to-text
+3M 3M API calls in the last 30 days
+6d Last updated on December 9, 2026
+Classification
++ 2 Routing
+Scoring
+2M 2M API calls in the last 30 days
+7d Last updated on December 9, 2026
+moe
++ 2 conversational
+image-text-to-text
+8M 8M API calls in the last 30 days
+13d Last updated on December 2, 2026
+Nemotron Retriever
++ 2 reranking
+Retrieval Augmented Generation
+625K 625K API calls in the last 30 days
+14d Last updated on December 1, 2026
+ASR
++ 8 Automatic Speech Recognition
+Automatic Speech Translation
+Nemotron Transcribe
+Transcribe
+Transcription
+Speech-to-Text
+NVIDIA NIM
+multilingual
+25K 25K downloads in the last 30 days
+7K 7K API calls in the last 30 days
+22d Last updated on November 23, 2026
+Entity Extraction
++ 1 PII Detection
+2M 2M API calls in the last 30 days
+26d Last updated on November 20, 2026
+Open Weights
++ 3 Reasoning
+Long Context
+Agentic Coding
+71M 71M API calls in the last 30 days
+1mo Last updated on November 4, 2026
+text and table extraction
++ 1 document parsing
+4M 4M API calls in the last 30 days
+1mo Last updated on October 23, 2026
+Agent
++ 2 Reasoning
+Long Context
+59M 59M API calls in the last 30 days
+1mo Last updated on October 22, 2026
+Nemotron Retriever
++ 2 reranking
+Retrieval Augmented Generation
+3M 3M API calls in the last 30 days
+1mo Last updated on October 20, 2026
+Nemotron Retriever
++ 3 Agentic Retrieval
+Text-to-Embedding
+Retrieval Augmented Generation
+57M 57M API calls in the last 30 days
+1mo Last updated on October 20, 2026
+Nemotron Retriever
++ 3 Agentic Retrieval
+Text-to-Embedding
+Retrieval Augmented Generation
+20M 20M API calls in the last 30 days
+1mo Last updated on October 20, 2026
+coding
++ 2 text-to-text
+reasoning
+94M 94M API calls in the last 30 days
+1mo Last updated on October 20, 2026
+biology
++ 4 BioNemo
+Protein Generation
+nim
+Drug Discovery
+24K 24K downloads in the last 30 days
+84K 84K API calls in the last 30 days
+1mo Last updated on October 20, 2026
+image editing
++ 2 Text-to-Image
+Image Generation
+11K 11K downloads in the last 30 days
+396K 396K API calls in the last 30 days
+2mo Last updated on October 15, 2026
+Agent
++ 4 MoE
+Multimodal
+Reasoning
+Long Context
+34K 34K downloads in the last 30 days
+409M 409M API calls in the last 30 days
+2mo Last updated on October 15, 2026
+Multimodal
++ 6 Reasoning
+Chat
+Text-to-Text
+Image-to-Text
+Large Language Models
+Tool Use
+54M 54M API calls in the last 30 days
+2mo Last updated on October 15, 2026
+Prediction
++ 3 Structured Data
+Tabular Models
+In-Context Learning
+5K 5K downloads in the last 30 days
+200K 200K API calls in the last 30 days
+2mo Last updated on October 6, 2026
+skeleton
++ 2 body pose
+nvidia ai for media
+10K 10K downloads in the last 30 days
+122K 122K API calls in the last 30 days
+2mo Last updated on September 30, 2026
+Prediction
++ 3 Structured Data
+Relational Models
+Graph Learning
+8K 8K downloads in the last 30 days
+242K 242K API calls in the last 30 days
+3mo Last updated on September 15, 2026
+Multimodal
++ 6 Image-to-Text
+Reasoning
+Chat
+Text-to-Text
+Large Language Models
+Tool Use
+67M 67M API calls in the last 30 days
+3mo Last updated on September 15, 2026

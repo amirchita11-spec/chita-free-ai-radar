@@ -1,0 +1,422 @@
+Release notes | Mistral documentation
+Mistral Docs
+Reach out
+Try Studio
+⌘K
+Resources
+Overview
+Build
+API reference
+SDKs
+Cookbooks
+MCP
+Supported languages
+Migration guides
+Updates
+Release notes
+Knowledge base
+FAQ
+Troubleshooting General
+Agents
+Workflows and deployments
+Audio and OCR
+Evaluations and traces
+Vibe
+Admin Panel
+Glossary
+Error glossary
+Known limitations
+Output marking and detection
+Observability integrations
+Deprecated features Deprecated features
+Fine-tuning API (legacy)
+Native reasoning (deprecated)
+Fine-Tuning Overview
+Text & Vision Fine-tuning
+Classifier Factory
+Moderation & Guardrailing Moderation & Guardrailing (deprecated)
+Mistral Moderation 2411
+Safe Prompt
+Community
+Ambassadors
+Mistral Events
+Resources
+Release notes
+Release notes
+The latest updates, improvements, and fixes from Mistral AI.
+What's new
+Improvement
+Security
+Deprecation
+all (109)
+type
+tag
+December 2026
+Vibe Work
+Vibe Slides: generate, refine and deliver PowerPoint decks in Vibe Work
+Learn more
+Studio
+Workflows SDK v4
+Learn more
+November 2026
+Vibe Work Vibe Code
+Vibe Desktop: Work and Code in one app
+Learn more
+Studio
+Build datasets from production telemetry
+Learn more
+Studio
+HTTP API connectors: connect any web API
+Learn more
+Studio API
+Managed Agents: write an agent once, run it anywhere
+Learn more
+Studio
+Managed datasets for evaluations
+Learn more
+Studio
+Mistral Apps CLI: scaffold, develop, and deploy Studio apps
+Learn more
+Studio
+Offline evaluations with the Evaluation SDK
+Learn more
+Studio
+Online evaluations: catch regressions on live traffic
+Learn more
+Studio
+Studio apps in Vibe Code Web
+Learn more
+Studio
+Tracing for managed agents
+Learn more
+Studio
+Webhooks and triggers: react to events in your tools
+Learn more
+Studio
+Workflow builder: describe your automation in natural language
+Learn more
+October 2026
+Studio
+Managed search index: a managed vector index for agents and workflows
+Learn more
+API Models
+Mistral Large 4 reasoning effort now supports low, medium, and high only
+Learn more
+Models
+Z.ai GLM 5.3 Flash available on the API
+Learn more
+Studio API
+Voice Agents released: managed real-time bidirectional voice pipeline
+Learn more
+Models API
+Voxtral 3 audio model family released in Public Preview
+Learn more
+Studio
+Secrets Manager — store and inject secrets in Studio
+Learn more
+Studio
+Workflow Visualizer
+Learn more
+Studio
+Managed Deployments
+Learn more
+Models
+Mistral Large 4 available in Public Preview
+Learn more
+September 2026
+Models
+Deprecation notice: Leanstral 1.5 (labs-leanstral-1-5)
+Learn more
+Models
+Deprecation notice: OCR 4.0 (mistral-ocr-4-0)
+Learn more
+Models
+Deprecation notice: Z.ai GLM 5.2 (zai-glm-5-2)
+Learn more
+Models
+Z.ai GLM 5.3 is now Generally Available
+Learn more
+Vibe Code
+A simpler Vibe experience
+Learn more
+Vibe Work
+Agentic Knowledge Base
+Learn more
+Vibe Work
+Mini App Canvas
+Learn more
+Vibe Work
+Spreadsheets in Vibe Work
+Learn more
+Vibe Code
+MAI-2026-003: Mistral Vibe shell permission vulnerabilities
+Learn more
+Studio
+User and Permissions Management in the Admin Panel
+Learn more
+August 2026
+Models
+OCR 4.1 is now Generally Available
+Learn more
+API Cloud
+API key expiration policies and notifications
+Learn more
+July 2026
+Studio
+Enhanced Search and Filtering for Workflows
+Learn more
+Models
+Mistral OCR 4.1 released
+Learn more
+API
+OCR API: block-level confidence score granularity
+Learn more
+June 2026
+Models
+Leanstral 1.5 released
+Learn more
+Models API
+Mistral OCR 4 released with block extraction and flexible page ranges
+Learn more
+May 2026
+Vibe Work Vibe Code
+Documentation restructured under /vibe/*
+Learn more
+Vibe Work Vibe Code
+Launching Vibe: our unified agent across Work, Code, and Chat
+Learn more
+API
+MAI-2026-002: TanStack supply chain attack affecting Mistral SDK packages
+Learn more
+April 2026
+Models
+Mistral Medium 3.5 released
+Learn more
+March 2026
+Models API
+Voxtral TTS released
+Learn more
+Models
+Leanstral released for Lean 4 formal proof engineering
+Learn more
+Studio API
+MAI-2026-001: Mistral AI Studio API files input filtering and access restriction
+Learn more
+Models
+Mistral Small 4 released
+Learn more
+API Studio
+Custom Guardrails support for Agents, Conversations, and Chat Completions
+Learn more
+Models
+Mistral Moderation 2 (26.03) released
+Learn more
+February 2026
+Models API
+Voxtral Mini Transcribe 2, Voxtral Mini Transcribe Realtime, context biasing, and diarization
+Learn more
+January 2026
+API
+Document Annotations update: 8-page limit removed
+Learn more
+Vibe Code Models
+Vibe 2.0 released and Devstral 2.0 moves to paid API access
+Learn more
+API
+Inline batching available in the Batch API
+Learn more
+December 2025
+Models API
+Mistral OCR 3 and new OCR API formatting options
+Learn more
+Models
+Mistral Small Creative released in Labs
+Learn more
+Models
+Devstral 2 and Devstral Small 2 released
+Learn more
+Vibe Code
+Mistral Vibe released
+Learn more
+Models
+Mistral Large 3 and Ministral 3 family released
+Learn more
+September 2025
+Models
+Magistral Medium 1.2 and Magistral Small 1.2 released
+Learn more
+August 2025
+API
+Security update: padding parameter p added to Completion API stream chunks
+Learn more
+Models
+Mistral Medium 3.1 released
+Learn more
+July 2025
+Models
+Codestral 25.08 released
+Learn more
+API Studio
+Document Library API and SDK audio/transcription support
+Learn more
+Models
+Magistral Medium 1.1 and Magistral Small 1.1 released
+Learn more
+Models API
+Voxtral audio models and Transcription API released
+Learn more
+Models
+Devstral Small 1.1 and Devstral Medium released
+Learn more
+June 2025
+API Models
+Mistral Small 3.2 available on the API
+Learn more
+Models
+Mistral Small 3.2 released
+Learn more
+Models
+Magistral Medium and Magistral Small reasoning models released
+Learn more
+May 2025
+Models
+Codestral Embed released
+Learn more
+API Studio
+New Agents API with built-in tools and conversations
+Learn more
+Models API
+Mistral OCR 2 and Document Annotations released
+Learn more
+Models
+Devstral Small 1.0 released
+Learn more
+Models
+Mistral Medium 3 released
+Learn more
+April 2025
+API Studio
+Classifier Factory released
+Learn more
+March 2025
+Models
+Mistral Small 3.1 released
+Learn more
+Models API
+Mistral OCR and document understanding API released
+Learn more
+February 2025
+Models
+Mistral Saba released
+Learn more
+January 2025
+Models
+Mistral Small 3 released
+Learn more
+API
+Custom structured outputs available for all models
+Learn more
+Models
+Codestral 25.01 released
+Learn more
+November 2024
+Vibe Work
+Major Le Chat update: web search, Canvas, vision, and image generation
+Learn more
+Models
+Mistral Large 2.1 and Pixtral Large released
+Learn more
+Models API
+Moderation API and Batch API released
+Learn more
+API
+New sampling parameters (presence_penalty, frequency_penalty, n) and temperature scaling
+Learn more
+October 2024
+Models
+Ministral 3B and Ministral 8B released
+Learn more
+September 2024
+API Cloud
+Mistral Large 2 price reduction and new Free API tier
+Learn more
+Models
+Pixtral 12B and Mistral Small 24.09 released
+Learn more
+Vibe Work
+Security mitigation in Le Chat against obfuscated prompt data exfiltration
+Learn more
+July 2024
+API Studio
+Agents API released
+Learn more
+API
+Python and JavaScript SDKs v1.0 released
+Learn more
+API Models
+Fine-tuning support expanded to Codestral, Mistral NeMo, and Mistral Large 2
+Learn more
+Models
+Mistral Large 2 released
+Learn more
+Models
+Mistral NeMo 12B released
+Learn more
+Models
+Codestral Mamba and Mathstral released
+Learn more
+June 2024
+API Studio
+Fine-tuning API released
+Learn more
+May 2024
+Models API
+Codestral 24.05 available for code generation and FIM
+Learn more
+API
+Function calling: tool_call_id is now mandatory for tool messages
+Learn more
+April 2024
+Models API
+Mixtral 8x22B available on the API
+Learn more
+Models API
+Open-source tokenizers released in mistral-common
+Learn more
+March 2024
+API
+JSON mode now available for all models
+Learn more
+February 2024
+API
+Function calling and JSON mode in the API
+Learn more
+Vibe Work
+Introducing Le Chat
+Learn more
+Cloud Studio
+La Plateforme: multi-currency billing and enterprise admin management
+Learn more
+Models API
+Mistral Large, Mistral Small, and updated API model endpoints
+Learn more
+January 2024
+API
+Token usage information in streaming responses
+Learn more
+API
+Guardrailing documentation fix: safe_prompt parameter
+Learn more
+API
+Strict API parameter validation
+Learn more
+On this page
+2026
+2025
+2024
+Migration guides
+Previous
+FAQ
+Next
+Select Language
+English
