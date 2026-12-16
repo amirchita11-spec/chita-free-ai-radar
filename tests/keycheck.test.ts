@@ -44,3 +44,10 @@ test("chain services merge screen and extract models per service", () => {
   const s = chainServices({ screen: [{ id: "main", base_url: "b", key_env: "K", model: "a" }], extract: [{ id: "main", base_url: "b", key_env: "K", models: ["a", "b", "c"] }] });
   assert.equal(s.length, 1); assert.deepEqual(s[0]!.models, ["a", "b", "c"]);
 });
+
+test("safe error code keeps only a short code word, never the message", async () => {
+  const { safeErrorCode } = await import("../src/ai/keycheck.js");
+  assert.equal(safeErrorCode(JSON.stringify({ error: { message: "key gsk_ABCDEFGHIJKLMNOPQRSTUV invalid", code: "rate_limit_exceeded" } })), "rate_limit_exceeded");
+  assert.equal(safeErrorCode(JSON.stringify({ error: { code: "gsk_ABCDEFGHIJKLMNOPQRSTUVWX" } })), undefined);
+  assert.equal(safeErrorCode("not json"), undefined);
+});
