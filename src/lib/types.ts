@@ -84,6 +84,7 @@ export interface CollectSettings {
   seen_retention_days: number;
   auto_disable_after: number;
   retry_disabled_after_days: number;
+  retry_transient_after_days?: number; // D-068: HTTP 500-599 retried daily, default 1
   bypass_available: boolean; // false until phase 3 ships the bypass ladder (D-047)
   instability_window_hours: number; // D-058
   instability_min_attempts: number; // D-058

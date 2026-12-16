@@ -8,6 +8,7 @@
     "seen_retention_days": 180,
     "auto_disable_after": 5,
     "retry_disabled_after_days": 7,
+    "retry_transient_after_days": 1,
     "bypass_available": true,
     "max_short_link_expansions": 40,
     "strip_params": [

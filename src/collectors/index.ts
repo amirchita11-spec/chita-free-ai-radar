@@ -2,7 +2,7 @@
 // one failing source never stops the others (builder rule 7).
 import { createHash } from "node:crypto";
 import type { CollectSettings, CollectSummary, Draft, RawItem, SourceConfig, SourceState, SourcesFile } from "../lib/types.js";
-import { AntiBotError, BlockedUrlError, type Net } from "../lib/net.js";
+import { AntiBotError, BlockedUrlError, HttpError, type Net } from "../lib/net.js";
 import { cleanUrl, hostMatches, hostOf, isPublicUrl, normalizeKey } from "../lib/url.js";
 import { mask } from "../lib/mask.js";
 import { parseMarkdownList } from "./github-list.js";
@@ -74,6 +74,24 @@ function freshState(src: SourceConfig, prev?: SourceState): SourceState {
     last_attempt: prev?.last_attempt ?? null, last_ok: prev?.last_ok ?? null, fail_count: prev?.fail_count ?? 0,
     retry_after: prev?.retry_after ?? null, last_error: prev?.last_error ?? null, last_count: 0, last_new: 0, duration_ms: 0,
   };
+}
+
+/** D-068: a server-side error (HTTP 500-599) is transient; such a source is retried daily, never left for a week. */
+export function isTransientError(err: unknown): boolean {
+  return err instanceof HttpError && err.status >= 500 && err.status <= 599;
+}
+const TRANSIENT_TEXT = /\bHTTP 5\d\d\b/;
+const transientDays = (s: CollectSettings) => s.retry_transient_after_days ?? 1;
+
+/** D-068: a source disabled earlier by HTTP 5xx under the weekly rule gets the daily rule (retry at most one day after its last attempt). */
+export function applyTransientRule(st: SourceState, s: CollectSettings): void {
+  if (st.state !== "disabled_auto" || !st.retry_after || !st.last_error || !TRANSIENT_TEXT.test(st.last_error)) return;
+  const base = st.last_attempt ? Date.parse(st.last_attempt) : Date.parse(st.retry_after) - s.retry_disabled_after_days * DAY;
+  const daily = base + transientDays(s) * DAY;
+  if (Date.parse(st.retry_after) > daily) {
+    st.retry_after = new Date(daily).toISOString();
+    st.disabled_reason = `${st.fail_count} consecutive server errors (HTTP 5xx); retried daily (D-068)`;
+  }
 }
 
 /** D-058: a watched source that failed in more than half of its runs inside the window gets needs_bypass. */
@@ -157,6 +175,7 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
       st.state = "disabled_manual"; st.disabled_reason = src.disabled_reason ?? "disabled in config"; return;
     }
     const wasWaiting = st.state === "needs_bypass";
+    applyTransientRule(st, s);
     if (!shouldAttempt(src, st, now, s)) return; // keeps disabled_auto / needs_bypass / needs_proxy until retry_after
     const t0 = Date.now();
     st.last_attempt = iso;
@@ -210,9 +229,10 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
       } else {
         st.fail_count += 1;
         if (st.fail_count >= s.auto_disable_after) {
+          const transient = isTransientError(err);
           st.state = "disabled_auto";
-          st.disabled_reason = `${st.fail_count} consecutive failures`;
-          st.retry_after = new Date(now.getTime() + s.retry_disabled_after_days * DAY).toISOString();
+          st.disabled_reason = transient ? `${st.fail_count} consecutive server errors (HTTP 5xx); retried daily (D-068)` : `${st.fail_count} consecutive failures`;
+          st.retry_after = new Date(now.getTime() + (transient ? transientDays(s) : s.retry_disabled_after_days) * DAY).toISOString();
         } else st.state = "failing";
       }
     } finally {
