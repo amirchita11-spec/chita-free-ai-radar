@@ -212,7 +212,7 @@ test("group ج: relay directory cards parsed; every item flagged relay_hub; logi
   assert.ok(!net.calls.some((c) => c.includes("ldoh")), "login-only site never requested");
   assert.ok(r.items.length === 3 && r.items.every((i) => i.flags.includes("relay_hub")));
   const vav = real.sources.filter((x) => x.group === "vav");
-  assert.equal(vav.length, 17);
+  assert.equal(vav.length, 21);
   assert.ok(vav.some((x) => x.url === "https://console.groq.com/docs/changelog"));
 });
 
@@ -231,4 +231,19 @@ test("a feed answered with an HTML page counts as a wall and climbs; Chrome's XM
   const viewer = `<html><body><div id="webkit-xml-viewer-source-xml"><rss version="2.0"><channel><item><title>a</title></item></channel></rss></div><div class="header">This XML file does not appear</div></body></html>`;
   assert.match(extractXmlFromViewer(viewer) ?? "", /^<rss/);
   assert.equal(extractXmlFromViewer("<html>no</html>"), null);
+});
+
+test("Reddit-style needs-proxy source is kept out of the 70% denominator but still labelled and retried weekly (D-069)", async () => {
+  const a = "https://a.example.com/feed", r = "https://reddit.example.com/feed";
+  const cfg = await cfgWith([src({ id: "a", collector: "feed", url: a }), src({ id: "rd", collector: "feed", url: r, exclude_from_bypass_ratio: true })]);
+  const base = fakeNet({ [a]: wall(), [r]: wall() });
+  const ladder = createLadder(base, { browser: fakeRung({ [a]: RSS([]) }), solver: fakeRung({}) }, 60000);
+  const out = await collectAll(cfg, base, { now: new Date("2026-12-16T15:00:00Z"), seen: {}, groups: {}, prevStates: {}, ladder });
+  assert.equal(out.summary.bypass.needed, 1);
+  assert.equal(out.summary.bypass.read, 1);
+  assert.deepEqual(out.summary.bypass.excluded, ["rd"]);
+  assert.equal(out.states.rd!.state, "needs_proxy");
+  assert.equal(out.states.rd!.retry_after, "2026-12-23T15:00:00.000Z");
+  const real = await realCfg();
+  assert.ok(real.sources.filter((x) => x.id.startsWith("feed-reddit-")).every((x) => x.exclude_from_bypass_ratio));
 });

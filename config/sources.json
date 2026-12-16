@@ -537,7 +537,9 @@
       "url": "https://reddit.com/r/LocalLLaMA/new/.rss",
       "weight": 1,
       "enabled": true,
-      "needs_bypass": false
+      "needs_bypass": false,
+      "exclude_from_bypass_ratio": true,
+      "waiting_label": "needs proxy; out of the 70% denominator; retried weekly (D-069)"
     },
     {
       "id": "feed-reddit-singularity",
@@ -547,7 +549,9 @@
       "url": "https://reddit.com/r/singularity/new/.rss",
       "weight": 1,
       "enabled": true,
-      "needs_bypass": false
+      "needs_bypass": false,
+      "exclude_from_bypass_ratio": true,
+      "waiting_label": "needs proxy; out of the 70% denominator; retried weekly (D-069)"
     },
     {
       "id": "feed-hnrss-free-api",
@@ -795,6 +799,50 @@
       "weight": 3,
       "enabled": true,
       "needs_bypass": false
+    },
+    {
+      "id": "vav-zai-pricing",
+      "group": "vav",
+      "type": "official_page",
+      "collector": "official_page",
+      "url": "https://docs.z.ai/guides/overview/pricing",
+      "weight": 5,
+      "enabled": true,
+      "needs_bypass": false,
+      "provider": "z.ai"
+    },
+    {
+      "id": "vav-qoder-pricing",
+      "group": "vav",
+      "type": "official_page",
+      "collector": "official_page",
+      "url": "https://qoder.com/pricing",
+      "weight": 5,
+      "enabled": true,
+      "needs_bypass": false,
+      "provider": "qoder.com"
+    },
+    {
+      "id": "vav-amd-member-perks",
+      "group": "vav",
+      "type": "official_page",
+      "collector": "official_page",
+      "url": "https://developer.amd.com/member-perks/",
+      "weight": 5,
+      "enabled": true,
+      "needs_bypass": false,
+      "provider": "amd.com"
+    },
+    {
+      "id": "vav-dahl-inference",
+      "group": "vav",
+      "type": "official_page",
+      "collector": "official_page",
+      "url": "https://inference.dahl.global/",
+      "weight": 5,
+      "enabled": true,
+      "needs_bypass": false,
+      "provider": "dahl.global"
     }
   ]
 }

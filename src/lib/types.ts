@@ -63,6 +63,7 @@ export interface SourceConfig {
   needs_bypass: boolean;
   disabled_reason?: string;
   waiting_label?: string; // why a disabled source is kept in the list (D-057)
+  exclude_from_bypass_ratio?: boolean; // D-069: needs-proxy source kept out of the 70% denominator, still retried weekly
   watch_instability?: boolean; // D-058: >half failed runs in 24 h → needs_bypass
   relay_hub?: boolean; // group ج: items flagged so relay stations only reach the warning section (D-022)
   provider?: string; // group و: the company the official page belongs to
@@ -182,7 +183,7 @@ export interface CollectSummary {
   change_events: { total: number; new_free: number; needs_recheck: number; unknown: number; unknown_pct: number };
   groups_touched: number;
   short_links_expanded: number;
-  bypass: { needed: number; read: number; by_rung: Record<string, number>; needs_proxy: string[]; solver_started: boolean; ms: number };
+  bypass: { needed: number; read: number; by_rung: Record<string, number>; needs_proxy: string[]; solver_started: boolean; ms: number; excluded?: string[] };
 }
 
 export type Workflow = "radar" | "scout" | "keepalive";

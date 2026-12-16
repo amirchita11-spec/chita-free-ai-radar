@@ -160,7 +160,7 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
   const states: Record<string, SourceState> = {};
   const perSource: { src: SourceConfig; drafts: Draft[] }[] = [];
   const pages: Record<string, string> = {};
-  const bypass: CollectSummary["bypass"] = { needed: 0, read: 0, by_rung: {}, needs_proxy: [], solver_started: false, ms: 0 };
+  const bypass: CollectSummary["bypass"] = { needed: 0, read: 0, by_rung: {}, needs_proxy: [], solver_started: false, ms: 0, excluded: [] };
   const useLadder = !!opts.ladder && s.bypass_available;
 
   const sources = cfg.sources.map((src) =>
@@ -204,12 +204,14 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
         const used = lad.usedRung() ?? from;
         st.rung = used;
         if (from === 1) st.rung_checked_at = iso;
-        if (wasWaiting || from > 1 || lad.walledAtPlain()) { bypass.needed++; bypass.read++; bypass.by_rung[String(used)] = (bypass.by_rung[String(used)] ?? 0) + 1; }
+        if ((wasWaiting || from > 1 || lad.walledAtPlain()) && !src.exclude_from_bypass_ratio) { bypass.needed++; bypass.read++; bypass.by_rung[String(used)] = (bypass.by_rung[String(used)] ?? 0) + 1; }
       }
     } catch (err) {
       const msg = mask(err instanceof Error ? `${err.name}: ${err.message}` : String(err)).slice(0, 300);
       st.last_error = msg;
-      if (lad && (wasWaiting || from > 1 || lad.walledAtPlain() || err instanceof NeedsProxyError)) bypass.needed++;
+      if (lad && (wasWaiting || from > 1 || lad.walledAtPlain() || err instanceof NeedsProxyError)) {
+        if (src.exclude_from_bypass_ratio) bypass.excluded!.push(src.id); else bypass.needed++; // D-069
+      }
       if (from === 1 && lad) st.rung_checked_at = iso;
       if (err instanceof NeedsProxyError) {
         // SPEC §8, D-065: closed at all three rungs → label, no proxy; not counted as a failure, weekly retry.

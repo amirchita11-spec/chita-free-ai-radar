@@ -1,9 +1,13 @@
 {
-  "_note": "AI service chain (SPEC §9, D-009, D-027). Keys are read from GitHub Actions secrets by env name only; never put a key here.",
+  "_note": "AI service chain (SPEC §9, D-009, D-027, D-070). Keys are read from GitHub Actions secrets by env name only; never put a key here. Base URLs are not secrets.",
   "max_calls_per_run": 200,
+  "ai_budget_ms": 600000,
+  "call_timeout_ms": 60000,
+  "screen_batch_size": 20,
   "screen": [
-    { "id": "gemini", "base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "key_env": "GEMINI_API_KEY", "daily_token_cap": null },
-    { "id": "groq", "base_url": "https://api.groq.com/openai/v1", "key_env": "GROQ_API_KEY", "optional": true, "daily_token_cap": null }
+    { "id": "gemini", "base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "key_env": "GEMINI_API_KEY", "model": "gemini-3.1-flash-lite", "free_tier": true, "daily_token_cap": null, "public_data_only": true },
+    { "id": "groq", "base_url": "https://api.groq.com/openai/v1", "key_env": "GROQ_API_KEY", "model": "openai/gpt-oss-20b", "free_tier": true, "optional": true, "daily_token_cap": 200000 },
+    { "id": "main", "base_url": "https://inference.dahl.global/v1", "key_env": "MAIN_API_KEY", "model": "deepseek-ai/DeepSeek-V4-Flash-0731", "daily_token_cap": 300000, "public_data_only": true }
   ],
   "extract": [
     {
@@ -14,7 +18,12 @@
       "keepalive_after_days": 6,
       "public_data_only": true,
       "models": ["deepseek-ai/DeepSeek-V4-Flash-0731", "zai-org/GLM-5.3-Flash", "MiniMaxAI/MiniMax-M2.7"]
-    }
+    },
+    { "id": "gemini", "base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "key_env": "GEMINI_API_KEY", "model": "gemini-3.1-flash-lite", "free_tier": true, "public_data_only": true },
+    { "id": "groq", "base_url": "https://api.groq.com/openai/v1", "key_env": "GROQ_API_KEY", "model": "openai/gpt-oss-20b", "free_tier": true, "optional": true, "daily_token_cap": 200000 }
   ],
-  "extract_fallback": "screen"
+  "quota_sources": {
+    "gemini": "https://ai.google.dev/gemini-api/docs/rate-limits",
+    "groq": "https://console.groq.com/docs/rate-limits"
+  }
 }
