@@ -49,12 +49,12 @@ export interface Source {
 }
 
 /** How a source is read in phase 2. */
-export type CollectorKind = "github_list" | "web_list" | "telegram" | "feed" | "change_feed" | "openrouter_models" | "models_dev";
+export type CollectorKind = "github_list" | "web_list" | "telegram" | "feed" | "change_feed" | "openrouter_models" | "models_dev" | "official_page" | "relay_cards";
 
 /** One entry of config/sources.json → sources[]. Static config; runtime state lives in status.json. */
 export interface SourceConfig {
   id: string;
-  group: string; // SPEC §6 letter: alef, be, dal, he, he2 (ح)
+  group: string; // SPEC §6 letter: alef, be, jim, dal, he, vav, he2 (ح)
   type: SourceType;
   collector: CollectorKind;
   url: string;
@@ -64,6 +64,8 @@ export interface SourceConfig {
   disabled_reason?: string;
   waiting_label?: string; // why a disabled source is kept in the list (D-057)
   watch_instability?: boolean; // D-058: >half failed runs in 24 h → needs_bypass
+  relay_hub?: boolean; // group ج: items flagged so relay stations only reach the warning section (D-022)
+  provider?: string; // group و: the company the official page belongs to
   max_items?: number;
   link_patterns?: string[]; // web_list: regexes on absolute URL, or "external"
   repo?: string; // github_list
@@ -85,6 +87,10 @@ export interface CollectSettings {
   bypass_available: boolean; // false until phase 3 ships the bypass ladder (D-047)
   instability_window_hours: number; // D-058
   instability_min_attempts: number; // D-058
+  bypass_budget_ms: number; // total time for browser + solver rungs per run
+  rung_recheck_days: number; // retry from rung 1 after this many days
+  official_page_hour_tehran: number; // D-061
+  official_page_max_chars: number;
   max_short_link_expansions: number;
   strip_params: string[]; // regexes, whole-name match
   official_key_excluded_hosts: string[]; // D-050
@@ -112,6 +118,7 @@ export interface Draft {
   event_kind?: EventKind;
   provider?: string;
   official_url?: string;
+  flags?: string[];
 }
 
 /** A normalized raw item (D-017), stored in raw/YYYY-MM-DD.jsonl on branch data. */
@@ -131,17 +138,22 @@ export interface RawItem {
   provider: string | null;
   official_key: string | null; // host + path (D-050)
   group_key: string | null; // provider | official_key
+  flags: string[]; // relay_hub (group ج), page_changed (group و)
 }
 
 export interface SourceState {
   group: string;
   type: SourceType;
   enabled: boolean;
-  state: "ok" | "failing" | "needs_bypass" | "disabled_manual" | "disabled_auto" | "skipped";
+  state: "ok" | "failing" | "needs_bypass" | "needs_proxy" | "disabled_manual" | "disabled_auto" | "skipped";
   disabled_reason: string | null;
   waiting_label: string | null; // D-057
   needs_bypass: boolean;
   recent: { at: string; ok: boolean }[]; // attempts inside the instability window (D-058)
+  rung: 1 | 2 | 3 | null; // ladder step that last worked (SPEC §8)
+  rung_checked_at: string | null; // last time rung 1 was tried
+  page_checked_on: string | null; // group و: Tehran date of the last daily check (D-061)
+  skip_reason: string | null; // why this run did not attempt it
   last_attempt: string | null;
   last_ok: string | null;
   fail_count: number;
@@ -169,6 +181,7 @@ export interface CollectSummary {
   change_events: { total: number; new_free: number; needs_recheck: number; unknown: number; unknown_pct: number };
   groups_touched: number;
   short_links_expanded: number;
+  bypass: { needed: number; read: number; by_rung: Record<string, number>; needs_proxy: string[]; solver_started: boolean; ms: number };
 }
 
 export type Workflow = "radar" | "scout" | "keepalive";

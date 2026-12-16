@@ -28,9 +28,17 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: scripts/data-branch.sh checkout
+      - name: Browser for the anti-bot ladder (system Chrome, no download when present)
+        run: |
+          p=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)
+          if [ -z "$p" ]; then npx playwright-core install chromium; p=$(ls -d "$HOME"/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1); fi
+          echo "CHROME_PATH=$p" >> "$GITHUB_ENV"
       - run: npm run radar -- --data data-branch
         env:
           GITHUB_TOKEN: ${{ github.token }}
           RADAR_BREAK_SOURCE: ${{ inputs.break_source }}
+      - name: Stop the anti-bot solver (D-066)
+        if: ${{ always() }}
+        run: docker rm -f radar-solver >/dev/null 2>&1 || true
       - if: ${{ always() && !inputs.break_source }}
         run: scripts/data-branch.sh commit "radar ${{ github.event_name }} run ${{ github.run_id }}"

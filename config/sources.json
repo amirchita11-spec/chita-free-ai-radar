@@ -1,5 +1,5 @@
 {
-  "_note": "Phase 2 sources (SPEC v3.1 §6 groups alef=الف, be=ب, dal=د, he=ه, he2=ح). Runtime state lives in state/status.json on branch data.",
+  "_note": "Sources (SPEC v3.1 §6 groups alef=الف, be=ب, jim=ج, dal=د, he=ه, vav=و, he2=ح). Runtime state lives in state/status.json on branch data.",
   "settings": {
     "min_domain_interval_ms": 3000,
     "source_timeout_ms": 120000,
@@ -8,7 +8,7 @@
     "seen_retention_days": 180,
     "auto_disable_after": 5,
     "retry_disabled_after_days": 7,
-    "bypass_available": false,
+    "bypass_available": true,
     "max_short_link_expansions": 40,
     "strip_params": [
       "utm_[a-z0-9_]+",
@@ -104,7 +104,11 @@
       "local"
     ],
     "instability_window_hours": 24,
-    "instability_min_attempts": 6
+    "instability_min_attempts": 6,
+    "bypass_budget_ms": 600000,
+    "rung_recheck_days": 7,
+    "official_page_hour_tehran": 5,
+    "official_page_max_chars": 200000
   },
   "sources": [
     {
@@ -314,6 +318,95 @@
       "watch_instability": true
     },
     {
+      "id": "jim-linuxdo",
+      "group": "jim",
+      "type": "feed",
+      "collector": "feed",
+      "url": "https://linux.do/c/welfare/36.rss",
+      "weight": 3,
+      "enabled": true,
+      "needs_bypass": false,
+      "relay_hub": true
+    },
+    {
+      "id": "jim-v2ex",
+      "group": "jim",
+      "type": "feed",
+      "collector": "feed",
+      "url": "https://www.v2ex.com/feed/free.xml",
+      "weight": 3,
+      "enabled": true,
+      "needs_bypass": false,
+      "relay_hub": true
+    },
+    {
+      "id": "jim-nodeloc",
+      "group": "jim",
+      "type": "feed",
+      "collector": "feed",
+      "url": "https://www.nodeloc.com/latest.rss",
+      "weight": 2,
+      "enabled": true,
+      "needs_bypass": false,
+      "relay_hub": true
+    },
+    {
+      "id": "jim-mozhenzhen",
+      "group": "jim",
+      "type": "web_page",
+      "collector": "relay_cards",
+      "url": "https://mozhenzhen.com/free-relays",
+      "weight": 3,
+      "enabled": true,
+      "needs_bypass": false,
+      "relay_hub": true,
+      "max_items": 100
+    },
+    {
+      "id": "jim-ldoh",
+      "group": "jim",
+      "type": "web_page",
+      "collector": "web_list",
+      "url": "https://ldoh.105117.xyz",
+      "weight": 2,
+      "enabled": false,
+      "needs_bypass": false,
+      "relay_hub": true,
+      "link_patterns": [
+        "external"
+      ],
+      "max_items": 100,
+      "disabled_reason": "login only (D-064); never log in"
+    },
+    {
+      "id": "jim-kirito8",
+      "group": "jim",
+      "type": "github_list",
+      "collector": "github_list",
+      "url": "https://github.com/kirito8/free-newapi",
+      "weight": 3,
+      "enabled": true,
+      "needs_bypass": false,
+      "relay_hub": true,
+      "repo": "kirito8/free-newapi",
+      "max_items": 300
+    },
+    {
+      "id": "jim-panxunying",
+      "group": "jim",
+      "type": "web_page",
+      "collector": "web_list",
+      "url": "https://panxunying.github.io/ai-coding-welfare/",
+      "weight": 3,
+      "enabled": true,
+      "needs_bypass": false,
+      "relay_hub": true,
+      "link_patterns": [
+        "external"
+      ],
+      "max_items": 100
+    },
+    {
       "id": "tg-m4tinbeigi",
       "group": "dal",
       "type": "telegram_channel",
@@ -474,6 +567,193 @@
       "weight": 1,
       "enabled": true,
       "needs_bypass": false
+    },
+    {
+      "id": "vav-openrouter-announcements",
+      "group": "vav",
+      "type": "official_page",
+      "collector": "official_page",
+      "url": "https://openrouter.ai/announcements",
+      "weight": 5,
+      "enabled": true,
+      "needs_bypass": false,
+      "provider": "openrouter.ai"
+    },
+    {
+      "id": "vav-groq-rate-limits",
+      "group": "vav",
+      "type": "official_page",
+      "collector": "official_page",
+      "url": "https://console.groq.com/docs/rate-limits",
+      "weight": 5,
+      "enabled": true,
+      "needs_bypass": false,
+      "provider": "groq.com"
+    },
+    {
+      "id": "vav-groq-changelog",
+      "group": "vav",
+      "type": "official_page",
+      "collector": "official_page",
+      "url": "https://console.groq.com/docs/changelog",
+      "weight": 5,
+      "enabled": true,
+      "needs_bypass": false,
+      "provider": "groq.com"
+    },
+    {
+      "id": "vav-cerebras-pricing",
+      "group": "vav",
+      "type": "official_page",
+      "collector": "official_page",
+      "url": "https://www.cerebras.ai/pricing",
+      "weight": 5,
+      "enabled": true,
+      "needs_bypass": false,
+      "provider": "cerebras.ai"
+    },
+    {
+      "id": "vav-cerebras-rate-limits",
+      "group": "vav",
+      "type": "official_page",
+      "collector": "official_page",
+      "url": "https://inference-docs.cerebras.ai/support/rate-limits",
+      "weight": 5,
+      "enabled": true,
+      "needs_bypass": false,
+      "provider": "cerebras.ai"
+    },
+    {
+      "id": "vav-nvidia-models",
+      "group": "vav",
+      "type": "official_page",
+      "collector": "official_page",
+      "url": "https://build.nvidia.com/models",
+      "weight": 5,
+      "enabled": true,
+      "needs_bypass": false,
+      "provider": "build.nvidia.com"
+    },
+    {
+      "id": "vav-google-pricing",
+      "group": "vav",
+      "type": "official_page",
+      "collector": "official_page",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "weight": 5,
+      "enabled": true,
+      "needs_bypass": false,
+      "provider": "ai.google.dev"
+    },
+    {
+      "id": "vav-google-rate-limits",
+      "group": "vav",
+      "type": "official_page",
+      "collector": "official_page",
+      "url": "https://ai.google.dev/gemini-api/docs/rate-limits",
+      "weight": 5,
+      "enabled": true,
+      "needs_bypass": false,
+      "provider": "ai.google.dev"
+    },
+    {
+      "id": "vav-google-changelog",
+      "group": "vav",
+      "type": "official_page",
+      "collector": "official_page",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "weight": 5,
+      "enabled": true,
+      "needs_bypass": false,
+      "provider": "ai.google.dev"
+    },
+    {
+      "id": "vav-mistral-pricing",
+      "group": "vav",
+      "type": "official_page",
+      "collector": "official_page",
+      "url": "https://mistral.ai/pricing",
+      "weight": 5,
+      "enabled": true,
+      "needs_bypass": false,
+      "provider": "mistral.ai"
+    },
+    {
+      "id": "vav-mistral-release-notes",
+      "group": "vav",
+      "type": "official_page",
+      "collector": "official_page",
+      "url": "https://docs.mistral.ai/resources/release-notes",
+      "weight": 5,
+      "enabled": true,
+      "needs_bypass": false,
+      "provider": "mistral.ai"
+    },
+    {
+      "id": "vav-together-pricing",
+      "group": "vav",
+      "type": "official_page",
+      "collector": "official_page",
+      "url": "https://www.together.ai/pricing",
+      "weight": 5,
+      "enabled": true,
+      "needs_bypass": false,
+      "provider": "together.ai"
+    },
+    {
+      "id": "vav-deepinfra-pricing",
+      "group": "vav",
+      "type": "official_page",
+      "collector": "official_page",
+      "url": "https://deepinfra.com/pricing",
+      "weight": 5,
+      "enabled": true,
+      "needs_bypass": false,
+      "provider": "deepinfra.com"
+    },
+    {
+      "id": "vav-cloudflare-pricing",
+      "group": "vav",
+      "type": "official_page",
+      "collector": "official_page",
+      "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "weight": 5,
+      "enabled": true,
+      "needs_bypass": false,
+      "provider": "cloudflare.com"
+    },
+    {
+      "id": "vav-cloudflare-changelog",
+      "group": "vav",
+      "type": "official_page",
+      "collector": "official_page",
+      "url": "https://developers.cloudflare.com/workers-ai/changelog/",
+      "weight": 5,
+      "enabled": true,
+      "needs_bypass": false,
+      "provider": "cloudflare.com"
+    },
+    {
+      "id": "vav-github-models-docs",
+      "group": "vav",
+      "type": "official_page",
+      "collector": "official_page",
+      "url": "https://docs.github.com/en/github-models",
+      "weight": 5,
+      "enabled": true,
+      "needs_bypass": false,
+      "provider": "github.com"
+    },
+    {
+      "id": "vav-github-changelog-models",
+      "group": "vav",
+      "type": "feed",
+      "collector": "feed",
+      "url": "https://github.blog/changelog/label/models/feed/",
+      "weight": 5,
+      "enabled": true,
+      "needs_bypass": false,
+      "provider": "github.com"
     },
     {
       "id": "mach-openrouter-models",

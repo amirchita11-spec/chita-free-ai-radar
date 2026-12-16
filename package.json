@@ -5,7 +5,9 @@
   "description": "Chita Free AI Radar — رادار پیشنهادهای رایگان هوش مصنوعی",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "node --test \"dist/tests/**/*.test.js\"",
@@ -16,5 +18,8 @@
   "devDependencies": {
     "@types/node": "^22.10.0",
     "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.0"
   }
 }

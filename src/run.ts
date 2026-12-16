@@ -4,18 +4,29 @@ import { appendFile } from "node:fs/promises";
 import { dataDirFromArgs } from "./lib/cli.js";
 import { createNet } from "./lib/net.js";
 import { loadSources, runRadar } from "./radar.js";
+import { createBrowserRung, createLadder, createSolverRung, dockerSolverDeps } from "./bypass/index.js";
 
 const argv = process.argv;
 const bi = argv.indexOf("--break");
 const breakSource = (bi >= 0 ? argv[bi + 1] : process.env.RADAR_BREAK_SOURCE)?.trim() || null;
 const cfg = await loadSources();
-const { run, status, wrote } = await runRadar({ dataDir: dataDirFromArgs(argv), net: createNet(cfg.settings.min_domain_interval_ms), cfg, breakSource });
+const net = createNet(cfg.settings.min_domain_interval_ms);
+const ladder = cfg.settings.bypass_available
+  ? createLadder(net, { browser: createBrowserRung(), solver: createSolverRung(dockerSolverDeps(net)) }, cfg.settings.bypass_budget_ms)
+  : undefined;
+const t0 = Date.now();
+const { run, status, wrote } = await runRadar({ dataDir: dataDirFromArgs(argv), net, cfg, breakSource, ladder });
 
 const c = status.collect;
 const lines = [
   `radar: ${run.result} at ${run.finished_at}${wrote ? "" : " (dry run: nothing written)"}`,
   c ? `sources ok ${c.sources_ok}, failed ${c.sources_failed}, skipped ${c.sources_skipped}; raw ${c.raw_total}, new ${c.raw_new}, duplicates ${c.duplicates}; change events ${c.change_events.total} (unknown ${c.change_events.unknown_pct}%)` : "no collect summary",
 ];
+if (c?.bypass) {
+  const b = c.bypass;
+  const pct = b.needed ? Math.round((b.read / b.needed) * 100) : 100;
+  lines.push(`bypass: read ${b.read} of ${b.needed} needing it (${pct}%), by rung ${JSON.stringify(b.by_rung)}, needs proxy ${b.needs_proxy.length}, solver ${b.solver_started ? "started" : "not started"}, ladder ${Math.round(b.ms / 1000)} s; run ${Math.round((Date.now() - t0) / 1000)} s`);
+}
 console.log(lines.join("\n"));
 for (const n of c?.not_read ?? []) {
   const lbl = status.sources[n.id]?.waiting_label;
@@ -23,6 +34,6 @@ for (const n of c?.not_read ?? []) {
 }
 if (process.env.GITHUB_STEP_SUMMARY) {
   const rows = Object.entries(status.sources).map(([id, s]) => `| ${id} | ${s.state} | ${s.last_count} | ${s.last_new} | ${s.fail_count} | ${(s.last_error ?? "").replace(/\|/g, "/")} |`);
-  await appendFile(process.env.GITHUB_STEP_SUMMARY, [`## ${lines[0]}`, "", lines[1], "", "| source | state | items | new | fails | error |", "|---|---|---|---|---|---|", ...rows, ""].join("\n"));
+  await appendFile(process.env.GITHUB_STEP_SUMMARY, [`## ${lines[0]}`, "", lines.slice(1).join("\n\n"), "", "| source | state | items | new | fails | error |", "|---|---|---|---|---|---|", ...rows, ""].join("\n"));
 }
 if (run.result === "failure") process.exitCode = 1;

@@ -40,7 +40,7 @@ const src = (p: Partial<SourceConfig> & Pick<SourceConfig, "id" | "collector" | 
 
 async function testCfg(sources: SourceConfig[]): Promise<SourcesFile> {
   const c = await realCfg();
-  return { settings: { ...c.settings, min_domain_interval_ms: 0, source_timeout_ms: 5000 }, sources };
+  return { settings: { ...c.settings, min_domain_interval_ms: 0, source_timeout_ms: 5000, bypass_available: false }, sources }; // phase 2 behaviour
 }
 
 async function fixtureWorld() {
@@ -200,14 +200,14 @@ test("anti-bot only → needs_bypass, not counted (D-047); counted once bypass e
 test("manually disabled sources are never requested (D-046)", async () => {
   const cfg = await realCfg();
   const off = cfg.sources.filter((x) => !x.enabled).map((x) => x.id).sort();
-  assert.deepEqual(off, ["gh-cheahjs-free-llm-api-resources", "gh-tkkdy-free-ai-api-list", "tg-free_llm_api"]);
+  assert.deepEqual(off, ["gh-cheahjs-free-llm-api-resources", "gh-tkkdy-free-ai-api-list", "jim-ldoh", "tg-free_llm_api"]);
   assert.ok(cfg.sources.filter((x) => !x.enabled && x.group === "alef").every((x) => /404/.test(x.disabled_reason ?? "")));
   // D-057: disabled, kept in the list, labelled for phase 5
   const tg = cfg.sources.find((x) => x.id === "tg-free_llm_api")!;
   assert.match(tg.disabled_reason ?? "", /no public preview/);
   assert.match(tg.waiting_label ?? "", /phase 5/);
   const groups = new Set(cfg.sources.map((x) => x.group));
-  assert.deepEqual([...groups].sort(), ["alef", "be", "dal", "he", "he2"]);
+  assert.deepEqual([...groups].sort(), ["alef", "be", "dal", "he", "he2", "jim", "vav"]);
   assert.ok(cfg.sources.filter((x) => x.group === "be").every((x) => x.max_items === 100));
 });
 

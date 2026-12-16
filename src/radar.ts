@@ -3,7 +3,8 @@ import { readFile } from "node:fs/promises";
 import type { RunRecord, SourcesFile, Status } from "./lib/types.js";
 import type { Net } from "./lib/net.js";
 import { applyRun, readStatus, writeStatus } from "./lib/status.js";
-import { appendRaw, GROUPS_PATH, pruneRaw, readJson, SEEN_PATH, writeJsonSorted } from "./lib/store.js";
+import { appendRaw, GROUPS_PATH, pruneRaw, readJson, readPages, SEEN_PATH, writeJsonSorted, writePages } from "./lib/store.js";
+import type { Ladder } from "./bypass/index.js";
 import { collectAll, pruneGroups, pruneSeen, type GroupIndex, type SeenIndex } from "./collectors/index.js";
 
 export async function loadSources(path = new URL("../../config/sources.json", import.meta.url)): Promise<SourcesFile> {
@@ -18,6 +19,8 @@ export interface RadarOptions {
   breakSource?: string | null; // D-052: dry run, writes nothing
   trigger?: string;
   runId?: string | null;
+  /** Phase 3 anti-bot ladder (closed at the end of the run, which also stops the solver). */
+  ladder?: Ladder;
 }
 
 export interface RadarOutcome { run: RunRecord; status: Status; wrote: boolean }
@@ -32,8 +35,10 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
     const s = o.cfg.settings;
     const seen = await readJson<SeenIndex>(o.dataDir, SEEN_PATH, {});
     const groups = await readJson<GroupIndex>(o.dataDir, GROUPS_PATH, {});
-    const r = await collectAll(o.cfg, o.net, { now: start, seen, groups, prevStates: status.sources ?? {}, breakSource: o.breakSource ?? null });
+    const pages = await readPages(o.dataDir);
+    const r = await collectAll(o.cfg, o.net, { now: start, seen, groups, prevStates: status.sources ?? {}, breakSource: o.breakSource ?? null, ladder: o.ladder, pages });
     if (!dry) {
+      await writePages(o.dataDir, r.pages);
       await appendRaw(o.dataDir, r.items);
       await pruneRaw(o.dataDir, start, s.raw_retention_days);
       await writeJsonSorted(o.dataDir, SEEN_PATH, pruneSeen(r.seen, start, s.seen_retention_days));
@@ -44,6 +49,8 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
   } catch (err) {
     result = "failure";
     console.error(err instanceof Error ? err.message : err);
+  } finally {
+    await o.ladder?.close(); // stops the browser and the solver container (D-066)
   }
   const run: RunRecord = {
     workflow: "radar", started_at: start.toISOString(), finished_at: now().toISOString(),

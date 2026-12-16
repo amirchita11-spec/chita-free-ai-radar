@@ -47,3 +47,31 @@ export async function pruneRaw(dataDir: string, now: Date, days: number): Promis
   }
   return removed;
 }
+
+// Group و snapshots (D-065): one cleaned text file per official page; older versions live in git history.
+export const PAGES_DIR = join("state", "pages");
+const SAFE_ID = /^[a-z0-9][a-z0-9._-]{0,80}$/;
+
+export async function readPages(dataDir: string): Promise<Record<string, string>> {
+  const out: Record<string, string> = {};
+  let names: string[] = [];
+  try { names = await readdir(join(dataDir, PAGES_DIR)); } catch (err) { if ((err as NodeJS.ErrnoException).code === "ENOENT") return out; throw err; }
+  for (const n of names) {
+    if (!n.endsWith(".txt")) continue;
+    const id = n.slice(0, -4);
+    if (SAFE_ID.test(id)) out[id] = await readFile(join(dataDir, PAGES_DIR, n), "utf8");
+  }
+  return out;
+}
+
+export async function writePages(dataDir: string, pages: Record<string, string>): Promise<void> {
+  const dir = join(dataDir, PAGES_DIR);
+  await mkdir(dir, { recursive: true });
+  for (const [id, text] of Object.entries(pages)) {
+    if (!SAFE_ID.test(id)) continue;
+    const target = join(dir, `${id}.txt`);
+    await writeFile(`${target}.tmp`, text.endsWith("\n") ? text : text + "\n", "utf8");
+    await rename(`${target}.tmp`, target);
+  }
+}
+

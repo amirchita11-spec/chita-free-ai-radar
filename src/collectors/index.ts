@@ -10,6 +10,9 @@ import { parseListingPage } from "./web-list.js";
 import { parseTelegramPreview } from "./telegram.js";
 import { changeFeedToDrafts, feedToDrafts } from "./feed.js";
 import { modelsDevFree, openRouterFree } from "./machine.js";
+import { parseRelayCards } from "./relay.js";
+import { isPageDue, normalizePageText, pageChangeDrafts, tehranParts } from "./official.js";
+import { BypassBudgetError, NeedsProxyError, type Ladder, type Rung } from "../bypass/index.js";
 
 export const sha = (s: string, n = 20) => createHash("sha1").update(s).digest("hex").slice(0, n);
 const DAY = 86_400_000;
@@ -46,6 +49,12 @@ export async function runCollector(src: SourceConfig, s: CollectSettings, net: N
       return changeFeedToDrafts((await net.fetchText(src.url, { headers: { accept: "application/rss+xml, text/xml" } })).text, s.event_prefixes);
     case "openrouter_models":
       return openRouterFree((await net.fetchText(src.url, { headers: { accept: "application/json" } })).text);
+    case "relay_cards": {
+      const r = await net.fetchText(src.url, { headers: { accept: "text/html" } });
+      return parseRelayCards(r.text, r.url, max);
+    }
+    case "official_page":
+      throw new Error("official_page is read by collectAll (needs the stored snapshot)");
     case "models_dev":
       return modelsDevFree((await net.fetchText(src.url, { headers: { accept: "application/json" } })).text, s.models_dev_exclude_provider_patterns, s.models_dev_exclude_providers);
   }
@@ -61,6 +70,7 @@ function freshState(src: SourceConfig, prev?: SourceState): SourceState {
     group: src.group, type: src.type, enabled: src.enabled,
     state: prev?.state ?? "ok", disabled_reason: prev?.disabled_reason ?? null, waiting_label: src.waiting_label ?? null,
     needs_bypass: prev?.needs_bypass ?? src.needs_bypass, recent: prev?.recent ?? [],
+    rung: prev?.rung ?? null, rung_checked_at: prev?.rung_checked_at ?? null, page_checked_on: prev?.page_checked_on ?? null, skip_reason: null,
     last_attempt: prev?.last_attempt ?? null, last_ok: prev?.last_ok ?? null, fail_count: prev?.fail_count ?? 0,
     retry_after: prev?.retry_after ?? null, last_error: prev?.last_error ?? null, last_count: 0, last_new: 0, duration_ms: 0,
   };
@@ -78,11 +88,28 @@ export function checkInstability(st: SourceState, s: CollectSettings, now: Date)
   }
 }
 
-/** Whether a source is attempted this run (D-025, D-046, D-047). */
-export function shouldAttempt(src: SourceConfig, st: SourceState, now: Date): boolean {
+/** Whether a source is attempted this run (D-025, D-046, D-047, D-061, D-065). Sets st.skip_reason when not. */
+export function shouldAttempt(src: SourceConfig, st: SourceState, now: Date, s?: CollectSettings): boolean {
   if (!src.enabled) return false;
-  if ((st.state === "disabled_auto" || st.state === "needs_bypass") && st.retry_after && Date.parse(st.retry_after) > now.getTime()) return false;
+  const waiting = st.retry_after && Date.parse(st.retry_after) > now.getTime();
+  // Once the ladder exists, sources that were only waiting for it are tried right away (D-047).
+  const bypassReady = !!s?.bypass_available && st.state === "needs_bypass";
+  if ((st.state === "disabled_auto" || st.state === "needs_bypass" || st.state === "needs_proxy") && waiting && !bypassReady) {
+    st.skip_reason = `${st.state} until ${st.retry_after}`;
+    return false;
+  }
+  if (src.collector === "official_page" && s && !isPageDue(st.page_checked_on, now, s.official_page_hour_tehran)) {
+    st.skip_reason = `daily check ${st.page_checked_on ? "done for " + st.page_checked_on : "waits for " + s.official_page_hour_tehran + ":00 Tehran"} (D-061)`;
+    return false;
+  }
   return true;
+}
+
+/** Rung to start from: the one that worked last time, but from rung 1 again after rung_recheck_days. */
+export function startRung(st: SourceState, now: Date, s: CollectSettings): Rung {
+  if (!st.rung || st.rung === 1) return 1;
+  if (!st.rung_checked_at || now.getTime() - Date.parse(st.rung_checked_at) >= s.rung_recheck_days * DAY) return 1;
+  return st.rung;
 }
 
 export interface CollectResult {
@@ -91,6 +118,8 @@ export interface CollectResult {
   summary: CollectSummary;
   seen: SeenIndex;
   groups: GroupIndex;
+  /** Group و snapshots that are new or changed this run (id → cleaned text). */
+  pages: Record<string, string>;
 }
 
 export interface CollectOptions {
@@ -99,6 +128,10 @@ export interface CollectOptions {
   groups: GroupIndex;
   prevStates: Record<string, SourceState>;
   breakSource?: string | null;
+  /** Phase 3 ladder; without it every source is read with a plain request. */
+  ladder?: Ladder;
+  /** Group و: last stored snapshot per source id. */
+  pages?: Record<string, string>;
 }
 
 export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOptions): Promise<CollectResult> {
@@ -108,6 +141,9 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
   const day = iso.slice(0, 10);
   const states: Record<string, SourceState> = {};
   const perSource: { src: SourceConfig; drafts: Draft[] }[] = [];
+  const pages: Record<string, string> = {};
+  const bypass: CollectSummary["bypass"] = { needed: 0, read: 0, by_rung: {}, needs_proxy: [], solver_started: false, ms: 0 };
+  const useLadder = !!opts.ladder && s.bypass_available;
 
   const sources = cfg.sources.map((src) =>
     opts.breakSource && src.id === opts.breakSource ? { ...src, url: `https://broken-source-test.invalid/${src.id}`, repo: "broken-source-test/does-not-exist-404", enabled: true } : src,
@@ -120,20 +156,53 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
     if (!src.enabled) {
       st.state = "disabled_manual"; st.disabled_reason = src.disabled_reason ?? "disabled in config"; return;
     }
-    if (!shouldAttempt(src, st, now)) return; // keeps disabled_auto / needs_bypass until retry_after
+    const wasWaiting = st.state === "needs_bypass";
+    if (!shouldAttempt(src, st, now, s)) return; // keeps disabled_auto / needs_bypass / needs_proxy until retry_after
     const t0 = Date.now();
     st.last_attempt = iso;
+    const from = useLadder ? startRung(st, now, s) : 1;
+    const lad = useLadder ? opts.ladder!.forSource(from) : null;
+    const srcNet = lad?.net ?? net;
     try {
       const target = src.collector === "github_list" ? "https://api.github.com/" : src.url;
       if (!isPublicUrl(target)) throw new BlockedUrlError("blocked non-public source URL");
-      const drafts = await withTimeout(runCollector(src, s, net), s.source_timeout_ms);
+      const limit = s.source_timeout_ms + (useLadder ? s.bypass_budget_ms : 0);
+      let drafts: Draft[];
+      if (src.collector === "official_page") {
+        const r = await withTimeout(srcNet.fetchText(src.url, { headers: { accept: "text/html" } }), limit);
+        const text = normalizePageText(r.text, s.official_page_max_chars);
+        if (text.length < 40) throw new Error("official page has almost no text");
+        drafts = pageChangeDrafts(src.id, src.url, src.provider, opts.pages?.[src.id], text);
+        if (opts.pages?.[src.id] !== text) pages[src.id] = text;
+        st.page_checked_on = tehranParts(now).date;
+      } else {
+        drafts = await withTimeout(runCollector(src, s, srcNet), limit);
+      }
       perSource.push({ src, drafts });
       st.state = "ok"; st.last_ok = iso; st.fail_count = 0; st.retry_after = null; st.last_error = null;
       st.needs_bypass = false; st.disabled_reason = null; st.last_count = drafts.length;
+      if (lad) {
+        const used = lad.usedRung() ?? from;
+        st.rung = used;
+        if (from === 1) st.rung_checked_at = iso;
+        if (wasWaiting || from > 1 || lad.walledAtPlain()) { bypass.needed++; bypass.read++; bypass.by_rung[String(used)] = (bypass.by_rung[String(used)] ?? 0) + 1; }
+      }
     } catch (err) {
       const msg = mask(err instanceof Error ? `${err.name}: ${err.message}` : String(err)).slice(0, 300);
       st.last_error = msg;
-      if (err instanceof AntiBotError && !s.bypass_available) {
+      if (lad && (wasWaiting || from > 1 || lad.walledAtPlain() || err instanceof NeedsProxyError)) bypass.needed++;
+      if (from === 1 && lad) st.rung_checked_at = iso;
+      if (err instanceof NeedsProxyError) {
+        // SPEC §8, D-065: closed at all three rungs → label, no proxy; not counted as a failure, weekly retry.
+        st.state = "needs_proxy"; st.needs_bypass = true;
+        st.disabled_reason = "needs proxy: closed at all three rungs";
+        st.retry_after = new Date(now.getTime() + s.retry_disabled_after_days * DAY).toISOString();
+        bypass.needs_proxy.push(src.id);
+      } else if (err instanceof BypassBudgetError) {
+        st.state = "needs_bypass"; st.needs_bypass = true;
+        st.disabled_reason = "bypass time budget used up; retried next run";
+        st.retry_after = null;
+      } else if (err instanceof AntiBotError && !s.bypass_available) {
         // D-047: anti-bot only → label, move to phase 3, not counted as a failure.
         st.state = "needs_bypass"; st.needs_bypass = true;
         st.disabled_reason = "anti-bot wall; waits for phase 3 bypass";
@@ -218,6 +287,7 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
         id, key, source_id: src.id, source_group: src.group, url, title: mask(d.title), text,
         published_at: d.published_at, collected_at: iso, links, event_id: d.event_id ?? null, event_kind: d.event_kind ?? null,
         provider, official_key: ok, group_key,
+        flags: [...new Set([...(src.relay_hub ? ["relay_hub"] : []), ...(d.flags ?? [])])],
       });
       st.last_new++; g.new++;
       if (group_key) {
@@ -239,12 +309,13 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
     sources_failed: vals.filter((v) => v.last_attempt === iso && v.state !== "ok").length,
     sources_skipped: vals.filter((v) => v.last_attempt !== iso).length,
     not_read: Object.entries(states).filter(([, v]) => !(v.state === "ok" && v.last_attempt === iso))
-      .map(([id, v]) => ({ id, state: v.state, reason: (v.last_attempt === iso ? v.last_error : v.disabled_reason) ?? v.last_error ?? "skipped" }))
+      .map(([id, v]) => ({ id, state: v.last_attempt === iso ? v.state : (v.skip_reason?.startsWith("daily check") ? "skipped" : v.state), reason: (v.last_attempt === iso ? v.last_error : v.skip_reason ?? v.disabled_reason) ?? v.last_error ?? "skipped" }))
       .sort((a, b) => a.id.localeCompare(b.id)),
     raw_total: rawTotal, raw_new: items.length, duplicates: dup, by_group: byGroup, change_events: ce,
     groups_touched: touched.size, short_links_expanded: expansions,
+    bypass: { ...bypass, solver_started: opts.ladder?.solverStarted ?? false, ms: opts.ladder?.spentMs ?? 0 },
   };
-  return { items, states, summary, seen, groups };
+  return { items, states, summary, seen, groups, pages };
 }
 
 /** D-051 / SPEC §15 pruning. */
