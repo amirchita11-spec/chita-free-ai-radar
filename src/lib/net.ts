@@ -32,6 +32,9 @@ const ANTIBOT_MARKERS = [
 
 export function looksLikeAntiBot(status: number, body: string, headers: Headers): boolean {
   if (status === 429) return true;
+  // Reddit answers a rate-limited client with 404 and x-ratelimit-remaining: 0.
+  const remaining = headers.get("x-ratelimit-remaining");
+  if (status === 404 && remaining !== null && Number(remaining) === 0) return true;
   if (status !== 403 && status !== 503) return false;
   if (headers.get("cf-ray") || /cloudflare|ddos-guard/i.test(headers.get("server") ?? "")) return true;
   const head = body.slice(0, 20000).toLowerCase();

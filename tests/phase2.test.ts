@@ -4,7 +4,7 @@ import { mkdtemp, readFile, readdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Net } from "../src/lib/net.js";
-import { AntiBotError, HttpError } from "../src/lib/net.js";
+import { AntiBotError, HttpError, looksLikeAntiBot } from "../src/lib/net.js";
 import type { SourceConfig, SourcesFile } from "../src/lib/types.js";
 import { cleanUrl, isPublicUrl, normalizeKey } from "../src/lib/url.js";
 import { mask } from "../src/lib/mask.js";
@@ -205,4 +205,12 @@ test("manually disabled sources are never requested (D-046)", async () => {
   const groups = new Set(cfg.sources.map((x) => x.group));
   assert.deepEqual([...groups].sort(), ["alef", "be", "dal", "he", "he2"]);
   assert.ok(cfg.sources.filter((x) => x.group === "be").every((x) => x.max_items === 100));
+});
+
+test("anti-bot detection: 429, challenge pages, and reddit's rate-limit 404", () => {
+  assert.equal(looksLikeAntiBot(429, "", new Headers()), true);
+  assert.equal(looksLikeAntiBot(403, "<title>Just a moment...</title>", new Headers()), true);
+  assert.equal(looksLikeAntiBot(404, "<feed/>", new Headers({ "x-ratelimit-remaining": "0.0" })), true);
+  assert.equal(looksLikeAntiBot(404, "not found", new Headers()), false);
+  assert.equal(looksLikeAntiBot(500, "error", new Headers()), false);
 });
