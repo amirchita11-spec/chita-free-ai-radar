@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T10:01:59.884Z",
+  "updated_at": "2026-12-16T10:58:58.001Z",
   "last_run": {
     "radar": {
       "workflow": "radar",
-      "started_at": "2026-12-16T10:01:59.884Z",
-      "finished_at": "2026-12-16T10:01:59.884Z",
+      "started_at": "2026-12-16T10:58:58.001Z",
+      "finished_at": "2026-12-16T10:58:58.001Z",
       "trigger": "schedule",
-      "run_id": "49770287506",
+      "run_id": "49780664922",
       "result": "success"
     },
     "scout": {
@@ -29,6 +29,14 @@
   },
   "consecutive_failures": 0,
   "history": [
+    {
+      "workflow": "radar",
+      "started_at": "2026-12-16T10:58:58.001Z",
+      "finished_at": "2026-12-16T10:58:58.001Z",
+      "trigger": "schedule",
+      "run_id": "49780664922",
+      "result": "success"
+    },
     {
       "workflow": "radar",
       "started_at": "2026-12-16T10:01:59.884Z",
