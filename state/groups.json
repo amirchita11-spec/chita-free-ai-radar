@@ -874,6 +874,8 @@
 "openrouter|openrouter.ai/z-ai/glm-5.3:free": {"first_seen":"2026-12-16","last_seen":"2026-12-16","count":1,"sources":["mach-openrouter-models"],"items":["25de5fb07f0931e1"]},
 "openrouter|openrouter.ai/~recursive/flint-latest:free": {"first_seen":"2026-12-16","last_seen":"2026-12-16","count":1,"sources":["mach-openrouter-models"],"items":["a79f211c19b11848"]},
 "openrouter|openrouter.ai/~z-ai/glm-latest:free": {"first_seen":"2026-12-16","last_seen":"2026-12-16","count":1,"sources":["mach-openrouter-models"],"items":["55e9d7689cc94ffc"]},
+"openuptime.app|openuptime.app": {"first_seen":"2026-12-16","last_seen":"2026-12-16","count":1,"sources":["site-nopaywall"],"items":["9352010cb4112b9f"]},
+"openuptime.app|openuptime.app/pricing": {"first_seen":"2026-12-16","last_seen":"2026-12-16","count":1,"sources":["site-nopaywall"],"items":["2f6f8731eac606be"]},
 "opsuse.me|opsuse.me": {"first_seen":"2026-12-16","last_seen":"2026-12-16","count":1,"sources":["jim-mozhenzhen"],"items":["cc00c53c3f508a96"]},
 "opus.pro|opus.pro": {"first_seen":"2026-12-16","last_seen":"2026-12-16","count":1,"sources":["site-ai-release"],"items":["3faa12acb7dc7599"]},
 "oqla.ai|oqla.ai": {"first_seen":"2026-12-16","last_seen":"2026-12-16","count":1,"sources":["tg-alstack"],"items":["73b4e817574df592"]},
