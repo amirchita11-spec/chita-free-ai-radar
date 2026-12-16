@@ -1,0 +1,55 @@
+// The hourly radar run (phase 2: collect → normalize → dedupe → store).
+import { readFile } from "node:fs/promises";
+import type { RunRecord, SourcesFile, Status } from "./lib/types.js";
+import type { Net } from "./lib/net.js";
+import { applyRun, readStatus, writeStatus } from "./lib/status.js";
+import { appendRaw, GROUPS_PATH, pruneRaw, readJson, SEEN_PATH, writeJsonSorted } from "./lib/store.js";
+import { collectAll, pruneGroups, pruneSeen, type GroupIndex, type SeenIndex } from "./collectors/index.js";
+
+export async function loadSources(path = new URL("../../config/sources.json", import.meta.url)): Promise<SourcesFile> {
+  return JSON.parse(await readFile(path, "utf8")) as SourcesFile;
+}
+
+export interface RadarOptions {
+  dataDir: string;
+  net: Net;
+  cfg: SourcesFile;
+  now?: () => Date;
+  breakSource?: string | null; // D-052: dry run, writes nothing
+  trigger?: string;
+  runId?: string | null;
+}
+
+export interface RadarOutcome { run: RunRecord; status: Status; wrote: boolean }
+
+export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
+  const now = o.now ?? (() => new Date());
+  const start = now();
+  const dry = !!o.breakSource;
+  let status = await readStatus(o.dataDir, start.toISOString());
+  let result: RunRecord["result"] = "success";
+  try {
+    const s = o.cfg.settings;
+    const seen = await readJson<SeenIndex>(o.dataDir, SEEN_PATH, {});
+    const groups = await readJson<GroupIndex>(o.dataDir, GROUPS_PATH, {});
+    const r = await collectAll(o.cfg, o.net, { now: start, seen, groups, prevStates: status.sources ?? {}, breakSource: o.breakSource ?? null });
+    if (!dry) {
+      await appendRaw(o.dataDir, r.items);
+      await pruneRaw(o.dataDir, start, s.raw_retention_days);
+      await writeJsonSorted(o.dataDir, SEEN_PATH, pruneSeen(r.seen, start, s.seen_retention_days));
+      await writeJsonSorted(o.dataDir, GROUPS_PATH, pruneGroups(r.groups, start, s.seen_retention_days) as Record<string, unknown>);
+    }
+    status = { ...status, sources: r.states, collect: r.summary };
+    if (r.summary.sources_ok === 0 && r.summary.sources_failed > 0) result = "failure";
+  } catch (err) {
+    result = "failure";
+    console.error(err instanceof Error ? err.message : err);
+  }
+  const run: RunRecord = {
+    workflow: "radar", started_at: start.toISOString(), finished_at: now().toISOString(),
+    trigger: o.trigger ?? process.env.GITHUB_EVENT_NAME ?? "local", run_id: o.runId ?? process.env.GITHUB_RUN_ID ?? null, result,
+  };
+  status = applyRun(status, run);
+  if (!dry) await writeStatus(o.dataDir, status);
+  return { run, status, wrote: !dry };
+}

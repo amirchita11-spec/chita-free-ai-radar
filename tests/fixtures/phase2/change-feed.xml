@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<rss version="2.0"><channel><title>t</title>
+  <item><title>新活动 · Provider0: event 0</title><link>https://github.com/example/free-llm-intel#provider-a</link><description>detail 0</description><guid>changelog-2026-12-16-provider-a-0</guid><pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate></item>
+  <item><title>额度变化 · Provider1: event 1</title><link>https://github.com/example/free-llm-intel#provider-a</link><description>detail 1</description><guid>changelog-2026-12-16-provider-a-1</guid><pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate></item>
+  <item><title>额度变化 · Provider2: event 2</title><link>https://github.com/example/free-llm-intel#provider-a</link><description>detail 2</description><guid>changelog-2026-12-16-provider-a-2</guid><pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate></item>
+  <item><title>额度变化 · Provider3: event 3</title><link>https://github.com/example/free-llm-intel#provider-a</link><description>detail 3</description><guid>changelog-2026-12-16-provider-a-3</guid><pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate></item>
+  <item><title>额度变化 · Provider4: event 4</title><link>https://github.com/example/free-llm-intel#provider-a</link><description>detail 4</description><guid>changelog-2026-12-16-provider-a-4</guid><pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate></item>
+  <item><title>额度变化 · Provider5: event 5</title><link>https://github.com/example/free-llm-intel#provider-a</link><description>detail 5</description><guid>changelog-2026-12-16-provider-a-5</guid><pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate></item>
+  <item><title>额度变化 · Provider6: event 6</title><link>https://github.com/example/free-llm-intel#provider-a</link><description>detail 6</description><guid>changelog-2026-12-16-provider-a-6</guid><pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate></item>
+  <item><title>额度变化 · Provider7: event 7</title><link>https://github.com/example/free-llm-intel#provider-a</link><description>detail 7</description><guid>changelog-2026-12-16-provider-a-7</guid><pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate></item>
+  <item><title>公告 · Provider8: event 8</title><link>https://github.com/example/free-llm-intel#provider-a</link><description>detail 8</description><guid>changelog-2026-12-16-provider-a-8</guid><pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate></item>
+  <item><title>公告 · Provider9: event 9</title><link>https://github.com/example/free-llm-intel#provider-a</link><description>detail 9</description><guid>changelog-2026-12-16-provider-a-9</guid><pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate></item>
+</channel></rss>

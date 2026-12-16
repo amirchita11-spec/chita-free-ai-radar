@@ -48,6 +48,121 @@ export interface Source {
   verified_ratio: number | null;
 }
 
+/** How a source is read in phase 2. */
+export type CollectorKind = "github_list" | "web_list" | "telegram" | "feed" | "change_feed" | "openrouter_models" | "models_dev";
+
+/** One entry of config/sources.json → sources[]. Static config; runtime state lives in status.json. */
+export interface SourceConfig {
+  id: string;
+  group: string; // SPEC §6 letter: alef, be, dal, he, he2 (ح)
+  type: SourceType;
+  collector: CollectorKind;
+  url: string;
+  weight: number;
+  enabled: boolean;
+  needs_bypass: boolean;
+  disabled_reason?: string;
+  max_items?: number;
+  link_patterns?: string[]; // web_list: regexes on absolute URL, or "external"
+  repo?: string; // github_list
+}
+
+export interface EventPrefixes {
+  new_free: string[];
+  needs_recheck: string[];
+}
+
+export interface CollectSettings {
+  min_domain_interval_ms: number;
+  source_timeout_ms: number;
+  default_max_items: number;
+  raw_retention_days: number;
+  seen_retention_days: number;
+  auto_disable_after: number;
+  retry_disabled_after_days: number;
+  bypass_available: boolean; // false until phase 3 ships the bypass ladder (D-047)
+  max_short_link_expansions: number;
+  strip_params: string[]; // regexes, whole-name match
+  official_key_excluded_hosts: string[]; // D-050
+  short_link_hosts: string[];
+  event_prefixes: EventPrefixes; // D-049
+  models_dev_exclude_provider_patterns: string[]; // D-048
+  models_dev_exclude_providers: string[];
+}
+
+export interface SourcesFile {
+  settings: CollectSettings;
+  sources: SourceConfig[];
+}
+
+export type EventKind = "new_free" | "needs_recheck" | "unknown";
+
+/** What a collector returns before normalization. */
+export interface Draft {
+  url: string;
+  title: string;
+  text: string;
+  published_at: string | null;
+  links: string[];
+  event_id?: string;
+  event_kind?: EventKind;
+  provider?: string;
+  official_url?: string;
+}
+
+/** A normalized raw item (D-017), stored in raw/YYYY-MM-DD.jsonl on branch data. */
+export interface RawItem {
+  id: string;
+  key: string; // unique key: clean URL (+ event id)
+  source_id: string;
+  source_group: string;
+  url: string;
+  title: string;
+  text: string;
+  published_at: string | null;
+  collected_at: string;
+  links: string[];
+  event_id: string | null;
+  event_kind: EventKind | null;
+  provider: string | null;
+  official_key: string | null; // host + path (D-050)
+  group_key: string | null; // provider | official_key
+}
+
+export interface SourceState {
+  group: string;
+  type: SourceType;
+  enabled: boolean;
+  state: "ok" | "failing" | "needs_bypass" | "disabled_manual" | "disabled_auto" | "skipped";
+  disabled_reason: string | null;
+  needs_bypass: boolean;
+  last_attempt: string | null;
+  last_ok: string | null;
+  fail_count: number;
+  retry_after: string | null;
+  last_error: string | null;
+  last_count: number;
+  last_new: number;
+  duration_ms: number;
+}
+
+export interface CollectSummary {
+  at: string;
+  dry_run: boolean;
+  broken_source: string | null;
+  sources_total: number;
+  sources_ok: number;
+  sources_failed: number;
+  sources_skipped: number;
+  raw_total: number;
+  raw_new: number;
+  duplicates: number;
+  by_group: Record<string, { raw: number; new: number }>;
+  change_events: { total: number; new_free: number; needs_recheck: number; unknown: number; unknown_pct: number };
+  groups_touched: number;
+  short_links_expanded: number;
+}
+
 export type Workflow = "radar" | "scout" | "keepalive";
 
 export interface RunRecord {
@@ -65,5 +180,6 @@ export interface Status {
   last_run: Partial<Record<Workflow, RunRecord>>;
   consecutive_failures: number;
   history: RunRecord[]; // newest first, capped
-  sources: Record<string, unknown>; // filled from phase 2
+  sources: Record<string, SourceState>;
+  collect?: CollectSummary;
 }

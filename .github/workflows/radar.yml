@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
+    inputs:
+      break_source:
+        description: "Break test (D-052): source id to break for this run only. Dry run, nothing is written to branch data."
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -24,5 +29,8 @@ jobs:
       - run: npm test
       - run: scripts/data-branch.sh checkout
       - run: npm run radar -- --data data-branch
-      - if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RADAR_BREAK_SOURCE: ${{ inputs.break_source }}
+      - if: ${{ always() && !inputs.break_source }}
         run: scripts/data-branch.sh commit "radar ${{ github.event_name }} run ${{ github.run_id }}"

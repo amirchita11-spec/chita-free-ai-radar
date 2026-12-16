@@ -1,1 +1,514 @@
-[]
+{
+  "_note": "Phase 2 sources (SPEC v3.1 §6 groups alef=الف, be=ب, dal=د, he=ه, he2=ح). Runtime state lives in state/status.json on branch data.",
+  "settings": {
+    "min_domain_interval_ms": 3000,
+    "source_timeout_ms": 120000,
+    "default_max_items": 100,
+    "raw_retention_days": 30,
+    "seen_retention_days": 180,
+    "auto_disable_after": 5,
+    "retry_disabled_after_days": 7,
+    "bypass_available": false,
+    "max_short_link_expansions": 40,
+    "strip_params": [
+      "utm_[a-z0-9_]+",
+      "ref",
+      "ref_?src",
+      "ref_?code",
+      "ref_?id",
+      "referr?al(_?code|_?id)?",
+      "referr?er",
+      "invite(_?code|_?id)?",
+      "inv",
+      "invitation(_?code)?",
+      "aff",
+      "aff_?id",
+      "affiliate(_?id)?",
+      "via",
+      "fbclid",
+      "gclid",
+      "yclid",
+      "mc_cid",
+      "mc_eid",
+      "igshid",
+      "_ga",
+      "si"
+    ],
+    "official_key_excluded_hosts": [
+      "t.me",
+      "telegram.me",
+      "telegram.org",
+      "github.com",
+      "raw.githubusercontent.com",
+      "githubusercontent.com",
+      "reddit.com",
+      "redd.it",
+      "x.com",
+      "twitter.com",
+      "youtube.com",
+      "youtu.be"
+    ],
+    "short_link_hosts": [
+      "bit.ly",
+      "t.co",
+      "tinyurl.com",
+      "goo.gl",
+      "is.gd",
+      "ow.ly",
+      "buff.ly",
+      "rebrand.ly",
+      "cutt.ly",
+      "shorturl.at",
+      "t.ly",
+      "s.id",
+      "lnkd.in",
+      "rb.gy",
+      "tiny.cc",
+      "v.gd",
+      "dub.sh",
+      "clck.ru"
+    ],
+    "event_prefixes": {
+      "new_free": [
+        "新活动",
+        "新增活动",
+        "新额度",
+        "new activity",
+        "فعالیت تازه"
+      ],
+      "needs_recheck": [
+        "额度变化",
+        "额度调整",
+        "下线",
+        "移除",
+        "取消",
+        "quota change",
+        "removal",
+        "حذف",
+        "تغییر سهمیه"
+      ]
+    },
+    "models_dev_exclude_provider_patterns": [
+      "plan",
+      "subscription"
+    ],
+    "models_dev_exclude_providers": [
+      "lmstudio",
+      "ollama",
+      "llama-cpp",
+      "llamacpp",
+      "vllm",
+      "localai",
+      "jan",
+      "gpt4all",
+      "local"
+    ]
+  },
+  "sources": [
+    {
+      "id": "gh-cheahjs-free-llm-api-resources",
+      "group": "alef",
+      "type": "github_list",
+      "collector": "github_list",
+      "url": "https://github.com/cheahjs/free-llm-api-resources",
+      "weight": 3,
+      "enabled": false,
+      "needs_bypass": false,
+      "disabled_reason": "404, removed or private (D-046)",
+      "max_items": 300,
+      "repo": "cheahjs/free-llm-api-resources"
+    },
+    {
+      "id": "gh-ritonchain-awesome-free-ai-apis",
+      "group": "alef",
+      "type": "github_list",
+      "collector": "github_list",
+      "url": "https://github.com/RitOnchain/awesome-free-ai-apis",
+      "weight": 3,
+      "enabled": true,
+      "needs_bypass": false,
+      "max_items": 300,
+      "repo": "RitOnchain/awesome-free-ai-apis"
+    },
+    {
+      "id": "gh-pacocartones-free-llm-api-hub",
+      "group": "alef",
+      "type": "github_list",
+      "collector": "github_list",
+      "url": "https://github.com/pacocartones/free-llm-api-hub",
+      "weight": 3,
+      "enabled": true,
+      "needs_bypass": false,
+      "max_items": 300,
+      "repo": "pacocartones/free-llm-api-hub"
+    },
+    {
+      "id": "gh-precis1onz-tokenation",
+      "group": "alef",
+      "type": "github_list",
+      "collector": "github_list",
+      "url": "https://github.com/precis1onz/tokenation",
+      "weight": 3,
+      "enabled": true,
+      "needs_bypass": false,
+      "max_items": 300,
+      "repo": "precis1onz/tokenation"
+    },
+    {
+      "id": "gh-mrlupien-ai-free-llm-apis",
+      "group": "alef",
+      "type": "github_list",
+      "collector": "github_list",
+      "url": "https://github.com/mrlupien-ai/free-llm-apis",
+      "weight": 3,
+      "enabled": true,
+      "needs_bypass": false,
+      "max_items": 300,
+      "repo": "mrlupien-ai/free-llm-apis"
+    },
+    {
+      "id": "gh-nejib1-free-llm",
+      "group": "alef",
+      "type": "github_list",
+      "collector": "github_list",
+      "url": "https://github.com/nejib1/Free-LLM",
+      "weight": 3,
+      "enabled": true,
+      "needs_bypass": false,
+      "max_items": 300,
+      "repo": "nejib1/Free-LLM"
+    },
+    {
+      "id": "gh-open-free-llm-api-awesome-freellm-apis",
+      "group": "alef",
+      "type": "github_list",
+      "collector": "github_list",
+      "url": "https://github.com/open-free-llm-api/awesome-freellm-apis",
+      "weight": 3,
+      "enabled": true,
+      "needs_bypass": false,
+      "max_items": 300,
+      "repo": "open-free-llm-api/awesome-freellm-apis"
+    },
+    {
+      "id": "gh-ai-gateways-awesome-free-ai-providers",
+      "group": "alef",
+      "type": "github_list",
+      "collector": "github_list",
+      "url": "https://github.com/ai-gateways/awesome-free-ai-providers",
+      "weight": 3,
+      "enabled": true,
+      "needs_bypass": false,
+      "max_items": 300,
+      "repo": "ai-gateways/awesome-free-ai-providers"
+    },
+    {
+      "id": "gh-cybird-d-free-llm-api-provider",
+      "group": "alef",
+      "type": "github_list",
+      "collector": "github_list",
+      "url": "https://github.com/CYBIRD-D/FREE-LLM-API-Provider",
+      "weight": 3,
+      "enabled": true,
+      "needs_bypass": false,
+      "max_items": 300,
+      "repo": "CYBIRD-D/FREE-LLM-API-Provider"
+    },
+    {
+      "id": "gh-peter123023-awesome-free-llm-api",
+      "group": "alef",
+      "type": "github_list",
+      "collector": "github_list",
+      "url": "https://github.com/peter123023/awesome-free-llm-api",
+      "weight": 3,
+      "enabled": true,
+      "needs_bypass": false,
+      "max_items": 300,
+      "repo": "peter123023/awesome-free-llm-api"
+    },
+    {
+      "id": "gh-tkkdy-free-ai-api-list",
+      "group": "alef",
+      "type": "github_list",
+      "collector": "github_list",
+      "url": "https://github.com/Tkkdy/Free-AI-API-List",
+      "weight": 3,
+      "enabled": false,
+      "needs_bypass": false,
+      "disabled_reason": "404, removed or private (D-046)",
+      "max_items": 300,
+      "repo": "Tkkdy/Free-AI-API-List"
+    },
+    {
+      "id": "site-nopaywall",
+      "group": "be",
+      "type": "web_page",
+      "collector": "web_list",
+      "url": "https://nopaywall.io/freebies",
+      "weight": 2,
+      "enabled": true,
+      "needs_bypass": false,
+      "max_items": 100,
+      "link_patterns": [
+        "external"
+      ]
+    },
+    {
+      "id": "site-freeapi-zafk",
+      "group": "be",
+      "type": "web_page",
+      "collector": "web_list",
+      "url": "https://freeapi.zafk.ru",
+      "weight": 2,
+      "enabled": true,
+      "needs_bypass": false,
+      "max_items": 100,
+      "link_patterns": [
+        "^https://freeapi\\.zafk\\.ru/en/api/[^/?#]+/?$"
+      ]
+    },
+    {
+      "id": "site-free-llms",
+      "group": "be",
+      "type": "web_page",
+      "collector": "web_list",
+      "url": "https://free-llms.ru",
+      "weight": 2,
+      "enabled": true,
+      "needs_bypass": false,
+      "max_items": 100,
+      "link_patterns": [
+        "^https://free-llms\\.ru/(credits|subscriptions)/[^/?#]+$"
+      ]
+    },
+    {
+      "id": "site-ai-release",
+      "group": "be",
+      "type": "web_page",
+      "collector": "web_list",
+      "url": "https://ai-release.org/free",
+      "weight": 2,
+      "enabled": true,
+      "needs_bypass": false,
+      "max_items": 100,
+      "link_patterns": [
+        "external"
+      ]
+    },
+    {
+      "id": "site-llmfinder",
+      "group": "be",
+      "type": "web_page",
+      "collector": "web_list",
+      "url": "https://llmfinder.ru/free",
+      "weight": 2,
+      "enabled": true,
+      "needs_bypass": false,
+      "max_items": 100,
+      "link_patterns": [
+        "^https://llmfinder\\.ru/(subscriptions|m)/.+/$",
+        "external"
+      ]
+    },
+    {
+      "id": "tg-m4tinbeigi",
+      "group": "dal",
+      "type": "telegram_channel",
+      "collector": "telegram",
+      "url": "https://t.me/s/M4tinBeigi",
+      "weight": 2,
+      "enabled": true,
+      "needs_bypass": false
+    },
+    {
+      "id": "tg-archivetell",
+      "group": "dal",
+      "type": "telegram_channel",
+      "collector": "telegram",
+      "url": "https://t.me/s/ArchiveTell",
+      "weight": 2,
+      "enabled": true,
+      "needs_bypass": false
+    },
+    {
+      "id": "tg-themissai",
+      "group": "dal",
+      "type": "telegram_channel",
+      "collector": "telegram",
+      "url": "https://t.me/s/TheMissAI",
+      "weight": 2,
+      "enabled": true,
+      "needs_bypass": false
+    },
+    {
+      "id": "tg-navidaitoolbox",
+      "group": "dal",
+      "type": "telegram_channel",
+      "collector": "telegram",
+      "url": "https://t.me/s/Navidaitoolbox",
+      "weight": 2,
+      "enabled": true,
+      "needs_bypass": false
+    },
+    {
+      "id": "tg-matinsenpaii",
+      "group": "dal",
+      "type": "telegram_channel",
+      "collector": "telegram",
+      "url": "https://t.me/s/MatinSenPaii",
+      "weight": 2,
+      "enabled": true,
+      "needs_bypass": false
+    },
+    {
+      "id": "tg-aihunterir",
+      "group": "dal",
+      "type": "telegram_channel",
+      "collector": "telegram",
+      "url": "https://t.me/s/AiHunterIR",
+      "weight": 2,
+      "enabled": true,
+      "needs_bypass": false
+    },
+    {
+      "id": "tg-aiwithdiegojr",
+      "group": "dal",
+      "type": "telegram_channel",
+      "collector": "telegram",
+      "url": "https://t.me/s/AIWithDiegoJr",
+      "weight": 2,
+      "enabled": true,
+      "needs_bypass": false
+    },
+    {
+      "id": "tg-free_ai_api_ru",
+      "group": "dal",
+      "type": "telegram_channel",
+      "collector": "telegram",
+      "url": "https://t.me/s/free_ai_api_ru",
+      "weight": 2,
+      "enabled": true,
+      "needs_bypass": false
+    },
+    {
+      "id": "tg-no_agi",
+      "group": "dal",
+      "type": "telegram_channel",
+      "collector": "telegram",
+      "url": "https://t.me/s/no_agi",
+      "weight": 2,
+      "enabled": true,
+      "needs_bypass": false
+    },
+    {
+      "id": "tg-xs_news_ai",
+      "group": "dal",
+      "type": "telegram_channel",
+      "collector": "telegram",
+      "url": "https://t.me/s/xs_news_ai",
+      "weight": 2,
+      "enabled": true,
+      "needs_bypass": false
+    },
+    {
+      "id": "tg-alstack",
+      "group": "dal",
+      "type": "telegram_channel",
+      "collector": "telegram",
+      "url": "https://t.me/s/alstack",
+      "weight": 2,
+      "enabled": true,
+      "needs_bypass": false
+    },
+    {
+      "id": "tg-free_llm_api",
+      "group": "dal",
+      "type": "telegram_channel",
+      "collector": "telegram",
+      "url": "https://t.me/s/free_llm_api",
+      "weight": 2,
+      "enabled": true,
+      "needs_bypass": false
+    },
+    {
+      "id": "feed-reddit-localllama",
+      "group": "he",
+      "type": "feed",
+      "collector": "feed",
+      "url": "https://reddit.com/r/LocalLLaMA/new/.rss",
+      "weight": 1,
+      "enabled": true,
+      "needs_bypass": false
+    },
+    {
+      "id": "feed-reddit-singularity",
+      "group": "he",
+      "type": "feed",
+      "collector": "feed",
+      "url": "https://reddit.com/r/singularity/new/.rss",
+      "weight": 1,
+      "enabled": true,
+      "needs_bypass": false
+    },
+    {
+      "id": "feed-hnrss-free-api",
+      "group": "he",
+      "type": "feed",
+      "collector": "feed",
+      "url": "https://hnrss.org/newest?q=free+API",
+      "weight": 1,
+      "enabled": true,
+      "needs_bypass": false
+    },
+    {
+      "id": "feed-producthunt",
+      "group": "he",
+      "type": "feed",
+      "collector": "feed",
+      "url": "https://producthunt.com/feed",
+      "weight": 1,
+      "enabled": true,
+      "needs_bypass": false
+    },
+    {
+      "id": "mach-openrouter-models",
+      "group": "he2",
+      "type": "feed",
+      "collector": "openrouter_models",
+      "url": "https://openrouter.ai/api/v1/models",
+      "weight": 3,
+      "enabled": true,
+      "needs_bypass": false
+    },
+    {
+      "id": "mach-models-dev",
+      "group": "he2",
+      "type": "feed",
+      "collector": "models_dev",
+      "url": "https://models.dev/api.json",
+      "weight": 2,
+      "enabled": true,
+      "needs_bypass": false
+    },
+    {
+      "id": "chg-free-llm-intel",
+      "group": "he2",
+      "type": "feed",
+      "collector": "change_feed",
+      "url": "https://free-llm-intel.aishort.top/feeds/llm-intel-changes.xml",
+      "weight": 3,
+      "enabled": true,
+      "needs_bypass": false
+    },
+    {
+      "id": "chg-free-llm-com",
+      "group": "he2",
+      "type": "feed",
+      "collector": "change_feed",
+      "url": "https://free-llm.com/changelog-feed",
+      "weight": 3,
+      "enabled": true,
+      "needs_bypass": false
+    }
+  ]
+}
