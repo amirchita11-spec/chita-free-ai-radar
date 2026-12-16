@@ -27,7 +27,18 @@ export function looksLikeFeed(text: string): boolean {
 export function extractXmlFromViewer(html: string): string | null {
   const m = html.match(/<div[^>]*id="webkit-xml-viewer-source-xml"[^>]*>([\s\S]*?)<\/div>\s*(<div|<\/body)/i);
   const inner = m?.[1]?.trim();
-  return inner && /<(rss|feed|rdf:RDF)\b/i.test(inner) ? inner : null;
+  if (inner && /<(rss|feed|rdf:RDF)\b/i.test(inner)) return inner;
+  // XML served as text: Chrome shows it escaped inside <pre>.
+  const pre = html.match(/<pre[^>]*>([\s\S]*?)<\/pre>/i)?.[1];
+  if (pre && /&lt;(rss|feed|rdf:RDF)\b/i.test(pre)) return pre.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+  return null;
+}
+
+/** A short, safe description of what came back instead of the feed (for the status file). */
+export function describePage(text: string): string {
+  const title = text.match(/<title[^>]*>([\s\S]{0,120}?)<\/title>/i)?.[1]?.replace(/\s+/g, " ").trim();
+  const body = text.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 100);
+  return (title ? `title "${title}"` : "no title") + (body ? `, text "${body}"` : "");
 }
 
 export class NeedsProxyError extends Error {
@@ -206,11 +217,16 @@ export function createLadder(base: Net, rungs: { browser: RungFetcher; solver: R
           if (!isPublicUrl(url)) throw new BlockedUrlError("blocked non-public URL"); // rule 7, before any rung
           const errors: string[] = [];
           let allWalls = true;
-          for (const r of [1, 2, 3] as Rung[]) {
-            if (r < start) continue;
+          // From the remembered rung up; if that fails, the lower rungs get one try too.
+          const order = ([1, 2, 3] as Rung[]).filter((r) => r >= start).concat(([1, 2, 3] as Rung[]).filter((r) => r < start));
+          for (const r of order) {
             try {
               const res = r === 1 ? await base.fetchText(url, opts) : await timed(() => (r === 2 ? rungs.browser : rungs.solver).fetch(url, opts));
-              if (expectsFeed(opts) && !looksLikeFeed(res.text)) throw new AntiBotError(`no feed in the answer at rung ${r} (a page in its place)`, res.status);
+              if (expectsFeed(opts) && !looksLikeFeed(res.text)) {
+                const unwrapped = extractXmlFromViewer(res.text);
+                if (unwrapped) { used = Math.max(used ?? 1, r) as Rung; return { ...res, text: unwrapped }; }
+                throw new AntiBotError(`no feed in the answer, a page in its place: ${describePage(res.text)}`, res.status);
+              }
               used = Math.max(used ?? 1, r) as Rung;
               return res;
             } catch (err) {
