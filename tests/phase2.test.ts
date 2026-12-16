@@ -200,8 +200,12 @@ test("anti-bot only → needs_bypass, not counted (D-047); counted once bypass e
 test("manually disabled sources are never requested (D-046)", async () => {
   const cfg = await realCfg();
   const off = cfg.sources.filter((x) => !x.enabled).map((x) => x.id).sort();
-  assert.deepEqual(off, ["gh-cheahjs-free-llm-api-resources", "gh-tkkdy-free-ai-api-list"]);
-  assert.ok(cfg.sources.filter((x) => !x.enabled).every((x) => /404/.test(x.disabled_reason ?? "")));
+  assert.deepEqual(off, ["gh-cheahjs-free-llm-api-resources", "gh-tkkdy-free-ai-api-list", "tg-free_llm_api"]);
+  assert.ok(cfg.sources.filter((x) => !x.enabled && x.group === "alef").every((x) => /404/.test(x.disabled_reason ?? "")));
+  // D-057: disabled, kept in the list, labelled for phase 5
+  const tg = cfg.sources.find((x) => x.id === "tg-free_llm_api")!;
+  assert.match(tg.disabled_reason ?? "", /no public preview/);
+  assert.match(tg.waiting_label ?? "", /phase 5/);
   const groups = new Set(cfg.sources.map((x) => x.group));
   assert.deepEqual([...groups].sort(), ["alef", "be", "dal", "he", "he2"]);
   assert.ok(cfg.sources.filter((x) => x.group === "be").every((x) => x.max_items === 100));
@@ -213,4 +217,49 @@ test("anti-bot detection: 429, challenge pages, and reddit's rate-limit 404", ()
   assert.equal(looksLikeAntiBot(404, "<feed/>", new Headers({ "x-ratelimit-remaining": "0.0" })), true);
   assert.equal(looksLikeAntiBot(404, "not found", new Headers()), false);
   assert.equal(looksLikeAntiBot(500, "error", new Headers()), false);
+});
+
+test("every source not read is named with its reason, and the counts add up (phase 2 close)", async () => {
+  const sources = [
+    src({ id: "good", collector: "feed", url: "https://good.example.com/feed" }),
+    src({ id: "off", collector: "feed", url: "https://off.example.com/feed", enabled: false, disabled_reason: "404, removed or private" }),
+    src({ id: "wall", collector: "feed", url: "https://wall.example.com/feed" }),
+    src({ id: "bad", collector: "feed", url: "https://bad.example.com/feed" }),
+  ];
+  const net = fakeNet({
+    "https://good.example.com/feed": "<rss><channel></channel></rss>",
+    "https://wall.example.com/feed": new AntiBotError("anti-bot wall (HTTP 403)", 403),
+  });
+  const cfg = await testCfg(sources);
+  const now = new Date("2026-12-16T15:00:00Z");
+  const r = await collectAll(cfg, net, { now, seen: {}, groups: {}, prevStates: {} });
+  const s = r.summary;
+  assert.equal(s.sources_ok + s.sources_failed + s.sources_skipped, s.sources_total);
+  assert.deepEqual(s.not_read.map((n) => [n.id, n.state]), [["bad", "failing"], ["off", "disabled_manual"], ["wall", "needs_bypass"]]);
+  assert.ok(s.not_read.every((n) => n.reason.length > 0));
+});
+
+test("watched unstable source: more than half failed runs in 24 h → needs_bypass (D-058)", async () => {
+  const s = src({ id: "ru", collector: "feed", url: "https://ru.example.com/feed", watch_instability: true });
+  const cfg = await testCfg([s]);
+  let ok = true;
+  const net = fakeNet({ "https://ru.example.com/feed": () => (ok ? "<rss><channel></channel></rss>" : new Error("socket hang up")) });
+  let prev = {};
+  const t0 = Date.parse("2026-12-16T00:00:00Z");
+  const pattern = [false, true, false, true, false, true]; // 3 of 6 failed: exactly half → stays
+  for (let i = 0; i < pattern.length; i++) {
+    ok = pattern[i]!;
+    prev = (await collectAll(cfg, net, { now: new Date(t0 + i * 3_600_000), seen: {}, groups: {}, prevStates: prev })).states;
+  }
+  const st = (prev as Record<string, { state: string; recent: unknown[] }>).ru!;
+  assert.notEqual(st.state, "needs_bypass");
+  assert.equal(st.recent.length, 6);
+  ok = false; // 4 of 7 failed → more than half
+  const r = await collectAll(cfg, net, { now: new Date(t0 + 6 * 3_600_000), seen: {}, groups: {}, prevStates: prev });
+  assert.equal(r.states.ru!.state, "needs_bypass");
+  assert.match(r.states.ru!.disabled_reason ?? "", /unstable: failed 4 of 7/);
+  // attempts older than 24 h fall out of the window
+  const late = await collectAll(cfg, fakeNet({ "https://ru.example.com/feed": "<rss><channel></channel></rss>" }),
+    { now: new Date(t0 + 40 * 3_600_000), seen: {}, groups: {}, prevStates: { ru: { ...r.states.ru!, state: "ok", retry_after: null } } });
+  assert.equal(late.states.ru!.recent.length, 1);
 });

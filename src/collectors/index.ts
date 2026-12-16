@@ -59,10 +59,23 @@ function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
 function freshState(src: SourceConfig, prev?: SourceState): SourceState {
   return {
     group: src.group, type: src.type, enabled: src.enabled,
-    state: prev?.state ?? "ok", disabled_reason: prev?.disabled_reason ?? null, needs_bypass: prev?.needs_bypass ?? src.needs_bypass,
+    state: prev?.state ?? "ok", disabled_reason: prev?.disabled_reason ?? null, waiting_label: src.waiting_label ?? null,
+    needs_bypass: prev?.needs_bypass ?? src.needs_bypass, recent: prev?.recent ?? [],
     last_attempt: prev?.last_attempt ?? null, last_ok: prev?.last_ok ?? null, fail_count: prev?.fail_count ?? 0,
     retry_after: prev?.retry_after ?? null, last_error: prev?.last_error ?? null, last_count: 0, last_new: 0, duration_ms: 0,
   };
+}
+
+/** D-058: a watched source that failed in more than half of its runs inside the window gets needs_bypass. */
+export function checkInstability(st: SourceState, s: CollectSettings, now: Date): void {
+  const cut = now.getTime() - s.instability_window_hours * 3_600_000;
+  st.recent = [...st.recent.filter((r) => Date.parse(r.at) >= cut), { at: now.toISOString(), ok: st.state === "ok" }];
+  const fails = st.recent.filter((r) => !r.ok).length;
+  if (st.recent.length >= s.instability_min_attempts && fails * 2 > st.recent.length && st.state !== "needs_bypass") {
+    st.state = "needs_bypass"; st.needs_bypass = true;
+    st.disabled_reason = `unstable: failed ${fails} of ${st.recent.length} runs in ${s.instability_window_hours} h; waits for phase 3 bypass`;
+    st.retry_after = new Date(now.getTime() + s.retry_disabled_after_days * DAY).toISOString();
+  }
 }
 
 /** Whether a source is attempted this run (D-025, D-046, D-047). */
@@ -135,6 +148,7 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
       }
     } finally {
       st.duration_ms = Date.now() - t0;
+      if (src.watch_instability) checkInstability(st, s, now);
     }
   }));
 
@@ -224,6 +238,9 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
     sources_ok: vals.filter((v) => v.state === "ok" && v.last_attempt === iso).length,
     sources_failed: vals.filter((v) => v.last_attempt === iso && v.state !== "ok").length,
     sources_skipped: vals.filter((v) => v.last_attempt !== iso).length,
+    not_read: Object.entries(states).filter(([, v]) => !(v.state === "ok" && v.last_attempt === iso))
+      .map(([id, v]) => ({ id, state: v.state, reason: (v.last_attempt === iso ? v.last_error : v.disabled_reason) ?? v.last_error ?? "skipped" }))
+      .sort((a, b) => a.id.localeCompare(b.id)),
     raw_total: rawTotal, raw_new: items.length, duplicates: dup, by_group: byGroup, change_events: ce,
     groups_touched: touched.size, short_links_expanded: expansions,
   };

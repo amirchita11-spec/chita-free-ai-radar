@@ -17,8 +17,9 @@ const lines = [
   c ? `sources ok ${c.sources_ok}, failed ${c.sources_failed}, skipped ${c.sources_skipped}; raw ${c.raw_total}, new ${c.raw_new}, duplicates ${c.duplicates}; change events ${c.change_events.total} (unknown ${c.change_events.unknown_pct}%)` : "no collect summary",
 ];
 console.log(lines.join("\n"));
-for (const [id, s] of Object.entries(status.sources)) {
-  if (s.state !== "ok") console.log(`  ${id}: ${s.state}${s.last_error ? ` — ${s.last_error}` : ""}`);
+for (const n of c?.not_read ?? []) {
+  const lbl = status.sources[n.id]?.waiting_label;
+  console.log(`  ${n.id}: ${n.state} — ${n.reason}${lbl ? ` [${lbl}]` : ""}`);
 }
 if (process.env.GITHUB_STEP_SUMMARY) {
   const rows = Object.entries(status.sources).map(([id, s]) => `| ${id} | ${s.state} | ${s.last_count} | ${s.last_new} | ${s.fail_count} | ${(s.last_error ?? "").replace(/\|/g, "/")} |`);

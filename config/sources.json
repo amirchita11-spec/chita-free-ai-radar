@@ -102,7 +102,9 @@
       "jan",
       "gpt4all",
       "local"
-    ]
+    ],
+    "instability_window_hours": 24,
+    "instability_min_attempts": 6
   },
   "sources": [
     {
@@ -308,7 +310,8 @@
       "link_patterns": [
         "^https://llmfinder\\.ru/(subscriptions|m)/.+/$",
         "external"
-      ]
+      ],
+      "watch_instability": true
     },
     {
       "id": "tg-m4tinbeigi",
@@ -427,8 +430,10 @@
       "collector": "telegram",
       "url": "https://t.me/s/free_llm_api",
       "weight": 2,
-      "enabled": true,
-      "needs_bypass": false
+      "enabled": false,
+      "needs_bypass": false,
+      "disabled_reason": "no public preview (D-057)",
+      "waiting_label": "waiting for phase 5, read with separate Telegram account"
     },
     {
       "id": "feed-reddit-localllama",

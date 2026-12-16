@@ -62,6 +62,8 @@ export interface SourceConfig {
   enabled: boolean;
   needs_bypass: boolean;
   disabled_reason?: string;
+  waiting_label?: string; // why a disabled source is kept in the list (D-057)
+  watch_instability?: boolean; // D-058: >half failed runs in 24 h → needs_bypass
   max_items?: number;
   link_patterns?: string[]; // web_list: regexes on absolute URL, or "external"
   repo?: string; // github_list
@@ -81,6 +83,8 @@ export interface CollectSettings {
   auto_disable_after: number;
   retry_disabled_after_days: number;
   bypass_available: boolean; // false until phase 3 ships the bypass ladder (D-047)
+  instability_window_hours: number; // D-058
+  instability_min_attempts: number; // D-058
   max_short_link_expansions: number;
   strip_params: string[]; // regexes, whole-name match
   official_key_excluded_hosts: string[]; // D-050
@@ -135,7 +139,9 @@ export interface SourceState {
   enabled: boolean;
   state: "ok" | "failing" | "needs_bypass" | "disabled_manual" | "disabled_auto" | "skipped";
   disabled_reason: string | null;
+  waiting_label: string | null; // D-057
   needs_bypass: boolean;
+  recent: { at: string; ok: boolean }[]; // attempts inside the instability window (D-058)
   last_attempt: string | null;
   last_ok: string | null;
   fail_count: number;
@@ -154,6 +160,8 @@ export interface CollectSummary {
   sources_ok: number;
   sources_failed: number;
   sources_skipped: number;
+  /** Every source not read successfully this run, with why (reviewer item, phase 2 close). */
+  not_read: { id: string; state: string; reason: string }[];
   raw_total: number;
   raw_new: number;
   duplicates: number;
