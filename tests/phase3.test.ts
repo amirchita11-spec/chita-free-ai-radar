@@ -9,7 +9,7 @@ import type { SourceConfig, SourcesFile, SourceState } from "../src/lib/types.js
 import { collectAll } from "../src/collectors/index.js";
 import { isPageDue, normalizePageText, pageChangeDrafts } from "../src/collectors/official.js";
 import { parseRelayCards } from "../src/collectors/relay.js";
-import { createLadder, createSolverRung, NeedsProxyError, SOLVER_ENDPOINT, type RungFetcher } from "../src/bypass/index.js";
+import { createLadder, createSolverRung, extractXmlFromViewer, NeedsProxyError, SOLVER_ENDPOINT, type RungFetcher } from "../src/bypass/index.js";
 import { runRadar } from "../src/radar.js";
 
 const root = new URL("../../", import.meta.url);
@@ -214,4 +214,21 @@ test("group ج: relay directory cards parsed; every item flagged relay_hub; logi
   const vav = real.sources.filter((x) => x.group === "vav");
   assert.equal(vav.length, 17);
   assert.ok(vav.some((x) => x.url === "https://console.groq.com/docs/changelog"));
+});
+
+test("a feed answered with an HTML page counts as a wall and climbs; Chrome's XML viewer is unwrapped", async () => {
+  const u = "https://walled.example.com/feed";
+  const feedOpts = { headers: { accept: "application/rss+xml, text/xml" } };
+  const browser = fakeRung({ [u]: "<html><body>blocked</body></html>" });
+  const solver = fakeRung({ [u]: RSS([]) });
+  const l = createLadder(fakeNet({ [u]: wall() }), { browser, solver }, 60000);
+  const s = l.forSource(1);
+  await s.net.fetchText(u, feedOpts);
+  assert.equal(s.usedRung(), 3);
+  // all rungs answer HTML → needs proxy, never an "ok" with zero items
+  const l2 = createLadder(fakeNet({ [u]: "<html>blocked</html>" }), { browser: fakeRung({ [u]: "<html>x</html>" }), solver: fakeRung({ [u]: "<html>y</html>" }) }, 60000);
+  await assert.rejects(l2.forSource(1).net.fetchText(u, feedOpts), NeedsProxyError);
+  const viewer = `<html><body><div id="webkit-xml-viewer-source-xml"><rss version="2.0"><channel><item><title>a</title></item></channel></rss></div><div class="header">This XML file does not appear</div></body></html>`;
+  assert.match(extractXmlFromViewer(viewer) ?? "", /^<rss/);
+  assert.equal(extractXmlFromViewer("<html>no</html>"), null);
 });

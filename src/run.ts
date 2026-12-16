@@ -27,6 +27,9 @@ if (c?.bypass) {
   const pct = b.needed ? Math.round((b.read / b.needed) * 100) : 100;
   lines.push(`bypass: read ${b.read} of ${b.needed} needing it (${pct}%), by rung ${JSON.stringify(b.by_rung)}, needs proxy ${b.needs_proxy.length}, solver ${b.solver_started ? "started" : "not started"}, ladder ${Math.round(b.ms / 1000)} s; run ${Math.round((Date.now() - t0) / 1000)} s`);
 }
+for (const [id, s] of Object.entries(status.sources)) {
+  if (s.last_attempt === c?.at && s.rung && s.rung > 1) lines.push(`  ${id}: read at rung ${s.rung}, ${s.last_count} items`);
+}
 console.log(lines.join("\n"));
 for (const n of c?.not_read ?? []) {
   const lbl = status.sources[n.id]?.waiting_label;

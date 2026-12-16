@@ -16,6 +16,20 @@ const SOLVER_IMAGE = "ghcr.io/flaresolverr/flaresolverr:latest";
 
 export type Rung = 1 | 2 | 3;
 
+/** A feed request must come back as a feed; an HTML page in its place is a wall in disguise. */
+export function expectsFeed(opts?: FetchOpts): boolean {
+  return /rss|atom|xml/i.test(opts?.headers?.accept ?? "") && !/json|html/i.test(opts?.headers?.accept ?? "");
+}
+export function looksLikeFeed(text: string): boolean {
+  return /<(rss|feed|rdf:RDF)\b/i.test(text.slice(0, 5000));
+}
+/** Chrome shows XML in a viewer; the original document sits inside this element of the rendered page. */
+export function extractXmlFromViewer(html: string): string | null {
+  const m = html.match(/<div[^>]*id="webkit-xml-viewer-source-xml"[^>]*>([\s\S]*?)<\/div>\s*(<div|<\/body)/i);
+  const inner = m?.[1]?.trim();
+  return inner && /<(rss|feed|rdf:RDF)\b/i.test(inner) ? inner : null;
+}
+
 export class NeedsProxyError extends Error {
   constructor(message: string) { super(message); this.name = "NeedsProxyError"; }
 }
@@ -130,7 +144,7 @@ export function createSolverRung(deps: SolverDeps, maxTimeoutMs = 60000): RungFe
         return await deps.refetch(url, headers); // raw body (feeds stay XML)
       } catch (err) {
         if (err instanceof BlockedUrlError) throw err;
-        if (status >= 200 && status < 300 && body) return { status, url: sol.url ?? url, text: body };
+        if (status >= 200 && status < 300 && body) return { status, url: sol.url ?? url, text: extractXmlFromViewer(body) ?? body };
         throw err;
       }
     }),
@@ -173,10 +187,13 @@ export interface Ladder {
 
 export function createLadder(base: Net, rungs: { browser: RungFetcher; solver: RungFetcher }, budgetMs: number): Ladder {
   let spent = 0;
-  async function timed<T>(fn: () => Promise<T>): Promise<T> {
-    if (spent >= budgetMs) throw new BypassBudgetError("bypass time budget for this run is used up; next run");
-    const t0 = Date.now();
-    try { return await fn(); } finally { spent += Date.now() - t0; }
+  const lock = mutex(); // one heavy rung at a time; the budget counts working time, not queueing
+  function timed<T>(fn: () => Promise<T>): Promise<T> {
+    return lock(async () => {
+      if (spent >= budgetMs) throw new BypassBudgetError("bypass time budget for this run is used up; next run");
+      const t0 = Date.now();
+      try { return await fn(); } finally { spent += Date.now() - t0; }
+    });
   }
   return {
     get solverStarted() { return rungs.solver.started; },
@@ -193,6 +210,7 @@ export function createLadder(base: Net, rungs: { browser: RungFetcher; solver: R
             if (r < start) continue;
             try {
               const res = r === 1 ? await base.fetchText(url, opts) : await timed(() => (r === 2 ? rungs.browser : rungs.solver).fetch(url, opts));
+              if (expectsFeed(opts) && !looksLikeFeed(res.text)) throw new AntiBotError(`no feed in the answer at rung ${r} (a page in its place)`, res.status);
               used = Math.max(used ?? 1, r) as Rung;
               return res;
             } catch (err) {
