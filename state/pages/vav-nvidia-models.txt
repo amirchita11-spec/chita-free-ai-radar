@@ -124,14 +124,14 @@ Classification
 Scoring
 1K 1K downloads in the last 30 days
 109 109 API calls in the last 30 days
-Today Last updated on December 15, 2026
-258K 258K API calls in the last 30 days
 1d Last updated on December 15, 2026
+258K 258K API calls in the last 30 days
+2d Last updated on December 15, 2026
 moe
 + 2 conversational
 image-text-to-text
 3M 3M API calls in the last 30 days
-6d Last updated on December 9, 2026
+7d Last updated on December 9, 2026
 Classification
 + 2 Routing
 Scoring
@@ -141,12 +141,12 @@ moe
 + 2 conversational
 image-text-to-text
 8M 8M API calls in the last 30 days
-13d Last updated on December 2, 2026
+14d Last updated on December 2, 2026
 Nemotron Retriever
 + 2 reranking
 Retrieval Augmented Generation
 625K 625K API calls in the last 30 days
-14d Last updated on December 1, 2026
+15d Last updated on December 1, 2026
 ASR
 + 8 Automatic Speech Recognition
 Automatic Speech Translation
@@ -158,11 +158,11 @@ NVIDIA NIM
 multilingual
 25K 25K downloads in the last 30 days
 7K 7K API calls in the last 30 days
-22d Last updated on November 23, 2026
+23d Last updated on November 23, 2026
 Entity Extraction
 + 1 PII Detection
 2M 2M API calls in the last 30 days
-26d Last updated on November 20, 2026
+27d Last updated on November 20, 2026
 Open Weights
 + 3 Reasoning
 Long Context
@@ -241,7 +241,7 @@ In-Context Learning
 skeleton
 + 2 body pose
 nvidia ai for media
-10K 10K downloads in the last 30 days
+11K 11K downloads in the last 30 days
 122K 122K API calls in the last 30 days
 2mo Last updated on September 30, 2026
 Prediction

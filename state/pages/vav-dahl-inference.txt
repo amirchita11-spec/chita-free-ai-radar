@@ -1,0 +1,73 @@
+Open Models API — Dahl Inference
+Stop depending on big AI
+Open models. Lower costs.
+MiniMax M2.7 DeepSeek Flash GLM 5.3 Flash MiniMax M2.7 DeepSeek Flash GLM 5.3 Flash MiniMax M2.7 DeepSeek Flash GLM 5.3 Flash MiniMax M2.7 DeepSeek Flash GLM 5.3 Flash
+MiniMax M2.7 DeepSeek Flash GLM 5.3 Flash MiniMax M2.7 DeepSeek Flash GLM 5.3 Flash MiniMax M2.7 DeepSeek Flash GLM 5.3 Flash MiniMax M2.7 DeepSeek Flash GLM 5.3 Flash
+TRY CHAT
+Stop depending on big AI
+Powerful models. Prices — pennies.
+TRY CHAT
+MiniMax M2.7 DeepSeek Flash GLM 5.3 Flash MiniMax M2.7 DeepSeek Flash GLM 5.3 Flash MiniMax M2.7 DeepSeek Flash GLM 5.3 Flash MiniMax M2.7 DeepSeek Flash GLM 5.3 Flash
+MiniMax M2.7 DeepSeek Flash GLM 5.3 Flash MiniMax M2.7 DeepSeek Flash GLM 5.3 Flash MiniMax M2.7 DeepSeek Flash GLM 5.3 Flash MiniMax M2.7 DeepSeek Flash GLM 5.3 Flash
+AI should be accessible,
+cheap and free from
+corporate oversight
+Low prices
+Open models
+OpenAI-compatible
+Calculate how much you save
+Daily volume (input + output) 10 M tokens
+1M 100M
+$0.20
+your price
+$40
+corporate average
+You save
+$40
+99% lower cost
+First 100 million tokens free
+DEMO CHAT
+try it DEMO CHAT — try it
+DEMO
+try it
+CHAT
+DEMO CHAT — try it
+Connect to the model,
+that fits your task
+MiniMax M2.7
+DeepSeek Flash
+GLM 5.3 Flash
+curl https://inference.dahl.global/v1/chat/completions \
+-H "Authorization: Bearer ..." \
+-H "Content-Type: application/json" \
+-d '{
+"model": "MiniMaxAI/MiniMax-M2.7",
+"messages": [{"role": "user", "content": "Hello!"}]
+}'
+Your API key
+Our approach
+Affordable AI inference
+Get access to powerful open models through a decentralized GPU network built to reduce inference costs for developers, startups, and AI teams.
+Affordable AI inference
+Get access to powerful open models through a decentralized GPU network built to reduce inference costs for developers, startups, and AI teams.
+Independence from providers
+Connect to specialized models ready for commercial use without being locked into a cloud giant, closed ecosystem, or proprietary AI stack.
+Independence from providers
+Connect to specialized models ready for commercial use without being locked into a cloud giant, closed ecosystem, or proprietary AI stack.
+Built for real tasks
+Use a simple API to test, compare, and launch models for code generation, chats, autonomous agents, and AI apps with a fast start and transparent terms.
+Built for real tasks
+Use a simple API to test, compare, and launch models for code generation, chats, autonomous agents, and AI apps with a fast start and transparent terms.
+GET API KEY GET API KEY
+Fresh news —
+served hot
+Fresh news
+read blog
+read
+Frequently asked questions
+What is Dahl?
+How do I authorize?
+Which models can I use?
+Can I switch models on the fly?
+Is Dahl compatible with OpenAI?
+Who is this for?
