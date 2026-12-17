@@ -999,6 +999,7 @@
 "sub.omniai.cc|sub.omniai.cc/register": {"first_seen":"2026-12-16","last_seen":"2026-12-16","count":1,"sources":["jim-panxunying"],"items":["dcd578361eb25658"]},
 "sub2.miuyi.xyz|sub2.miuyi.xyz": {"first_seen":"2026-12-16","last_seen":"2026-12-16","count":1,"sources":["jim-mozhenzhen"],"items":["be08f4f536df487f"]},
 "suno.com|suno.com": {"first_seen":"2026-12-16","last_seen":"2026-12-16","count":1,"sources":["site-ai-release"],"items":["8174a4a535a35093"]},
+"suno.com|suno.com/pricing": {"first_seen":"2026-12-17","last_seen":"2026-12-17","count":1,"sources":["site-nopaywall"],"items":["fa6401cc8304320f"]},
 "support.claude.com|support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage": {"first_seen":"2026-12-16","last_seen":"2026-12-16","count":1,"sources":["gh-pacocartones-free-llm-api-hub"],"items":["ada378dc01ab8c1e"]},
 "support.together.ai|support.together.ai/articles/1862638756-changes-to-free-tier-and-billing-july-2025": {"first_seen":"2026-12-16","last_seen":"2026-12-16","count":1,"sources":["gh-pacocartones-free-llm-api-hub"],"items":["67933fdf4f18f815"]},
 "synthesia.io|synthesia.io": {"first_seen":"2026-12-16","last_seen":"2026-12-16","count":1,"sources":["site-ai-release"],"items":["f07e7b2ea8890cf8"]},
