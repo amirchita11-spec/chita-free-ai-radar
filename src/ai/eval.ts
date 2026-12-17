@@ -39,14 +39,26 @@ export async function evaluate(samples: Sample[], cfg: ChainCfg, sources: Source
   }));
   const outcome = new Map<string, { got: string; cand: Candidate | null; reason: string }>();
   const officialHosts = [...new Set(sources.sources.filter((x) => x.group === "vav").flatMap((x) => [x.provider ?? "", hostOf(x.url) ?? ""]).filter(Boolean))];
-  const res = await runAi({
-    cfg: { ...cfg, ai_enabled: true }, env, queue: items, state: emptyAiState(), disabled: opts.disabled, post: opts.post, sleep: opts.sleep,
-    ctx: { stripParams: sources.settings.strip_params, officialHosts, now: new Date() }, persianSources: new Set(),
-    onItem: (item, s, cand, reason) => {
-      const got = s?.drop ? "drop" : cand ? cand.screen_label : s?.label === "irrelevant" || !s ? "irrelevant" : /D-074/.test(reason) ? "irrelevant" : s.label;
-      outcome.set(item.id, { got, cand, reason });
-    },
-  });
+  // D-092: when every service is momentarily down, the evaluation waits 30 s and goes on with the items not yet done (at most 3 rounds).
+  const state = emptyAiState();
+  const res = { summary: { calls: 0, ms: 0, stopped_by: null as string | null, services_log: [] as string[] } };
+  const sleep = opts.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
+  for (let round = 0; round < 3; round++) {
+    const left = items.filter((i) => !outcome.has(i.id));
+    if (!left.length) break;
+    if (round > 0) await sleep(30000);
+    const r = await runAi({
+      cfg: { ...cfg, ai_enabled: true }, env, queue: left, state, disabled: opts.disabled, post: opts.post, sleep: opts.sleep,
+      ctx: { stripParams: sources.settings.strip_params, officialHosts, now: new Date() }, persianSources: new Set(),
+      onItem: (item, s, cand, reason) => {
+        const got = s?.drop ? "drop" : cand ? cand.screen_label : s?.label === "irrelevant" || !s ? "irrelevant" : /D-074/.test(reason) ? "irrelevant" : s.label;
+        outcome.set(item.id, { got, cand, reason });
+      },
+    });
+    res.summary.calls += r.summary.calls; res.summary.ms += r.summary.ms; res.summary.stopped_by = r.summary.stopped_by;
+    res.summary.services_log.push(...r.summary.services_log.map((x) => `r${round + 1} ${x}`));
+    if (!r.summary.stopped_by || !/no AI service answered/.test(r.summary.stopped_by)) break;
+  }
   const results: SampleResult[] = samples.map((s) => {
     const o = outcome.get(s.id) ?? { got: "not processed", cand: null, reason: res.summary.stopped_by ?? "not processed" };
     return { id: s.id, expected: s.label, got: o.got, ok: o.got === s.label, final_expected: s.final_category, final_got: o.cand?.category ?? null, reason: o.reason, service: o.cand?.ai.extract ?? null,

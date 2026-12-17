@@ -194,3 +194,14 @@ test("D-091: conditions and activity rule need verbatim quotes; no quote → non
   const r = finishExtract(item({ id: "r", text: "PhanthyCode — 每月 3000 积分，每天签到领 300 积分", flags: ["relay_hub"] }), { ...s, evidence: "每月 3000 积分" }, { what_you_get_fa: "۳۰۰۰ امتیاز در ماه", category: "monthly_credit", evidence: { what_you_get_fa: "每月 3000 积分", category: "每月 3000 积分" } }, ctx, []);
   assert.ok(r.ok && r.candidate.section === "warning" && r.candidate.category === "temporary_or_conditional" && r.candidate.activity_rule_fa === "نامعلوم");
 });
+
+test("D-092: evidence check tolerates digit-group spaces and markdown stars; a 5xx waits once then the next model", async () => {
+  assert.ok(numbersBacked("۳۰۰۰۰ واحد در روز", "даёт 30 000 внутренних единиц в сутки"));
+  assert.ok(quoteInSource("免费模型无需充值即可调用", "free_quota：免费模型**无需充值**即可调用"));
+  const cfg = await chainCfg();
+  let n = 0;
+  const post = fakeAi({ "inference.dahl.global": () => (n++ === 0 ? { status: 503, body: {} } : ok("{}")) });
+  const waits: number[] = [];
+  const r = await new Chain(cfg, { env: ENV, post, state: emptyAiState(), sleep: async (ms) => { waits.push(ms); } }).chat("extract", [{ role: "user", content: "x" }], 10);
+  assert.equal(r.model, "deepseek-ai/DeepSeek-V4-Flash-0731"); assert.deepEqual(waits, [5000]);
+});

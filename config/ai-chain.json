@@ -22,7 +22,11 @@
       "model": "openai/gpt-oss-20b",
       "free_tier": true,
       "optional": true,
-      "daily_token_cap": 200000
+      "daily_token_cap": 200000,
+      "min_max_tokens": 2000,
+      "extra": {
+        "reasoning_effort": "low"
+      }
     },
     {
       "id": "main",
@@ -30,7 +34,8 @@
       "key_env": "MAIN_API_KEY",
       "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
       "daily_token_cap": 300000,
-      "public_data_only": true
+      "public_data_only": true,
+      "min_max_tokens": 4000
     }
   ],
   "extract": [
@@ -45,7 +50,8 @@
         "deepseek-ai/DeepSeek-V4-Flash-0731",
         "zai-org/GLM-5.3-Flash",
         "MiniMaxAI/MiniMax-M2.7"
-      ]
+      ],
+      "min_max_tokens": 4000
     },
     {
       "id": "gemini",
@@ -62,7 +68,11 @@
       "model": "openai/gpt-oss-20b",
       "free_tier": true,
       "optional": true,
-      "daily_token_cap": 200000
+      "daily_token_cap": 200000,
+      "min_max_tokens": 2000,
+      "extra": {
+        "reasoning_effort": "low"
+      }
     }
   ],
   "quota_sources": {

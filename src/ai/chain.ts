@@ -12,6 +12,10 @@ export interface LinkCfg {
   daily_token_cap?: number | null;
   optional?: boolean;
   keepalive_after_days?: number;
+  /** Reasoning models spend tokens before answering: the request never asks for fewer than this. */
+  min_max_tokens?: number;
+  /** Extra request fields the provider documents (e.g. Groq reasoning_effort). Never a key. */
+  extra?: Record<string, unknown>;
 }
 export interface ChainCfg {
   max_calls_per_run: number;
@@ -114,7 +118,7 @@ export class Chain {
           try {
             r = await this.post(`${l.base_url}/chat/completions`, {
               headers: { authorization: `Bearer ${(this.o.env[l.key_env] ?? "").trim()}`, "content-type": "application/json" },
-              body: JSON.stringify({ model, messages, max_tokens: maxTokens, temperature: 0 }),
+              body: JSON.stringify({ model, messages, max_tokens: Math.max(maxTokens, l.min_max_tokens ?? 0), temperature: 0, ...(l.extra ?? {}) }),
               timeoutMs: Math.min(this.cfg.call_timeout_ms, Math.max(1000, this.timeLeft())),
             });
           } catch (err) {
@@ -123,14 +127,15 @@ export class Chain {
           }
           const body = await r.text();
           if (r.status === 200) {
-            let text = "", tokens = 0;
+            let text = "", tokens = 0, finish = "";
             try {
-              const j = JSON.parse(body) as { choices?: { message?: { content?: string | null } }[]; usage?: { total_tokens?: number } };
+              const j = JSON.parse(body) as { choices?: { message?: { content?: string | null }; finish_reason?: string }[]; usage?: { total_tokens?: number } };
               text = j.choices?.[0]?.message?.content ?? "";
+              finish = j.choices?.[0]?.finish_reason ?? "";
               tokens = j.usage?.total_tokens ?? Math.ceil((JSON.stringify(messages).length + text.length) / 3);
             } catch { /* handled below */ }
             this.record(l.id, tokens);
-            if (!text.trim()) { tried.push(`${l.id}/${model}: empty answer`); break; }
+            if (!text.trim()) { tried.push(`${l.id}/${model}: empty answer${finish ? ` (${finish})` : ""}`); break; }
             return { text, service: l.id, model, tokens };
           }
           const code = errorCode(body);
@@ -138,6 +143,10 @@ export class Chain {
             // D-081: the main service answers "model busy" with retry-after; wait once, then the next model.
             const ra = Math.min(15, Number(r.headers.get("retry-after") ?? "5") || 5) * 1000;
             if (ra < this.timeLeft()) { waited = true; await this.sleep(ra); continue; }
+          }
+          if (r.status >= 500 && r.status <= 599 && !waited && 5000 < this.timeLeft()) {
+            // D-092: a server-side 5xx is usually momentary; wait five seconds once, then the next model.
+            waited = true; tried.push(`${l.id}/${model}: HTTP ${r.status} (waited 5 s)`); await this.sleep(5000); continue;
           }
           if (r.status === 429) {
             if (/day|daily|per_day|PerDay|RPD|quota/i.test(body) && code !== "model_concurrency") this.o.state.exhausted[l.id] = dayOf(this.now());

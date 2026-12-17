@@ -25,7 +25,7 @@ For each post return one JSON object. Labels:
 A general product (an office suite, a cloud account, a workspace plan) counts only for its AI part (AI models or AI tools); if nothing in it is about AI, it is "irrelevant".
 Flags (true/false): fake_card = tells people to make or generate fake/fake-BIN card numbers (a real paid virtual-card service is NOT fake_card);
 gmail_2fa = asks for a Gmail/Google password or a two-step code; multi_account = tells people to create several accounts/emails/numbers to get more;
-relay_station = the offer is an unofficial relay/proxy/reseller station ("公益站", "中转", "relay", "релей") rather than the model maker or an official platform.
+relay_station = the offer is an unofficial relay/proxy/reseller station ("公益站", "中转", "relay", "релей") rather than the model maker or an official platform. A known company's own router or aggregator with its own published plans and terms (e.g. OpenRouter, Requesty, Cloudflare) is NOT a relay station.
 evidence = a SHORT exact quote (copied character for character) from the post that shows the free thing, or null.
 Answer ONLY with a JSON array: [{"id":"...","label":"free|trial|irrelevant","fake_card":false,"gmail_2fa":false,"multi_account":false,"relay_station":false,"evidence":"..."}]`;
 

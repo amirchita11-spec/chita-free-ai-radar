@@ -101,7 +101,8 @@ export function norm(s: string): string {
     .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
     .replace(/[\u200c\u200d\u200e\u200f\ufeff]/g, "")
     .replace(/[‐-―−]/g, "-")
-    .replace(/[“”«»"']/g, "")
+    .replace(/[“”«»"'*`~]/g, "")
+    .replace(/(\d)[\s\u202f\u00a0,](?=\d{3}\b)/g, "$1")
     .replace(/\s+/g, " ")
     .trim()
     .toLowerCase();
