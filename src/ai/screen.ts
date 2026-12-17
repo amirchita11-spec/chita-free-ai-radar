@@ -22,6 +22,7 @@ For each post return one JSON object. Labels:
 - "free": something concrete and free you can get without paying (a named model, an API key, a credit amount, a quota or duration) that is ongoing or refills (per day / per month / no end stated).
 - "trial": free but one-time, time-limited, conditional (sign-up bonus, N-day trial, invite-only, waitlist, card required for a trial).
 - "irrelevant": not an AI offer, news, paid deals or discounts, "no longer free" notices, or only vague words like "free" without anything concrete.
+A general product (an office suite, a cloud account, a workspace plan) counts only for its AI part (AI models or AI tools); if nothing in it is about AI, it is "irrelevant".
 Flags (true/false): fake_card = tells people to make or generate fake/fake-BIN card numbers (a real paid virtual-card service is NOT fake_card);
 gmail_2fa = asks for a Gmail/Google password or a two-step code; multi_account = tells people to create several accounts/emails/numbers to get more;
 relay_station = the offer is an unofficial relay/proxy/reseller station ("公益站", "中转", "relay", "релей") rather than the model maker or an official platform.

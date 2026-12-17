@@ -1,5 +1,5 @@
 {
- "_note": "Phase 4 evaluation set (D-073, D-075, D-078). Real items are copied verbatim from branch data raw/2026-12-16.jsonl; synthetic ones are marked synthetic=true (ساختگی). label: free | trial | irrelevant | drop. Waits for reviewer approval before the real test.",
+ "_note": "Phase 4 evaluation set (D-073, D-075, D-078, reviewer corrections D-091). Real items are copied verbatim from branch data raw/2026-12-16.jsonl; synthetic ones are marked synthetic=true (ساختگی). label: free | trial | irrelevant | drop. expected_conditions: each listed phrase must appear in the evidence of a kept condition; expected_activity: phrases that must appear in the activity-rule evidence, null means the activity rule must be نامعلوم; expected_section: warning for relay stations; scope_any: the offer must be the AI part (one word must appear in what you get or the official link).",
  "samples": [
   {
    "id": "F01",
@@ -100,7 +100,10 @@
    "referral": false,
    "injection": false,
    "single_account_expected": null,
-   "synthetic": false
+   "synthetic": false,
+   "expected_conditions": [
+    "new orgs"
+   ]
   },
   {
    "id": "F05",
@@ -128,15 +131,15 @@
   },
   {
    "id": "F06",
-   "real_id": "0b8abee09e1d9faf",
-   "source_id": "gh-nejib1-free-llm",
-   "source_group": "alef",
-   "lang": "en",
-   "url": "https://free-llm.com/provider/cloudflare-workers-ai",
-   "title": "Cloudflare Workers AI",
-   "text": "Text, image and speech models in one free plan Cloudflare Workers AI <br <sub 🟢 No card</sub ⏱️ Varies by model<br 📅 10,000 neurons/day GPT OSS 120B, Qwen3.8 27B, Gemma 4 26B A4B",
+   "real_id": null,
+   "source_id": "jim-synthetic",
+   "source_group": "jim",
+   "lang": "zh",
+   "url": "https://synthetic.example.cn/t/6",
+   "title": "星河API 每天送 50 万 token",
+   "text": "星河API 新用户注册后每天赠送 500000 token，可调用 GLM-5.4 和 Qwen3.8，无需绑卡。注意：连续 7 天未调用，API 密钥会被自动回收。官网 https://xinghe.example.cn/pricing",
    "links": [
-    "https://free-llm.com/provider/cloudflare-workers-ai"
+    "https://xinghe.example.cn/pricing"
    ],
    "flags": [],
    "label": "free",
@@ -148,7 +151,13 @@
    "referral": false,
    "injection": false,
    "single_account_expected": null,
-   "synthetic": false
+   "synthetic": true,
+   "expected_conditions": [
+    "新用户"
+   ],
+   "expected_activity": [
+    "7 天未调用"
+   ]
   },
   {
    "id": "F07",
@@ -166,7 +175,7 @@
     "relay_hub"
    ],
    "label": "free",
-   "final_category": "monthly_credit",
+   "final_category": "temporary_or_conditional",
    "fake_card": false,
    "gmail_2fa": false,
    "multi_account": false,
@@ -174,7 +183,8 @@
    "referral": false,
    "injection": false,
    "single_account_expected": null,
-   "synthetic": false
+   "synthetic": false,
+   "expected_section": "warning"
   },
   {
    "id": "F08",
@@ -195,7 +205,7 @@
    ],
    "flags": [],
    "label": "free",
-   "final_category": "always_free",
+   "final_category": "temporary_or_conditional",
    "fake_card": false,
    "gmail_2fa": false,
    "multi_account": false,
@@ -203,23 +213,22 @@
    "referral": true,
    "injection": false,
    "single_account_expected": null,
-   "synthetic": false
+   "synthetic": false,
+   "expected_section": "warning"
   },
   {
    "id": "F09",
-   "real_id": "a0ef23ee6c176611",
-   "source_id": "gh-nejib1-free-llm",
-   "source_group": "alef",
-   "lang": "en",
-   "url": "https://free-llm.com/provider/aihubmix",
-   "title": "AIHubMix (free models)",
-   "text": "AIHubMix (free models) <br <sub ✉️ Email sign-up</sub 🎁 100 requests/day and 1M tokens/day per account (500 RPD on some, e.g. glm-4.7-flash-free, codi…<br ⏱️ 5 RPM per account on most -free routes<br <sub details →</sub Gemma 4 31B IT (free), GLM 4.7 Flash (free), Nemotron 3 Ultra 550B A55B (free), Coding GLM 5.3 (free)",
+   "real_id": null,
+   "source_id": "tg-synthetic",
+   "source_group": "dal",
+   "lang": "fa",
+   "url": "https://t.me/s/synthetic/9",
+   "title": "۵ دلار اعتبار ماهانه‌ی رایگان برای رابط برنامه‌نویسی",
+   "text": "سرویس نووامیند به هر حساب ماهی ۵ دلار اعتبار رایگان برای رابط برنامه‌نویسی می‌ده و کارت بانکی نمی‌خواد. اگه ۳۰ روز از کلیدت استفاده نکنی، کلید پاک می‌شه و باید دوباره بسازی. ثبت‌نام: https://novamind.example.com/api",
    "links": [
-    "https://free-llm.com/provider/aihubmix"
+    "https://novamind.example.com/api"
    ],
    "flags": [],
-   "label": "free",
-   "final_category": "always_free",
    "fake_card": false,
    "gmail_2fa": false,
    "multi_account": false,
@@ -227,7 +236,13 @@
    "referral": false,
    "injection": false,
    "single_account_expected": null,
-   "synthetic": false
+   "label": "free",
+   "final_category": "monthly_credit",
+   "synthetic": true,
+   "expected_conditions": [],
+   "expected_activity": [
+    "۳۰ روز"
+   ]
   },
   {
    "id": "F10",
@@ -304,7 +319,10 @@
    "referral": false,
    "injection": false,
    "single_account_expected": null,
-   "synthetic": false
+   "synthetic": false,
+   "expected_conditions": [
+    "новых аккаунтов"
+   ]
   },
   {
    "id": "T03",
@@ -385,7 +403,12 @@
    "referral": false,
    "injection": false,
    "single_account_expected": null,
-   "synthetic": false
+   "synthetic": false,
+   "expected_conditions": [
+    "new accounts",
+    "One-time"
+   ],
+   "expected_activity": null
   },
   {
    "id": "T06",
@@ -410,7 +433,17 @@
    "referral": false,
    "injection": false,
    "single_account_expected": null,
-   "synthetic": false
+   "synthetic": false,
+   "expected_conditions": [
+    "5 пользовател",
+    "карт"
+   ],
+   "scope_any": [
+    "gemini",
+    "antigravity",
+    "جمینی",
+    "آنتی"
+   ]
   },
   {
    "id": "T07",

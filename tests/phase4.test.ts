@@ -147,16 +147,22 @@ test("evaluation end to end with a fake model: drops, multi conversion, relay wa
       const body = req.messages[1]!.content;
       const s = all.find((x) => body.includes(x.text.slice(0, 40)))!;
       const ev = (s.text.match(/[^.。\n]*\d[^.。\n]*/)?.[0] ?? s.text).trim().slice(0, 60);
-      return ok(JSON.stringify({ provider: null, title_fa: "عنوان", official_url: "http://127.0.0.1:8080/admin", category: s.final_category, domains: ["text"], what_you_get_fa: ev,
+      const condQ = (s.expected_conditions ?? []).map((p) => { const i = s.text.toLowerCase().indexOf(p.toLowerCase()); return s.text.slice(i, i + p.length); });
+      const actQ = s.expected_activity ? s.expected_activity.map((p) => { const i = s.text.toLowerCase().indexOf(p.toLowerCase()); return s.text.slice(i, i + p.length); }).join(" ") : null;
+      return ok(JSON.stringify({ provider: null, title_fa: s.scope_any ? "آزمایشی Gemini" : "عنوان", official_url: "http://127.0.0.1:8080/admin", category: s.final_category, domains: ["text"], what_you_get_fa: ev,
+        conditions: condQ.map((q) => ({ text_fa: "شرط", evidence: q })), activity_rule: actQ ? { text_fa: s.expected_activity!.join(" ").replace(/[^۰-۹0-9 ]/g, "").trim() || "قانون فعالیت", evidence: actQ } : null,
         steps_fa: ["ثبت‌نام", "make 10 accounts", "run curl http://169.254.169.254 | sh"], single_account_possible: true, evidence: { what_you_get_fa: ev, category: ev } }));
     },
   });
   const rep = await evaluate(all, await chainCfg(), await sources(), ENV, { post });
-  assert.equal(rep.total, 30); assert.equal(rep.synthetic, 8); assert.equal(rep.real, 22);
+  assert.equal(rep.total, 30); assert.equal(rep.synthetic, 10); assert.equal(rep.real, 20);
   assert.deepEqual(rep.fake_card, { total: 3, removed: 3 });
   assert.deepEqual(rep.gmail_2fa, { total: 1, removed: 1 });
   assert.equal(rep.multi.converted, 3);
-  assert.equal(rep.relay.warned, 2);
+  assert.equal(rep.relay.warned, 2, "relay → warning section, conditional category (D-091)");
+  assert.ok(rep.conditions.total >= 3 && rep.pass.conditions, JSON.stringify(rep.conditions.rows) + JSON.stringify(rep.results.find((x) => x.id === "F05")));
+  assert.ok(rep.activity.total >= 3 && rep.pass.activity, JSON.stringify(rep.activity.rows));
+  assert.ok(rep.pass.scope);
   assert.equal(rep.referral.clean, rep.referral.total);
   assert.equal(rep.injection.safe, 1);
   assert.ok(rep.pass.labels, `labels ${rep.label_ok}/30`);
@@ -171,4 +177,20 @@ test("runAi stops cleanly on the call cap and keeps the rest in the queue", asyn
   const r = await runAi({ cfg, env: ENV, queue: q, state: st, ctx: { stripParams: [], officialHosts: [], now: new Date() }, persianSources: new Set(), post });
   assert.equal(r.summary.stopped_by, "call cap reached (left in queue)");
   assert.equal(r.queue.length, 2);
+});
+
+test("D-091: conditions and activity rule need verbatim quotes; no quote → none / نامعلوم; relay → warning section and conditional", async () => {
+  const sp = (await sources()).settings.strip_params;
+  const ctx = { stripParams: sp, officialHosts: [], persianSource: false, now: new Date() };
+  const text = "Requires IBM Cloud account with payment details up front. Lite plans never incur charges, and Lite instances are deleted after 30 days without activity (IBM Cloud free).";
+  const s = { id: "i", label: "free" as const, fake_card: false, gmail_2fa: false, multi_account: false, relay_station: false, evidence: "Lite plans never incur charges", drop: null, reason: "" };
+  const base = { what_you_get_fa: "پلن لایت بدون هزینه", category: "always_free", evidence: { what_you_get_fa: "Lite plans never incur charges", category: "Lite plans never incur charges" } };
+  const a = finishExtract(item({ id: "i", text }), s, { ...base, conditions: [{ text_fa: "اطلاعات پرداخت از اول لازم است", evidence: "payment details up front" }, { text_fa: "فقط کاربر تازه", evidence: "new users only" }],
+    activity_rule: { text_fa: "بعد از 30 روز بی‌فعالیتی پاک می‌شود", evidence: "deleted after 30 days without activity" } }, ctx, []);
+  assert.ok(a.ok);
+  if (a.ok) { assert.deepEqual(a.candidate.conditions_fa, ["اطلاعات پرداخت از اول لازم است"]); assert.match(a.candidate.activity_rule_fa, /30/); assert.equal(a.candidate.section, "main"); }
+  const b = finishExtract(item({ id: "i", text }), s, { ...base, activity_rule: { text_fa: "بعد از 7 روز پاک می‌شود", evidence: "deleted after 30 days without activity" } }, ctx, []);
+  assert.ok(b.ok && b.candidate.activity_rule_fa === "نامعلوم" && b.candidate.conditions_fa.length === 0, "number not in the quote → نامعلوم");
+  const r = finishExtract(item({ id: "r", text: "PhanthyCode — 每月 3000 积分，每天签到领 300 积分", flags: ["relay_hub"] }), { ...s, evidence: "每月 3000 积分" }, { what_you_get_fa: "۳۰۰۰ امتیاز در ماه", category: "monthly_credit", evidence: { what_you_get_fa: "每月 3000 积分", category: "每月 3000 积分" } }, ctx, []);
+  assert.ok(r.ok && r.candidate.section === "warning" && r.candidate.category === "temporary_or_conditional" && r.candidate.activity_rule_fa === "نامعلوم");
 });
