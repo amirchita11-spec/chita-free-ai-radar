@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T11:51:49.780Z",
+  "updated_at": "2026-12-17T13:05:57.981Z",
   "last_run": {
     "radar": {
       "workflow": "radar",
-      "started_at": "2026-12-17T11:51:12.653Z",
-      "finished_at": "2026-12-17T11:51:49.780Z",
+      "started_at": "2026-12-17T13:05:17.237Z",
+      "finished_at": "2026-12-17T13:05:57.981Z",
       "trigger": "schedule",
-      "run_id": "50046111441",
+      "run_id": "50059471322",
       "result": "success"
     },
     "scout": {
@@ -29,6 +29,14 @@
   },
   "consecutive_failures": 0,
   "history": [
+    {
+      "workflow": "radar",
+      "started_at": "2026-12-17T13:05:17.237Z",
+      "finished_at": "2026-12-17T13:05:57.981Z",
+      "trigger": "schedule",
+      "run_id": "50059471322",
+      "result": "success"
+    },
     {
       "workflow": "radar",
       "started_at": "2026-12-17T11:51:12.653Z",
@@ -455,17 +463,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 8,
       "last_new": 0,
-      "duration_ms": 1180
+      "duration_ms": 4316
     },
     "gh-pacocartones-free-llm-api-hub": {
       "group": "alef",
@@ -477,17 +485,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 44,
       "last_new": 0,
-      "duration_ms": 4417
+      "duration_ms": 1090
     },
     "gh-precis1onz-tokenation": {
       "group": "alef",
@@ -499,17 +507,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 7,
       "last_new": 0,
-      "duration_ms": 10895
+      "duration_ms": 10872
     },
     "gh-mrlupien-ai-free-llm-apis": {
       "group": "alef",
@@ -521,17 +529,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 33,
       "last_new": 0,
-      "duration_ms": 7672
+      "duration_ms": 7597
     },
     "gh-nejib1-free-llm": {
       "group": "alef",
@@ -543,17 +551,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 118,
       "last_new": 0,
-      "duration_ms": 17337
+      "duration_ms": 17512
     },
     "gh-open-free-llm-api-awesome-freellm-apis": {
       "group": "alef",
@@ -565,17 +573,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 129,
       "last_new": 0,
-      "duration_ms": 14120
+      "duration_ms": 14142
     },
     "gh-ai-gateways-awesome-free-ai-providers": {
       "group": "alef",
@@ -587,17 +595,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 216,
       "last_new": 0,
-      "duration_ms": 23800
+      "duration_ms": 24014
     },
     "gh-cybird-d-free-llm-api-provider": {
       "group": "alef",
@@ -609,17 +617,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 46,
       "last_new": 0,
-      "duration_ms": 20529
+      "duration_ms": 20728
     },
     "gh-peter123023-awesome-free-llm-api": {
       "group": "alef",
@@ -631,17 +639,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 89,
       "last_new": 0,
-      "duration_ms": 27035
+      "duration_ms": 27286
     },
     "gh-tkkdy-free-ai-api-list": {
       "group": "alef",
@@ -675,17 +683,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 36,
       "last_new": 0,
-      "duration_ms": 2910
+      "duration_ms": 2578
     },
     "site-freeapi-zafk": {
       "group": "be",
@@ -697,17 +705,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 100,
       "last_new": 0,
-      "duration_ms": 5010
+      "duration_ms": 4981
     },
     "site-free-llms": {
       "group": "be",
@@ -719,17 +727,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 26,
       "last_new": 0,
-      "duration_ms": 1876
+      "duration_ms": 1895
     },
     "site-ai-release": {
       "group": "be",
@@ -741,17 +749,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 89,
       "last_new": 0,
-      "duration_ms": 3976
+      "duration_ms": 4076
     },
     "site-llmfinder": {
       "group": "be",
@@ -869,20 +877,24 @@
         {
           "at": "2026-12-17T11:51:12.653Z",
           "ok": true
+        },
+        {
+          "at": "2026-12-17T13:05:17.237Z",
+          "ok": true
         }
       ],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 100,
       "last_new": 0,
-      "duration_ms": 4931
+      "duration_ms": 4791
     },
     "jim-linuxdo": {
       "group": "jim",
@@ -916,17 +928,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 50,
       "last_new": 0,
-      "duration_ms": 1259
+      "duration_ms": 1042
     },
     "jim-nodeloc": {
       "group": "jim",
@@ -938,17 +950,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
-      "last_count": 29,
-      "last_new": 7,
-      "duration_ms": 1431
+      "last_count": 30,
+      "last_new": 16,
+      "duration_ms": 1067
     },
     "jim-mozhenzhen": {
       "group": "jim",
@@ -960,17 +972,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 89,
       "last_new": 0,
-      "duration_ms": 2108
+      "duration_ms": 1732
     },
     "jim-ldoh": {
       "group": "jim",
@@ -1004,17 +1016,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 16,
       "last_new": 0,
-      "duration_ms": 30248
+      "duration_ms": 30511
     },
     "jim-panxunying": {
       "group": "jim",
@@ -1026,17 +1038,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 23,
       "last_new": 0,
-      "duration_ms": 1238
+      "duration_ms": 1291
     },
     "tg-m4tinbeigi": {
       "group": "dal",
@@ -1048,17 +1060,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 20,
-      "last_new": 2,
-      "duration_ms": 1867
+      "last_new": 0,
+      "duration_ms": 2172
     },
     "tg-archivetell": {
       "group": "dal",
@@ -1070,17 +1082,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
-      "last_count": 10,
-      "last_new": 1,
-      "duration_ms": 5312
+      "last_count": 12,
+      "last_new": 3,
+      "duration_ms": 5871
     },
     "tg-themissai": {
       "group": "dal",
@@ -1092,17 +1104,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 20,
       "last_new": 0,
-      "duration_ms": 9121
+      "duration_ms": 9774
     },
     "tg-navidaitoolbox": {
       "group": "dal",
@@ -1114,17 +1126,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 16,
-      "last_new": 0,
-      "duration_ms": 12766
+      "last_new": 1,
+      "duration_ms": 13769
     },
     "tg-matinsenpaii": {
       "group": "dal",
@@ -1136,17 +1148,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 19,
       "last_new": 0,
-      "duration_ms": 16336
+      "duration_ms": 17088
     },
     "tg-aihunterir": {
       "group": "dal",
@@ -1158,17 +1170,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 20,
-      "last_new": 0,
-      "duration_ms": 19599
+      "last_new": 5,
+      "duration_ms": 20739
     },
     "tg-aiwithdiegojr": {
       "group": "dal",
@@ -1180,17 +1192,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 20,
       "last_new": 0,
-      "duration_ms": 23033
+      "duration_ms": 25856
     },
     "tg-free_ai_api_ru": {
       "group": "dal",
@@ -1202,17 +1214,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 20,
       "last_new": 0,
-      "duration_ms": 26632
+      "duration_ms": 29310
     },
     "tg-no_agi": {
       "group": "dal",
@@ -1224,17 +1236,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 1,
       "last_new": 0,
-      "duration_ms": 29828
+      "duration_ms": 32593
     },
     "tg-xs_news_ai": {
       "group": "dal",
@@ -1246,17 +1258,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 20,
       "last_new": 0,
-      "duration_ms": 33411
+      "duration_ms": 36343
     },
     "tg-alstack": {
       "group": "dal",
@@ -1268,17 +1280,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 17,
       "last_new": 0,
-      "duration_ms": 36806
+      "duration_ms": 40382
     },
     "tg-free_llm_api": {
       "group": "dal",
@@ -1378,17 +1390,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 50,
       "last_new": 0,
-      "duration_ms": 1316
+      "duration_ms": 1266
     },
     "vav-openrouter-announcements": {
       "group": "vav",
@@ -1752,17 +1764,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 10,
       "last_new": 0,
-      "duration_ms": 1345
+      "duration_ms": 1449
     },
     "mach-openrouter-models": {
       "group": "he2",
@@ -1774,17 +1786,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 17,
       "last_new": 0,
-      "duration_ms": 1244
+      "duration_ms": 1083
     },
     "mach-models-dev": {
       "group": "he2",
@@ -1796,17 +1808,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
-      "last_count": 350,
-      "last_new": 0,
-      "duration_ms": 1423
+      "last_count": 351,
+      "last_new": 1,
+      "duration_ms": 1214
     },
     "chg-free-llm-intel": {
       "group": "he2",
@@ -1818,17 +1830,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T11:51:12.653Z",
+      "rung_checked_at": "2026-12-17T13:05:17.237Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 123,
       "last_new": 0,
-      "duration_ms": 1983
+      "duration_ms": 1796
     },
     "chg-free-llm-com": {
       "group": "he2",
@@ -1843,14 +1855,14 @@
       "rung_checked_at": "2026-12-16T15:35:14.064Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T11:51:12.653Z",
-      "last_ok": "2026-12-17T11:51:12.653Z",
+      "last_attempt": "2026-12-17T13:05:17.237Z",
+      "last_ok": "2026-12-17T13:05:17.237Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 50,
       "last_new": 0,
-      "duration_ms": 26662
+      "duration_ms": 31766
     },
     "vav-zai-pricing": {
       "group": "vav",
@@ -1942,7 +1954,7 @@
     }
   },
   "collect": {
-    "at": "2026-12-17T11:51:12.653Z",
+    "at": "2026-12-17T13:05:17.237Z",
     "dry_run": false,
     "broken_source": null,
     "sources_total": 64,
@@ -2091,9 +2103,9 @@
         "reason": "daily check done for 2026-12-17 (D-061)"
       }
     ],
-    "raw_total": 2031,
-    "raw_new": 10,
-    "duplicates": 2021,
+    "raw_total": 2035,
+    "raw_new": 26,
+    "duplicates": 2009,
     "by_group": {
       "alef": {
         "raw": 690,
@@ -2104,12 +2116,12 @@
         "new": 0
       },
       "jim": {
-        "raw": 207,
-        "new": 7
+        "raw": 208,
+        "new": 16
       },
       "dal": {
-        "raw": 183,
-        "new": 3
+        "raw": 185,
+        "new": 9
       },
       "he": {
         "raw": 50,
@@ -2120,8 +2132,8 @@
         "new": 0
       },
       "he2": {
-        "raw": 540,
-        "new": 0
+        "raw": 541,
+        "new": 1
       }
     },
     "change_events": {
@@ -2131,7 +2143,7 @@
       "unknown": 50,
       "unknown_pct": 28.9
     },
-    "groups_touched": 2,
+    "groups_touched": 5,
     "short_links_expanded": 0,
     "bypass": {
       "needed": 1,
@@ -2141,7 +2153,7 @@
       },
       "needs_proxy": [],
       "solver_started": true,
-      "ms": 26659,
+      "ms": 31764,
       "excluded": []
     }
   },
