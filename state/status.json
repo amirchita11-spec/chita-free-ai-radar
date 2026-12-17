@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T05:54:18.280Z",
+  "updated_at": "2026-12-17T07:14:31.464Z",
   "last_run": {
     "radar": {
       "workflow": "radar",
-      "started_at": "2026-12-17T05:53:43.117Z",
-      "finished_at": "2026-12-17T05:54:18.280Z",
+      "started_at": "2026-12-17T07:13:53.743Z",
+      "finished_at": "2026-12-17T07:14:31.464Z",
       "trigger": "schedule",
-      "run_id": "49987258197",
+      "run_id": "49998703753",
       "result": "success"
     },
     "scout": {
@@ -29,6 +29,14 @@
   },
   "consecutive_failures": 0,
   "history": [
+    {
+      "workflow": "radar",
+      "started_at": "2026-12-17T07:13:53.743Z",
+      "finished_at": "2026-12-17T07:14:31.464Z",
+      "trigger": "schedule",
+      "run_id": "49998703753",
+      "result": "success"
+    },
     {
       "workflow": "radar",
       "started_at": "2026-12-17T05:53:43.117Z",
@@ -401,199 +409,199 @@
       "group": "alef",
       "type": "github_list",
       "enabled": true,
-      "state": "ok",
+      "state": "failing",
       "disabled_reason": null,
       "waiting_label": null,
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
       "last_ok": "2026-12-17T05:53:43.117Z",
-      "fail_count": 0,
+      "fail_count": 1,
       "retry_after": null,
-      "last_error": null,
-      "last_count": 8,
+      "last_error": "BlockedUrlError: blocked: api.github.com resolves to a non-public address",
+      "last_count": 0,
       "last_new": 0,
-      "duration_ms": 1364
+      "duration_ms": 11
     },
     "gh-pacocartones-free-llm-api-hub": {
       "group": "alef",
       "type": "github_list",
       "enabled": true,
-      "state": "ok",
+      "state": "failing",
       "disabled_reason": null,
       "waiting_label": null,
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
       "last_ok": "2026-12-17T05:53:43.117Z",
-      "fail_count": 0,
+      "fail_count": 1,
       "retry_after": null,
-      "last_error": null,
-      "last_count": 44,
+      "last_error": "BlockedUrlError: blocked: api.github.com resolves to a non-public address",
+      "last_count": 0,
       "last_new": 0,
-      "duration_ms": 4558
+      "duration_ms": 5
     },
     "gh-precis1onz-tokenation": {
       "group": "alef",
       "type": "github_list",
       "enabled": true,
-      "state": "ok",
+      "state": "failing",
       "disabled_reason": null,
       "waiting_label": null,
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
       "last_ok": "2026-12-17T05:53:43.117Z",
-      "fail_count": 0,
+      "fail_count": 1,
       "retry_after": null,
-      "last_error": null,
-      "last_count": 7,
+      "last_error": "BlockedUrlError: blocked: api.github.com resolves to a non-public address",
+      "last_count": 0,
       "last_new": 0,
-      "duration_ms": 10991
+      "duration_ms": 6
     },
     "gh-mrlupien-ai-free-llm-apis": {
       "group": "alef",
       "type": "github_list",
       "enabled": true,
-      "state": "ok",
+      "state": "failing",
       "disabled_reason": null,
       "waiting_label": null,
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
       "last_ok": "2026-12-17T05:53:43.117Z",
-      "fail_count": 0,
+      "fail_count": 1,
       "retry_after": null,
-      "last_error": null,
-      "last_count": 33,
+      "last_error": "BlockedUrlError: blocked: api.github.com resolves to a non-public address",
+      "last_count": 0,
       "last_new": 0,
-      "duration_ms": 7784
+      "duration_ms": 5
     },
     "gh-nejib1-free-llm": {
       "group": "alef",
       "type": "github_list",
       "enabled": true,
-      "state": "ok",
+      "state": "failing",
       "disabled_reason": null,
       "waiting_label": null,
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
       "last_ok": "2026-12-17T05:53:43.117Z",
-      "fail_count": 0,
+      "fail_count": 1,
       "retry_after": null,
-      "last_error": null,
-      "last_count": 118,
+      "last_error": "BlockedUrlError: blocked: api.github.com resolves to a non-public address",
+      "last_count": 0,
       "last_new": 0,
-      "duration_ms": 17396
+      "duration_ms": 7
     },
     "gh-open-free-llm-api-awesome-freellm-apis": {
       "group": "alef",
       "type": "github_list",
       "enabled": true,
-      "state": "ok",
+      "state": "failing",
       "disabled_reason": null,
       "waiting_label": null,
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
       "last_ok": "2026-12-17T05:53:43.117Z",
-      "fail_count": 0,
+      "fail_count": 1,
       "retry_after": null,
-      "last_error": null,
-      "last_count": 129,
+      "last_error": "BlockedUrlError: blocked: api.github.com resolves to a non-public address",
+      "last_count": 0,
       "last_new": 0,
-      "duration_ms": 14183
+      "duration_ms": 7
     },
     "gh-ai-gateways-awesome-free-ai-providers": {
       "group": "alef",
       "type": "github_list",
       "enabled": true,
-      "state": "ok",
+      "state": "failing",
       "disabled_reason": null,
       "waiting_label": null,
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
       "last_ok": "2026-12-17T05:53:43.117Z",
-      "fail_count": 0,
+      "fail_count": 1,
       "retry_after": null,
-      "last_error": null,
-      "last_count": 216,
+      "last_error": "BlockedUrlError: blocked: api.github.com resolves to a non-public address",
+      "last_count": 0,
       "last_new": 0,
-      "duration_ms": 20602
+      "duration_ms": 10
     },
     "gh-cybird-d-free-llm-api-provider": {
       "group": "alef",
       "type": "github_list",
       "enabled": true,
-      "state": "ok",
+      "state": "failing",
       "disabled_reason": null,
       "waiting_label": null,
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
       "last_ok": "2026-12-17T05:53:43.117Z",
-      "fail_count": 0,
+      "fail_count": 1,
       "retry_after": null,
-      "last_error": null,
-      "last_count": 46,
+      "last_error": "BlockedUrlError: blocked: api.github.com resolves to a non-public address",
+      "last_count": 0,
       "last_new": 0,
-      "duration_ms": 23845
+      "duration_ms": 10
     },
     "gh-peter123023-awesome-free-llm-api": {
       "group": "alef",
       "type": "github_list",
       "enabled": true,
-      "state": "ok",
+      "state": "failing",
       "disabled_reason": null,
       "waiting_label": null,
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
       "last_ok": "2026-12-17T05:53:43.117Z",
-      "fail_count": 0,
+      "fail_count": 1,
       "retry_after": null,
-      "last_error": null,
-      "last_count": 89,
+      "last_error": "BlockedUrlError: blocked: api.github.com resolves to a non-public address",
+      "last_count": 0,
       "last_new": 0,
-      "duration_ms": 27066
+      "duration_ms": 12
     },
     "gh-tkkdy-free-ai-api-list": {
       "group": "alef",
@@ -627,17 +635,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
-      "last_count": 38,
-      "last_new": 1,
-      "duration_ms": 3010
+      "last_count": 37,
+      "last_new": 0,
+      "duration_ms": 2336
     },
     "site-freeapi-zafk": {
       "group": "be",
@@ -649,17 +657,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 100,
       "last_new": 0,
-      "duration_ms": 5232
+      "duration_ms": 5440
     },
     "site-free-llms": {
       "group": "be",
@@ -671,17 +679,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 26,
       "last_new": 0,
-      "duration_ms": 2058
+      "duration_ms": 2156
     },
     "site-ai-release": {
       "group": "be",
@@ -693,23 +701,23 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 89,
       "last_new": 0,
-      "duration_ms": 4376
+      "duration_ms": 4371
     },
     "site-llmfinder": {
       "group": "be",
       "type": "web_page",
       "enabled": true,
-      "state": "ok",
+      "state": "failing",
       "disabled_reason": null,
       "waiting_label": null,
       "needs_bypass": false,
@@ -797,20 +805,24 @@
         {
           "at": "2026-12-17T05:53:43.117Z",
           "ok": true
+        },
+        {
+          "at": "2026-12-17T07:13:53.743Z",
+          "ok": false
         }
       ],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
       "last_ok": "2026-12-17T05:53:43.117Z",
-      "fail_count": 0,
+      "fail_count": 1,
       "retry_after": null,
-      "last_error": null,
-      "last_count": 100,
+      "last_error": "TypeError: fetch failed",
+      "last_count": 0,
       "last_new": 0,
-      "duration_ms": 4997
+      "duration_ms": 1629
     },
     "jim-linuxdo": {
       "group": "jim",
@@ -844,17 +856,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 50,
       "last_new": 0,
-      "duration_ms": 1287
+      "duration_ms": 1425
     },
     "jim-nodeloc": {
       "group": "jim",
@@ -866,17 +878,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
-      "last_count": 30,
-      "last_new": 10,
-      "duration_ms": 1599
+      "last_count": 29,
+      "last_new": 17,
+      "duration_ms": 1515
     },
     "jim-mozhenzhen": {
       "group": "jim",
@@ -888,17 +900,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 89,
       "last_new": 0,
-      "duration_ms": 2414
+      "duration_ms": 2038
     },
     "jim-ldoh": {
       "group": "jim",
@@ -926,23 +938,23 @@
       "group": "jim",
       "type": "github_list",
       "enabled": true,
-      "state": "ok",
+      "state": "failing",
       "disabled_reason": null,
       "waiting_label": null,
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
       "last_ok": "2026-12-17T05:53:43.117Z",
-      "fail_count": 0,
+      "fail_count": 1,
       "retry_after": null,
-      "last_error": null,
-      "last_count": 16,
+      "last_error": "BlockedUrlError: blocked: api.github.com resolves to a non-public address",
+      "last_count": 0,
       "last_new": 0,
-      "duration_ms": 30262
+      "duration_ms": 612
     },
     "jim-panxunying": {
       "group": "jim",
@@ -954,17 +966,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 23,
       "last_new": 0,
-      "duration_ms": 1292
+      "duration_ms": 1445
     },
     "tg-m4tinbeigi": {
       "group": "dal",
@@ -976,17 +988,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 20,
-      "last_new": 1,
-      "duration_ms": 1642
+      "last_new": 3,
+      "duration_ms": 2137
     },
     "tg-archivetell": {
       "group": "dal",
@@ -998,17 +1010,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 16,
-      "last_new": 0,
-      "duration_ms": 4971
+      "last_new": 1,
+      "duration_ms": 5676
     },
     "tg-themissai": {
       "group": "dal",
@@ -1020,17 +1032,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 20,
       "last_new": 0,
-      "duration_ms": 8230
+      "duration_ms": 9287
     },
     "tg-navidaitoolbox": {
       "group": "dal",
@@ -1042,17 +1054,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 16,
       "last_new": 0,
-      "duration_ms": 11639
+      "duration_ms": 13189
     },
     "tg-matinsenpaii": {
       "group": "dal",
@@ -1064,17 +1076,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 19,
       "last_new": 1,
-      "duration_ms": 14879
+      "duration_ms": 16503
     },
     "tg-aihunterir": {
       "group": "dal",
@@ -1086,17 +1098,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 20,
       "last_new": 0,
-      "duration_ms": 18389
+      "duration_ms": 20129
     },
     "tg-aiwithdiegojr": {
       "group": "dal",
@@ -1108,17 +1120,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 20,
       "last_new": 0,
-      "duration_ms": 21712
+      "duration_ms": 23825
     },
     "tg-free_ai_api_ru": {
       "group": "dal",
@@ -1130,17 +1142,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 20,
       "last_new": 0,
-      "duration_ms": 24880
+      "duration_ms": 27061
     },
     "tg-no_agi": {
       "group": "dal",
@@ -1152,17 +1164,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 1,
       "last_new": 0,
-      "duration_ms": 28215
+      "duration_ms": 30561
     },
     "tg-xs_news_ai": {
       "group": "dal",
@@ -1174,17 +1186,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 20,
       "last_new": 0,
-      "duration_ms": 31471
+      "duration_ms": 34043
     },
     "tg-alstack": {
       "group": "dal",
@@ -1196,17 +1208,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 16,
       "last_new": 0,
-      "duration_ms": 34791
+      "duration_ms": 37441
     },
     "tg-free_llm_api": {
       "group": "dal",
@@ -1306,17 +1318,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 50,
       "last_new": 0,
-      "duration_ms": 1635
+      "duration_ms": 1632
     },
     "vav-openrouter-announcements": {
       "group": "vav",
@@ -1680,17 +1692,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 10,
       "last_new": 0,
-      "duration_ms": 1621
+      "duration_ms": 1476
     },
     "mach-openrouter-models": {
       "group": "he2",
@@ -1702,17 +1714,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 17,
       "last_new": 0,
-      "duration_ms": 1348
+      "duration_ms": 1416
     },
     "mach-models-dev": {
       "group": "he2",
@@ -1724,17 +1736,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 350,
       "last_new": 0,
-      "duration_ms": 1580
+      "duration_ms": 1621
     },
     "chg-free-llm-intel": {
       "group": "he2",
@@ -1746,17 +1758,17 @@
       "needs_bypass": false,
       "recent": [],
       "rung": 1,
-      "rung_checked_at": "2026-12-17T05:53:43.117Z",
+      "rung_checked_at": "2026-12-17T07:13:53.743Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 123,
       "last_new": 0,
-      "duration_ms": 1959
+      "duration_ms": 2145
     },
     "chg-free-llm-com": {
       "group": "he2",
@@ -1771,14 +1783,14 @@
       "rung_checked_at": "2026-12-16T15:35:14.064Z",
       "page_checked_on": null,
       "skip_reason": null,
-      "last_attempt": "2026-12-17T05:53:43.117Z",
-      "last_ok": "2026-12-17T05:53:43.117Z",
+      "last_attempt": "2026-12-17T07:13:53.743Z",
+      "last_ok": "2026-12-17T07:13:53.743Z",
       "fail_count": 0,
       "retry_after": null,
       "last_error": null,
       "last_count": 50,
       "last_new": 0,
-      "duration_ms": 28086
+      "duration_ms": 25058
     },
     "vav-zai-pricing": {
       "group": "vav",
@@ -1814,7 +1826,7 @@
       "rung": null,
       "rung_checked_at": "2026-12-17T05:53:43.117Z",
       "page_checked_on": null,
-      "skip_reason": null,
+      "skip_reason": "disabled_auto until 2026-12-24T05:53:43.117Z",
       "last_attempt": "2026-12-17T05:53:43.117Z",
       "last_ok": null,
       "fail_count": 5,
@@ -1822,7 +1834,7 @@
       "last_error": "Error: official page has almost no text",
       "last_count": 0,
       "last_new": 0,
-      "duration_ms": 2189
+      "duration_ms": 0
     },
     "vav-amd-member-perks": {
       "group": "vav",
@@ -1870,13 +1882,13 @@
     }
   },
   "collect": {
-    "at": "2026-12-17T05:53:43.117Z",
+    "at": "2026-12-17T07:13:53.743Z",
     "dry_run": false,
     "broken_source": null,
     "sources_total": 64,
-    "sources_ok": 36,
-    "sources_failed": 1,
-    "sources_skipped": 27,
+    "sources_ok": 25,
+    "sources_failed": 11,
+    "sources_skipped": 28,
     "not_read": [
       {
         "id": "feed-hnrss-free-api",
@@ -1894,14 +1906,64 @@
         "reason": "needs_proxy until 2026-12-23T15:51:57.469Z"
       },
       {
+        "id": "gh-ai-gateways-awesome-free-ai-providers",
+        "state": "failing",
+        "reason": "BlockedUrlError: blocked: api.github.com resolves to a non-public address"
+      },
+      {
         "id": "gh-cheahjs-free-llm-api-resources",
         "state": "disabled_manual",
         "reason": "404, removed or private (D-046)"
       },
       {
+        "id": "gh-cybird-d-free-llm-api-provider",
+        "state": "failing",
+        "reason": "BlockedUrlError: blocked: api.github.com resolves to a non-public address"
+      },
+      {
+        "id": "gh-mrlupien-ai-free-llm-apis",
+        "state": "failing",
+        "reason": "BlockedUrlError: blocked: api.github.com resolves to a non-public address"
+      },
+      {
+        "id": "gh-nejib1-free-llm",
+        "state": "failing",
+        "reason": "BlockedUrlError: blocked: api.github.com resolves to a non-public address"
+      },
+      {
+        "id": "gh-open-free-llm-api-awesome-freellm-apis",
+        "state": "failing",
+        "reason": "BlockedUrlError: blocked: api.github.com resolves to a non-public address"
+      },
+      {
+        "id": "gh-pacocartones-free-llm-api-hub",
+        "state": "failing",
+        "reason": "BlockedUrlError: blocked: api.github.com resolves to a non-public address"
+      },
+      {
+        "id": "gh-peter123023-awesome-free-llm-api",
+        "state": "failing",
+        "reason": "BlockedUrlError: blocked: api.github.com resolves to a non-public address"
+      },
+      {
+        "id": "gh-precis1onz-tokenation",
+        "state": "failing",
+        "reason": "BlockedUrlError: blocked: api.github.com resolves to a non-public address"
+      },
+      {
+        "id": "gh-ritonchain-awesome-free-ai-apis",
+        "state": "failing",
+        "reason": "BlockedUrlError: blocked: api.github.com resolves to a non-public address"
+      },
+      {
         "id": "gh-tkkdy-free-ai-api-list",
         "state": "disabled_manual",
         "reason": "404, removed or private (D-046)"
+      },
+      {
+        "id": "jim-kirito8",
+        "state": "failing",
+        "reason": "BlockedUrlError: blocked: api.github.com resolves to a non-public address"
       },
       {
         "id": "jim-ldoh",
@@ -1912,6 +1974,11 @@
         "id": "jim-linuxdo",
         "state": "needs_proxy",
         "reason": "needs_proxy until 2026-12-23T16:48:49.198Z"
+      },
+      {
+        "id": "site-llmfinder",
+        "state": "failing",
+        "reason": "TypeError: fetch failed"
       },
       {
         "id": "tg-free_llm_api",
@@ -2006,7 +2073,7 @@
       {
         "id": "vav-qoder-pricing",
         "state": "disabled_auto",
-        "reason": "Error: official page has almost no text"
+        "reason": "disabled_auto until 2026-12-24T05:53:43.117Z"
       },
       {
         "id": "vav-together-pricing",
@@ -2019,25 +2086,21 @@
         "reason": "daily check done for 2026-12-17 (D-061)"
       }
     ],
-    "raw_total": 2039,
-    "raw_new": 13,
-    "duplicates": 2026,
+    "raw_total": 1231,
+    "raw_new": 22,
+    "duplicates": 1209,
     "by_group": {
-      "alef": {
-        "raw": 690,
+      "be": {
+        "raw": 252,
         "new": 0
       },
-      "be": {
-        "raw": 353,
-        "new": 1
-      },
       "jim": {
-        "raw": 208,
-        "new": 10
+        "raw": 191,
+        "new": 17
       },
       "dal": {
         "raw": 188,
-        "new": 2
+        "new": 5
       },
       "he": {
         "raw": 50,
@@ -2059,7 +2122,7 @@
       "unknown": 50,
       "unknown_pct": 28.9
     },
-    "groups_touched": 1,
+    "groups_touched": 2,
     "short_links_expanded": 0,
     "bypass": {
       "needed": 1,
@@ -2069,7 +2132,7 @@
       },
       "needs_proxy": [],
       "solver_started": true,
-      "ms": 28084,
+      "ms": 25056,
       "excluded": []
     }
   },
