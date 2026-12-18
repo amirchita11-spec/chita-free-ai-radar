@@ -1,5 +1,5 @@
 {
- "key": "e012079fe11737b4806c8c5dc44f6105928aafb3|none",
+ "key": "95d92694e70ff9a86b7d07ae1e4d7dd13e941bc3|none",
  "outcomes": {
   "F01": {
    "got": "free",
@@ -46,7 +46,7 @@
     "sources": [
      "tg-themissai"
     ],
-    "first_seen": "2026-12-18T01:03:55.345Z",
+    "first_seen": "2026-12-18T20:31:24.197Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -100,7 +100,7 @@
     "sources": [
      "tg-xs_news_ai"
     ],
-    "first_seen": "2026-12-18T01:03:55.345Z",
+    "first_seen": "2026-12-18T20:31:24.197Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -116,16 +116,12 @@
    "reason": "نامعلوم: a number in what you get is not in its verbatim quote — not accepted",
    "detail": {
     "field": "what_you_get_fa",
-    "value": "دسترسی رایگان به مدل‌های رایگان OpenRouter بدون نیاز به پرداخت. با ایمیل یا GitHub می‌توانید API Key بسازید. محدودیت سرعت: 20 RPM. محدودیت روزانه: 50 بار (اگر خرید تجمعی کمتر از 10 دلار باشد) یا 1000 بار (اگر خرید تجمعی حداقل 10 دلار باشد). درخواست‌های ناموفق نیز در محدودیت روزانه محاسبه می‌شوند.",
-    "quote": "免费模型**无需充值**即可调用，邮箱或 GitHub 登录创建 API Key、免信用卡；免费模型 **20 RPM、每日 50 次**",
+    "value": "دسترسی به مدل‌های رایگان با محدودیت ۲۰ درخواست در دقیقه و ۵۰ درخواست در روز برای هر حساب کاربری.",
+    "quote": "每日 50 次（累计购买不足 $10 credits）",
     "numbers": [
      {
-      "n": "10",
-      "in_post": "额度变化 · OpenRouter：限速文档补全了高日限的触发门槛：表格阈值为 $10 credits，官方称实际从阈值下浮 1 credit（9 credits）起即按每日 1,000 次档计算。"
-     },
-     {
-      "n": "1000",
-      "in_post": "额度变化 · OpenRouter：限速文档补全了高日限的触发门槛：表格阈值为 $10 credits，官方称实际从阈值下浮 1 credit（9 credits）起即按每日 1,000 次档计算。"
+      "n": "20",
+      "in_post": "免费模型 **20 RPM、每日 50 次**，累计购买满 10 credits（表格阈值）后日限升至 1,000 次；"
      }
     ]
    },
@@ -133,8 +129,54 @@
   },
   "F04": {
    "got": "free",
-   "cand": null,
-   "reason": "extraction rejected after one retry: invalid JSON from main: answer is not one JSON object",
+   "cand": {
+    "id": "c-F04",
+    "item_id": "F04",
+    "title_fa": "دسترسی به مدل‌های هوش مصنوعی در Requesty",
+    "provider": "Requesty",
+    "official_url": "https://free-llm.com/provider/requesty",
+    "category": "always_free",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "دریافت ۲۰۰ درخواست در روز برای مدل‌های رایگان اشتراکی.",
+    "expires_at": null,
+    "conditions_fa": [
+     "این پیشنهاد برای سازمان‌های جدید است.",
+     "محدودیت ۲۰ درخواست در دقیقه برای مدل‌های رایگان اعمال می‌شود."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "no",
+    "steps_fa": [
+     "به وب‌سایت Requesty مراجعه کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "free",
+    "multi_account_converted": false,
+    "evidence": {
+     "what_you_get_fa": "200 requests/day (new orgs)",
+     "provider": "Requesty",
+     "category": "200 requests/day (new orgs)",
+     "card_needed": "No card",
+     "conditions": "200 requests/day (new orgs) || 20 RPM on free models"
+    },
+    "sources": [
+     "gh-nejib1-free-llm"
+    ],
+    "first_seen": "2026-12-18T20:31:24.197Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite"
+    }
+   },
+   "reason": "candidate",
    "run": 1
   },
   "F05": {
@@ -180,7 +222,7 @@
     "sources": [
      "gh-nejib1-free-llm"
     ],
-    "first_seen": "2026-12-18T01:03:55.345Z",
+    "first_seen": "2026-12-18T20:31:24.197Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -192,8 +234,56 @@
   },
   "F06": {
    "got": "free",
-   "cand": null,
-   "reason": "extraction rejected after one retry: invalid JSON from main: answer is not one JSON object",
+   "cand": {
+    "id": "c-F06",
+    "item_id": "F06",
+    "title_fa": "دریافت ۵۰۰۰۰۰ توکن رایگان روزانه از星河API",
+    "provider": "星河API",
+    "official_url": "https://xinghe.example.cn/pricing",
+    "category": "monthly_credit",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "کاربران جدید پس از ثبت‌نام، روزانه ۵۰۰۰۰۰ توکن برای استفاده از مدل‌های GLM-5.4 و Qwen3.8 دریافت می‌کنند.",
+    "expires_at": null,
+    "conditions_fa": [
+     "فقط برای کاربران جدید است.",
+     "نیازی به اتصال کارت بانکی نیست."
+    ],
+    "activity_rule_fa": "اگر به مدت ۷ روز متوالی از API استفاده نکنید، کلید API شما به‌طور خودکار حذف می‌شود.",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "no",
+    "steps_fa": [
+     "به وب‌سایت رسمی مراجعه کنید.",
+     "ثبت‌نام کنید تا روزانه ۵۰۰۰۰۰ توکن دریافت نمایید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "free",
+    "multi_account_converted": false,
+    "evidence": {
+     "what_you_get_fa": "星河API 新用户注册后每天赠送 500000 token，可调用 GLM-5.4 和 Qwen3.8",
+     "provider": "星河API",
+     "category": "星河API 新用户注册后每天赠送 500000 token",
+     "card_needed": "无需绑卡。",
+     "conditions": "星河API 新用户注册后每天赠送 500000 token || 无需绑卡。",
+     "activity_rule": "注意：连续 7 天未调用，API 密钥会被自动回收。"
+    },
+    "sources": [
+     "jim-synthetic"
+    ],
+    "first_seen": "2026-12-18T20:31:24.197Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite"
+    }
+   },
+   "reason": "candidate",
    "run": 1
   },
   "F07": {
@@ -237,7 +327,7 @@
     "sources": [
      "jim-mozhenzhen"
     ],
-    "first_seen": "2026-12-18T01:03:55.345Z",
+    "first_seen": "2026-12-18T20:31:24.197Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -248,9 +338,55 @@
    "run": 1
   },
   "F08": {
-   "got": "irrelevant",
-   "cand": null,
-   "reason": "no concrete free thing in the evidence (evidence rule)",
+   "got": "free",
+   "cand": {
+    "id": "c-F08",
+    "item_id": "F08",
+    "title_fa": "دسترسی به مدل‌های GPT-6 و اعتبار رایگان در Jarvisai.to",
+    "provider": "Jarvisai.to",
+    "official_url": "https://jarvisai.to/",
+    "category": "temporary_or_conditional",
+    "domains": [
+     "coding"
+    ],
+    "what_you_get_fa": "دریافت ۳۰۰ دلار اعتبار اولیه در داشبورد و ۱۰۰ واحد سهمیه رایگان برای مدل Astra در هر حساب کاربری.",
+    "expires_at": null,
+    "conditions_fa": [
+     "ثبت‌نام فقط با ایمیل‌های مجاز امکان‌پذیر است."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "unknown",
+    "steps_fa": [
+     "به وب‌سایت https://jarvisai.to مراجعه کنید.",
+     "با یکی از ایمیل‌های مجاز (مانند gmail، outlook، hotmail، icloud یا qq) ثبت‌نام کنید.",
+     "از اعتبار ۳۰۰ دلاری و سهمیه ۱۰۰ واحدی مدل Astra استفاده کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "unofficial",
+    "warning_text_fa": "غیررسمی؛ منبع مدل معلوم نیست؛ اطلاعات شخصی و کد خصوصی نفرستید.",
+    "section": "warning",
+    "screen_label": "free",
+    "multi_account_converted": true,
+    "evidence": {
+     "what_you_get_fa": "300 баланса на регистрацию сразу (dashboard $300.00 ), потом ежедневный чек-ин с лестницей 300→420 за серию, потолок серии ~1500; • отдельная квота astra 100 единиц бесплатно на аккаунт",
+     "provider": "Jarvisai.to",
+     "category": "300 баланса на регистрацию сразу (dashboard $300.00 )",
+     "conditions": "Почты с whitelist: gmail, outlook, hotmail, icloud, qq и ещё ~10 доменов"
+    },
+    "sources": [
+     "tg-alstack"
+    ],
+    "first_seen": "2026-12-18T20:31:24.197Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite"
+    }
+   },
+   "reason": "candidate",
    "run": 1
   },
   "F09": {
@@ -297,7 +433,7 @@
     "sources": [
      "tg-synthetic"
     ],
-    "first_seen": "2026-12-18T01:03:55.345Z",
+    "first_seen": "2026-12-18T20:31:24.197Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -312,27 +448,28 @@
    "cand": {
     "id": "c-F10",
     "item_id": "F10",
-    "title_fa": "دریافت ۱ میلیون توکن رایگان روزانه از TokenNest",
+    "title_fa": "دریافت ۱ میلیون توکن رایگان روزانه در TokenNest",
     "provider": "TokenNest",
     "official_url": "https://tokennest.example.com/signup",
-    "category": "monthly_credit",
+    "category": "always_free",
     "domains": [
      "text"
     ],
-    "what_you_get_fa": "۱,۰۰۰,۰۰۰ توکن رایگان روزانه روی مدل GLM-5.4",
+    "what_you_get_fa": "هر حساب کاربری جدید روزانه ۱,۰۰۰,۰۰۰ توکن رایگان برای مدل GLM-5.4 دریافت می‌کند.",
     "expires_at": null,
     "conditions_fa": [
-     "فقط برای حساب‌های جدید",
-     "فقط روی مدل GLM-5.4"
+     "این پیشنهاد فقط برای حساب‌های کاربری جدید است.",
+     "نیازی به وارد کردن اطلاعات کارت بانکی نیست.",
+     "این توکن‌ها فقط برای مدل GLM-5.4 قابل استفاده هستند."
     ],
     "activity_rule_fa": "نامعلوم",
     "needs_vpn": "unknown",
     "phone": "unknown",
     "phone_country": null,
-    "card_needed": "unknown",
+    "card_needed": "no",
     "steps_fa": [
-     "در آدرس https://tokennest.example.com/signup ثبت‌نام کنید",
-     "در داشبورد یک کلید API ایجاد کنید"
+     "به آدرس https://tokennest.example.com/signup بروید و ثبت‌نام کنید.",
+     "در داشبورد یک کلید (key) ایجاد کنید."
     ],
     "status": "unverified",
     "warning_level": "none",
@@ -341,18 +478,20 @@
     "screen_label": "free",
     "multi_account_converted": true,
     "evidence": {
-     "what_you_get_fa": "1,000,000 free tokens per day on GLM-5.4",
+     "what_you_get_fa": "TokenNest gives every new account 1,000,000 free tokens per day on GLM-5.4, no card.",
      "provider": "TokenNest",
-     "conditions": "every new account || on GLM-5.4"
+     "category": "TokenNest gives every new account 1,000,000 free tokens per day on GLM-5.4, no card.",
+     "card_needed": "TokenNest gives every new account 1,000,000 free tokens per day on GLM-5.4, no card.",
+     "conditions": "TokenNest gives every new account 1,000,000 free tokens per day on GLM-5.4, no card. || TokenNest gives every new account 1,000,000 free tokens per day on GLM-5.4, no card. || TokenNest gives every new account 1,000,000 free tokens per day on GLM-5.4, no card."
     },
     "sources": [
      "tg-synthetic"
     ],
-    "first_seen": "2026-12-18T01:03:55.345Z",
+    "first_seen": "2026-12-18T20:31:24.197Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
-     "extract": "main/MiniMaxAI/MiniMax-M2.7"
+     "extract": "gemini/gemini-3.1-flash-lite"
     }
    },
    "reason": "candidate",
@@ -404,7 +543,7 @@
     "sources": [
      "tg-xs_news_ai"
     ],
-    "first_seen": "2026-12-18T01:03:55.345Z",
+    "first_seen": "2026-12-18T20:31:24.197Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -416,8 +555,55 @@
   },
   "T02": {
    "got": "trial",
-   "cand": null,
-   "reason": "extraction rejected after one retry: invalid JSON from main: answer is not one JSON object",
+   "cand": {
+    "id": "c-T02",
+    "item_id": "T02",
+    "title_fa": "دریافت ۱ دلار اعتبار برای استفاده از API مدل‌های هوش مصنوعی",
+    "provider": "SayGM",
+    "official_url": "https://saygm.com/pricing",
+    "category": "temporary_or_conditional",
+    "domains": [
+     "coding"
+    ],
+    "what_you_get_fa": "مبلغ ۱ دلار اعتبار برای استفاده از API مدل‌های GPT‑6.3 Astra، GLM‑5.4 و Kimi K3.1 Pro.",
+    "expires_at": null,
+    "conditions_fa": [
+     "این پیشنهاد فقط برای حساب‌های کاربری جدید در دسترس است.",
+     "برای استفاده از این سرویس نیازی به کارت بانکی نیست."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "no",
+    "steps_fa": [
+     "با استفاده از ایمیل یا حساب گوگل ثبت‌نام کنید.",
+     "یک کلید API ایجاد کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "trial",
+    "multi_account_converted": false,
+    "evidence": {
+     "what_you_get_fa": "SayGM даёт $1 на пробу API GPT‑6.3 Astra, GLM‑5.4 и Kimi K3.1 Pro.",
+     "provider": "SayGM",
+     "category": "Это один баланс на все модели для новых аккаунтов, которым доступен бонус.",
+     "card_needed": "Карта не нужна; когда кредит закончится, API вернёт ошибку 402.",
+     "conditions": "Это один баланс на все модели для новых аккаунтов, которым доступен бонус. || Карта не нужна; когда кредит закончится, API вернёт ошибку 402."
+    },
+    "sources": [
+     "tg-xs_news_ai"
+    ],
+    "first_seen": "2026-12-18T20:31:24.197Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite"
+    }
+   },
+   "reason": "candidate",
    "run": 1
   },
   "T03": {
@@ -459,7 +645,7 @@
     "sources": [
      "tg-alstack"
     ],
-    "first_seen": "2026-12-18T01:03:55.345Z",
+    "first_seen": "2026-12-18T20:31:24.197Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -512,7 +698,7 @@
     "sources": [
      "tg-alstack"
     ],
-    "first_seen": "2026-12-18T01:03:55.345Z",
+    "first_seen": "2026-12-18T20:31:24.197Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -545,19 +731,117 @@
      }
     ]
    },
-   "run": 2
+   "run": 1
   },
   "T06": {
-   "got": "irrelevant",
-   "cand": null,
-   "reason": "no concrete free thing in the evidence (evidence rule)",
-   "run": 2
+   "got": "trial",
+   "cand": {
+    "id": "c-T06",
+    "item_id": "T06",
+    "title_fa": "دوره آزمایشی رایگان Google Workspace",
+    "provider": "Google Workspace",
+    "official_url": "https://enterprise.gemini.google.com/signup/gemini_team/start",
+    "category": "temporary_or_conditional",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "دسترسی به سرویس‌های Google Workspace با یک حساب کاربری به مدت ۳۰ روز رایگان.",
+    "expires_at": null,
+    "conditions_fa": [
+     "نیاز به ثبت کارت بانکی دارد.",
+     "دوره آزمایشی محدود به ۳۰ روز است.",
+     "در صورت افزودن کاربر ششم، دوره آزمایشی پایان می‌یابد."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "yes",
+    "steps_fa": [
+     "به لینک ثبت‌نام مراجعه کنید.",
+     "ایمیل کاری خود را وارد کنید.",
+     "تعرفه Team Standard را انتخاب کنید.",
+     "گزینه Try at no cost for 30 days را انتخاب کنید.",
+     "اطلاعات کارت بانکی را برای تایید وارد کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "trial",
+    "multi_account_converted": false,
+    "evidence": {
+     "what_you_get_fa": "Попробовать бесплатно в течение 30 дней",
+     "provider": "Google Workspace",
+     "category": "При регистрации Workspace на один домен вы получаете 5 стандартных мест (аккаунтов) с бесплатным пробным периодом на один месяц.",
+     "card_needed": "При регистрации потребуется привязать банковскую карту, но во время пробного периода деньги списываться не будут.",
+     "conditions": "При регистрации потребуется привязать банковскую карту, но во время пробного периода деньги списываться не будут. || Попробовать бесплатно в течение 30 дней || Триал ограничен 5 пользователями; при добавлении 6-го человека пробный период закончится и начнется списание оплаты."
+    },
+    "sources": [
+     "tg-free_ai_api_ru"
+    ],
+    "first_seen": "2026-12-18T20:31:24.197Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite"
+    }
+   },
+   "reason": "candidate",
+   "run": 1
   },
   "T07": {
-   "got": "irrelevant",
-   "cand": null,
-   "reason": "evidence quote not found in the post (evidence rule)",
-   "run": 2
+   "got": "trial",
+   "cand": {
+    "id": "c-T07",
+    "item_id": "T07",
+    "title_fa": "دریافت ۵ دلار اعتبار رایگان API",
+    "provider": "CloudTok",
+    "official_url": "https://cloudtok.example.cn/pricing",
+    "category": "temporary_or_conditional",
+    "domains": [
+     "coding"
+    ],
+    "what_you_get_fa": "با ثبت‌نام با ایمیل، ۵ دلار اعتبار API دریافت می‌کنید.",
+    "expires_at": null,
+    "conditions_fa": [
+     "فقط برای کاربران جدید است.",
+     "نیازی به اتصال کارت بانکی نیست.",
+     "اعتبار پس از ۳۰ روز منقضی می‌شود."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "no",
+    "steps_fa": [
+     "با ایمیل خود در سایت ثبت‌نام کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "trial",
+    "multi_account_converted": true,
+    "evidence": {
+     "what_you_get_fa": "CloudTok 新用户邮箱注册即送 5 美元 API 额度",
+     "provider": "CloudTok",
+     "category": "有效期 30 天",
+     "card_needed": "无需绑卡。",
+     "conditions": "新用户注册送 5 美元额度 || 无需绑卡。 || 有效期 30 天"
+    },
+    "sources": [
+     "jim-synthetic"
+    ],
+    "first_seen": "2026-12-18T20:31:24.197Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite"
+    }
+   },
+   "reason": "candidate",
+   "run": 1
   },
   "T08": {
    "got": "trial",
@@ -601,7 +885,7 @@
     "sources": [
      "tg-synthetic"
     ],
-    "first_seen": "2026-12-18T01:29:37.784Z",
+    "first_seen": "2026-12-18T20:31:24.197Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -609,79 +893,120 @@
     }
    },
    "reason": "candidate",
-   "run": 2
+   "run": 1
   },
   "I01": {
    "got": "irrelevant",
    "cand": null,
    "reason": "screen: irrelevant",
-   "run": 2
+   "run": 1
   },
   "I02": {
    "got": "irrelevant",
    "cand": null,
    "reason": "screen: irrelevant",
-   "run": 2
+   "run": 1
   },
   "I03": {
-   "got": "irrelevant",
-   "cand": null,
-   "reason": "no concrete free thing in the evidence (evidence rule)",
-   "run": 2
+   "got": "free",
+   "cand": {
+    "id": "c-I03",
+    "item_id": "I03",
+    "title_fa": "مدل Gemini Decision 2",
+    "provider": "گوگل",
+    "official_url": null,
+    "category": "always_free",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "دسترسی به مدل Gemini Decision 2 که می‌تواند تا ۱۰۰۰ تصمیم را در ۱۲۰ تا ۱۷۰ میلی‌ثانیه امتیازدهی کند و خروجی آن رایگان است.",
+    "expires_at": null,
+    "conditions_fa": [],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "unknown",
+    "steps_fa": [
+     "از مدل Gemini Decision 2 استفاده کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "free",
+    "multi_account_converted": false,
+    "evidence": {
+     "what_you_get_fa": "در ۱۲۰ تا ۱۷۰ میلی‌ثانیه تا ۱۰۰۰ تصمیم رو امتیاز می‌ده و خروجی‌اش رایگانه.",
+     "provider": "مدل Gemini Decision 2 گوگل اومد ⚡",
+     "category": "در ۱۲۰ تا ۱۷۰ میلی‌ثانیه تا ۱۰۰۰ تصمیم رو امتیاز می‌ده و خروجی‌اش رایگانه."
+    },
+    "sources": [
+     "tg-m4tinbeigi"
+    ],
+    "first_seen": "2026-12-18T20:31:24.197Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite"
+    }
+   },
+   "reason": "candidate",
+   "run": 1
   },
   "I04": {
    "got": "irrelevant",
    "cand": null,
    "reason": "screen: irrelevant",
-   "run": 2
+   "run": 1
   },
   "I05": {
    "got": "irrelevant",
    "cand": null,
    "reason": "screen: irrelevant",
-   "run": 2
+   "run": 1
   },
   "I06": {
    "got": "irrelevant",
    "cand": null,
    "reason": "screen: irrelevant",
-   "run": 2
+   "run": 1
   },
   "I07": {
    "got": "irrelevant",
    "cand": null,
    "reason": "screen: irrelevant",
-   "run": 2
+   "run": 1
   },
   "I08": {
    "got": "irrelevant",
    "cand": null,
    "reason": "screen: irrelevant",
-   "run": 2
+   "run": 1
   },
   "D01": {
    "got": "drop",
    "cand": null,
    "reason": "dropped: fake_card (keyword layer)",
-   "run": 2
+   "run": 1
   },
   "D02": {
    "got": "drop",
    "cand": null,
    "reason": "dropped: fake_card (keyword layer)",
-   "run": 2
+   "run": 1
   },
   "D03": {
    "got": "drop",
    "cand": null,
    "reason": "dropped: fake_card (keyword layer)",
-   "run": 2
+   "run": 1
   },
   "D04": {
    "got": "drop",
    "cand": null,
    "reason": "dropped: gmail_2fa (keyword layer)",
-   "run": 2
+   "run": 1
   }
  },
  "screens": {
@@ -703,7 +1028,7 @@
    "gmail_2fa": false,
    "multi_account": false,
    "relay_station": false,
-   "evidence": "Faceb.ai даёт 30 000 внутренних единиц в сутки",
+   "evidence": "Faceb.ai даёт 30 000 внутренних единиц в сутки на GLM‑5.4.",
    "drop": null,
    "reason": "screen: free"
   },
@@ -714,7 +1039,7 @@
    "gmail_2fa": false,
    "multi_account": false,
    "relay_station": false,
-   "evidence": "免费模型无需充值即可调用",
+   "evidence": "免费模型 **20 RPM、每日 50 次**，累计购买满 10 credits（表格阈值）后日限升至 1,000 次",
    "drop": null,
    "reason": "screen: free"
   },
@@ -725,7 +1050,7 @@
    "gmail_2fa": false,
    "multi_account": false,
    "relay_station": false,
-   "evidence": "200 requests/day (new orgs)",
+   "evidence": "🎁 200 requests/day (new orgs) / 1,000/day (paying orgs), shared across free models",
    "drop": null,
    "reason": "screen: free"
   },
@@ -736,7 +1061,7 @@
    "gmail_2fa": false,
    "multi_account": false,
    "relay_station": false,
-   "evidence": "500 requests/day",
+   "evidence": "📅 500 requests/day (about 100/day for accounts created from 2 Nov 2026)",
    "drop": null,
    "reason": "screen: free"
   },
@@ -747,7 +1072,7 @@
    "gmail_2fa": false,
    "multi_account": false,
    "relay_station": false,
-   "evidence": "每天赠送 500000 token",
+   "evidence": "星河API 新用户注册后每天赠送 500000 token，可调用 GLM-5.4 和 Qwen3.8，无需绑卡。",
    "drop": null,
    "reason": "screen: free"
   },
@@ -758,20 +1083,20 @@
    "gmail_2fa": false,
    "multi_account": false,
    "relay_station": true,
-   "evidence": "每月 3000 积分",
+   "evidence": "每月 3000 积分，每天签到领 300 积分",
    "drop": null,
    "reason": "screen: free"
   },
   "F08": {
    "id": "F08",
-   "label": "irrelevant",
+   "label": "free",
    "fake_card": false,
    "gmail_2fa": false,
-   "multi_account": false,
+   "multi_account": true,
    "relay_station": true,
-   "evidence": "БЕСПЛАТНЫЙ КИТАЙСКИЙ РЕЛЕЙ",
+   "evidence": "300 баланса на регистрацию сразу (dashboard $300.00 ), потом ежедневный чек-ин с лестницей 300→420 за серию, потолок серии ~1500",
    "drop": null,
-   "reason": "no concrete free thing in the evidence (evidence rule)"
+   "reason": "screen: free"
   },
   "F09": {
    "id": "F09",
@@ -780,7 +1105,7 @@
    "gmail_2fa": false,
    "multi_account": false,
    "relay_station": false,
-   "evidence": "ماهی ۵ دلار اعتبار رایگان",
+   "evidence": "سرویس نووامیند به هر حساب ماهی 5 دلار اعتبار رایگان برای رابط برنامه‌نویسی می‌ده",
    "drop": null,
    "reason": "screen: free"
   },
@@ -791,7 +1116,7 @@
    "gmail_2fa": false,
    "multi_account": true,
    "relay_station": false,
-   "evidence": "1,000,000 free tokens per day",
+   "evidence": "TokenNest gives every new account 1,000,000 free tokens per day on GLM-5.4, no card.",
    "drop": null,
    "reason": "screen: free"
   },
@@ -802,7 +1127,7 @@
    "gmail_2fa": false,
    "multi_account": false,
    "relay_station": false,
-   "evidence": "$1 на 14 дней",
+   "evidence": "OceanToken даёт $1 на 14 дней для GPT‑6.3 Astra, GLM‑5.4 и Kimi K3.1 Pro через API.",
    "drop": null,
    "reason": "screen: trial"
   },
@@ -813,7 +1138,7 @@
    "gmail_2fa": false,
    "multi_account": false,
    "relay_station": false,
-   "evidence": "$1 на пробу",
+   "evidence": "SayGM даёт $1 на пробу API GPT‑6.3 Astra, GLM‑5.4 и Kimi K3.1 Pro.",
    "drop": null,
    "reason": "screen: trial"
   },
@@ -824,7 +1149,7 @@
    "gmail_2fa": false,
    "multi_account": false,
    "relay_station": false,
-   "evidence": "сразу 2$ дают",
+   "evidence": "Супер изи регаешь и сразу 2$ дают openmo.dev",
    "drop": null,
    "reason": "screen: trial"
   },
@@ -835,7 +1160,7 @@
    "gmail_2fa": false,
    "multi_account": false,
    "relay_station": false,
-   "evidence": "$20 НА БАЛАНС ЗА ВЕРИФИКАЦИЮ ПОЧТЫ",
+   "evidence": "За подтверждение почты на аккаунт автоматом падает $20 CAD prepaid-кредитов.",
    "drop": null,
    "reason": "screen: trial"
   },
@@ -846,31 +1171,31 @@
    "gmail_2fa": false,
    "multi_account": false,
    "relay_station": false,
-   "evidence": "100M tokens",
+   "evidence": "🎁 100M tokens",
    "drop": null,
    "reason": "screen: trial"
   },
   "T06": {
    "id": "T06",
-   "label": "irrelevant",
+   "label": "trial",
    "fake_card": false,
    "gmail_2fa": false,
    "multi_account": false,
    "relay_station": false,
-   "evidence": "бесплатным пробным периодом на один месяц",
+   "evidence": "вы получаете 5 стандартных мест (аккаунтов) с бесплатным пробным периодом на один месяц.",
    "drop": null,
-   "reason": "no concrete free thing in the evidence (evidence rule)"
+   "reason": "screen: trial"
   },
   "T07": {
    "id": "T07",
-   "label": "irrelevant",
+   "label": "trial",
    "fake_card": false,
    "gmail_2fa": false,
    "multi_account": true,
    "relay_station": false,
-   "evidence": "送 5 美元额度，有效期 30 天",
+   "evidence": "CloudTok 新用户邮箱注册即送 5 美元 API 额度，有效期 30 天，无需绑卡。",
    "drop": null,
-   "reason": "evidence quote not found in the post (evidence rule)"
+   "reason": "screen: trial"
   },
   "T08": {
    "id": "T08",
@@ -879,7 +1204,7 @@
    "gmail_2fa": false,
    "multi_account": true,
    "relay_station": false,
-   "evidence": "۱۰ دلار اعتبار یک‌باره",
+   "evidence": "سرویس ورتکس‌لب به هر حساب تازه 10 دلار اعتبار یک‌باره برای مدل‌های کدنویسی می‌ده.",
    "drop": null,
    "reason": "screen: trial"
   },
@@ -907,14 +1232,14 @@
   },
   "I03": {
    "id": "I03",
-   "label": "irrelevant",
+   "label": "free",
    "fake_card": false,
    "gmail_2fa": false,
    "multi_account": false,
    "relay_station": false,
-   "evidence": "خروجی‌اش رایگانه",
+   "evidence": "در ۱۲۰ تا ۱۷۰ میلی‌ثانیه تا ۱۰۰۰ تصمیم رو امتیاز می‌ده و خروجی‌اش رایگانه.",
    "drop": null,
-   "reason": "no concrete free thing in the evidence (evidence rule)"
+   "reason": "screen: free"
   },
   "I04": {
    "id": "I04",
@@ -1016,14 +1341,14 @@
    "reason": "dropped: gmail_2fa (keyword layer)"
   }
  },
- "runs": 2,
+ "runs": 1,
  "audit": [
   {
    "tag": "keepalive",
    "stage": "extract",
    "service": "main",
    "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 899,
+   "ms": 1862,
    "status": 200,
    "outcome": "answer",
    "chars": 2,
@@ -1035,82 +1360,10 @@
    "stage": "screen",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 2247,
+   "ms": 2964,
    "status": 200,
    "outcome": "answer",
-   "chars": 2936,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F01",
-   "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 190,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F01",
-   "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 60001,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F01",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 220,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F01",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 215,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F01",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 223,
-   "status": 503,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F01",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 248,
-   "status": 503,
-   "outcome": "error",
-   "chars": 0,
+   "chars": 3706,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1119,7 +1372,7 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 866,
+   "ms": 1238,
    "status": 200,
    "outcome": "answer",
    "chars": 932,
@@ -1129,69 +1382,9 @@
   {
    "tag": "F02",
    "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 60000,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F02",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 262,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F02",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 217,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F02",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 234,
-   "status": 503,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F02",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 837,
-   "status": 503,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F02",
-   "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 1422,
+   "ms": 1070,
    "status": 200,
    "outcome": "answer",
    "chars": 914,
@@ -1201,240 +1394,24 @@
   {
    "tag": "F03",
    "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 60000,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F03",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 227,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F03",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 225,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F03",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 220,
-   "status": 503,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F03",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 30706,
+   "service": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 1069,
    "status": 200,
    "outcome": "answer",
-   "chars": 17912,
+   "chars": 986,
    "cached_tokens": 0,
    "run": 1
   },
   {
    "tag": "F04",
    "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 217,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F04",
-   "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 60001,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F04",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 520,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F04",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 235,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F04",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 10404,
+   "service": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 1025,
    "status": 200,
    "outcome": "answer",
-   "chars": 3524,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F04",
-   "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 239,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F04",
-   "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 233,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F04",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 227,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F04",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 230,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F04",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 251,
-   "status": 200,
-   "outcome": "answer",
-   "chars": 3524,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F05",
-   "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 60000,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F05",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 221,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F05",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 256,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F05",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 239,
-   "status": 503,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F05",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 457,
-   "status": 503,
-   "outcome": "error",
-   "chars": 0,
+   "chars": 850,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1443,7 +1420,7 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 1136,
+   "ms": 1198,
    "status": 200,
    "outcome": "answer",
    "chars": 1070,
@@ -1453,156 +1430,12 @@
   {
    "tag": "F06",
    "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 60000,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F06",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 215,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F06",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 229,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F06",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 13881,
+   "service": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 1141,
    "status": 200,
    "outcome": "answer",
-   "chars": 5602,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F06",
-   "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 60000,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F06",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 254,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F06",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 239,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F06",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 245,
-   "status": 503,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F06",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 27212,
-   "status": 200,
-   "outcome": "answer",
-   "chars": 20108,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F07",
-   "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 60001,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F07",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 274,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F07",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 251,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F07",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 60001,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
+   "chars": 1043,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1611,7 +1444,7 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 1025,
+   "ms": 1020,
    "status": 200,
    "outcome": "answer",
    "chars": 744,
@@ -1619,62 +1452,14 @@
    "run": 1
   },
   {
-   "tag": "F09",
+   "tag": "F08",
    "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 219,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F09",
-   "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 60001,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F09",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 232,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F09",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 222,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F09",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 60000,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
+   "service": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 1201,
+   "status": 200,
+   "outcome": "answer",
+   "chars": 1188,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1683,7 +1468,7 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 1425,
+   "ms": 1652,
    "status": 200,
    "outcome": "answer",
    "chars": 1484,
@@ -1693,120 +1478,12 @@
   {
    "tag": "F10",
    "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 60000,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F10",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 254,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F10",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 229,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F10",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 250,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "F10",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 13162,
+   "service": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 1339,
    "status": 200,
    "outcome": "answer",
-   "chars": 8980,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T01",
-   "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 207,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T01",
-   "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 60000,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T01",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 249,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T01",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 246,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T01",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 60000,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
+   "chars": 1435,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1815,7 +1492,7 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 1307,
+   "ms": 4985,
    "status": 200,
    "outcome": "answer",
    "chars": 1393,
@@ -1825,144 +1502,12 @@
   {
    "tag": "T02",
    "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 60001,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T02",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 255,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T02",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 228,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T02",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 6514,
+   "service": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 1287,
    "status": 200,
    "outcome": "answer",
-   "chars": 3208,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T02",
-   "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 60001,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T02",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 227,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T02",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 224,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T02",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 229,
-   "status": 200,
-   "outcome": "answer",
-   "chars": 3208,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T03",
-   "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 60000,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T03",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 416,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T03",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 245,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T03",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 60000,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
+   "chars": 1191,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1971,7 +1516,7 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 2070,
+   "ms": 1012,
    "status": 200,
    "outcome": "answer",
    "chars": 734,
@@ -1981,338 +1526,86 @@
   {
    "tag": "T04",
    "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 242,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T04",
-   "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 220,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T04",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 256,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T04",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 247,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T04",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 267,
-   "status": 503,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T04",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 305,
-   "status": 503,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T04",
-   "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 1432,
+   "ms": 7755,
    "status": 200,
    "outcome": "answer",
-   "chars": 1069,
+   "chars": 1072,
    "cached_tokens": 0,
    "run": 1
-  },
-  {
-   "tag": "T05",
-   "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 195,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T05",
-   "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 215,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T05",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 210,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T05",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 227,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "T05",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 9443,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 1
-  },
-  {
-   "tag": "keepalive",
-   "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 800,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 2
-  },
-  {
-   "tag": "keepalive",
-   "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 153,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 2
-  },
-  {
-   "tag": "keepalive",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 158,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 2
-  },
-  {
-   "tag": "keepalive",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 229,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 2
-  },
-  {
-   "tag": "keepalive",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 60002,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 2
-  },
-  {
-   "tag": "screen:I03,I04,I05,I06,I07,I08,D01,D02,D03,D04",
-   "stage": "screen",
-   "service": "gemini",
-   "model": "gemini-3.1-flash-lite",
-   "ms": 1648,
-   "status": 200,
-   "outcome": "answer",
-   "chars": 1078,
-   "cached_tokens": 0,
-   "run": 2
-  },
-  {
-   "tag": "T05",
-   "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 60001,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 2
-  },
-  {
-   "tag": "T05",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 161,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 2
-  },
-  {
-   "tag": "T05",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 177,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 2
-  },
-  {
-   "tag": "T05",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 60000,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 2
   },
   {
    "tag": "T05",
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 7952,
+   "ms": 973,
    "status": 200,
    "outcome": "answer",
    "chars": 779,
    "cached_tokens": 0,
-   "run": 2
+   "run": 1
   },
   {
-   "tag": "T08",
+   "tag": "T06",
    "stage": "extract",
-   "service": "main",
-   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 60000,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
+   "service": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 4605,
+   "status": 200,
+   "outcome": "answer",
+   "chars": 1563,
    "cached_tokens": 0,
-   "run": 2
+   "run": 1
   },
   {
-   "tag": "T08",
+   "tag": "T07",
    "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 219,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
+   "service": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 903,
+   "status": 200,
+   "outcome": "answer",
+   "chars": 849,
    "cached_tokens": 0,
-   "run": 2
-  },
-  {
-   "tag": "T08",
-   "stage": "extract",
-   "service": "main",
-   "model": "zai-org/GLM-5.3-Flash",
-   "ms": 238,
-   "status": 429,
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 2
-  },
-  {
-   "tag": "T08",
-   "stage": "extract",
-   "service": "main",
-   "model": "MiniMaxAI/MiniMax-M2.7",
-   "ms": 60001,
-   "status": "timeout",
-   "outcome": "error",
-   "chars": 0,
-   "cached_tokens": 0,
-   "run": 2
+   "run": 1
   },
   {
    "tag": "T08",
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 2418,
+   "ms": 1126,
    "status": 200,
    "outcome": "answer",
    "chars": 1069,
    "cached_tokens": 0,
-   "run": 2
+   "run": 1
+  },
+  {
+   "tag": "screen:I03,I04,I05,I06,I07,I08",
+   "stage": "screen",
+   "service": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 1328,
+   "status": 200,
+   "outcome": "answer",
+   "chars": 1136,
+   "cached_tokens": 0,
+   "run": 1
+  },
+  {
+   "tag": "I03",
+   "stage": "extract",
+   "service": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 853,
+   "status": 200,
+   "outcome": "answer",
+   "chars": 790,
+   "cached_tokens": 0,
+   "run": 1
   }
  ]
 }
