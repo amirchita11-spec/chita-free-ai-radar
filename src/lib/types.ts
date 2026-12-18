@@ -108,6 +108,7 @@ export interface CollectSettings {
   rung_recheck_days: number; // retry from rung 1 after this many days
   official_page_hour_tehran: number; // D-061
   official_page_max_chars: number;
+  baseline_recent_hours?: number; // S-098: first read of a trial source: only items of the last N hours (48) go on
   max_short_link_expansions: number;
   strip_params: string[]; // regexes, whole-name match
   official_key_excluded_hosts: string[]; // D-050
@@ -198,6 +199,7 @@ export interface CollectSummary {
   not_read: { id: string; state: string; reason: string }[];
   raw_total: number;
   raw_new: number;
+  baseline_held?: number; // S-098: first-read items kept only as baseline (no lead, no AI queue)
   duplicates: number;
   by_group: Record<string, { raw: number; new: number }>;
   change_events: { total: number; new_free: number; needs_recheck: number; unknown: number; unknown_pct: number };

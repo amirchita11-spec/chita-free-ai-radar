@@ -359,9 +359,14 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
     return null;
   }
 
+  let baselineHeld = 0;
   for (const { src, drafts } of perSource) {
     const st = states[src.id]!;
     const g = (byGroup[src.group] ??= { raw: 0, new: 0 });
+    // S-098 (manager, 2026-12-19): the first read of a new (trial) source is only a baseline. Its items are marked
+    // seen but make no lead and never reach the AI queue, except items published in the last 48 hours.
+    const baseline = !!src.trial && !opts.prevStates[src.id]?.last_ok && !opts.probe;
+    const recentCut = now.getTime() - (s.baseline_recent_hours ?? 48) * 3_600_000;
     for (const d of drafts) {
       rawTotal++; g.raw++;
       if (d.event_kind) { ce.total++; ce[d.event_kind]++; }
@@ -375,6 +380,10 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
       if (seen[keyHash] || (textHash && seen[textHash])) { dup++; continue; }
       seen[keyHash] = day;
       if (textHash) seen[textHash] = day;
+      if (baseline) {
+        const t = d.published_at ? Date.parse(d.published_at) : NaN;
+        if (!(Number.isFinite(t) && t >= recentCut)) { baselineHeld++; continue; }
+      }
       const ok = await officialKey(src, d);
       const provider = d.provider ?? (ok ? ok.split("/")[0]! : null);
       const group_key = ok && provider ? `${provider}|${ok}` : null;
@@ -408,7 +417,7 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
     not_read: Object.entries(states).filter(([, v]) => !(v.state === "ok" && v.last_attempt === iso))
       .map(([id, v]) => ({ id, state: v.last_attempt === iso ? v.state : (/^(daily|weekly) check|^waits for a new entry/.test(v.skip_reason ?? "") ? "skipped" : v.state), reason: (v.last_attempt === iso ? v.last_error : v.skip_reason ?? v.disabled_reason) ?? v.last_error ?? "skipped" }))
       .sort((a, b) => a.id.localeCompare(b.id)),
-    raw_total: rawTotal, raw_new: items.length, duplicates: dup, by_group: byGroup, change_events: ce,
+    raw_total: rawTotal, raw_new: items.length, baseline_held: baselineHeld, duplicates: dup, by_group: byGroup, change_events: ce,
     groups_touched: touched.size, short_links_expanded: expansions,
     bypass: { ...bypass, solver_started: opts.ladder?.solverStarted ?? false, ms: opts.ladder?.spentMs ?? 0 },
   };

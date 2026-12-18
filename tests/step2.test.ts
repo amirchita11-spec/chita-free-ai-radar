@@ -108,3 +108,18 @@ test("S-097: a big file is read only after its commit feed shows a new newest en
   await collectAll(cfg, net, { now, seen: r2.seen, groups: r2.groups, prevStates: r2.states, pages: r1.pages });
   assert.ok(calls.includes(bigU), "new commit → big file read");
 });
+
+test("S-098: the first read of a trial source is a baseline: only items of the last 48 hours go on; the next read is normal", async () => {
+  const u = "https://new.example.com/rss";
+  const cfg = await cfgWith([src({ id: "t", collector: "feed", url: u, trial: true, trial_since: "2026-12-19" })]);
+  const now = new Date("2026-12-19T10:00:00Z");
+  const item = (n: number, iso: string) => `<item><title>Free credits offer ${n}</title><link>https://new.example.com/p/${n}</link><description>Get free API credits number ${n} for everyone today</description><pubDate>${new Date(iso).toUTCString()}</pubDate></item>`;
+  let body = `<rss><channel>${item(1, "2026-12-01T00:00:00Z")}${item(2, "2026-12-18T20:00:00Z")}<item><title>No date free API credits</title><link>https://new.example.com/p/3</link><description>Free API credits with no date at all for everyone</description></item></channel></rss>`;
+  const net: Net = { async fetchText(url) { return { status: 200, url, text: body }; }, async resolveFinal(x) { return x; } };
+  const r1 = await collectAll(cfg, net, { now, seen: {}, groups: {}, prevStates: {}, pages: {} });
+  assert.deepEqual(r1.items.map((i) => i.url), ["https://new.example.com/p/2"]);
+  assert.equal(r1.summary.baseline_held, 2);
+  body = `<rss><channel>${item(4, "2026-11-01T00:00:00Z")}</channel></rss>`;
+  const r2 = await collectAll(cfg, net, { now, seen: r1.seen, groups: r1.groups, prevStates: r1.states, pages: {} });
+  assert.equal(r2.items.length, 1, "after the baseline, a new item is normal even if old-dated");
+});

@@ -980,21 +980,6 @@
       "max_items": 50
     },
     {
-      "id": "ghd-[redacted]-providers",
-      "group": "alef",
-      "type": "github_list",
-      "collector": "data_diff",
-      "url": "https://api.github.com/repos/[redacted]/[redacted]/contents/src/[redacted]/providers.toml",
-      "weight": 2,
-      "enabled": true,
-      "needs_bypass": false,
-      "schedule": "daily",
-      "trial": true,
-      "trial_since": "2026-12-19",
-      "repo": "[redacted]/[redacted]",
-      "max_items": 50
-    },
-    {
       "id": "ghd-wool-gathering-activities",
       "group": "alef",
       "type": "github_list",
