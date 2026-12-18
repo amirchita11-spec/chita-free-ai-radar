@@ -2,6 +2,7 @@
 import { hostOf } from "../lib/url.js";
 import { BudgetReached, CallCapReached, Chain, ChainExhausted, type AiStatusUsage, type CallAudit, type ChainCfg, type HttpPost } from "./chain.js";
 import { type EvidenceDetail, extractOne, type ExtractCtx } from "./extract.js";
+import { preDrop } from "./safety.js";
 import { screenBatch, type ScreenOut } from "./screen.js";
 import type { AiItem, Candidate, Reject } from "./types.js";
 
@@ -77,7 +78,8 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
       const pre = o.prescreened ?? new Map<string, ScreenOut>();
       const need = batch.filter((i) => !pre.has(i.id));
       let fresh: ScreenOut[] = [];
-      chain.tag = `screen:${need.map((i) => i.id).join(",")}`;
+      // S-095: the audit tag names only items really sent to a model; keyword-layer drops never reach one.
+      chain.tag = `screen:${need.filter((i) => !preDrop(`${i.title}\n${i.text}`)).map((i) => i.id).join(",")}`;
       try { if (need.length) fresh = await screenBatch(chain, need); }
       catch (err) { if (err instanceof ChainExhausted) { sum.stopped_by = "no AI service answered for screening"; break; } throw err; }
       need.forEach((i, x) => o.onScreen?.(i, fresh[x]!));

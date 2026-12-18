@@ -27,6 +27,7 @@ Flags (true/false): fake_card = tells people to make or generate fake/fake-BIN c
 gmail_2fa = asks for a Gmail/Google password or a two-step code; multi_account = tells people to create several accounts/emails/numbers to get more;
 relay_station = the offer is an unofficial relay/proxy/reseller station ("公益站", "中转", "relay", "релей") rather than the model maker or an official platform. A known company's own router or aggregator with its own published plans and terms (e.g. OpenRouter, Requesty, Cloudflare) is NOT a relay station.
 evidence = a SHORT exact quote (copied character for character) from the post that shows the free thing, or null.
+For each number (an amount, a quota, a duration), quote a sentence of the post that contains that number, verbatim, with the number written exactly as in the post; never quote only a title, never shorten or translate the sentence.
 Answer ONLY with a JSON array: [{"id":"...","label":"free|trial|irrelevant","fake_card":false,"gmail_2fa":false,"multi_account":false,"relay_station":false,"evidence":"..."}]`;
 
 export function screenPrompt(items: AiItem[]): string {

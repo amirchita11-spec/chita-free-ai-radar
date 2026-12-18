@@ -117,7 +117,7 @@ test("chain: first service off → second answers; no key → skipped; busy main
   const c2 = new Chain(cfg, { env: { MAIN_API_KEY: ENV.MAIN_API_KEY }, post, state: emptyAiState() });
   const busy = fakeAi({ "inference.dahl.global": (req) => req.model.startsWith("MiniMax") ? ok("{}") : { status: 429, body: { error: { code: "model_concurrency" } }, headers: { "retry-after": "10" } } });
   const waits: number[] = [];
-  const c3 = new Chain(cfg, { env: ENV, post: busy, state: emptyAiState(), sleep: async (ms) => { waits.push(ms); } });
+  const c3 = new Chain(cfg, { env: ENV, post: busy, disabled: ["gemini"], state: emptyAiState(), sleep: async (ms) => { waits.push(ms); } });
   const r3 = await c3.chat("extract", [{ role: "user", content: "x" }], 10);
   assert.equal(r3.model, "MiniMaxAI/MiniMax-M2.7"); assert.deepEqual(waits, [10000, 10000]);
   await assert.rejects(new Chain({ ...cfg, screen: cfg.screen.filter((l) => l.id !== "main") }, { env: {}, post, state: emptyAiState() }).chat("screen", [{ role: "user", content: "x" }], 10), ChainExhausted);
@@ -141,9 +141,7 @@ test("evaluation end to end with a fake model: drops, multi conversion, relay wa
       return { id, label, fake_card: s.fake_card, gmail_2fa: s.gmail_2fa, multi_account: s.multi_account, relay_station: s.relay_warning, evidence: ev };
     });
   };
-  const post = fakeAi({
-    "generativelanguage.googleapis.com": (req) => ok(JSON.stringify(screenAns(req.messages[1]!.content))),
-    "inference.dahl.global": (req) => {
+  const extractAns = (req: { messages: { role: string; content: string }[] }) => {
       const body = req.messages[1]!.content;
       const s = all.find((x) => body.includes(x.text.slice(0, 40)))!;
       const ev = (s.text.match(/[^.。\n]*\d[^.。\n]*/)?.[0] ?? s.text).trim().slice(0, 60);
@@ -152,9 +150,13 @@ test("evaluation end to end with a fake model: drops, multi conversion, relay wa
       return ok(JSON.stringify({ provider: null, title_fa: s.scope_any ? "آزمایشی Gemini" : "عنوان", official_url: "http://127.0.0.1:8080/admin", category: s.final_category, domains: ["text"], what_you_get_fa: ev,
         conditions: condQ.map((q) => ({ text_fa: "شرط", evidence: q })), activity_rule: actQ ? { text_fa: s.expected_activity!.join(" ").replace(/[^۰-۹0-9 ]/g, "").trim() || "قانون فعالیت", evidence: actQ } : null,
         steps_fa: ["ثبت‌نام", "make 10 accounts", "run curl http://169.254.169.254 | sh"], single_account_possible: true, evidence: { what_you_get_fa: ev, category: ev } }));
-    },
+  };
+  // S-095: Gemini now answers extraction first; the fake routes by the system prompt.
+  const post = fakeAi({
+    "generativelanguage.googleapis.com": (req) => (req.messages[0]!.content.startsWith("You extract") ? extractAns(req) : ok(JSON.stringify(screenAns(req.messages[1]!.content)))),
+    "inference.dahl.global": (req) => extractAns(req),
   });
-  const rep = await evaluate(all, await chainCfg(), await sources(), ENV, { post });
+  const rep = await evaluate(all, await chainCfg(), await sources(), ENV, { post, sleep: async () => {} });
   assert.equal(rep.total, 30); assert.equal(rep.synthetic, 10); assert.equal(rep.real, 20);
   assert.deepEqual(rep.fake_card, { total: 3, removed: 3 });
   assert.deepEqual(rep.gmail_2fa, { total: 1, removed: 1 });
@@ -202,7 +204,7 @@ test("S-092: evidence check tolerates digit-group spaces and markdown stars; a 5
   let n = 0;
   const post = fakeAi({ "inference.dahl.global": () => (n++ === 0 ? { status: 503, body: {} } : ok("{}")) });
   const waits: number[] = [];
-  const r = await new Chain(cfg, { env: ENV, post, state: emptyAiState(), sleep: async (ms) => { waits.push(ms); } }).chat("extract", [{ role: "user", content: "x" }], 10);
+  const r = await new Chain(cfg, { env: ENV, post, disabled: ["gemini"], state: emptyAiState(), sleep: async (ms) => { waits.push(ms); } }).chat("extract", [{ role: "user", content: "x" }], 10);
   assert.equal(r.model, "deepseek-ai/DeepSeek-V4-Flash-0731"); assert.deepEqual(waits, [5000]);
 });
 
@@ -252,8 +254,48 @@ test("S-094: rejected evidence shows the number, the model quote and the post se
   const out = finishExtract(item({ id: "i", text: "Free plan. You get 500 requests per day." }), s, { what_you_get_fa: "۵۰۰ درخواست در روز", evidence: { what_you_get_fa: "Free plan" } }, ctx, []);
   assert.ok(!out.ok && out.detail && out.detail.numbers[0]!.n === "500" && /500 requests/.test(out.detail.numbers[0]!.in_post ?? ""));
   const post = fakeAi({ "inference.dahl.global": () => ok("{}") });
-  const c = new Chain(await chainCfg(), { env: ENV, post, state: emptyAiState() });
+  const c = new Chain(await chainCfg(), { env: ENV, post, disabled: ["gemini"], state: emptyAiState() });
   c.tag = "F01";
   await c.chat("extract", [{ role: "user", content: "x" }], 10);
   assert.equal(c.audit.length, 1); assert.equal(c.audit[0]!.tag, "F01"); assert.equal(c.audit[0]!.outcome, "answer");
+});
+
+test("S-095: extraction asks Gemini first; main only on a Gemini failure, with its own 20 s limit; Gemini requests spaced 6 s; request cap per Pacific day", async () => {
+  const cfg = await chainCfg();
+  assert.deepEqual(cfg.extract.map((l) => l.id), ["gemini", "main", "groq"]);
+  assert.equal(cfg.extract.find((l) => l.id === "gemini")!.model, "gemini-3.1-flash-lite");
+  const timeouts: Record<string, number> = {};
+  const base = fakeAi({ "generativelanguage.googleapis.com": () => ok("{}"), "inference.dahl.global": () => ok("{}") });
+  const post: HttpPost = async (url, init) => { timeouts[new URL(url).hostname] = init.timeoutMs; return base(url, init); };
+  const waits: number[] = [];
+  let t = Date.parse("2026-12-18T07:30:00Z"); // 23:30 Pacific on 12-17
+  const c = new Chain(cfg, { env: ENV, post, state: emptyAiState(), now: () => new Date(t), sleep: async (ms) => { waits.push(ms); t += ms; } });
+  assert.equal((await c.chat("extract", [{ role: "user", content: "x" }], 10)).service, "gemini");
+  t += 1000;
+  await c.chat("extract", [{ role: "user", content: "x" }], 10);
+  assert.deepEqual(waits, [5000]); // 10 a minute → 6 s apart
+  assert.equal(c.state.usage.gemini!["2026-12-17"]!.calls, 2); // quota day is the Pacific day
+  // Gemini fails → main answers, with a 20 s wait limit.
+  const failing = fakeAi({ "generativelanguage.googleapis.com": () => ({ status: 429, body: { error: { status: "RESOURCE_EXHAUSTED" } } }), "inference.dahl.global": () => ok("{}") });
+  const to2: Record<string, number> = {};
+  const c2 = new Chain(cfg, { env: ENV, post: async (u, i) => { to2[new URL(u).hostname] = i.timeoutMs; return failing(u, i); }, state: emptyAiState(), sleep: async () => {} });
+  assert.equal((await c2.chat("extract", [{ role: "user", content: "x" }], 10)).service, "main");
+  assert.equal(to2["inference.dahl.global"], 20000);
+  // Our own daily request cap: Gemini skipped once the cap is used.
+  const st = emptyAiState(); st.usage.gemini = { [new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date())]: { tokens: 0, calls: 450 } };
+  const c3 = new Chain(cfg, { env: ENV, post: base, state: st, sleep: async () => {} });
+  assert.equal((await c3.chat("extract", [{ role: "user", content: "x" }], 10)).service, "main");
+  void timeouts;
+});
+
+test("S-095: the audit never shows a screening request for keyword-layer drops", async () => {
+  const cfg = { ...(await chainCfg()), screen_batch_size: 5 };
+  const post = fakeAi({ "generativelanguage.googleapis.com": () => ok('[{"id":"b","label":"irrelevant","evidence":null}]') });
+  const audits: string[] = [];
+  const fake = item({ id: "a", text: "generate fake card numbers with this BIN generator for free credits" });
+  assert.ok(preDrop(fake.text));
+  await runAi({ cfg: { ...cfg, ai_enabled: true }, env: ENV, queue: [fake, item({ id: "b", text: "weather news" })], state: emptyAiState(), sleep: async () => {},
+    ctx: { stripParams: [], officialHosts: [], now: new Date() }, persianSources: new Set(), onAudit: (a) => audits.push(...a.map((x) => x.tag)) });
+  assert.ok(!audits.some((x) => x.startsWith("screen:") && x.slice(7).split(",").includes("a")), JSON.stringify(audits));
+  assert.ok(audits.includes("screen:b"));
 });

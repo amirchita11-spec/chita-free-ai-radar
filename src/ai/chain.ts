@@ -16,6 +16,14 @@ export interface LinkCfg {
   min_max_tokens?: number;
   /** Extra request fields the provider documents (e.g. Groq reasoning_effort). Never a key. */
   extra?: Record<string, unknown>;
+  /** S-095: this service's own wait limit per request (the main service: 20 s, manager answer to question 60). */
+  call_timeout_ms?: number;
+  /** S-095: least time between two requests to this service (Gemini free tier: 10 a minute → 6000 ms). */
+  min_interval_ms?: number;
+  /** S-095: our own cap on requests per quota day for this service (Gemini: shared by the whole project). */
+  daily_request_cap?: number | null;
+  /** S-095: time zone of the provider's quota day (Gemini resets at midnight Pacific). Default UTC. */
+  quota_tz?: string;
 }
 export interface ChainCfg {
   max_calls_per_run: number;
@@ -60,7 +68,11 @@ export interface ChatResult { text: string; service: string; model: string; toke
 export interface Msg { role: "system" | "user"; content: string }
 
 const dayOf = (d: Date) => d.toISOString().slice(0, 10);
-/** Gemini's daily quota resets at midnight Pacific; we mark a link exhausted until the next UTC day, which is later. */
+/** S-095: the quota day of a service: its own time zone when set (Gemini: America/Los_Angeles), else UTC. */
+export function quotaDay(d: Date, tz?: string): string {
+  if (!tz) return dayOf(d);
+  return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+}
 
 /** S-094: one line per real HTTP request, so a report can show that a model was actually called, how long it took,
  * and whether the answer was real, empty or an error. There is no answer cache anywhere in this code. */
@@ -77,6 +89,7 @@ export class Chain {
   private now: () => Date;
   private sleep: (ms: number) => Promise<void>;
   private runSkip = new Set<string>(); // rate-limited for this run
+  private lastSent = new Map<string, number>(); // S-095: time of the last request per service, for min_interval_ms
 
   constructor(public cfg: ChainCfg, private o: ChainOptions) {
     this.post = o.post ?? realPost;
@@ -89,13 +102,18 @@ export class Chain {
   timeLeft(): number { return this.cfg.ai_budget_ms - (this.now().getTime() - this.start); }
   callsLeft(): number { return this.cfg.max_calls_per_run - this.calls; }
 
-  private usedToday(id: string): number { return this.o.state.usage[id]?.[dayOf(this.now())]?.tokens ?? 0; }
-  private record(id: string, tokens: number): void {
-    const d = dayOf(this.now());
-    const u = (this.o.state.usage[id] ??= {});
-    const e = (u[d] ??= { tokens: 0, calls: 0 });
-    e.tokens += tokens; e.calls += 1;
-    this.o.state.last_used[id] = this.now().toISOString();
+  private day(l: LinkCfg): string { return quotaDay(this.now(), l.quota_tz); }
+  private entry(l: LinkCfg) {
+    const u = (this.o.state.usage[l.id] ??= {});
+    return (u[this.day(l)] ??= { tokens: 0, calls: 0 });
+  }
+  private usedToday(l: LinkCfg): number { return this.o.state.usage[l.id]?.[this.day(l)]?.tokens ?? 0; }
+  private callsToday(l: LinkCfg): number { return this.o.state.usage[l.id]?.[this.day(l)]?.calls ?? 0; }
+  /** S-095: every request sent counts against the request cap, whatever its answer. */
+  private countCall(l: LinkCfg): void { this.entry(l).calls += 1; }
+  private record(l: LinkCfg, tokens: number): void {
+    this.entry(l).tokens += tokens;
+    this.o.state.last_used[l.id] = this.now().toISOString();
   }
 
   /** Why a link is skipped before any request, or null. */
@@ -104,8 +122,9 @@ export class Chain {
     if (!(this.o.env[l.key_env] ?? "").trim()) return "no key";
     if (this.runSkip.has(l.id)) return "rate limited earlier in this run";
     const ex = this.o.state.exhausted[l.id];
-    if (ex && ex === dayOf(this.now())) return "daily quota used up";
-    if (l.daily_token_cap && this.usedToday(l.id) >= l.daily_token_cap) return "our daily token cap reached";
+    if (ex && ex === this.day(l)) return "daily quota used up";
+    if (l.daily_token_cap && this.usedToday(l) >= l.daily_token_cap) return "our daily token cap reached";
+    if (l.daily_request_cap && this.callsToday(l) >= l.daily_request_cap) return "our daily request cap reached";
     return null;
   }
 
@@ -120,6 +139,15 @@ export class Chain {
         for (;;) {
           if (this.calls >= this.cfg.max_calls_per_run) throw new CallCapReached();
           if (this.timeLeft() <= 0) throw new BudgetReached();
+          if (l.daily_request_cap && this.callsToday(l) >= l.daily_request_cap) { tried.push(`${l.id}: our daily request cap reached`); break; }
+          if (l.min_interval_ms) {
+            // S-095: space the requests (Gemini free tier counted as 10 a minute); never wait past the time budget.
+            const last = this.lastSent.get(l.id);
+            const wait = last === undefined ? 0 : last + l.min_interval_ms - this.now().getTime();
+            if (wait > 0) { if (wait >= this.timeLeft()) throw new BudgetReached(); await this.sleep(wait); }
+          }
+          this.lastSent.set(l.id, this.now().getTime());
+          this.countCall(l);
           this.calls++;
           let r: HttpResp;
           const t0 = Date.now();
@@ -129,7 +157,7 @@ export class Chain {
             r = await this.post(`${l.base_url}/chat/completions`, {
               headers: { authorization: `Bearer ${(this.o.env[l.key_env] ?? "").trim()}`, "content-type": "application/json" },
               body: JSON.stringify({ model, messages, max_tokens: Math.max(maxTokens, l.min_max_tokens ?? 0), temperature: 0, ...(l.extra ?? {}) }),
-              timeoutMs: Math.min(this.cfg.call_timeout_ms, Math.max(1000, this.timeLeft())),
+              timeoutMs: Math.min(l.call_timeout_ms ?? this.cfg.call_timeout_ms, Math.max(1000, this.timeLeft())),
             });
           } catch (err) {
             const what = err instanceof Error && err.name === "AbortError" ? "timeout" : "network error";
@@ -147,7 +175,7 @@ export class Chain {
               tokens = j.usage?.total_tokens ?? Math.ceil((JSON.stringify(messages).length + text.length) / 3);
               cached = j.usage?.prompt_tokens_details?.cached_tokens ?? 0;
             } catch { /* handled below */ }
-            this.record(l.id, tokens);
+            this.record(l, tokens);
             au(200, text.trim() ? "answer" : "empty", text.length, cached);
             if (!text.trim()) { tried.push(`${l.id}/${model}: empty answer${finish ? ` (${finish})` : ""}`); break; }
             return { text, service: l.id, model, tokens };
@@ -164,14 +192,14 @@ export class Chain {
             waited = true; tried.push(`${l.id}/${model}: HTTP ${r.status} (waited 5 s)`); await this.sleep(5000); continue;
           }
           if (r.status === 429) {
-            if (/day|daily|per_day|PerDay|RPD|quota/i.test(body) && code !== "model_concurrency") this.o.state.exhausted[l.id] = dayOf(this.now());
+            if (/day|daily|per_day|PerDay|RPD|quota/i.test(body) && code !== "model_concurrency") this.o.state.exhausted[l.id] = this.day(l);
             else if (code !== "model_concurrency") this.runSkip.add(l.id);
           }
           tried.push(`${l.id}/${model}: HTTP ${r.status}${code ? ` ${code}` : ""}`);
           if (r.status === 401 || r.status === 403 || r.status === 402) break; // key or billing problem: next service
           break;
         }
-        if (this.o.state.exhausted[l.id] === dayOf(this.now()) || this.runSkip.has(l.id)) break;
+        if (this.o.state.exhausted[l.id] === this.day(l) || this.runSkip.has(l.id)) break;
       }
     }
     this.log.push(mask(tried.join("; ")));

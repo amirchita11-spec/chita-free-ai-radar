@@ -1,5 +1,5 @@
 {
-  "_note": "AI service chain (SPEC §9, D-009, D-027, D-070). Keys are read from GitHub Actions secrets by env name only; never put a key here. Base URLs are not secrets. ai_enabled stays false in the hourly run until the 30-sample evaluation passes (D-076).",
+  "_note": "AI service chain (SPEC §9, D-009, D-027, D-070). Keys are read from GitHub Actions secrets by env name only; never put a key here. Base URLs are not secrets. ai_enabled stays false in the hourly run until the 30-sample evaluation passes (D-076). S-095 (manager answer to question 60): extraction asks Gemini first; the main service (an unverified outside relay, public post text only) only when Gemini fails or hits its cap, with a 20 s wait limit. Gemini free tier: 500 requests a day for the whole project, reset at midnight Pacific; we keep our own cap at 450 (the rest for evaluation and key checks) and space requests 6 s apart (10 a minute). A 429 means wait or fallback, never billing. Model name lives here; after phase 4 passes, a re-test moves it to gemini-3.5-flash-lite (3.1 shuts down 1406-02-17).",
   "max_calls_per_run": 200,
   "ai_enabled": false,
   "ai_budget_ms": 600000,
@@ -13,7 +13,10 @@
       "model": "gemini-3.1-flash-lite",
       "free_tier": true,
       "daily_token_cap": null,
-      "public_data_only": true
+      "public_data_only": true,
+      "min_interval_ms": 6000,
+      "daily_request_cap": 450,
+      "quota_tz": "America/Los_Angeles"
     },
     {
       "id": "groq",
@@ -35,10 +38,22 @@
       "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
       "daily_token_cap": 300000,
       "public_data_only": true,
-      "min_max_tokens": 4000
+      "min_max_tokens": 4000,
+      "call_timeout_ms": 20000
     }
   ],
   "extract": [
+    {
+      "id": "gemini",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "key_env": "GEMINI_API_KEY",
+      "model": "gemini-3.1-flash-lite",
+      "free_tier": true,
+      "public_data_only": true,
+      "min_interval_ms": 6000,
+      "daily_request_cap": 450,
+      "quota_tz": "America/Los_Angeles"
+    },
     {
       "id": "main",
       "base_url": "https://inference.dahl.global/v1",
@@ -51,15 +66,8 @@
         "zai-org/GLM-5.3-Flash",
         "MiniMaxAI/MiniMax-M2.7"
       ],
-      "min_max_tokens": 4000
-    },
-    {
-      "id": "gemini",
-      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
-      "key_env": "GEMINI_API_KEY",
-      "model": "gemini-3.1-flash-lite",
-      "free_tier": true,
-      "public_data_only": true
+      "min_max_tokens": 4000,
+      "call_timeout_ms": 20000
     },
     {
       "id": "groq",
