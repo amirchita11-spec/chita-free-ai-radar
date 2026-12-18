@@ -420,6 +420,8 @@
 "flux1.ai|flux1.ai": {"first_seen":"2026-12-16","last_seen":"2026-12-16","count":1,"sources":["site-ai-release"],"items":["4e953b575d4536a2"]},
 "form.taxi|form.taxi": {"first_seen":"2026-12-17","last_seen":"2026-12-17","count":1,"sources":["site-nopaywall"],"items":["61f085b08b1d1e9b"]},
 "form.taxi|form.taxi/en/plans": {"first_seen":"2026-12-17","last_seen":"2026-12-17","count":1,"sources":["site-nopaywall"],"items":["850400e7b4fbe46f"]},
+"formboost.app|formboost.app": {"first_seen":"2026-12-18","last_seen":"2026-12-18","count":1,"sources":["site-nopaywall"],"items":["1b26a9aa66b991cb"]},
+"formboost.app|formboost.app/pricing": {"first_seen":"2026-12-18","last_seen":"2026-12-18","count":1,"sources":["site-nopaywall"],"items":["b7ec2ef6c7e2b2fa"]},
 "formkove.com|formkove.com": {"first_seen":"2026-12-17","last_seen":"2026-12-17","count":1,"sources":["site-nopaywall"],"items":["3d8d478352e6122b"]},
 "formkove.com|formkove.com/pricing": {"first_seen":"2026-12-17","last_seen":"2026-12-17","count":1,"sources":["site-nopaywall"],"items":["db49fc8d05033267"]},
 "forums.developer.nvidia.com|forums.developer.nvidia.com/t/nvidia-nim-faq/300317": {"first_seen":"2026-12-16","last_seen":"2026-12-16","count":1,"sources":["gh-ai-gateways-awesome-free-ai-providers"],"items":["5ab6077cef4fbfbe"]},
