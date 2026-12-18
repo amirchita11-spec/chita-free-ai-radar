@@ -13,6 +13,7 @@ import { modelsDevFree, openRouterFree } from "./machine.js";
 import { parseRelayCards } from "./relay.js";
 import { isPageDue, normalizePageText, pageChangeDrafts, tehranParts } from "./official.js";
 import { dataLines } from "./data.js";
+import { isAvoided, opaqueUrl, parseSensitive, scrub, type Sensitive } from "../lib/sensitive.js";
 import type { Schedule } from "../lib/types.js";
 import { BypassBudgetError, NeedsProxyError, type Ladder, type Rung } from "../bypass/index.js";
 
@@ -198,6 +199,8 @@ export interface CollectOptions {
   pages?: Record<string, string>;
   /** S-097: one-time probe of new sources: schedules and "not changed" are ignored, nothing is skipped by time. */
   probe?: boolean;
+  /** S-098: sensitive groups (from the repo secret); default: RADAR_SENSITIVE from the environment. */
+  sensitive?: Sensitive;
 }
 
 export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOptions): Promise<CollectResult> {
@@ -216,12 +219,15 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
   );
   if (opts.breakSource && !sources.some((x) => x.id === opts.breakSource)) throw new Error(`unknown source for break test: ${opts.breakSource}`);
 
+  const sens = opts.sensitive ?? parseSensitive(process.env.RADAR_SENSITIVE);
+  let avoidDropped = 0;
   const readOne = async (src: SourceConfig, gateNewest?: string | null) => {
     const st = freshState(src, opts.prevStates[src.id]);
     states[src.id] = st;
     if (!src.enabled) {
       st.state = "disabled_manual"; st.disabled_reason = src.disabled_reason ?? "disabled in config"; return;
     }
+    if (isAvoided(src.url, sens)) { st.state = "disabled_manual"; st.disabled_reason = "avoid list: never read (S-098)"; return; }
     const wasWaiting = st.state === "needs_bypass";
     applyTransientRule(st, s);
     if (opts.probe) { /* S-097: the one-time test reads every source once */ }
@@ -245,13 +251,14 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
       let drafts: Draft[];
       if (src.collector === "official_page") {
         const r = await withTimeout(srcNet.fetchText(src.url, { headers: { accept: "text/html" } }), limit);
-        const text = normalizePageText(r.text, s.official_page_max_chars);
+        const page = normalizePageText(r.text, s.official_page_max_chars);
+        const text = src.sensitive ? scrub(page, sens) : page;
         if (text.length < 40) throw new Error("official page has almost no text");
         drafts = pageChangeDrafts(src.id, src.url, src.provider, opts.pages?.[src.id], text);
         if (opts.pages?.[src.id] !== text) pages[src.id] = text;
         st.page_checked_on = tehranParts(now).date;
       } else if (src.collector === "data_diff") {
-        drafts = await withTimeout(readData(src, s, srcNet, opts.pages?.[src.id], pages), limit);
+        drafts = await withTimeout(readData(src, s, srcNet, opts.pages?.[src.id], pages, src.sensitive ? sens : undefined), limit);
       } else {
         drafts = await withTimeout(runCollector(src, s, srcNet), limit);
       }
@@ -276,7 +283,7 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
         if (scheduleOf(src) !== "hourly") st.page_checked_on = tehranParts(now).date;
         return;
       }
-      const msg = mask(err instanceof Error ? `${err.name}: ${err.message}` : String(err)).slice(0, 300);
+      const msg = scrub(mask(err instanceof Error ? `${err.name}: ${err.message}` : String(err)), sens).slice(0, 300);
       st.last_error = msg;
       if (lad && (wasWaiting || from > 1 || lad.walledAtPlain() || err instanceof NeedsProxyError)) {
         if (src.exclude_from_bypass_ratio) bypass.excluded!.push(src.id); else bypass.needed++; // D-069
@@ -380,6 +387,8 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
       if (seen[keyHash] || (textHash && seen[textHash])) { dup++; continue; }
       seen[keyHash] = day;
       if (textHash) seen[textHash] = day;
+      // S-098: a lead that points to the avoid list is dropped and counted (never stored, never shown).
+      if (sens.avoid.length && [d.url, d.official_url ?? "", ...d.links, ...(`${d.title}\n${d.text}`.match(/https?:\/\/[^\s"'<>)\]]+|(?:t\.me|github\.com)\/[^\s"'<>)\]]+/g) ?? [])].some((u) => u && isAvoided(u, sens))) { avoidDropped++; continue; }
       if (baseline) {
         const t = d.published_at ? Date.parse(d.published_at) : NaN;
         if (!(Number.isFinite(t) && t >= recentCut)) { baselineHeld++; continue; }
@@ -388,9 +397,11 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
       const provider = d.provider ?? (ok ? ok.split("/")[0]! : null);
       const group_key = ok && provider ? `${provider}|${ok}` : null;
       const id = sha(key, 16);
-      const links = [...new Set(d.links.map((l) => cleanUrl(l, s.strip_params)).filter((l): l is string => !!l && isPublicUrl(l)))].slice(0, 20);
+      const links = [...new Set(d.links.map((l) => cleanUrl(l, s.strip_params)).filter((l): l is string => !!l && isPublicUrl(l) && scrub(l, sens) === l))].slice(0, 20);
+      // S-098: posts of sensitive sources keep no address of their own; names are scrubbed from every stored text.
+      const shownUrl = src.sensitive ? opaqueUrl(url) : url;
       items.push({
-        id, key, source_id: src.id, source_group: src.group, url, title: mask(d.title), text,
+        id, key: src.sensitive ? shownUrl : key, source_id: src.id, source_group: src.group, url: shownUrl, title: scrub(mask(d.title), sens), text: scrub(text, sens),
         published_at: d.published_at, collected_at: iso, links, event_id: d.event_id ?? null, event_kind: d.event_kind ?? null,
         provider, official_key: ok, group_key,
         flags: [...new Set([...(src.relay_hub ? ["relay_hub"] : []), ...(d.flags ?? [])])],
@@ -417,7 +428,7 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
     not_read: Object.entries(states).filter(([, v]) => !(v.state === "ok" && v.last_attempt === iso))
       .map(([id, v]) => ({ id, state: v.last_attempt === iso ? v.state : (/^(daily|weekly) check|^waits for a new entry/.test(v.skip_reason ?? "") ? "skipped" : v.state), reason: (v.last_attempt === iso ? v.last_error : v.skip_reason ?? v.disabled_reason) ?? v.last_error ?? "skipped" }))
       .sort((a, b) => a.id.localeCompare(b.id)),
-    raw_total: rawTotal, raw_new: items.length, baseline_held: baselineHeld, duplicates: dup, by_group: byGroup, change_events: ce,
+    raw_total: rawTotal, raw_new: items.length, baseline_held: baselineHeld, avoid_dropped: avoidDropped, duplicates: dup, by_group: byGroup, change_events: ce,
     groups_touched: touched.size, short_links_expanded: expansions,
     bypass: { ...bypass, solver_started: opts.ladder?.solverStarted ?? false, ms: opts.ladder?.spentMs ?? 0 },
   };
@@ -435,10 +446,11 @@ export function pruneGroups(groups: GroupIndex, now: Date, days: number): GroupI
 }
 
 /** S-097: a data file or a page without a feed, compared line by line with the previous run. */
-async function readData(src: SourceConfig, s: CollectSettings, net: Net, prev: string | undefined, pages: Record<string, string>): Promise<Draft[]> {
+async function readData(src: SourceConfig, s: CollectSettings, net: Net, prev: string | undefined, pages: Record<string, string>, sens?: Sensitive): Promise<Draft[]> {
   const r = await net.fetchText(src.url, { headers: { accept: src.data_format === "html" ? "text/html" : "*/*", ...githubHeaders(src.url) } });
   const fmt = src.data_format ?? (/^\s*[[{]/.test(r.text) ? "json" : /<html|<body|<div/i.test(r.text.slice(0, 2000)) ? "html" : "text");
-  const text = dataLines(r.text, fmt, src.line_filter, src.max_chars ?? s.official_page_max_chars);
+  const lines = dataLines(r.text, fmt, src.line_filter, src.max_chars ?? s.official_page_max_chars);
+  const text = sens ? scrub(lines, sens) : lines;
   if (r.text.trim().length < 2) throw new Error("empty response");
   if (prev !== text) pages[src.id] = text;
   return pageChangeDrafts(src.id, src.url, src.provider, prev, text).map((d) => {

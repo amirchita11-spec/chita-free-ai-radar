@@ -1,4 +1,5 @@
 // The hourly radar run (phase 2: collect → normalize → dedupe → store).
+import { parseSensitive } from "./lib/sensitive.js";
 import { readFile } from "node:fs/promises";
 import type { RunRecord, SourcesFile, Status } from "./lib/types.js";
 import type { Net } from "./lib/net.js";
@@ -20,7 +21,9 @@ export async function loadChain(path = new URL("../../config/ai-chain.json", imp
 }
 
 export async function loadSources(path = new URL("../../config/sources.json", import.meta.url)): Promise<SourcesFile> {
-  return JSON.parse(await readFile(path, "utf8")) as SourcesFile;
+  const cfg = JSON.parse(await readFile(path, "utf8")) as SourcesFile;
+  // S-098: the sensitive groups come only from the repo secret, never from this public file.
+  return { ...cfg, sources: [...cfg.sources, ...parseSensitive(process.env.RADAR_SENSITIVE).sources] };
 }
 
 export interface RadarOptions {

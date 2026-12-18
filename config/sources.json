@@ -3728,6 +3728,20 @@
       "provider": "amd.com",
       "trial": true,
       "trial_since": "2026-12-19"
+    },
+    {
+      "id": "warn-agentrouter",
+      "group": "warn",
+      "type": "official_page",
+      "collector": "official_page",
+      "url": "https://agentrouter.org/",
+      "weight": 1,
+      "enabled": true,
+      "needs_bypass": false,
+      "provider": "agentrouter.org",
+      "relay_hub": true,
+      "trial": true,
+      "trial_since": "2026-12-19"
     }
   ]
 }

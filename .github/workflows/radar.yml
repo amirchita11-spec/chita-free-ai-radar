@@ -27,6 +27,8 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+        env:
+          RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}
       - run: scripts/data-branch.sh checkout
       - name: Browser for the anti-bot ladder (system Chrome, no download when present)
         run: |
@@ -36,6 +38,8 @@ jobs:
       - run: npm run radar -- --data data-branch
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          # S-098: sensitive groups, only in this repo secret (never in the public files)
+          RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}
           RADAR_BREAK_SOURCE: ${{ inputs.break_source }}
           # Phase 4 (used only when ai_enabled is true in config/ai-chain.json; never printed)
           MAIN_API_KEY: ${{ secrets.MAIN_API_KEY }}

@@ -14,7 +14,7 @@ export interface AiRunSummary {
   dropped_old: number;
   screened: number;
   labels: { free: number; trial: number; irrelevant: number };
-  dropped: { fake_card: number; gmail_2fa: number };
+  dropped: { fake_card: number; gmail_2fa: number; forged_docs?: number };
   extracted: number;
   rejected: number;
   multi_converted: number;
@@ -60,7 +60,7 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
   const chain = new Chain(o.cfg, { env: o.env, post: o.post, now, sleep: o.sleep, disabled: o.disabled, state: o.state });
   const sum: AiRunSummary = {
     at: now().toISOString(), enabled: o.cfg.ai_enabled !== false, queue_before: o.queue.length, queue_after: o.queue.length, dropped_old: 0, screened: 0,
-    labels: { free: 0, trial: 0, irrelevant: 0 }, dropped: { fake_card: 0, gmail_2fa: 0 }, extracted: 0, rejected: 0, multi_converted: 0, relay_warned: 0,
+    labels: { free: 0, trial: 0, irrelevant: 0 }, dropped: { fake_card: 0, gmail_2fa: 0, forged_docs: 0 }, extracted: 0, rejected: 0, multi_converted: 0, relay_warned: 0,
     calls: 0, ms: 0, stopped_by: null, services_log: [], keepalive: null,
   };
   const candidates: Candidate[] = [];
@@ -89,7 +89,7 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
         const item = batch[j]!, s = screened[j]!;
         sum.screened++;
         if (s.drop) {
-          sum.dropped[s.drop]++; done.add(item.id); o.onItem?.(item, s, null, s.reason);
+          sum.dropped[s.drop] = (sum.dropped[s.drop] ?? 0) + 1; done.add(item.id); o.onItem?.(item, s, null, s.reason);
           continue; // rule 1 / rule 2: removed completely, nothing published, no warning
         }
         sum.labels[s.label]++;

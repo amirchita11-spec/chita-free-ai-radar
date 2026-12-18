@@ -85,6 +85,7 @@ export interface SourceConfig {
   gate_source?: string; // data_diff: read only after this feed shows a new newest entry (big files)
   lead_only?: boolean; // lead only: the source name is never published
   low_trust?: boolean; // low trust (grey relay talk)
+  sensitive?: boolean; // S-098: from the repo secret only (groups lead / box); opaque id, never named anywhere
 }
 
 export interface EventPrefixes {
@@ -199,6 +200,7 @@ export interface CollectSummary {
   not_read: { id: string; state: string; reason: string }[];
   raw_total: number;
   raw_new: number;
+  avoid_dropped?: number; // S-098: leads pointing to the avoid list, dropped and counted
   baseline_held?: number; // S-098: first-read items kept only as baseline (no lead, no AI queue)
   duplicates: number;
   by_group: Record<string, { raw: number; new: number }>;

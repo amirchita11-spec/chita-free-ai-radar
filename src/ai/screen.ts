@@ -43,8 +43,9 @@ export function finishScreen(item: AiItem, r: RawScreen | undefined): ScreenOut 
   const label: ScreenLabel = r && (r.label === "free" || r.label === "trial" || r.label === "irrelevant") ? r.label : "irrelevant";
   const fake = r?.fake_card === true || kw === "fake_card";
   const gmail = r?.gmail_2fa === true || kw === "gmail_2fa";
+  const forged = kw === "forged_docs";
   const ev = typeof r?.evidence === "string" ? r.evidence : null;
-  const out: ScreenOut = { id: item.id, label, fake_card: fake, gmail_2fa: gmail, multi_account: r?.multi_account === true, relay_station: r?.relay_station === true || item.flags.includes("relay_hub"), evidence: ev, drop: fake ? "fake_card" : gmail ? "gmail_2fa" : null, reason: "" };
+  const out: ScreenOut = { id: item.id, label, fake_card: fake, gmail_2fa: gmail, multi_account: r?.multi_account === true, relay_station: r?.relay_station === true || item.flags.includes("relay_hub"), evidence: ev, drop: fake ? "fake_card" : gmail ? "gmail_2fa" : forged ? "forged_docs" : null, reason: "" };
   if (!r) { out.reason = "no screening answer for this item"; return out; }
   if (out.drop) { out.reason = `dropped: ${out.drop}${kw ? " (keyword layer)" : " (AI layer)"}`; return out; }
   if (label !== "irrelevant") {

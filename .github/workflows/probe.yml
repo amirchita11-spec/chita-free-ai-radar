@@ -32,6 +32,8 @@ jobs:
       - run: node dist/src/probe.js
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          # S-098: sensitive groups, only in this repo secret (never in the public files)
+          RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}
           PROBE_IDS: ${{ inputs.ids }}
       - name: Stop the anti-bot solver (D-066)
         if: ${{ always() }}

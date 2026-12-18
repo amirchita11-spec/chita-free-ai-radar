@@ -1,5 +1,6 @@
 // Phase 4 safety rules (SPEC §10, D-074, D-078). Pure functions, no network.
 import { mask } from "../lib/mask.js";
+import { extraRules } from "../output/rules.js";
 import { cleanUrl, hostMatches, isPublicUrl } from "../lib/url.js";
 
 /** SPEC §10 rule 4: the fixed warning text for unofficial relay stations. */
@@ -44,12 +45,13 @@ const MULTI: RegExp[] = [
   /چند\s*(?:تا\s*)?(?:اکانت|حساب|شماره)|اکانت\s*(?:های\s*)?(?:زیاد|متعدد)|اعتبارها\s*رو\s*جمع/,
 ];
 
-export type DropReason = "fake_card" | "gmail_2fa";
+export type DropReason = "fake_card" | "gmail_2fa" | "forged_docs";
 
 /** Keyword layer before any AI call. */
 export function preDrop(text: string): DropReason | null {
   if (FAKE_CARD.some((re) => re.test(text))) return "fake_card";
   if (GMAIL_2FA.some((re) => re.test(text))) return "gmail_2fa";
+  if (extraRules(text).forged_docs) return "forged_docs"; // S-098, rule 7 border: forged documents = rule 1
   return null;
 }
 
