@@ -2,7 +2,7 @@
 import type { Category, Domain, PhoneRequirement, Tri } from "../lib/types.js";
 import { hostMatches, hostOf } from "../lib/url.js";
 import { type Chain, parseJsonAnswer } from "./chain.js";
-import { cleanOutputLink, fencePost, hasMultiAccountHint, numbersBacked, quoteInSource, RELAY_WARNING_FA, safeSteps, UNKNOWN_FA } from "./safety.js";
+import { cleanOutputLink, fencePost, hasMultiAccountHint, numbersBacked, quoteInSource, RELAY_WARNING_FA, safeSteps, sentenceWithNumber, unbackedNumbers, UNKNOWN_FA } from "./safety.js";
 import type { ScreenOut } from "./screen.js";
 import type { AiItem, Candidate } from "./types.js";
 
@@ -15,7 +15,8 @@ conditions: the company's own rules that limit the offer (only new accounts, one
 activity_rule: ONLY a rule that access, credit or the key is removed or expires when you do not use it (e.g. "deleted after 30 days without activity"), with its exact quote; null when the post does not say so. A daily check-in bonus is NOT an activity rule.
 If the post is about a general product (an office suite, a cloud account), describe ONLY the part that is about AI models or AI tools.
 Write title_fa, what_you_get_fa, conditions text and steps_fa in Persian. Keep numbers exactly as in the post. No shell commands or code in steps.
-Answer ONLY with JSON:
+For EVERY number you write (in what_you_get_fa, conditions, activity_rule), its evidence must be the exact sentence of the post that contains that same number, copied character for character, with the number exactly as the post writes it.
+Answer with exactly ONE JSON object (never a list, never two objects, no text before or after it):
 {"provider":"...","title_fa":"...","official_url":"...|null","category":"always_free|temporary_or_conditional|monthly_credit|unknown",
 "domains":["text|image|video|audio|coding"],"what_you_get_fa":"...","expires_at":"YYYY-MM-DD|null","needs_vpn":"yes|no|unknown","phone":"not_needed|iran_ok|virtual_needed|unknown",
 "card_needed":"yes|no|unknown","steps_fa":["..."],"single_account_possible":true,
@@ -28,7 +29,9 @@ const TRI: Tri[] = ["yes", "no", "unknown"];
 const PHONE: PhoneRequirement[] = ["not_needed", "iran_ok", "virtual_needed", "unknown"];
 
 export interface ExtractCtx { stripParams: string[]; officialHosts: string[]; persianSource: boolean; now: Date }
-export type ExtractOutcome = { ok: true; candidate: Candidate } | { ok: false; reason: string };
+/** S-094: for a rejected evidence check, what the model wrote, its quote, and the post sentence that really holds each number. */
+export interface EvidenceDetail { field: string; value: string; quote: string | null; numbers: { n: string; in_post: string | null }[] }
+export type ExtractOutcome = { ok: true; candidate: Candidate } | { ok: false; reason: string; detail?: EvidenceDetail };
 
 interface RawExtract {
   provider?: unknown; title_fa?: unknown; official_url?: unknown; category?: unknown; domains?: unknown; what_you_get_fa?: unknown;
@@ -55,8 +58,10 @@ export function finishExtract(item: AiItem, s: ScreenOut, r: RawExtract, ctx: Ex
 
   let what = str(r.what_you_get_fa);
   // S-093: a quote that is not word for word in the original post (missing or translated) makes the field "نامعلوم" — never accepted, no card.
-  if (!what || !keep("what_you_get_fa", what)) return { ok: false, reason: "نامعلوم: what you get has no verbatim quote in the original post (missing or translated) — not accepted" };
-  if (!numbersBacked(what, ev.what_you_get_fa!)) return { ok: false, reason: "نامعلوم: a number in what you get is not in its verbatim quote — not accepted" };
+  const rawQ = str(r.evidence?.what_you_get_fa);
+  const detail = (quote: string | null): EvidenceDetail => ({ field: "what_you_get_fa", value: what ?? "", quote, numbers: unbackedNumbers(what ?? "", quote ?? "").map((n) => ({ n, in_post: sentenceWithNumber(src, n) })) });
+  if (!what || !keep("what_you_get_fa", what)) return { ok: false, reason: "نامعلوم: what you get has no verbatim quote in the original post (missing or translated) — not accepted", detail: detail(rawQ) };
+  if (!numbersBacked(what, ev.what_you_get_fa!)) return { ok: false, reason: "نامعلوم: a number in what you get is not in its verbatim quote — not accepted", detail: detail(ev.what_you_get_fa!) };
   if (multi && hasMultiAccountHint(what)) return { ok: false, reason: "what you get still depends on several accounts (D-074)" };
 
   const provider = str(r.provider);

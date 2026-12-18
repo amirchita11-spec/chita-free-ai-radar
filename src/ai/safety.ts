@@ -122,6 +122,19 @@ export function numbersBacked(value: string, quote: string): boolean {
   return nums.every((n) => q.includes(n));
 }
 
+/** S-094: numbers in the value that its quote does not contain (for the evaluation report). */
+export function unbackedNumbers(value: string, quote: string): string[] {
+  const nums = (norm(value).match(/\d[\d,.]*/g) ?? []).map((n) => n.replace(/[,.]+$/, "").replace(/,/g, ""));
+  const q = norm(quote).replace(/,/g, "");
+  return [...new Set(nums.filter((n) => !q.includes(n)))];
+}
+
+/** S-094: the sentence of the post that really holds the number, or null (for the evaluation report only). */
+export function sentenceWithNumber(source: string, n: string): string | null {
+  for (const part of source.split(/(?<=[.!?。！？؟\n•;；])\s*/)) if (norm(part).replace(/,/g, "").includes(n)) return part.trim().slice(0, 220);
+  return null;
+}
+
 /** Evidence rule (SPEC §9): "free" needs something concrete — a number, a model name, a key, a duration. */
 export function hasConcreteThing(quote: string): boolean {
   const q = norm(quote);

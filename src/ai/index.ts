@@ -1,7 +1,7 @@
 // Phase 4 pipeline: queue → screen (batched) → extract → safety → candidates (all "unverified", D-076).
 import { hostOf } from "../lib/url.js";
-import { BudgetReached, CallCapReached, Chain, ChainExhausted, type AiStatusUsage, type ChainCfg, type HttpPost } from "./chain.js";
-import { extractOne, type ExtractCtx } from "./extract.js";
+import { BudgetReached, CallCapReached, Chain, ChainExhausted, type AiStatusUsage, type CallAudit, type ChainCfg, type HttpPost } from "./chain.js";
+import { type EvidenceDetail, extractOne, type ExtractCtx } from "./extract.js";
 import { screenBatch, type ScreenOut } from "./screen.js";
 import type { AiItem, Candidate, Reject } from "./types.js";
 
@@ -44,7 +44,9 @@ export interface RunAiOptions {
   /** Called as soon as an item is screened (before extraction); the evaluation records it at once. */
   onScreen?: (item: AiItem, s: ScreenOut) => void;
   /** Called per item outcome; the evaluation uses it. */
-  onItem?: (item: AiItem, s: ScreenOut | null, out: Candidate | null, reason: string) => void;
+  onItem?: (item: AiItem, s: ScreenOut | null, out: Candidate | null, reason: string, detail?: EvidenceDetail) => void;
+  /** S-094: receives the chain's per-request audit at the end of the run. */
+  onAudit?: (audit: CallAudit[]) => void;
 }
 
 export interface RunAiResult { candidates: Candidate[]; queue: AiItem[]; summary: AiRunSummary }
@@ -67,6 +69,7 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
     sum.rejected++;
   };
   try {
+    chain.tag = "keepalive";
     sum.keepalive = await chain.keepalive();
     const n = Math.max(1, o.cfg.screen_batch_size);
     for (let k = 0; k < o.queue.length; k += n) {
@@ -74,6 +77,7 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
       const pre = o.prescreened ?? new Map<string, ScreenOut>();
       const need = batch.filter((i) => !pre.has(i.id));
       let fresh: ScreenOut[] = [];
+      chain.tag = `screen:${need.map((i) => i.id).join(",")}`;
       try { if (need.length) fresh = await screenBatch(chain, need); }
       catch (err) { if (err instanceof ChainExhausted) { sum.stopped_by = "no AI service answered for screening"; break; } throw err; }
       need.forEach((i, x) => o.onScreen?.(i, fresh[x]!));
@@ -89,6 +93,7 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
         sum.labels[s.label]++;
         if (s.label === "irrelevant") { reject(item, s.reason); done.add(item.id); o.onItem?.(item, s, null, s.reason); continue; }
         let out;
+        chain.tag = item.id;
         try {
           out = await extractOne(chain, item, s, { ...o.ctx, persianSource: o.persianSources.has(item.source_id) || /[پچژگ]/.test(item.text) });
         } catch (err) {
@@ -96,7 +101,7 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
           throw err;
         }
         done.add(item.id);
-        if (!out.ok) { reject(item, out.reason); o.onItem?.(item, s, null, out.reason); continue; }
+        if (!out.ok) { reject(item, out.reason); o.onItem?.(item, s, null, out.reason, out.detail); continue; }
         out.candidate.ai.screen = "screen";
         candidates.push(out.candidate);
         sum.extracted++;
@@ -115,6 +120,7 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
   sum.calls = chain.calls;
   sum.ms = now().getTime() - t0;
   sum.services_log = chain.log.slice(-20);
+  o.onAudit?.(chain.audit);
   return { candidates, queue: rest, summary: sum };
 }
 

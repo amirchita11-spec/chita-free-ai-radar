@@ -62,8 +62,15 @@ export interface Msg { role: "system" | "user"; content: string }
 const dayOf = (d: Date) => d.toISOString().slice(0, 10);
 /** Gemini's daily quota resets at midnight Pacific; we mark a link exhausted until the next UTC day, which is later. */
 
+/** S-094: one line per real HTTP request, so a report can show that a model was actually called, how long it took,
+ * and whether the answer was real, empty or an error. There is no answer cache anywhere in this code. */
+export interface CallAudit { tag: string; stage: string; service: string; model: string; ms: number; status: number | string; outcome: "answer" | "empty" | "error"; chars: number; cached_tokens: number }
+
 export class Chain {
   calls = 0;
+  /** Which sample(s) the next requests are for (set by the pipeline); only used in the audit. */
+  tag = "";
+  readonly audit: CallAudit[] = [];
   readonly start: number;
   readonly log: string[] = [];
   private post: HttpPost;
@@ -115,6 +122,9 @@ export class Chain {
           if (this.timeLeft() <= 0) throw new BudgetReached();
           this.calls++;
           let r: HttpResp;
+          const t0 = Date.now();
+          const au = (status: number | string, outcome: CallAudit["outcome"], chars = 0, cached = 0) =>
+            this.audit.push({ tag: this.tag, stage, service: l.id, model, ms: Date.now() - t0, status, outcome, chars, cached_tokens: cached });
           try {
             r = await this.post(`${l.base_url}/chat/completions`, {
               headers: { authorization: `Bearer ${(this.o.env[l.key_env] ?? "").trim()}`, "content-type": "application/json" },
@@ -122,23 +132,28 @@ export class Chain {
               timeoutMs: Math.min(this.cfg.call_timeout_ms, Math.max(1000, this.timeLeft())),
             });
           } catch (err) {
-            tried.push(`${l.id}/${model}: ${err instanceof Error && err.name === "AbortError" ? "timeout" : "network error"}`);
+            const what = err instanceof Error && err.name === "AbortError" ? "timeout" : "network error";
+            au(what, "error");
+            tried.push(`${l.id}/${model}: ${what}`);
             break;
           }
           const body = await r.text();
           if (r.status === 200) {
-            let text = "", tokens = 0, finish = "";
+            let text = "", tokens = 0, finish = "", cached = 0;
             try {
-              const j = JSON.parse(body) as { choices?: { message?: { content?: string | null }; finish_reason?: string }[]; usage?: { total_tokens?: number } };
+              const j = JSON.parse(body) as { choices?: { message?: { content?: string | null }; finish_reason?: string }[]; usage?: { total_tokens?: number; prompt_tokens_details?: { cached_tokens?: number } } };
               text = j.choices?.[0]?.message?.content ?? "";
               finish = j.choices?.[0]?.finish_reason ?? "";
               tokens = j.usage?.total_tokens ?? Math.ceil((JSON.stringify(messages).length + text.length) / 3);
+              cached = j.usage?.prompt_tokens_details?.cached_tokens ?? 0;
             } catch { /* handled below */ }
             this.record(l.id, tokens);
+            au(200, text.trim() ? "answer" : "empty", text.length, cached);
             if (!text.trim()) { tried.push(`${l.id}/${model}: empty answer${finish ? ` (${finish})` : ""}`); break; }
             return { text, service: l.id, model, tokens };
           }
           const code = errorCode(body);
+          au(r.status, "error");
           if (r.status === 429 && code === "model_concurrency" && !waited) {
             // D-081: the main service answers "model busy" with retry-after; wait once, then the next model.
             const ra = Math.min(15, Number(r.headers.get("retry-after") ?? "5") || 5) * 1000;
@@ -172,8 +187,9 @@ export class Chain {
     if (!due || this.skipReason(main)) return null;
     const one: ChainCfg = { ...this.cfg, extract: [main] };
     const c = new Chain(one, { ...this.o, state: this.o.state });
-    try { await c.chat("extract", [{ role: "user", content: "Reply with: ok" }], 8); this.calls += c.calls; return `keepalive sent to ${main.id}`; }
-    catch (err) { this.calls += c.calls; return `keepalive failed: ${err instanceof Error ? err.message : String(err)}`; }
+    c.tag = "keepalive";
+    try { await c.chat("extract", [{ role: "user", content: "Reply with: ok" }], 8); this.calls += c.calls; this.audit.push(...c.audit); return `keepalive sent to ${main.id}`; }
+    catch (err) { this.calls += c.calls; this.audit.push(...c.audit); return `keepalive failed: ${err instanceof Error ? err.message : String(err)}`; }
   }
 }
 

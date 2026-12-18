@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import type { SourcesFile } from "../src/lib/types.js";
 import { Chain, ChainExhausted, type ChainCfg, type HttpPost, parseJsonAnswer } from "../src/ai/chain.js";
-import { cleanOutputLink, hasMultiAccountHint, numbersBacked, preDrop, quoteInSource, safeSteps } from "../src/ai/safety.js";
+import { cleanOutputLink, hasMultiAccountHint, numbersBacked, preDrop, quoteInSource, safeSteps, sentenceWithNumber, unbackedNumbers } from "../src/ai/safety.js";
 import { finishScreen } from "../src/ai/screen.js";
 import { extractShapeError, finishExtract } from "../src/ai/extract.js";
 import { updateQueue } from "../src/ai/queue.js";
@@ -242,4 +242,18 @@ test("S-093: evaluation saves each result at once and a second run goes on where
   assert.equal(new Set(seen).size, seen.length, "no sample screened twice");
   const r3 = await evaluate(all, cfg, await sources(), ENV, { post, progressPath: path, progressKey: "other" });
   assert.equal(r3.carried, 0, "a different commit starts fresh");
+});
+
+test("S-094: rejected evidence shows the number, the model quote and the post sentence that holds it; every request is audited", async () => {
+  assert.deepEqual(unbackedNumbers("۵۰۰۰۰۰ توکن در روز", "每天赠送 token"), ["500000"]);
+  assert.match(sentenceWithNumber("Hello. 每天赠送 500000 token！其他", "500000") ?? "", /500000/);
+  const ctx = { stripParams: [], officialHosts: [], persianSource: false, now: new Date() };
+  const s = { id: "i", label: "free" as const, fake_card: false, gmail_2fa: false, multi_account: false, relay_station: false, evidence: "x", drop: null, reason: "" };
+  const out = finishExtract(item({ id: "i", text: "Free plan. You get 500 requests per day." }), s, { what_you_get_fa: "۵۰۰ درخواست در روز", evidence: { what_you_get_fa: "Free plan" } }, ctx, []);
+  assert.ok(!out.ok && out.detail && out.detail.numbers[0]!.n === "500" && /500 requests/.test(out.detail.numbers[0]!.in_post ?? ""));
+  const post = fakeAi({ "inference.dahl.global": () => ok("{}") });
+  const c = new Chain(await chainCfg(), { env: ENV, post, state: emptyAiState() });
+  c.tag = "F01";
+  await c.chat("extract", [{ role: "user", content: "x" }], 10);
+  assert.equal(c.audit.length, 1); assert.equal(c.audit[0]!.tag, "F01"); assert.equal(c.audit[0]!.outcome, "answer");
 });

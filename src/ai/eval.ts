@@ -5,7 +5,8 @@ import { appendFile, readFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import type { SourcesFile } from "../lib/types.js";
 import { hostOf } from "../lib/url.js";
-import type { ChainCfg, HttpPost } from "./chain.js";
+import type { CallAudit, ChainCfg, HttpPost } from "./chain.js";
+import type { EvidenceDetail } from "./extract.js";
 import { emptyAiState, runAi } from "./index.js";
 import { kindOf } from "./queue.js";
 import type { ScreenOut } from "./screen.js";
@@ -32,13 +33,16 @@ export interface EvalReport {
   results: SampleResult[]; calls: number; ms: number; stopped_by: string | null; services_log: string[];
   /** S-093: samples finished in earlier runs of the same code (not run again), and whether all samples are done. */
   carried: number; done: number; complete: boolean;
+  audit: (CallAudit & { run: number })[]; details: Record<string, EvidenceDetail>; screen_rejects: { id: string; evidence: string | null; reason: string }[]; runs_of: Record<string, number>;
 }
 
 /** S-093: per-sample progress kept between evaluation runs so the test goes on where it stopped and no sample runs twice. */
 export interface EvalProgress {
   key: string;
-  outcomes: Record<string, { got: string; cand: Candidate | null; reason: string }>;
+  outcomes: Record<string, { got: string; cand: Candidate | null; reason: string; detail?: EvidenceDetail; run?: number }>;
   screens: Record<string, ScreenOut>;
+  /** S-094: every real request of every run of this commit, tagged with its sample(s) and the run number. */
+  audit?: (CallAudit & { run: number })[];
   runs: number;
 }
 export function loadProgress(path: string | undefined, key: string): EvalProgress {
@@ -62,7 +66,8 @@ export async function evaluate(samples: Sample[], cfg: ChainCfg, sources: Source
   }));
   const prog = loadProgress(opts.progressPath, opts.progressKey ?? "local");
   prog.runs++;
-  const outcome = new Map<string, { got: string; cand: Candidate | null; reason: string }>(Object.entries(prog.outcomes));
+  prog.audit ??= [];
+  const outcome = new Map<string, { got: string; cand: Candidate | null; reason: string; detail?: EvidenceDetail; run?: number }>(Object.entries(prog.outcomes));
   const carried = outcome.size;
   const prescreened = new Map<string, ScreenOut>(Object.entries(prog.screens).filter(([id]) => !outcome.has(id)));
   saveProgress(opts.progressPath, prog);
@@ -80,11 +85,13 @@ export async function evaluate(samples: Sample[], cfg: ChainCfg, sources: Source
       ctx: { stripParams: sources.settings.strip_params, officialHosts, now: new Date() }, persianSources: new Set(), prescreened,
       // S-093: every result is written down the moment it exists (screening first, then the sample's final outcome).
       onScreen: (item, s) => { prescreened.set(item.id, s); prog.screens[item.id] = s; saveProgress(opts.progressPath, prog); },
-      onItem: (item, s, cand, reason) => {
+      onItem: (item, s, cand, reason, detail) => {
         const got = s?.drop ? "drop" : cand ? cand.screen_label : s?.label === "irrelevant" || !s ? "irrelevant" : /D-074/.test(reason) ? "irrelevant" : s.label;
-        outcome.set(item.id, { got, cand, reason });
-        prog.outcomes[item.id] = { got, cand, reason }; saveProgress(opts.progressPath, prog);
+        const o = { got, cand, reason, detail, run: prog.runs };
+        outcome.set(item.id, o);
+        prog.outcomes[item.id] = o; saveProgress(opts.progressPath, prog);
       },
+      onAudit: (a) => { prog.audit!.push(...a.map((x) => ({ ...x, run: prog.runs }))); saveProgress(opts.progressPath, prog); },
     });
     res.summary.calls += r.summary.calls; res.summary.ms += r.summary.ms; res.summary.stopped_by = r.summary.stopped_by;
     res.summary.services_log.push(...r.summary.services_log.map((x) => `r${round + 1} ${x}`));
@@ -140,6 +147,9 @@ export async function evaluate(samples: Sample[], cfg: ChainCfg, sources: Source
     },
     results, calls: res.summary.calls, ms: res.summary.ms, stopped_by: res.summary.stopped_by, services_log: res.summary.services_log,
     carried, done: outcome.size, complete: outcome.size === samples.length,
+    audit: prog.audit, details: Object.fromEntries([...outcome].filter(([, o]) => o.detail).map(([id, o]) => [id, o.detail!])),
+    screen_rejects: samples.filter((sm) => outcome.get(sm.id)?.got === "irrelevant" && sm.label !== "irrelevant").map((sm) => ({ id: sm.id, evidence: prog.screens[sm.id]?.evidence ?? null, reason: outcome.get(sm.id)!.reason })),
+    runs_of: Object.fromEntries([...outcome].map(([id, o]) => [id, o.run ?? 0])),
   };
 }
 
@@ -163,6 +173,19 @@ export function reportLines(r: EvalReport, disabled: string[], samples: Sample[]
     "|---|---|---|---|---|---|---|---|---|---|---|",
     ...r.results.map((x) => `| ${x.id} | ${x.expected} | ${x.got} | ${x.ok ? "✓" : "✗"} | ${x.final_expected ?? "-"} | ${x.final_got ?? "-"} | ${x.section ?? "-"} | ${x.conditions.length} | ${x.activity ?? "-"} | ${x.service ?? "-"} | ${x.reason.replace(/\|/g, "/").slice(0, 100)} |`),
     `services: ${r.services_log.join(" · ").slice(0, 1500) || "-"}`,
+    // S-094: per-sample audit of real requests (no answer cache exists in this code).
+    "call audit per sample (run · requests · ms · outcomes · cached prompt tokens):",
+    ...r.results.map((x) => {
+      const mine = r.audit.filter((a) => a.tag === x.id || (a.tag.startsWith("screen:") && a.tag.slice(7).split(",").includes(x.id)));
+      if (!mine.length) return `  ${x.id}: run ${r.runs_of[x.id] ?? "-"} · no model request${x.reason.includes("keyword layer") ? " (keyword layer, by design)" : ""}`;
+      const ms = mine.reduce((t, a) => t + a.ms, 0);
+      const outs = mine.map((a) => `${a.stage[0]}:${a.service}/${a.outcome}${a.outcome === "error" ? `(${a.status})` : ""} ${Math.round(a.ms / 100) / 10}s${a.cached_tokens ? ` cached ${a.cached_tokens}` : ""}`).join(", ");
+      return `  ${x.id}: run ${r.runs_of[x.id] ?? "-"} · ${mine.length} · ${Math.round(ms / 1000)} s · ${outs}`.slice(0, 600);
+    }),
+    "rejected evidence details (value · model quote · post sentence that really holds each number):",
+    ...Object.entries(r.details).map(([id, d]) => `  ${id}: «${d.value.slice(0, 120)}» · quote «${(d.quote ?? "-").slice(0, 120)}» · ${d.numbers.map((n) => `${n.n} → «${(n.in_post ?? "not in post").slice(0, 160)}»`).join(" ; ") || "no number missing (quote not verbatim)"}`),
+    "screening rejects (screening unchanged, S-094):",
+    ...r.screen_rejects.map((x) => `  ${x.id}: quote «${(x.evidence ?? "-").slice(0, 120)}» · ${x.reason}`),
   ];
 }
 
