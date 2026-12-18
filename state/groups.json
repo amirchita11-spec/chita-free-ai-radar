@@ -147,7 +147,7 @@
 "aws.amazon.com|aws.amazon.com/free/free-tier-faqs": {"first_seen":"2026-12-16","last_seen":"2026-12-16","count":1,"sources":["gh-ai-gateways-awesome-free-ai-providers"],"items":["99890d50287e99b2"]},
 "aws.amazon.com|aws.amazon.com/getting-started": {"first_seen":"2026-12-16","last_seen":"2026-12-16","count":1,"sources":["site-nopaywall"],"items":["d97b30af99239261"]},
 "aws.trustedrouter.com|aws.trustedrouter.com/models/moonshotai/kimi-k3.1-pro/providers": {"first_seen":"2026-12-16","last_seen":"2026-12-16","count":1,"sources":["tg-xs_news_ai"],"items":["6400a192ac15e55e"]},
-"azure.microsoft.com|azure.microsoft.com/en-us/free/students": {"first_seen":"2026-12-16","last_seen":"2026-12-16","count":1,"sources":["site-nopaywall"],"items":["71be2fea254ce2bb"]},
+"azure.microsoft.com|azure.microsoft.com/en-us/free/students": {"first_seen":"2026-12-16","last_seen":"2026-12-18","count":2,"sources":["site-nopaywall"],"items":["71be2fea254ce2bb","201169f197328a63"]},
 "azure.microsoft.com|azure.microsoft.com/en-us/pricing/free-services": {"first_seen":"2026-12-16","last_seen":"2026-12-16","count":1,"sources":["site-ai-release"],"items":["427221705cbd9a61"]},
 "azure.microsoft.com|azure.microsoft.com/en-us/pricing/offers/ms-azr-0044p": {"first_seen":"2026-12-16","last_seen":"2026-12-16","count":1,"sources":["gh-ai-gateways-awesome-free-ai-providers"],"items":["c57560cd2d3ff61c"]},
 "azure.microsoft.com|azure.microsoft.com/free/students": {"first_seen":"2026-12-16","last_seen":"2026-12-16","count":1,"sources":["site-nopaywall"],"items":["ef1269f3a3008588"]},
