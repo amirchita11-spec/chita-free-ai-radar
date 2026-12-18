@@ -201,7 +201,7 @@ test("group ج: relay directory cards parsed; every item flagged relay_hub; logi
   assert.match(cards[0]!.url, /^https:\/\/mozhenzhen\.com\/free-relays\/\d+$/);
   assert.ok(cards.every((c) => c.links.length === 1 && c.links[0]!.startsWith("https://")));
   const real = await realCfg();
-  const jim = real.sources.filter((x) => x.group === "jim");
+  const jim = real.sources.filter((x) => x.group === "jim" && !x.trial); // phase 3 set; step 2 trial sources are tested in step2.test
   assert.equal(jim.length, 7);
   assert.ok(jim.every((x) => x.relay_hub));
   const ldoh = jim.find((x) => x.id === "jim-ldoh")!;
@@ -211,7 +211,7 @@ test("group ج: relay directory cards parsed; every item flagged relay_hub; logi
   const r = await collectAll(cfg, net, { now: new Date("2026-12-16T15:00:00Z"), seen: {}, groups: {}, prevStates: {} });
   assert.ok(!net.calls.some((c) => c.includes("ldoh")), "login-only site never requested");
   assert.ok(r.items.length === 3 && r.items.every((i) => i.flags.includes("relay_hub")));
-  const vav = real.sources.filter((x) => x.group === "vav");
+  const vav = real.sources.filter((x) => x.group === "vav" && !x.trial);
   assert.equal(vav.length, 21);
   assert.ok(vav.some((x) => x.url === "https://console.groq.com/docs/changelog"));
 });

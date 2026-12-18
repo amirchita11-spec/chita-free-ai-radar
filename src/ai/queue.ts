@@ -13,6 +13,7 @@ export function kindOf(collector: CollectorKind | undefined, group: string): Sou
     case "change_feed": case "openrouter_models": case "models_dev": return "machine";
     case "github_list": case "web_list": case "relay_cards": return "list";
     case "telegram": return "channel";
+    case "data_diff": return group === "vav" ? "official" : group === "he2" ? "machine" : "list"; // S-097
     case "feed": return group === "vav" ? "official" : "channel"; // reddit, hacker news, forums are social; github changelog is official
     default: return "channel";
   }

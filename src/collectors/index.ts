@@ -12,10 +12,53 @@ import { changeFeedToDrafts, feedToDrafts } from "./feed.js";
 import { modelsDevFree, openRouterFree } from "./machine.js";
 import { parseRelayCards } from "./relay.js";
 import { isPageDue, normalizePageText, pageChangeDrafts, tehranParts } from "./official.js";
+import { dataLines } from "./data.js";
+import type { Schedule } from "../lib/types.js";
 import { BypassBudgetError, NeedsProxyError, type Ladder, type Rung } from "../bypass/index.js";
 
 export const sha = (s: string, n = 20) => createHash("sha1").update(s).digest("hex").slice(0, n);
 const DAY = 86_400_000;
+
+/** S-097: GitHub API addresses are read with the repo's own token (SPEC §6 load rule), never without it; raw body. */
+export function githubHeaders(url: string): Record<string, string> {
+  if (hostOf(url) !== "api.github.com") return {};
+  const h: Record<string, string> = { accept: "application/vnd.github.raw+json" };
+  const tok = process.env.GITHUB_TOKEN;
+  if (tok) h.authorization = `Bearer ${tok}`; // never logged
+  return h;
+}
+
+/** S-097: daily = once a Tehran day after the set hour (as group و); weekly = seven days after the last check. */
+export function isScheduleDue(sched: Schedule, lastCheckedOn: string | null, now: Date, hour: number): boolean {
+  if (sched === "hourly") return true;
+  if (sched === "daily") return isPageDue(lastCheckedOn, now, hour);
+  const p = tehranParts(now);
+  if (p.hour < hour) return false;
+  return !lastCheckedOn || Date.parse(p.date) - Date.parse(lastCheckedOn) >= 7 * DAY;
+}
+export const scheduleOf = (src: SourceConfig): Schedule => (src.collector === "official_page" ? "daily" : src.schedule ?? "hourly");
+
+class NotModified extends Error { constructor() { super("not modified (304)"); this.name = "NotModified"; } }
+
+/** S-097: per-source network that asks "not changed?" (ETag / If-Modified-Since) for the source's own address,
+ * applies the size limit and records the response size. A 304 ends the read with nothing new. */
+function sourceNet(base: Net, src: SourceConfig, st: SourceState, conditional: boolean, got: { etag?: string | null; lm?: string | null }): Net {
+  return {
+    resolveFinal: (u) => base.resolveFinal(u),
+    async fetchText(url, opts = {}) {
+      const own = url === src.url;
+      const headers = { ...(opts.headers ?? {}) };
+      if (own && conditional) {
+        if (st.http_etag) headers["if-none-match"] = st.http_etag;
+        if (st.http_last_modified) headers["if-modified-since"] = st.http_last_modified;
+      }
+      const r = await base.fetchText(url, { ...opts, headers, maxBytes: own && src.max_bytes ? src.max_bytes : opts.maxBytes });
+      if (own) { got.etag = r.etag ?? null; got.lm = r.lastModified ?? null; if (r.status !== 304) st.last_bytes = r.text.length; }
+      if (r.status === 304) throw new NotModified();
+      return r;
+    },
+  };
+}
 
 /** seen index: hash of a key → first-seen date (YYYY-MM-DD). D-051. */
 export type SeenIndex = Record<string, string>;
@@ -44,7 +87,7 @@ export async function runCollector(src: SourceConfig, s: CollectSettings, net: N
       return drafts;
     }
     case "feed":
-      return feedToDrafts((await net.fetchText(src.url, { headers: { accept: "application/rss+xml, application/atom+xml, text/xml" } })).text);
+      return feedToDrafts((await net.fetchText(src.url, { headers: { accept: "application/rss+xml, application/atom+xml, text/xml", ...githubHeaders(src.url) } })).text);
     case "change_feed":
       return changeFeedToDrafts((await net.fetchText(src.url, { headers: { accept: "application/rss+xml, text/xml" } })).text, s.event_prefixes);
     case "openrouter_models":
@@ -54,7 +97,8 @@ export async function runCollector(src: SourceConfig, s: CollectSettings, net: N
       return parseRelayCards(r.text, r.url, max);
     }
     case "official_page":
-      throw new Error("official_page is read by collectAll (needs the stored snapshot)");
+    case "data_diff":
+      throw new Error(`${src.collector} is read by collectAll (needs the stored snapshot)`);
     case "models_dev":
       return modelsDevFree((await net.fetchText(src.url, { headers: { accept: "application/json" } })).text, s.models_dev_exclude_provider_patterns, s.models_dev_exclude_providers);
   }
@@ -73,6 +117,7 @@ function freshState(src: SourceConfig, prev?: SourceState): SourceState {
     rung: prev?.rung ?? null, rung_checked_at: prev?.rung_checked_at ?? null, page_checked_on: prev?.page_checked_on ?? null, skip_reason: null,
     last_attempt: prev?.last_attempt ?? null, last_ok: prev?.last_ok ?? null, fail_count: prev?.fail_count ?? 0,
     retry_after: prev?.retry_after ?? null, last_error: prev?.last_error ?? null, last_count: 0, last_new: 0, duration_ms: 0,
+    http_etag: prev?.http_etag ?? null, http_last_modified: prev?.http_last_modified ?? null, gate_last: prev?.gate_last ?? null, last_bytes: prev?.last_bytes, not_modified: false,
   };
 }
 
@@ -116,8 +161,9 @@ export function shouldAttempt(src: SourceConfig, st: SourceState, now: Date, s?:
     st.skip_reason = `${st.state} until ${st.retry_after}`;
     return false;
   }
-  if (src.collector === "official_page" && s && !isPageDue(st.page_checked_on, now, s.official_page_hour_tehran)) {
-    st.skip_reason = `daily check ${st.page_checked_on ? "done for " + st.page_checked_on : "waits for " + s.official_page_hour_tehran + ":00 Tehran"} (D-061)`;
+  const sched = scheduleOf(src);
+  if (sched !== "hourly" && s && !isScheduleDue(sched, st.page_checked_on, now, s.official_page_hour_tehran)) {
+    st.skip_reason = `${sched} check ${st.page_checked_on ? "done for " + st.page_checked_on : "waits for " + s.official_page_hour_tehran + ":00 Tehran"} (D-061, S-097)`;
     return false;
   }
   return true;
@@ -150,6 +196,8 @@ export interface CollectOptions {
   ladder?: Ladder;
   /** Group و: last stored snapshot per source id. */
   pages?: Record<string, string>;
+  /** S-097: one-time probe of new sources: schedules and "not changed" are ignored, nothing is skipped by time. */
+  probe?: boolean;
 }
 
 export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOptions): Promise<CollectResult> {
@@ -168,7 +216,7 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
   );
   if (opts.breakSource && !sources.some((x) => x.id === opts.breakSource)) throw new Error(`unknown source for break test: ${opts.breakSource}`);
 
-  await Promise.all(sources.map(async (src) => {
+  const readOne = async (src: SourceConfig, gateNewest?: string | null) => {
     const st = freshState(src, opts.prevStates[src.id]);
     states[src.id] = st;
     if (!src.enabled) {
@@ -176,14 +224,22 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
     }
     const wasWaiting = st.state === "needs_bypass";
     applyTransientRule(st, s);
-    if (!shouldAttempt(src, st, now, s)) return; // keeps disabled_auto / needs_bypass / needs_proxy until retry_after
+    if (opts.probe) { /* S-097: the one-time test reads every source once */ }
+    else if (!shouldAttempt(src, st, now, s)) return; // keeps disabled_auto / needs_bypass / needs_proxy until retry_after
+    // S-097: a big file is read only after its commit feed shows a new newest entry (or when no snapshot exists yet).
+    if (src.gate_source && !opts.probe && opts.pages?.[src.id] !== undefined && (!gateNewest || gateNewest === st.gate_last)) {
+      st.skip_reason = `waits for a new entry in ${src.gate_source} (S-097)`; return;
+    }
     const t0 = Date.now();
     st.last_attempt = iso;
     const from = useLadder ? startRung(st, now, s) : 1;
     const lad = useLadder ? opts.ladder!.forSource(from) : null;
-    const srcNet = lad?.net ?? net;
+    const got: { etag?: string | null; lm?: string | null } = {};
+    const conditional = !opts.probe && (src.collector === "feed" || (src.collector === "data_diff" && opts.pages?.[src.id] !== undefined));
+    const srcNet = sourceNet(lad?.net ?? net, src, st, conditional, got);
     try {
       const target = src.collector === "github_list" ? "https://api.github.com/" : src.url;
+      st.not_modified = false;
       if (!isPublicUrl(target)) throw new BlockedUrlError("blocked non-public source URL");
       const limit = s.source_timeout_ms + (useLadder ? s.bypass_budget_ms : 0);
       let drafts: Draft[];
@@ -194,9 +250,15 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
         drafts = pageChangeDrafts(src.id, src.url, src.provider, opts.pages?.[src.id], text);
         if (opts.pages?.[src.id] !== text) pages[src.id] = text;
         st.page_checked_on = tehranParts(now).date;
+      } else if (src.collector === "data_diff") {
+        drafts = await withTimeout(readData(src, s, srcNet, opts.pages?.[src.id], pages), limit);
       } else {
         drafts = await withTimeout(runCollector(src, s, srcNet), limit);
       }
+      if (src.keyword_filter) { const re = new RegExp(src.keyword_filter, "i"); drafts = drafts.filter((d) => re.test(`${d.title}\n${d.text}`)); }
+      if (scheduleOf(src) !== "hourly") st.page_checked_on = tehranParts(now).date;
+      if (src.gate_source) st.gate_last = gateNewest ?? st.gate_last ?? null;
+      if (got.etag !== undefined) { st.http_etag = got.etag; st.http_last_modified = got.lm ?? null; }
       perSource.push({ src, drafts });
       st.state = "ok"; st.last_ok = iso; st.fail_count = 0; st.retry_after = null; st.last_error = null;
       st.needs_bypass = false; st.disabled_reason = null; st.last_count = drafts.length;
@@ -207,6 +269,13 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
         if ((wasWaiting || from > 1 || lad.walledAtPlain()) && !src.exclude_from_bypass_ratio) { bypass.needed++; bypass.read++; bypass.by_rung[String(used)] = (bypass.by_rung[String(used)] ?? 0) + 1; }
       }
     } catch (err) {
+      if (err instanceof NotModified) {
+        // S-097: "not changed" is a normal, successful read with nothing new.
+        perSource.push({ src, drafts: [] });
+        st.state = "ok"; st.last_ok = iso; st.fail_count = 0; st.retry_after = null; st.last_error = null; st.not_modified = true; st.last_count = 0;
+        if (scheduleOf(src) !== "hourly") st.page_checked_on = tehranParts(now).date;
+        return;
+      }
       const msg = mask(err instanceof Error ? `${err.name}: ${err.message}` : String(err)).slice(0, 300);
       st.last_error = msg;
       if (lad && (wasWaiting || from > 1 || lad.walledAtPlain() || err instanceof NeedsProxyError)) {
@@ -241,7 +310,13 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
       st.duration_ms = Date.now() - t0;
       if (src.watch_instability) checkInstability(st, s, now);
     }
-  }));
+  };
+  await Promise.all(sources.filter((x) => !x.gate_source).map((x) => readOne(x)));
+  // S-097: gated big files after their commit feeds.
+  for (const src of sources.filter((x) => x.gate_source)) {
+    const g = perSource.find((p) => p.src.id === src.gate_source);
+    await readOne(src, g?.drafts[0]?.url ?? null);
+  }
 
   // Normalize + dedupe in config order, so results are deterministic.
   const order = new Map(sources.map((x, i) => [x.id, i]));
@@ -331,7 +406,7 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
     sources_failed: vals.filter((v) => v.last_attempt === iso && v.state !== "ok").length,
     sources_skipped: vals.filter((v) => v.last_attempt !== iso).length,
     not_read: Object.entries(states).filter(([, v]) => !(v.state === "ok" && v.last_attempt === iso))
-      .map(([id, v]) => ({ id, state: v.last_attempt === iso ? v.state : (v.skip_reason?.startsWith("daily check") ? "skipped" : v.state), reason: (v.last_attempt === iso ? v.last_error : v.skip_reason ?? v.disabled_reason) ?? v.last_error ?? "skipped" }))
+      .map(([id, v]) => ({ id, state: v.last_attempt === iso ? v.state : (/^(daily|weekly) check|^waits for a new entry/.test(v.skip_reason ?? "") ? "skipped" : v.state), reason: (v.last_attempt === iso ? v.last_error : v.skip_reason ?? v.disabled_reason) ?? v.last_error ?? "skipped" }))
       .sort((a, b) => a.id.localeCompare(b.id)),
     raw_total: rawTotal, raw_new: items.length, duplicates: dup, by_group: byGroup, change_events: ce,
     groups_touched: touched.size, short_links_expanded: expansions,
@@ -348,4 +423,17 @@ export function pruneSeen(seen: SeenIndex, now: Date, days: number): SeenIndex {
 export function pruneGroups(groups: GroupIndex, now: Date, days: number): GroupIndex {
   const cut = new Date(now.getTime() - days * DAY).toISOString().slice(0, 10);
   return Object.fromEntries(Object.entries(groups).filter(([, g]) => g.last_seen >= cut));
+}
+
+/** S-097: a data file or a page without a feed, compared line by line with the previous run. */
+async function readData(src: SourceConfig, s: CollectSettings, net: Net, prev: string | undefined, pages: Record<string, string>): Promise<Draft[]> {
+  const r = await net.fetchText(src.url, { headers: { accept: src.data_format === "html" ? "text/html" : "*/*", ...githubHeaders(src.url) } });
+  const fmt = src.data_format ?? (/^\s*[[{]/.test(r.text) ? "json" : /<html|<body|<div/i.test(r.text.slice(0, 2000)) ? "html" : "text");
+  const text = dataLines(r.text, fmt, src.line_filter, src.max_chars ?? s.official_page_max_chars);
+  if (r.text.trim().length < 2) throw new Error("empty response");
+  if (prev !== text) pages[src.id] = text;
+  return pageChangeDrafts(src.id, src.url, src.provider, prev, text).map((d) => {
+    const links = [...new Set((d.text.match(/https?:\/\/[^\s"'<>)\]]+/g) ?? []))].slice(0, 20);
+    return { ...d, title: d.title.replace(/^Official page changed/, "Data changed"), official_url: undefined, links, flags: ["data_changed"] };
+  });
 }

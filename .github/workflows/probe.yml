@@ -1,0 +1,38 @@
+name: probe
+# S-097: one-time probe of the added sources (step 2). Writes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Comma-separated source ids (empty = every trial source)"
+        required: false
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: radar-probe
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Browser for the anti-bot ladder (system Chrome, no download when present)
+        run: |
+          p=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)
+          if [ -z "$p" ]; then npx playwright-core install chromium; p=$(ls -d "$HOME"/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1); fi
+          echo "CHROME_PATH=$p" >> "$GITHUB_ENV"
+      - run: node dist/src/probe.js
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROBE_IDS: ${{ inputs.ids }}
+      - name: Stop the anti-bot solver (D-066)
+        if: ${{ always() }}
+        run: docker rm -f radar-solver >/dev/null 2>&1 || true

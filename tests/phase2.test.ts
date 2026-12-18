@@ -208,7 +208,7 @@ test("manually disabled sources are never requested (D-046)", async () => {
   assert.match(tg.waiting_label ?? "", /phase 5/);
   const groups = new Set(cfg.sources.map((x) => x.group));
   assert.deepEqual([...groups].sort(), ["alef", "be", "dal", "he", "he2", "jim", "vav"]);
-  assert.ok(cfg.sources.filter((x) => x.group === "be").every((x) => x.max_items === 100));
+  assert.ok(cfg.sources.filter((x) => x.group === "be" && x.collector === "web_list").every((x) => x.max_items === 100));
 });
 
 test("anti-bot detection: 429, challenge pages, and reddit's rate-limit 404", () => {

@@ -49,7 +49,10 @@ export interface Source {
 }
 
 /** How a source is read in phase 2. */
-export type CollectorKind = "github_list" | "web_list" | "telegram" | "feed" | "change_feed" | "openrouter_models" | "models_dev" | "official_page" | "relay_cards";
+export type CollectorKind = "github_list" | "web_list" | "telegram" | "feed" | "change_feed" | "openrouter_models" | "models_dev" | "official_page" | "relay_cards" | "data_diff";
+
+/** S-097 (SPEC §6 load rule): how often a source is read. official_page is always daily. */
+export type Schedule = "hourly" | "daily" | "weekly";
 
 /** One entry of config/sources.json → sources[]. Static config; runtime state lives in status.json. */
 export interface SourceConfig {
@@ -70,6 +73,18 @@ export interface SourceConfig {
   max_items?: number;
   link_patterns?: string[]; // web_list: regexes on absolute URL, or "external"
   repo?: string; // github_list
+  // S-097 (step 2, SPEC §6 "افزوده‌ی دور شخم" and load rule):
+  schedule?: Schedule; // default hourly; daily/weekly run in the first run after official_page_hour_tehran
+  trial?: boolean; // label «آزمایشی»: every added source starts as trial
+  trial_since?: string; // YYYY-MM-DD; after 14 days with no verified lead → low weight (weekly report)
+  data_format?: "json" | "text" | "html"; // data_diff: how the file is turned into lines
+  line_filter?: string; // data_diff: regex; only matching lines are kept and compared
+  keyword_filter?: string; // any collector: regex on title + text; other items are dropped
+  max_chars?: number; // data_diff: stored snapshot limit (default official_page_max_chars)
+  max_bytes?: number; // hard size limit of one response (hourly data files: 500 KB)
+  gate_source?: string; // data_diff: read only after this feed shows a new newest entry (big files)
+  lead_only?: boolean; // lead only: the source name is never published
+  low_trust?: boolean; // low trust (grey relay talk)
 }
 
 export interface EventPrefixes {
@@ -164,6 +179,11 @@ export interface SourceState {
   last_count: number;
   last_new: number;
   duration_ms: number;
+  http_etag?: string | null; // S-097: conditional request ("not changed")
+  http_last_modified?: string | null;
+  gate_last?: string | null; // S-097: newest entry of the gate feed when the big file was last read
+  last_bytes?: number; // S-097: size of the last response (load rule check)
+  not_modified?: boolean; // S-097: last attempt answered 304
 }
 
 export interface CollectSummary {

@@ -15,7 +15,7 @@ export class BlockedUrlError extends Error {
 }
 
 export interface FetchOpts { headers?: Record<string, string>; timeoutMs?: number; maxBytes?: number }
-export interface FetchResult { status: number; url: string; text: string }
+export interface FetchResult { status: number; url: string; text: string; etag?: string | null; lastModified?: string | null }
 
 /** The network surface collectors use; tests pass a fake. */
 export interface Net {
@@ -115,10 +115,12 @@ export function createNet(minIntervalMs = 3000): Net {
   return {
     async fetchText(url, opts = {}) {
       const { res, url: finalUrl } = await follow(url, "GET", opts);
+      // S-097: conditional request answered "not changed".
+      if (res.status === 304) { await res.body?.cancel(); return { status: 304, url: finalUrl, text: "", etag: res.headers.get("etag"), lastModified: res.headers.get("last-modified") }; }
       const text = await readLimited(res, opts.maxBytes ?? 20_000_000);
       if (looksLikeAntiBot(res.status, text, res.headers)) throw new AntiBotError(`anti-bot wall (HTTP ${res.status})`, res.status);
       if (res.status < 200 || res.status >= 300) throw new HttpError(`HTTP ${res.status}`, res.status);
-      return { status: res.status, url: finalUrl, text };
+      return { status: res.status, url: finalUrl, text, etag: res.headers.get("etag"), lastModified: res.headers.get("last-modified") };
     },
     async resolveFinal(url) {
       let r = await follow(url, "HEAD", { timeoutMs: 15000 });
