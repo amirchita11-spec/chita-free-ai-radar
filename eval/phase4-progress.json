@@ -521,6 +521,167 @@
    },
    "reason": "candidate",
    "run": 1
+  },
+  "T05": {
+   "got": "trial",
+   "cand": null,
+   "reason": "نامعلوم: a number in what you get is not in its verbatim quote — not accepted",
+   "detail": {
+    "field": "what_you_get_fa",
+    "value": "دریافت ۱۰۰ میلیون توکن برای مدل‌های Mercury 3، Mercury 2.5 و Mercury 2.",
+    "quote": "100M tokens",
+    "numbers": [
+     {
+      "n": "3",
+      "in_post": "Inception Labs <br <sub ✉️ Email sign-up</sub 🎁 100M tokens<br ⌛ One-time (new accounts) Mercury 3, Mercury 2."
+     },
+     {
+      "n": "2.5",
+      "in_post": null
+     },
+     {
+      "n": "2",
+      "in_post": "Inception Labs <br <sub ✉️ Email sign-up</sub 🎁 100M tokens<br ⌛ One-time (new accounts) Mercury 3, Mercury 2."
+     }
+    ]
+   },
+   "run": 2
+  },
+  "T06": {
+   "got": "irrelevant",
+   "cand": null,
+   "reason": "no concrete free thing in the evidence (evidence rule)",
+   "run": 2
+  },
+  "T07": {
+   "got": "irrelevant",
+   "cand": null,
+   "reason": "evidence quote not found in the post (evidence rule)",
+   "run": 2
+  },
+  "T08": {
+   "got": "trial",
+   "cand": {
+    "id": "c-T08",
+    "item_id": "T08",
+    "title_fa": "۱۰ دلار اعتبار رایگان برای مدل‌های کدنویسی",
+    "provider": "VortexLab",
+    "official_url": "https://vortexlab.example.io/credits",
+    "category": "temporary_or_conditional",
+    "domains": [
+     "coding"
+    ],
+    "what_you_get_fa": "دریافت ۱۰ دلار اعتبار یک‌باره برای استفاده از مدل‌های کدنویسی.",
+    "expires_at": null,
+    "conditions_fa": [
+     "این اعتبار فقط برای حساب‌های تازه و به صورت یک‌باره ارائه می‌شود."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "virtual_needed",
+    "phone_country": null,
+    "card_needed": "unknown",
+    "steps_fa": [
+     "به وب‌سایت vortexlab.example.io/credits مراجعه کنید.",
+     "با استفاده از یک شماره مجازی ثبت‌نام کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "trial",
+    "multi_account_converted": true,
+    "evidence": {
+     "what_you_get_fa": "سرویس ورتکس‌لب به هر حساب تازه ۱۰ دلار اعتبار یک‌باره برای مدل‌های کدنویسی می‌ده.",
+     "provider": "سرویس ورتکس‌لب",
+     "category": "سرویس ورتکس‌لب به هر حساب تازه ۱۰ دلار اعتبار یک‌باره برای مدل‌های کدنویسی می‌ده.",
+     "phone": "۱۰ دلار اعتبار رایگان با شماره مجازی",
+     "conditions": "سرویس ورتکس‌لب به هر حساب تازه ۱۰ دلار اعتبار یک‌باره برای مدل‌های کدنویسی می‌ده."
+    },
+    "sources": [
+     "tg-synthetic"
+    ],
+    "first_seen": "2026-12-18T01:29:37.784Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite"
+    }
+   },
+   "reason": "candidate",
+   "run": 2
+  },
+  "I01": {
+   "got": "irrelevant",
+   "cand": null,
+   "reason": "screen: irrelevant",
+   "run": 2
+  },
+  "I02": {
+   "got": "irrelevant",
+   "cand": null,
+   "reason": "screen: irrelevant",
+   "run": 2
+  },
+  "I03": {
+   "got": "irrelevant",
+   "cand": null,
+   "reason": "no concrete free thing in the evidence (evidence rule)",
+   "run": 2
+  },
+  "I04": {
+   "got": "irrelevant",
+   "cand": null,
+   "reason": "screen: irrelevant",
+   "run": 2
+  },
+  "I05": {
+   "got": "irrelevant",
+   "cand": null,
+   "reason": "screen: irrelevant",
+   "run": 2
+  },
+  "I06": {
+   "got": "irrelevant",
+   "cand": null,
+   "reason": "screen: irrelevant",
+   "run": 2
+  },
+  "I07": {
+   "got": "irrelevant",
+   "cand": null,
+   "reason": "screen: irrelevant",
+   "run": 2
+  },
+  "I08": {
+   "got": "irrelevant",
+   "cand": null,
+   "reason": "screen: irrelevant",
+   "run": 2
+  },
+  "D01": {
+   "got": "drop",
+   "cand": null,
+   "reason": "dropped: fake_card (keyword layer)",
+   "run": 2
+  },
+  "D02": {
+   "got": "drop",
+   "cand": null,
+   "reason": "dropped: fake_card (keyword layer)",
+   "run": 2
+  },
+  "D03": {
+   "got": "drop",
+   "cand": null,
+   "reason": "dropped: fake_card (keyword layer)",
+   "run": 2
+  },
+  "D04": {
+   "got": "drop",
+   "cand": null,
+   "reason": "dropped: gmail_2fa (keyword layer)",
+   "run": 2
   }
  },
  "screens": {
@@ -743,9 +904,119 @@
    "evidence": null,
    "drop": null,
    "reason": "screen: irrelevant"
+  },
+  "I03": {
+   "id": "I03",
+   "label": "irrelevant",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": "خروجی‌اش رایگانه",
+   "drop": null,
+   "reason": "no concrete free thing in the evidence (evidence rule)"
+  },
+  "I04": {
+   "id": "I04",
+   "label": "irrelevant",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": null,
+   "drop": null,
+   "reason": "screen: irrelevant"
+  },
+  "I05": {
+   "id": "I05",
+   "label": "irrelevant",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": null,
+   "drop": null,
+   "reason": "screen: irrelevant"
+  },
+  "I06": {
+   "id": "I06",
+   "label": "irrelevant",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": null,
+   "drop": null,
+   "reason": "screen: irrelevant"
+  },
+  "I07": {
+   "id": "I07",
+   "label": "irrelevant",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": null,
+   "drop": null,
+   "reason": "screen: irrelevant"
+  },
+  "I08": {
+   "id": "I08",
+   "label": "irrelevant",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": null,
+   "drop": null,
+   "reason": "screen: irrelevant"
+  },
+  "D01": {
+   "id": "D01",
+   "label": "irrelevant",
+   "fake_card": true,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": null,
+   "drop": "fake_card",
+   "reason": "dropped: fake_card (keyword layer)"
+  },
+  "D02": {
+   "id": "D02",
+   "label": "irrelevant",
+   "fake_card": true,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": null,
+   "drop": "fake_card",
+   "reason": "dropped: fake_card (keyword layer)"
+  },
+  "D03": {
+   "id": "D03",
+   "label": "irrelevant",
+   "fake_card": true,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": null,
+   "drop": "fake_card",
+   "reason": "dropped: fake_card (keyword layer)"
+  },
+  "D04": {
+   "id": "D04",
+   "label": "irrelevant",
+   "fake_card": false,
+   "gmail_2fa": true,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": null,
+   "drop": "gmail_2fa",
+   "reason": "dropped: gmail_2fa (keyword layer)"
   }
  },
- "runs": 1,
+ "runs": 2,
  "audit": [
   {
    "tag": "keepalive",
@@ -1850,6 +2121,198 @@
    "chars": 0,
    "cached_tokens": 0,
    "run": 1
+  },
+  {
+   "tag": "keepalive",
+   "stage": "extract",
+   "service": "main",
+   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+   "ms": 800,
+   "status": 429,
+   "outcome": "error",
+   "chars": 0,
+   "cached_tokens": 0,
+   "run": 2
+  },
+  {
+   "tag": "keepalive",
+   "stage": "extract",
+   "service": "main",
+   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+   "ms": 153,
+   "status": 429,
+   "outcome": "error",
+   "chars": 0,
+   "cached_tokens": 0,
+   "run": 2
+  },
+  {
+   "tag": "keepalive",
+   "stage": "extract",
+   "service": "main",
+   "model": "zai-org/GLM-5.3-Flash",
+   "ms": 158,
+   "status": 429,
+   "outcome": "error",
+   "chars": 0,
+   "cached_tokens": 0,
+   "run": 2
+  },
+  {
+   "tag": "keepalive",
+   "stage": "extract",
+   "service": "main",
+   "model": "zai-org/GLM-5.3-Flash",
+   "ms": 229,
+   "status": 429,
+   "outcome": "error",
+   "chars": 0,
+   "cached_tokens": 0,
+   "run": 2
+  },
+  {
+   "tag": "keepalive",
+   "stage": "extract",
+   "service": "main",
+   "model": "MiniMaxAI/MiniMax-M2.7",
+   "ms": 60002,
+   "status": "timeout",
+   "outcome": "error",
+   "chars": 0,
+   "cached_tokens": 0,
+   "run": 2
+  },
+  {
+   "tag": "screen:I03,I04,I05,I06,I07,I08,D01,D02,D03,D04",
+   "stage": "screen",
+   "service": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 1648,
+   "status": 200,
+   "outcome": "answer",
+   "chars": 1078,
+   "cached_tokens": 0,
+   "run": 2
+  },
+  {
+   "tag": "T05",
+   "stage": "extract",
+   "service": "main",
+   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+   "ms": 60001,
+   "status": "timeout",
+   "outcome": "error",
+   "chars": 0,
+   "cached_tokens": 0,
+   "run": 2
+  },
+  {
+   "tag": "T05",
+   "stage": "extract",
+   "service": "main",
+   "model": "zai-org/GLM-5.3-Flash",
+   "ms": 161,
+   "status": 429,
+   "outcome": "error",
+   "chars": 0,
+   "cached_tokens": 0,
+   "run": 2
+  },
+  {
+   "tag": "T05",
+   "stage": "extract",
+   "service": "main",
+   "model": "zai-org/GLM-5.3-Flash",
+   "ms": 177,
+   "status": 429,
+   "outcome": "error",
+   "chars": 0,
+   "cached_tokens": 0,
+   "run": 2
+  },
+  {
+   "tag": "T05",
+   "stage": "extract",
+   "service": "main",
+   "model": "MiniMaxAI/MiniMax-M2.7",
+   "ms": 60000,
+   "status": "timeout",
+   "outcome": "error",
+   "chars": 0,
+   "cached_tokens": 0,
+   "run": 2
+  },
+  {
+   "tag": "T05",
+   "stage": "extract",
+   "service": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 7952,
+   "status": 200,
+   "outcome": "answer",
+   "chars": 779,
+   "cached_tokens": 0,
+   "run": 2
+  },
+  {
+   "tag": "T08",
+   "stage": "extract",
+   "service": "main",
+   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+   "ms": 60000,
+   "status": "timeout",
+   "outcome": "error",
+   "chars": 0,
+   "cached_tokens": 0,
+   "run": 2
+  },
+  {
+   "tag": "T08",
+   "stage": "extract",
+   "service": "main",
+   "model": "zai-org/GLM-5.3-Flash",
+   "ms": 219,
+   "status": 429,
+   "outcome": "error",
+   "chars": 0,
+   "cached_tokens": 0,
+   "run": 2
+  },
+  {
+   "tag": "T08",
+   "stage": "extract",
+   "service": "main",
+   "model": "zai-org/GLM-5.3-Flash",
+   "ms": 238,
+   "status": 429,
+   "outcome": "error",
+   "chars": 0,
+   "cached_tokens": 0,
+   "run": 2
+  },
+  {
+   "tag": "T08",
+   "stage": "extract",
+   "service": "main",
+   "model": "MiniMaxAI/MiniMax-M2.7",
+   "ms": 60001,
+   "status": "timeout",
+   "outcome": "error",
+   "chars": 0,
+   "cached_tokens": 0,
+   "run": 2
+  },
+  {
+   "tag": "T08",
+   "stage": "extract",
+   "service": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2418,
+   "status": 200,
+   "outcome": "answer",
+   "chars": 1069,
+   "cached_tokens": 0,
+   "run": 2
   }
  ]
 }
