@@ -1,0 +1,1 @@
+{"aliases":["openai","gpt-oss","gpt-oss-20b","ovh-reasoning"],"audio":false,"community":false,"description":"GPT-6 Luna, no reasoning (Azure)","input_modalities":["text"],"name":"openai-fast","output_modalities":["text"],"reasoning":true,"tier":"anonymous","tools":true,"vision":false}
