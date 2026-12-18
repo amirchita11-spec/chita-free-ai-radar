@@ -32,7 +32,7 @@ export interface Candidate {
   expires_at: string | null;
   /** SPEC §5 (v3.1): the company's own conditions, each with a verbatim quote; empty when the post states none. */
   conditions_fa: string[];
-  /** SPEC §5 (v3.1): the exact inactivity rule when the post states one, else "نامعلوم" (D-091). */
+  /** SPEC §5 (v3.1): the exact inactivity rule when the post states one, else "نامعلوم" (S-091). */
   activity_rule_fa: string;
   needs_vpn: Tri;
   phone: PhoneRequirement;
@@ -42,7 +42,7 @@ export interface Candidate {
   status: "unverified";
   warning_level: WarningLevel;
   warning_text_fa: string | null;
-  /** D-091: relay stations go only to the warning section, never the main tabs or Telegram. */
+  /** S-091: relay stations go only to the warning section, never the main tabs or Telegram. */
   section: "main" | "warning";
   screen_label: "free" | "trial";
   multi_account_converted: boolean;

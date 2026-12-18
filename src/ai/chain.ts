@@ -145,7 +145,7 @@ export class Chain {
             if (ra < this.timeLeft()) { waited = true; await this.sleep(ra); continue; }
           }
           if (r.status >= 500 && r.status <= 599 && !waited && 5000 < this.timeLeft()) {
-            // D-092: a server-side 5xx is usually momentary; wait five seconds once, then the next model.
+            // S-092: a server-side 5xx is usually momentary; wait five seconds once, then the next model.
             waited = true; tried.push(`${l.id}/${model}: HTTP ${r.status} (waited 5 s)`); await this.sleep(5000); continue;
           }
           if (r.status === 429) {
@@ -190,13 +190,29 @@ export function errorCode(body: string): string | undefined {
   return undefined;
 }
 
-/** Pulls the first JSON object or array out of a model answer (models sometimes wrap it in a code fence). */
+/** S-093 (manager answer to question 58): reads only the FIRST complete, valid JSON object or array in a model answer
+ * (models sometimes wrap it in a code fence or add text after it). Anything after it is ignored; callers then check the shape. */
 export function parseJsonAnswer(text: string): unknown {
   const t = text.trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "");
-  try { return JSON.parse(t); } catch { /* fall through */ }
-  const a = t.indexOf("["), o = t.indexOf("{");
-  const start = a >= 0 && (o < 0 || a < o) ? a : o;
-  if (start < 0) throw new Error("no JSON in answer");
-  const end = t.lastIndexOf(t[start] === "[" ? "]" : "}");
-  return JSON.parse(t.slice(start, end + 1));
+  for (let start = 0; start < t.length; start++) {
+    const open = t[start];
+    if (open !== "{" && open !== "[") continue;
+    const end = balancedEnd(t, start);
+    if (end < 0) continue;
+    try { return JSON.parse(t.slice(start, end + 1)); } catch { /* try the next opening bracket */ }
+  }
+  throw new Error("no valid JSON in answer");
+}
+
+/** Index of the bracket that closes the one at `start`, skipping brackets inside JSON strings; -1 when it never closes. */
+function balancedEnd(t: string, start: number): number {
+  let depth = 0, inStr = false, esc = false;
+  for (let i = start; i < t.length; i++) {
+    const c = t[i];
+    if (inStr) { if (esc) esc = false; else if (c === "\\") esc = true; else if (c === '"') inStr = false; continue; }
+    if (c === '"') inStr = true;
+    else if (c === "{" || c === "[") depth++;
+    else if (c === "}" || c === "]") { depth--; if (depth === 0) return i; if (depth < 0) return -1; }
+  }
+  return -1;
 }

@@ -39,6 +39,10 @@ export interface RunAiOptions {
   post?: HttpPost;
   now?: () => Date;
   sleep?: (ms: number) => Promise<void>;
+  /** S-093: screening results kept from an earlier run; these items are not screened again. */
+  prescreened?: Map<string, ScreenOut>;
+  /** Called as soon as an item is screened (before extraction); the evaluation records it at once. */
+  onScreen?: (item: AiItem, s: ScreenOut) => void;
   /** Called per item outcome; the evaluation uses it. */
   onItem?: (item: AiItem, s: ScreenOut | null, out: Candidate | null, reason: string) => void;
 }
@@ -67,9 +71,14 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
     const n = Math.max(1, o.cfg.screen_batch_size);
     for (let k = 0; k < o.queue.length; k += n) {
       const batch = o.queue.slice(k, k + n);
-      let screened: ScreenOut[];
-      try { screened = await screenBatch(chain, batch); }
+      const pre = o.prescreened ?? new Map<string, ScreenOut>();
+      const need = batch.filter((i) => !pre.has(i.id));
+      let fresh: ScreenOut[] = [];
+      try { if (need.length) fresh = await screenBatch(chain, need); }
       catch (err) { if (err instanceof ChainExhausted) { sum.stopped_by = "no AI service answered for screening"; break; } throw err; }
+      need.forEach((i, x) => o.onScreen?.(i, fresh[x]!));
+      const byId = new Map(need.map((i, x) => [i.id, fresh[x]!]));
+      const screened = batch.map((i) => pre.get(i.id) ?? byId.get(i.id)!);
       for (let j = 0; j < batch.length; j++) {
         const item = batch[j]!, s = screened[j]!;
         sum.screened++;

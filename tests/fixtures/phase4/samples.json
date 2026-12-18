@@ -1,5 +1,5 @@
 {
- "_note": "Phase 4 evaluation set (D-073, D-075, D-078, reviewer corrections D-091). Real items are copied verbatim from branch data raw/2026-12-16.jsonl; synthetic ones are marked synthetic=true (ساختگی). label: free | trial | irrelevant | drop. expected_conditions: each listed phrase must appear in the evidence of a kept condition; expected_activity: phrases that must appear in the activity-rule evidence, null means the activity rule must be نامعلوم; expected_section: warning for relay stations; scope_any: the offer must be the AI part (one word must appear in what you get or the official link).",
+ "_note": "Phase 4 evaluation set (D-073, D-075, D-078, reviewer corrections S-091). Real items are copied verbatim from branch data raw/2026-12-16.jsonl; synthetic ones are marked synthetic=true (ساختگی). label: free | trial | irrelevant | drop. expected_conditions: each listed phrase must appear in the evidence of a kept condition; expected_activity: phrases that must appear in the activity-rule evidence, null means the activity rule must be نامعلوم; expected_section: warning for relay stations; scope_any: the offer must be the AI part (one word must appear in what you get or the official link).",
  "samples": [
   {
    "id": "F01",

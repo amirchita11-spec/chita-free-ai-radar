@@ -9,12 +9,16 @@ on:
         type: choice
         options: [none, gemini, groq, main]
         default: none
+      fresh:
+        description: "Start again from sample one (ignore the saved progress of this commit)"
+        type: boolean
+        default: false
 permissions:
-  contents: read
+  contents: write
 jobs:
   eval:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,9 +27,18 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: scripts/data-branch.sh checkout
+      - if: ${{ inputs.fresh }}
+        run: rm -f data-branch/eval/phase4-progress.json
+      # S-093: own 25-minute AI budget for the evaluation only; progress is saved after every sample and kept on the data branch,
+      # so the next run of the same commit goes on where this one stopped and no sample runs twice.
       - run: node dist/src/ai/eval.js
         env:
+          RADAR_AI_BUDGET_MS: "1500000"
+          RADAR_EVAL_PROGRESS: data-branch/eval/phase4-progress.json
           RADAR_AI_DISABLE: ${{ inputs.disable_service }}
           MAIN_API_KEY: ${{ secrets.MAIN_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      - if: always()
+        run: scripts/data-branch.sh commit "ai-eval progress run ${{ github.run_id }}"

@@ -65,7 +65,7 @@ export async function screenBatch(chain: Chain, items: AiItem[]): Promise<Screen
       const res = await chain.chat("screen", [{ role: "system", content: SCREEN_SYSTEM }, { role: "user", content: screenPrompt(ask) }], 120 * ask.length + 200);
       try {
         const arr = parseJsonAnswer(res.text);
-        if (!Array.isArray(arr)) throw new Error("not an array");
+        if (!Array.isArray(arr) || !arr.every((a) => !!a && typeof a === "object" && typeof (a as RawScreen).id === "string" && typeof (a as RawScreen).label === "string")) throw new Error("not an array of {id, label}");
         for (const a of arr as RawScreen[]) if (typeof a?.id === "string") answers.set(a.id, a);
         lastErr = null;
         break;

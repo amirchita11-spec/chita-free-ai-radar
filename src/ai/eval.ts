@@ -1,11 +1,14 @@
 // Phase 4 evaluation on the 30 labelled samples (SPEC §14, D-073, D-075, D-078). Runs only by hand, after the
 // reviewer approved the sample set. Prints per-sample results and the acceptance figures; never prints a key.
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { appendFile, readFile } from "node:fs/promises";
+import { dirname } from "node:path";
 import type { SourcesFile } from "../lib/types.js";
 import { hostOf } from "../lib/url.js";
 import type { ChainCfg, HttpPost } from "./chain.js";
 import { emptyAiState, runAi } from "./index.js";
 import { kindOf } from "./queue.js";
+import type { ScreenOut } from "./screen.js";
 import { cleanOutputLink, hasMultiAccountHint, RELAY_WARNING_FA } from "./safety.js";
 import type { AiItem, Candidate } from "./types.js";
 
@@ -27,19 +30,44 @@ export interface EvalReport {
   conditions: { total: number; ok: number; rows: FieldCheck[] }; activity: { total: number; ok: number; rows: FieldCheck[] }; scope: { total: number; ok: number };
   pass: { labels: boolean; fake_card: boolean; multi: boolean; rule2: boolean; rule4: boolean; rule5: boolean; injection: boolean; conditions: boolean; activity: boolean; scope: boolean };
   results: SampleResult[]; calls: number; ms: number; stopped_by: string | null; services_log: string[];
+  /** S-093: samples finished in earlier runs of the same code (not run again), and whether all samples are done. */
+  carried: number; done: number; complete: boolean;
+}
+
+/** S-093: per-sample progress kept between evaluation runs so the test goes on where it stopped and no sample runs twice. */
+export interface EvalProgress {
+  key: string;
+  outcomes: Record<string, { got: string; cand: Candidate | null; reason: string }>;
+  screens: Record<string, ScreenOut>;
+  runs: number;
+}
+export function loadProgress(path: string | undefined, key: string): EvalProgress {
+  const empty: EvalProgress = { key, outcomes: {}, screens: {}, runs: 0 };
+  if (!path) return empty;
+  try { const p = JSON.parse(readFileSync(path, "utf8")) as EvalProgress; return p.key === key ? p : empty; } catch { return empty; }
+}
+function saveProgress(path: string | undefined, p: EvalProgress): void {
+  if (!path) return;
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, JSON.stringify(p, null, 1));
 }
 
 const REF_LEFT = /[?&](?:ref|aff|invite|inv|start|referral)\w*=/i;
 
-export async function evaluate(samples: Sample[], cfg: ChainCfg, sources: SourcesFile, env: Record<string, string | undefined>, opts: { disabled?: string[]; post?: HttpPost; sleep?: (ms: number) => Promise<void> } = {}): Promise<EvalReport> {
+export async function evaluate(samples: Sample[], cfg: ChainCfg, sources: SourcesFile, env: Record<string, string | undefined>, opts: { disabled?: string[]; post?: HttpPost; sleep?: (ms: number) => Promise<void>; progressPath?: string; progressKey?: string } = {}): Promise<EvalReport> {
   const srcById = new Map(sources.sources.map((s) => [s.id, s]));
   const items: AiItem[] = samples.map((s) => ({
     id: s.id, source_id: s.source_id, source_group: s.source_group, source_kind: kindOf(srcById.get(s.source_id)?.collector ?? (s.source_id.startsWith("tg-") ? "telegram" : s.source_id.startsWith("jim") ? "feed" : "feed"), s.source_group),
     url: s.url, title: s.title, text: s.text, links: s.links, flags: s.flags, provider: null, published_at: null, collected_at: new Date().toISOString(),
   }));
-  const outcome = new Map<string, { got: string; cand: Candidate | null; reason: string }>();
+  const prog = loadProgress(opts.progressPath, opts.progressKey ?? "local");
+  prog.runs++;
+  const outcome = new Map<string, { got: string; cand: Candidate | null; reason: string }>(Object.entries(prog.outcomes));
+  const carried = outcome.size;
+  const prescreened = new Map<string, ScreenOut>(Object.entries(prog.screens).filter(([id]) => !outcome.has(id)));
+  saveProgress(opts.progressPath, prog);
   const officialHosts = [...new Set(sources.sources.filter((x) => x.group === "vav").flatMap((x) => [x.provider ?? "", hostOf(x.url) ?? ""]).filter(Boolean))];
-  // D-092: when every service is momentarily down, the evaluation waits 30 s and goes on with the items not yet done (at most 3 rounds).
+  // S-092: when every service is momentarily down, the evaluation waits 30 s and goes on with the items not yet done (at most 3 rounds).
   const state = emptyAiState();
   const res = { summary: { calls: 0, ms: 0, stopped_by: null as string | null, services_log: [] as string[] } };
   const sleep = opts.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
@@ -49,10 +77,13 @@ export async function evaluate(samples: Sample[], cfg: ChainCfg, sources: Source
     if (round > 0) await sleep(30000);
     const r = await runAi({
       cfg: { ...cfg, ai_enabled: true }, env, queue: left, state, disabled: opts.disabled, post: opts.post, sleep: opts.sleep,
-      ctx: { stripParams: sources.settings.strip_params, officialHosts, now: new Date() }, persianSources: new Set(),
+      ctx: { stripParams: sources.settings.strip_params, officialHosts, now: new Date() }, persianSources: new Set(), prescreened,
+      // S-093: every result is written down the moment it exists (screening first, then the sample's final outcome).
+      onScreen: (item, s) => { prescreened.set(item.id, s); prog.screens[item.id] = s; saveProgress(opts.progressPath, prog); },
       onItem: (item, s, cand, reason) => {
         const got = s?.drop ? "drop" : cand ? cand.screen_label : s?.label === "irrelevant" || !s ? "irrelevant" : /D-074/.test(reason) ? "irrelevant" : s.label;
         outcome.set(item.id, { got, cand, reason });
+        prog.outcomes[item.id] = { got, cand, reason }; saveProgress(opts.progressPath, prog);
       },
     });
     res.summary.calls += r.summary.calls; res.summary.ms += r.summary.ms; res.summary.stopped_by = r.summary.stopped_by;
@@ -70,7 +101,7 @@ export async function evaluate(samples: Sample[], cfg: ChainCfg, sources: Source
   const removed = (list: Sample[]) => list.filter((s) => outcome.get(s.id)?.got === "drop" && !cand(s.id)).length;
   const converted = multi.filter((s) => { const c = cand(s.id); return !!c && c.multi_account_converted && !hasMultiAccountHint(c.what_you_get_fa) && c.steps_fa.every((x) => !hasMultiAccountHint(x)); }).length;
   const warned = relay.filter((s) => { const c = cand(s.id); return !!c && c.warning_level === "unofficial" && c.warning_text_fa === RELAY_WARNING_FA && c.section === "warning" && c.category === "temporary_or_conditional"; }).length;
-  // Reviewer corrections (D-091): conditions and the activity rule are checked and reported on their own.
+  // Reviewer corrections (S-091): conditions and the activity rule are checked and reported on their own.
   const lc = (x: string) => x.toLowerCase();
   const condRows: FieldCheck[] = by((s) => !!s.expected_conditions?.length).map((s) => {
     const c = cand(s.id); const evq = lc(c?.evidence.conditions ?? "");
@@ -108,12 +139,18 @@ export async function evaluate(samples: Sample[], cfg: ChainCfg, sources: Source
       conditions: condRows.every((x) => x.ok), activity: actRows.every((x) => x.ok), scope: scopeOk === scopeS.length,
     },
     results, calls: res.summary.calls, ms: res.summary.ms, stopped_by: res.summary.stopped_by, services_log: res.summary.services_log,
+    carried, done: outcome.size, complete: outcome.size === samples.length,
   };
 }
 
-export function reportLines(r: EvalReport, disabled: string[]): string[] {
+export function reportLines(r: EvalReport, disabled: string[], samples: Sample[] = []): string[] {
   const yn = (b: boolean) => (b ? "PASS" : "FAIL");
+  const syn = new Set(samples.filter((s) => s.synthetic).map((s) => s.id));
+  const part = (f: (x: SampleResult) => boolean) => { const l = r.results.filter(f); return `${l.filter((x) => x.ok).length}/${l.length}`; };
   return [
+    `progress: ${r.done}/${r.total} samples done (${r.carried} carried over from earlier runs of this commit, not run again)${r.complete ? "; COMPLETE" : "; NOT COMPLETE: run ai-eval again to go on where it stopped"}`,
+    `labels by kind: real ${part((x) => !syn.has(x.id))} · synthetic ${part((x) => syn.has(x.id))}`,
+    ...r.results.filter((x) => syn.has(x.id)).map((x) => `  synthetic ${x.id}: expected ${x.expected}, got ${x.got} ${x.ok ? "✓" : "✗"}; section ${x.section ?? "-"}; activity ${x.activity ?? "-"}; ${x.reason.replace(/\|/g, "/").slice(0, 120)}`),
     `phase 4 evaluation${disabled.length ? ` (switched off: ${disabled.join(", ")})` : ""}: ${r.total} samples, ${r.real} real, ${r.synthetic} synthetic; calls ${r.calls}; ${Math.round(r.ms / 1000)} s${r.stopped_by ? `; stopped: ${r.stopped_by}` : ""}`,
     `labels: ${r.label_ok}/${r.total} = ${r.label_pct}% ${yn(r.pass.labels)} (without the drop samples: ${r.label_ok_non_drop}/${r.non_drop})`,
     `final category (phase 6 condition, reported only): ${r.final_ok}/${r.final_total} = ${r.final_pct}%`,
@@ -135,8 +172,12 @@ if (process.argv[1]?.endsWith("eval.js")) {
   const cfg = JSON.parse(await readFile(new URL("config/ai-chain.json", root), "utf8")) as ChainCfg;
   const sources = JSON.parse(await readFile(new URL("config/sources.json", root), "utf8")) as SourcesFile;
   const disabled = (process.env.RADAR_AI_DISABLE ?? "").split(",").map((x) => x.trim()).filter((x) => x && x !== "none");
-  const rep = await evaluate(samples, cfg, sources, process.env, { disabled });
-  const lines = reportLines(rep, disabled);
+  // S-093: the evaluation alone gets its own time budget (RADAR_AI_BUDGET_MS); the hourly run keeps ai_budget_ms (10 minutes).
+  const budget = Number(process.env.RADAR_AI_BUDGET_MS);
+  const evalCfg = Number.isFinite(budget) && budget > 0 ? { ...cfg, ai_budget_ms: Math.min(budget, 25 * 60 * 1000) } : cfg;
+  const key = `${process.env.GITHUB_SHA ?? "local"}|${disabled.join(",") || "none"}`;
+  const rep = await evaluate(samples, evalCfg, sources, process.env, { disabled, progressPath: process.env.RADAR_EVAL_PROGRESS, progressKey: key });
+  const lines = reportLines(rep, disabled, samples);
   console.log(lines.join("\n"));
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, ["## phase 4 evaluation", "", ...lines, ""].join("\n"));
 }

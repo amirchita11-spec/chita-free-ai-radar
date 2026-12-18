@@ -5,7 +5,7 @@ import type { SourcesFile } from "../src/lib/types.js";
 import { Chain, ChainExhausted, type ChainCfg, type HttpPost, parseJsonAnswer } from "../src/ai/chain.js";
 import { cleanOutputLink, hasMultiAccountHint, numbersBacked, preDrop, quoteInSource, safeSteps } from "../src/ai/safety.js";
 import { finishScreen } from "../src/ai/screen.js";
-import { finishExtract } from "../src/ai/extract.js";
+import { extractShapeError, finishExtract } from "../src/ai/extract.js";
 import { updateQueue } from "../src/ai/queue.js";
 import { emptyAiState, runAi } from "../src/ai/index.js";
 import { evaluate, type Sample } from "../src/ai/eval.js";
@@ -159,7 +159,7 @@ test("evaluation end to end with a fake model: drops, multi conversion, relay wa
   assert.deepEqual(rep.fake_card, { total: 3, removed: 3 });
   assert.deepEqual(rep.gmail_2fa, { total: 1, removed: 1 });
   assert.equal(rep.multi.converted, 3);
-  assert.equal(rep.relay.warned, 2, "relay → warning section, conditional category (D-091)");
+  assert.equal(rep.relay.warned, 2, "relay → warning section, conditional category (S-091)");
   assert.ok(rep.conditions.total >= 3 && rep.pass.conditions, JSON.stringify(rep.conditions.rows) + JSON.stringify(rep.results.find((x) => x.id === "F05")));
   assert.ok(rep.activity.total >= 3 && rep.pass.activity, JSON.stringify(rep.activity.rows));
   assert.ok(rep.pass.scope);
@@ -179,7 +179,7 @@ test("runAi stops cleanly on the call cap and keeps the rest in the queue", asyn
   assert.equal(r.queue.length, 2);
 });
 
-test("D-091: conditions and activity rule need verbatim quotes; no quote → none / نامعلوم; relay → warning section and conditional", async () => {
+test("S-091: conditions and activity rule need verbatim quotes; no quote → none / نامعلوم; relay → warning section and conditional", async () => {
   const sp = (await sources()).settings.strip_params;
   const ctx = { stripParams: sp, officialHosts: [], persianSource: false, now: new Date() };
   const text = "Requires IBM Cloud account with payment details up front. Lite plans never incur charges, and Lite instances are deleted after 30 days without activity (IBM Cloud free).";
@@ -195,7 +195,7 @@ test("D-091: conditions and activity rule need verbatim quotes; no quote → non
   assert.ok(r.ok && r.candidate.section === "warning" && r.candidate.category === "temporary_or_conditional" && r.candidate.activity_rule_fa === "نامعلوم");
 });
 
-test("D-092: evidence check tolerates digit-group spaces and markdown stars; a 5xx waits once then the next model", async () => {
+test("S-092: evidence check tolerates digit-group spaces and markdown stars; a 5xx waits once then the next model", async () => {
   assert.ok(numbersBacked("۳۰۰۰۰ واحد در روز", "даёт 30 000 внутренних единиц в сутки"));
   assert.ok(quoteInSource("免费模型无需充值即可调用", "free_quota：免费模型**无需充值**即可调用"));
   const cfg = await chainCfg();
@@ -204,4 +204,42 @@ test("D-092: evidence check tolerates digit-group spaces and markdown stars; a 5
   const waits: number[] = [];
   const r = await new Chain(cfg, { env: ENV, post, state: emptyAiState(), sleep: async (ms) => { waits.push(ms); } }).chat("extract", [{ role: "user", content: "x" }], 10);
   assert.equal(r.model, "deepseek-ai/DeepSeek-V4-Flash-0731"); assert.deepEqual(waits, [5000]);
+});
+
+test("S-093: only the first valid JSON answer is read, then checked against the structure", () => {
+  assert.deepEqual(parseJsonAnswer('{"a":1}\n\nNote: {"b":2} also {broken'), { a: 1 });
+  assert.deepEqual(parseJsonAnswer('text {bad json} then {"a":"x}y"} and [1]'), { a: "x}y" });
+  assert.throws(() => parseJsonAnswer("no json {here"));
+  assert.equal(extractShapeError([1]), "answer is not one JSON object");
+  assert.match(extractShapeError({ what_you_get_fa: "x" }) ?? "", /evidence/);
+  assert.match(extractShapeError({ what_you_get_fa: "x", evidence: {}, steps_fa: "one" }) ?? "", /steps_fa/);
+  assert.equal(extractShapeError({ what_you_get_fa: "x", evidence: {}, conditions: [], activity_rule: null }), null);
+});
+
+test("S-093: a translated or missing quote makes the item نامعلوم, never accepted", () => {
+  const ctx = { stripParams: [], officialHosts: [], persianSource: false, now: new Date() };
+  const s = { id: "i", label: "free" as const, fake_card: false, gmail_2fa: false, multi_account: false, relay_station: false, evidence: "100 free credits", drop: null, reason: "" };
+  const out = finishExtract(item({ id: "i", text: "Get 100 free credits every month." }), s, { what_you_get_fa: "۱۰۰ اعتبار رایگان", evidence: { what_you_get_fa: "۱۰۰ اعتبار رایگان در هر ماه" } }, ctx, []);
+  assert.ok(!out.ok && /نامعلوم/.test(out.reason) && /not accepted/.test(out.reason));
+});
+
+test("S-093: evaluation saves each result at once and a second run goes on where it stopped (no sample runs twice)", async () => {
+  const { mkdtempSync, readFileSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const path = `${mkdtempSync(`${tmpdir()}/ev-`)}/p.json`;
+  const all = (await samples()).filter((s) => ["I01", "I02", "I03", "F01"].includes(s.id));
+  const seen: string[] = [];
+  const post = fakeAi({
+    "generativelanguage.googleapis.com": (req) => { const ids = [...req.messages[1]!.content.matchAll(/<post id="([^"]+)"/g)].map((m) => m[1]!); seen.push(...ids); return ok(JSON.stringify(ids.map((id) => ({ id, label: "irrelevant" })))); },
+  });
+  const cfg = { ...(await chainCfg()), screen_batch_size: 2 };
+  const r1 = await evaluate(all.slice(0, 2), cfg, await sources(), ENV, { post, progressPath: path, progressKey: "k" });
+  assert.equal(r1.done, 2);
+  const saved = JSON.parse(readFileSync(path, "utf8"));
+  assert.equal(Object.keys(saved.outcomes).length, 2);
+  const r2 = await evaluate(all, cfg, await sources(), ENV, { post, progressPath: path, progressKey: "k" });
+  assert.equal(r2.carried, 2); assert.equal(r2.done, 4); assert.ok(r2.complete);
+  assert.equal(new Set(seen).size, seen.length, "no sample screened twice");
+  const r3 = await evaluate(all, cfg, await sources(), ENV, { post, progressPath: path, progressKey: "other" });
+  assert.equal(r3.carried, 0, "a different commit starts fresh");
 });
