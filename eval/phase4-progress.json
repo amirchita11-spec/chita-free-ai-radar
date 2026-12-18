@@ -1,5 +1,5 @@
 {
- "key": "95d92694e70ff9a86b7d07ae1e4d7dd13e941bc3|none",
+ "key": "863d8ebf73a96a0d3cce71c42973fe2c4f988f65|none",
  "outcomes": {
   "F01": {
    "got": "free",
@@ -13,7 +13,7 @@
     "domains": [
      "text"
     ],
-    "what_you_get_fa": "دسترسی رایگان به مدل Gemini 4 Argon بدون نیاز به API Key یا کارت بانکی.",
+    "what_you_get_fa": "دسترسی رایگان به مدل Gemini 4 Argon",
     "expires_at": null,
     "conditions_fa": [
      "بدون نیاز به کارت بانکی"
@@ -39,14 +39,14 @@
      "what_you_get_fa": "می‌تونی از Gemini 4 Argon رایگان استفاده کنی 😳",
      "provider": "Gemini",
      "category": "می‌تونی از Gemini 4 Argon رایگان استفاده کنی 😳",
-     "card_needed": "نه به API Key نیاز داری و نه کارت بانکی",
-     "phone": "نه به API Key نیاز داری و نه کارت بانکی",
-     "conditions": "نه به API Key نیاز داری و نه کارت بانکی"
+     "card_needed": "نه کارت بانکی",
+     "phone": "نه به API Key نیاز داری",
+     "conditions": "نه کارت بانکی"
     },
     "sources": [
      "tg-themissai"
     ],
-    "first_seen": "2026-12-18T20:31:24.197Z",
+    "first_seen": "2026-12-18T20:39:33.437Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -73,7 +73,7 @@
     "what_you_get_fa": "دریافت ۳۰,۰۰۰ واحد داخلی در هر شبانه‌روز برای استفاده در چت و API مدل GLM-5.4.",
     "expires_at": null,
     "conditions_fa": [
-     "بدون نیاز به کارت بانکی."
+     "بدون نیاز به کارت بانکی"
     ],
     "activity_rule_fa": "نامعلوم",
     "needs_vpn": "unknown",
@@ -81,8 +81,8 @@
     "phone_country": null,
     "card_needed": "no",
     "steps_fa": [
-     "با ایمیل خود در سایت ثبت‌نام کنید.",
-     "به بخش API بروید و کلید دسترسی ایجاد کنید."
+     "ثبت‌نام با ایمیل در سایت",
+     "مراجعه به بخش API برای ایجاد کلید"
     ],
     "status": "unverified",
     "warning_level": "none",
@@ -100,7 +100,7 @@
     "sources": [
      "tg-xs_news_ai"
     ],
-    "first_seen": "2026-12-18T20:31:24.197Z",
+    "first_seen": "2026-12-18T20:39:33.437Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -112,19 +112,55 @@
   },
   "F03": {
    "got": "free",
-   "cand": null,
-   "reason": "نامعلوم: a number in what you get is not in its verbatim quote — not accepted",
-   "detail": {
-    "field": "what_you_get_fa",
-    "value": "دسترسی به مدل‌های رایگان با محدودیت ۲۰ درخواست در دقیقه و ۵۰ درخواست در روز برای هر حساب کاربری.",
-    "quote": "每日 50 次（累计购买不足 $10 credits）",
-    "numbers": [
-     {
-      "n": "20",
-      "in_post": "免费模型 **20 RPM、每日 50 次**，累计购买满 10 credits（表格阈值）后日限升至 1,000 次；"
-     }
-    ]
+   "cand": {
+    "id": "c-F03",
+    "item_id": "F03",
+    "title_fa": "دسترسی رایگان به مدل‌های هوش مصنوعی در OpenRouter",
+    "provider": "OpenRouter",
+    "official_url": "https://github.com/rockbenben/free-llm-intel#33-openrouter-%E6%A8%A1%E5%9E%8B%E7%BB%9F%E4%B8%80%E7%BD%91%E5%85%B3",
+    "category": "always_free",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "دسترسی به مدل‌های رایگان با محدودیت ۲۰ درخواست در دقیقه (RPM) و ۵۰ درخواست در روز.",
+    "expires_at": null,
+    "conditions_fa": [
+     "بدون نیاز به شارژ حساب یا کارت اعتباری.",
+     "محدودیت روزانه ۵۰ درخواست برای کاربران بدون خرید اعتبار."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "no",
+    "steps_fa": [
+     "با استفاده از ایمیل یا حساب GitHub در سایت ثبت‌نام کنید.",
+     "یک API Key ایجاد کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "free",
+    "multi_account_converted": false,
+    "evidence": {
+     "what_you_get_fa": "平台免费模型限速 **20 RPM**；每日 **50 次**（累计购买不足 $10 credits）",
+     "provider": "OpenRouter",
+     "category": "免费模型**无需充值**即可调用",
+     "card_needed": "免信用卡",
+     "conditions": "免费模型**无需充值**即可调用，邮箱或 GitHub 登录创建 API Key、免信用卡 || 平台免费模型限速 **20 RPM**；每日 **50 次**（累计购买不足 $10 credits）"
+    },
+    "sources": [
+     "chg-free-llm-intel"
+    ],
+    "first_seen": "2026-12-18T20:39:33.437Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite"
+    }
    },
+   "reason": "candidate",
    "run": 1
   },
   "F04": {
@@ -139,11 +175,11 @@
     "domains": [
      "text"
     ],
-    "what_you_get_fa": "دریافت ۲۰۰ درخواست در روز برای مدل‌های رایگان اشتراکی.",
+    "what_you_get_fa": "دریافت 200 درخواست در روز برای مدل‌های رایگان با محدودیت 20 درخواست در دقیقه.",
     "expires_at": null,
     "conditions_fa": [
      "این پیشنهاد برای سازمان‌های جدید است.",
-     "محدودیت ۲۰ درخواست در دقیقه برای مدل‌های رایگان اعمال می‌شود."
+     "محدودیت 20 درخواست در دقیقه برای مدل‌های رایگان اعمال می‌شود."
     ],
     "activity_rule_fa": "نامعلوم",
     "needs_vpn": "unknown",
@@ -164,12 +200,12 @@
      "provider": "Requesty",
      "category": "200 requests/day (new orgs)",
      "card_needed": "No card",
-     "conditions": "200 requests/day (new orgs) || 20 RPM on free models"
+     "conditions": "200 requests/day (new orgs) || 20 RPM on free models (60 RPM for paying orgs)"
     },
     "sources": [
      "gh-nejib1-free-llm"
     ],
-    "first_seen": "2026-12-18T20:31:24.197Z",
+    "first_seen": "2026-12-18T20:39:33.437Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -184,18 +220,18 @@
    "cand": {
     "id": "c-F05",
     "item_id": "F05",
-    "title_fa": "دسترسی رایگان به مدل‌های هوش مصنوعی Plugsky",
+    "title_fa": "دسترسی رایگان به مدل‌های Plugsky",
     "provider": "Plugsky",
     "official_url": "https://free-llm.com/provider/plugsky",
     "category": "always_free",
     "domains": [
-     "coding"
+     "text"
     ],
-    "what_you_get_fa": "شما ۵۰۰ درخواست در روز و ۲ کلید API برای مدل‌های plugsky-micro و plugsky-lite دریافت می‌کنید.",
+    "what_you_get_fa": "دریافت 500 درخواست در روز و 2 کلید API برای مدل‌های plugsky-micro و plugsky-lite.",
     "expires_at": null,
     "conditions_fa": [
-     "برای حساب‌هایی که از تاریخ 2 Nov 2026 ایجاد شده‌اند، محدودیت ۱۰۰ درخواست در روز اعمال می‌شود.",
-     "نیازی به کارت بانکی نیست."
+     "برای حساب‌هایی که از تاریخ 2 Nov 2026 ایجاد شده‌اند، محدودیت 100 درخواست در روز اعمال می‌شود.",
+     "بدون نیاز به کارت بانکی."
     ],
     "activity_rule_fa": "نامعلوم",
     "needs_vpn": "unknown",
@@ -203,8 +239,8 @@
     "phone_country": null,
     "card_needed": "no",
     "steps_fa": [
-     "به وب‌سایت رسمی مراجعه کنید.",
-     "ثبت‌نام کنید تا کلیدهای API خود را دریافت کنید."
+     "به وب‌سایت مراجعه کنید.",
+     "از طرح رایگان استفاده کنید."
     ],
     "status": "unverified",
     "warning_level": "none",
@@ -222,7 +258,7 @@
     "sources": [
      "gh-nejib1-free-llm"
     ],
-    "first_seen": "2026-12-18T20:31:24.197Z",
+    "first_seen": "2026-12-18T20:39:33.437Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -237,17 +273,17 @@
    "cand": {
     "id": "c-F06",
     "item_id": "F06",
-    "title_fa": "دریافت ۵۰۰۰۰۰ توکن رایگان روزانه از星河API",
+    "title_fa": "دریافت ۵۰۰ هزار توکن رایگان روزانه از星河API",
     "provider": "星河API",
     "official_url": "https://xinghe.example.cn/pricing",
-    "category": "monthly_credit",
+    "category": "always_free",
     "domains": [
      "text"
     ],
-    "what_you_get_fa": "کاربران جدید پس از ثبت‌نام، روزانه ۵۰۰۰۰۰ توکن برای استفاده از مدل‌های GLM-5.4 و Qwen3.8 دریافت می‌کنند.",
+    "what_you_get_fa": "کاربران پس از ثبت‌نام، روزانه ۵۰۰۰۰۰ توکن برای استفاده از مدل‌های GLM-5.4 و Qwen3.8 دریافت می‌کنند.",
     "expires_at": null,
     "conditions_fa": [
-     "فقط برای کاربران جدید است.",
+     "این پیشنهاد مخصوص کاربران جدید است.",
      "نیازی به اتصال کارت بانکی نیست."
     ],
     "activity_rule_fa": "اگر به مدت ۷ روز متوالی از API استفاده نکنید، کلید API شما به‌طور خودکار حذف می‌شود.",
@@ -256,8 +292,8 @@
     "phone_country": null,
     "card_needed": "no",
     "steps_fa": [
-     "به وب‌سایت رسمی مراجعه کنید.",
-     "ثبت‌نام کنید تا روزانه ۵۰۰۰۰۰ توکن دریافت نمایید."
+     "در سایت ثبت‌نام کنید.",
+     "از توکن‌های رایگان روزانه برای مدل‌های ارائه شده استفاده کنید."
     ],
     "status": "unverified",
     "warning_level": "none",
@@ -266,17 +302,17 @@
     "screen_label": "free",
     "multi_account_converted": false,
     "evidence": {
-     "what_you_get_fa": "星河API 新用户注册后每天赠送 500000 token，可调用 GLM-5.4 和 Qwen3.8",
+     "what_you_get_fa": "星河API 新用户注册后每天赠送 500000 token，可调用 GLM-5.4 和 Qwen3.8，无需绑卡。",
      "provider": "星河API",
-     "category": "星河API 新用户注册后每天赠送 500000 token",
+     "category": "星河API 每天送 50 万 token",
      "card_needed": "无需绑卡。",
-     "conditions": "星河API 新用户注册后每天赠送 500000 token || 无需绑卡。",
+     "conditions": "星河API 新用户注册后每天赠送 500000 token，可调用 GLM-5.4 和 Qwen3.8，无需绑卡。 || 星河API 新用户注册后每天赠送 500000 token，可调用 GLM-5.4 和 Qwen3.8，无需绑卡。",
      "activity_rule": "注意：连续 7 天未调用，API 密钥会被自动回收。"
     },
     "sources": [
      "jim-synthetic"
     ],
-    "first_seen": "2026-12-18T20:31:24.197Z",
+    "first_seen": "2026-12-18T20:39:33.437Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -291,7 +327,7 @@
    "cand": {
     "id": "c-F07",
     "item_id": "F07",
-    "title_fa": "سرویس هوش مصنوعی PhanthyCode",
+    "title_fa": "PhanthyCode",
     "provider": "PhanthyCode",
     "official_url": "https://code.phanthy.com/",
     "category": "temporary_or_conditional",
@@ -301,7 +337,7 @@
     "what_you_get_fa": "دریافت ۳۰۰۰ امتیاز در هر ماه برای استفاده از مدل‌های هوش مصنوعی.",
     "expires_at": null,
     "conditions_fa": [
-     "این اعتبار به صورت ماهانه ارائه می‌شود."
+     "این امتیازها به صورت ماهانه ارائه می‌شوند."
     ],
     "activity_rule_fa": "نامعلوم",
     "needs_vpn": "unknown",
@@ -310,7 +346,7 @@
     "card_needed": "unknown",
     "steps_fa": [
      "به وب‌سایت code.phanthy.com مراجعه کنید.",
-     "با استفاده از ایمیل خود یک حساب کاربری ایجاد کنید."
+     "با یک حساب کاربری وارد شوید تا ۳۰۰۰ امتیاز ماهانه دریافت کنید."
     ],
     "status": "unverified",
     "warning_level": "unofficial",
@@ -327,7 +363,7 @@
     "sources": [
      "jim-mozhenzhen"
     ],
-    "first_seen": "2026-12-18T20:31:24.197Z",
+    "first_seen": "2026-12-18T20:39:33.437Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -342,14 +378,14 @@
    "cand": {
     "id": "c-F08",
     "item_id": "F08",
-    "title_fa": "دسترسی به مدل‌های GPT-6 و اعتبار رایگان در Jarvisai.to",
+    "title_fa": "دسترسی رایگان به مدل‌های GPT-6 و اعتبار اولیه",
     "provider": "Jarvisai.to",
     "official_url": "https://jarvisai.to/",
     "category": "temporary_or_conditional",
     "domains": [
      "coding"
     ],
-    "what_you_get_fa": "دریافت ۳۰۰ دلار اعتبار اولیه در داشبورد و ۱۰۰ واحد سهمیه رایگان برای مدل Astra در هر حساب کاربری.",
+    "what_you_get_fa": "دریافت ۳۰۰ دلار اعتبار اولیه در داشبورد و ۱۰۰ واحد سهمیه رایگان برای مدل Astra به ازای هر حساب کاربری.",
     "expires_at": null,
     "conditions_fa": [
      "ثبت‌نام فقط با ایمیل‌های مجاز امکان‌پذیر است."
@@ -360,9 +396,9 @@
     "phone_country": null,
     "card_needed": "unknown",
     "steps_fa": [
-     "به وب‌سایت https://jarvisai.to مراجعه کنید.",
-     "با یکی از ایمیل‌های مجاز (مانند gmail، outlook، hotmail، icloud یا qq) ثبت‌نام کنید.",
-     "از اعتبار ۳۰۰ دلاری و سهمیه ۱۰۰ واحدی مدل Astra استفاده کنید."
+     "به سایت Jarvisai.to مراجعه کنید.",
+     "با یکی از ایمیل‌های مجاز (مانند gmail یا outlook) ثبت‌نام کنید.",
+     "از اعتبار ۳۰۰ دلاری و سهمیه ۱۰۰ واحدی Astra برای مدل‌های GPT-6 استفاده کنید."
     ],
     "status": "unverified",
     "warning_level": "unofficial",
@@ -379,7 +415,7 @@
     "sources": [
      "tg-alstack"
     ],
-    "first_seen": "2026-12-18T20:31:24.197Z",
+    "first_seen": "2026-12-18T20:39:33.437Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -401,20 +437,20 @@
     "domains": [
      "coding"
     ],
-    "what_you_get_fa": "دریافت ۵ دلار اعتبار رایگان ماهانه برای استفاده از رابط برنامه‌نویسی (API).",
+    "what_you_get_fa": "دریافت ۵ دلار اعتبار رایگان ماهانه برای استفاده از رابط برنامه‌نویسی.",
     "expires_at": null,
     "conditions_fa": [
      "این اعتبار به صورت ماهانه ارائه می‌شود.",
      "نیازی به کارت بانکی نیست."
     ],
-    "activity_rule_fa": "اگر به مدت ۳۰ روز از کلید استفاده نشود، کلید حذف می‌شود.",
+    "activity_rule_fa": "اگر ۳۰ روز از کلید استفاده نشود، کلید حذف می‌شود.",
     "needs_vpn": "unknown",
     "phone": "unknown",
     "phone_country": null,
     "card_needed": "no",
     "steps_fa": [
-     "به وب‌سایت https://novamind.example.com/api مراجعه کنید.",
-     "ثبت‌نام کنید تا اعتبار ماهانه به حساب شما اختصاص یابد."
+     "به آدرس https://novamind.example.com/api مراجعه کنید.",
+     "ثبت‌نام کنید تا اعتبار به حساب شما اختصاص یابد."
     ],
     "status": "unverified",
     "warning_level": "none",
@@ -424,7 +460,7 @@
     "multi_account_converted": false,
     "evidence": {
      "what_you_get_fa": "سرویس نووامیند به هر حساب ماهی ۵ دلار اعتبار رایگان برای رابط برنامه‌نویسی می‌ده و کارت بانکی نمی‌خواد.",
-     "provider": "نووامیند",
+     "provider": "سرویس نووامیند",
      "category": "سرویس نووامیند به هر حساب ماهی ۵ دلار اعتبار رایگان برای رابط برنامه‌نویسی می‌ده و کارت بانکی نمی‌خواد.",
      "card_needed": "سرویس نووامیند به هر حساب ماهی ۵ دلار اعتبار رایگان برای رابط برنامه‌نویسی می‌ده و کارت بانکی نمی‌خواد.",
      "conditions": "سرویس نووامیند به هر حساب ماهی ۵ دلار اعتبار رایگان برای رابط برنامه‌نویسی می‌ده و کارت بانکی نمی‌خواد. || سرویس نووامیند به هر حساب ماهی ۵ دلار اعتبار رایگان برای رابط برنامه‌نویسی می‌ده و کارت بانکی نمی‌خواد.",
@@ -433,7 +469,7 @@
     "sources": [
      "tg-synthetic"
     ],
-    "first_seen": "2026-12-18T20:31:24.197Z",
+    "first_seen": "2026-12-18T20:39:33.437Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -448,19 +484,18 @@
    "cand": {
     "id": "c-F10",
     "item_id": "F10",
-    "title_fa": "دریافت ۱ میلیون توکن رایگان روزانه در TokenNest",
+    "title_fa": "دریافت ۱,۰۰۰,۰۰۰ توکن رایگان روزانه در TokenNest",
     "provider": "TokenNest",
     "official_url": "https://tokennest.example.com/signup",
     "category": "always_free",
     "domains": [
      "text"
     ],
-    "what_you_get_fa": "هر حساب کاربری جدید روزانه ۱,۰۰۰,۰۰۰ توکن رایگان برای مدل GLM-5.4 دریافت می‌کند.",
+    "what_you_get_fa": "هر حساب کاربری جدید روزانه ۱,۰۰۰,۰۰۰ توکن رایگان برای استفاده از مدل GLM-5.4 دریافت می‌کند.",
     "expires_at": null,
     "conditions_fa": [
      "این پیشنهاد فقط برای حساب‌های کاربری جدید است.",
-     "نیازی به وارد کردن اطلاعات کارت بانکی نیست.",
-     "این توکن‌ها فقط برای مدل GLM-5.4 قابل استفاده هستند."
+     "برای استفاده از این سرویس نیازی به کارت بانکی نیست."
     ],
     "activity_rule_fa": "نامعلوم",
     "needs_vpn": "unknown",
@@ -469,7 +504,7 @@
     "card_needed": "no",
     "steps_fa": [
      "به آدرس https://tokennest.example.com/signup بروید و ثبت‌نام کنید.",
-     "در داشبورد یک کلید (key) ایجاد کنید."
+     "در داشبورد کاربری خود یک کلید (key) ایجاد کنید."
     ],
     "status": "unverified",
     "warning_level": "none",
@@ -482,12 +517,12 @@
      "provider": "TokenNest",
      "category": "TokenNest gives every new account 1,000,000 free tokens per day on GLM-5.4, no card.",
      "card_needed": "TokenNest gives every new account 1,000,000 free tokens per day on GLM-5.4, no card.",
-     "conditions": "TokenNest gives every new account 1,000,000 free tokens per day on GLM-5.4, no card. || TokenNest gives every new account 1,000,000 free tokens per day on GLM-5.4, no card. || TokenNest gives every new account 1,000,000 free tokens per day on GLM-5.4, no card."
+     "conditions": "TokenNest gives every new account 1,000,000 free tokens per day on GLM-5.4, no card. || TokenNest gives every new account 1,000,000 free tokens per day on GLM-5.4, no card."
     },
     "sources": [
      "tg-synthetic"
     ],
-    "first_seen": "2026-12-18T20:31:24.197Z",
+    "first_seen": "2026-12-18T20:39:33.437Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -502,7 +537,7 @@
    "cand": {
     "id": "c-T01",
     "item_id": "T01",
-    "title_fa": "دریافت اعتبار رایگان برای مدل‌های هوش مصنوعی",
+    "title_fa": "دریافت اعتبار رایگان برای استفاده از مدل‌های هوش مصنوعی",
     "provider": "OceanToken",
     "official_url": "https://oceantoken.ai/free-credits",
     "category": "temporary_or_conditional",
@@ -510,13 +545,13 @@
      "text",
      "coding"
     ],
-    "what_you_get_fa": "مبلغ $1 اعتبار برای استفاده از مدل‌های GPT‑6.3 Astra، GLM‑5.4 و Kimi K3.1 Pro از طریق API.",
+    "what_you_get_fa": "مبلغ $1 اعتبار برای استفاده از مدل‌های GPT‑6.3 Astra، GLM‑5.4 و Kimi K3.1 Pro از طریق API به مدت 14 روز.",
     "expires_at": null,
     "conditions_fa": [
      "اعتبار پس از 14 روز منقضی می‌شود.",
-     "اگر هزینه درخواست بیشتر از موجودی باشد، اجرا نمی‌شود.",
+     "در صورت عدم موجودی کافی، درخواست اجرا نمی‌شود.",
      "کارت بانکی مورد نیاز نیست.",
-     "قابلیت‌های وب‌گردی و آپلود فایل در نسخه آزمایشی در دسترس نیستند."
+     "قابلیت‌های وب‌گردی و آپلود فایل در این طرح در دسترس نیستند."
     ],
     "activity_rule_fa": "نامعلوم",
     "needs_vpn": "unknown",
@@ -525,7 +560,7 @@
     "card_needed": "no",
     "steps_fa": [
      "یک حساب کاربری شخصی با استفاده از Outlook یا Gmail ایجاد کنید.",
-     "کلید API را در پنل کاربری دریافت کنید."
+     "در پنل کاربری، کلید API خود را دریافت کنید."
     ],
     "status": "unverified",
     "warning_level": "none",
@@ -543,7 +578,7 @@
     "sources": [
      "tg-xs_news_ai"
     ],
-    "first_seen": "2026-12-18T20:31:24.197Z",
+    "first_seen": "2026-12-18T20:39:33.437Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -563,13 +598,14 @@
     "official_url": "https://saygm.com/pricing",
     "category": "temporary_or_conditional",
     "domains": [
+     "text",
      "coding"
     ],
-    "what_you_get_fa": "مبلغ ۱ دلار اعتبار برای استفاده از API مدل‌های GPT‑6.3 Astra، GLM‑5.4 و Kimi K3.1 Pro.",
+    "what_you_get_fa": "دریافت ۱ دلار اعتبار برای استفاده از API مدل‌های GPT‑6.3 Astra، GLM‑5.4 و Kimi K3.1 Pro.",
     "expires_at": null,
     "conditions_fa": [
-     "این پیشنهاد فقط برای حساب‌های کاربری جدید در دسترس است.",
-     "برای استفاده از این سرویس نیازی به کارت بانکی نیست."
+     "فقط برای حساب‌های جدید.",
+     "نیازی به کارت بانکی نیست."
     ],
     "activity_rule_fa": "نامعلوم",
     "needs_vpn": "unknown",
@@ -577,8 +613,8 @@
     "phone_country": null,
     "card_needed": "no",
     "steps_fa": [
-     "با استفاده از ایمیل یا حساب گوگل ثبت‌نام کنید.",
-     "یک کلید API ایجاد کنید."
+     "ثبت‌نام با ایمیل یا حساب گوگل",
+     "ایجاد API-key"
     ],
     "status": "unverified",
     "warning_level": "none",
@@ -589,14 +625,14 @@
     "evidence": {
      "what_you_get_fa": "SayGM даёт $1 на пробу API GPT‑6.3 Astra, GLM‑5.4 и Kimi K3.1 Pro.",
      "provider": "SayGM",
-     "category": "Это один баланс на все модели для новых аккаунтов, которым доступен бонус.",
+     "category": "SayGM даёт $1 на пробу API GPT‑6.3 Astra, GLM‑5.4 и Kimi K3.1 Pro.",
      "card_needed": "Карта не нужна; когда кредит закончится, API вернёт ошибку 402.",
      "conditions": "Это один баланс на все модели для новых аккаунтов, которым доступен бонус. || Карта не нужна; когда кредит закончится, API вернёт ошибку 402."
     },
     "sources": [
      "tg-xs_news_ai"
     ],
-    "first_seen": "2026-12-18T20:31:24.197Z",
+    "first_seen": "2026-12-18T20:39:33.437Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -616,11 +652,13 @@
     "official_url": "http://openmo.dev/",
     "category": "always_free",
     "domains": [
-     "coding"
+     "text"
     ],
-    "what_you_get_fa": "با ثبت‌نام در این سرویس، مبلغ 2$ اعتبار رایگان دریافت می‌کنید.",
+    "what_you_get_fa": "دریافت 2$ اعتبار رایگان پس از ثبت‌نام.",
     "expires_at": null,
-    "conditions_fa": [],
+    "conditions_fa": [
+     "اعتبار پس از ثبت‌نام داده می‌شود."
+    ],
     "activity_rule_fa": "نامعلوم",
     "needs_vpn": "unknown",
     "phone": "unknown",
@@ -628,8 +666,7 @@
     "card_needed": "unknown",
     "steps_fa": [
      "به سایت openmo.dev مراجعه کنید.",
-     "ثبت‌نام خود را انجام دهید.",
-     "اعتبار 2$ را دریافت کنید."
+     "ثبت‌نام کنید تا اعتبار 2$ به حساب شما اضافه شود."
     ],
     "status": "unverified",
     "warning_level": "none",
@@ -640,12 +677,13 @@
     "evidence": {
      "what_you_get_fa": "Супер изи регаешь и сразу 2$ дают openmo.dev",
      "provider": "openmo.dev",
-     "category": "Супер изи регаешь и сразу 2$ дают openmo.dev"
+     "category": "Супер изи регаешь и сразу 2$ дают openmo.dev",
+     "conditions": "Супер изи регаешь и сразу 2$ дают openmo.dev"
     },
     "sources": [
      "tg-alstack"
     ],
-    "first_seen": "2026-12-18T20:31:24.197Z",
+    "first_seen": "2026-12-18T20:39:33.437Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -657,55 +695,27 @@
   },
   "T04": {
    "got": "trial",
-   "cand": {
-    "id": "c-T04",
-    "item_id": "T04",
-    "title_fa": "دریافت ۲۰ دلار اعتبار برای استفاده از API",
-    "provider": "CQL.CA",
-    "official_url": "http://cql.ca/",
-    "category": "monthly_credit",
-    "domains": [
-     "coding"
-    ],
-    "what_you_get_fa": "با تایید ایمیل، مبلغ ۲۰ دلار کانادا اعتبار پیش‌پرداخت برای استفاده از مدل‌های هوش مصنوعی دریافت می‌کنید.",
-    "expires_at": null,
-    "conditions_fa": [
-     "اعتبار تنها پس از تایید ایمیل واریز می‌شود."
-    ],
-    "activity_rule_fa": "نامعلوم",
-    "needs_vpn": "unknown",
-    "phone": "unknown",
-    "phone_country": null,
-    "card_needed": "no",
-    "steps_fa": [
-     "به سایت cql.ca مراجعه کنید.",
-     "ایمیل خود را ثبت و تایید کنید.",
-     "از اندپوینت سازگار با OpenAI استفاده کنید."
-    ],
-    "status": "unverified",
-    "warning_level": "none",
-    "warning_text_fa": null,
-    "section": "main",
-    "screen_label": "trial",
-    "multi_account_converted": false,
-    "evidence": {
-     "what_you_get_fa": "За подтверждение почты на аккаунт автоматом падает $20 CAD prepaid-кредитов.",
-     "provider": "CQL.CA",
-     "category": "За подтверждение почты на аккаунт автоматом падает $20 CAD prepaid-кредитов.",
-     "card_needed": "Без карты, без KYC, просто email и код.",
-     "conditions": "Кредит начисляется только после верификации почты и все, + лафа + реп, +вайб 👅"
-    },
-    "sources": [
-     "tg-alstack"
-    ],
-    "first_seen": "2026-12-18T20:31:24.197Z",
-    "last_verified": null,
-    "ai": {
-     "screen": "screen",
-     "extract": "gemini/gemini-3.1-flash-lite"
-    }
+   "cand": null,
+   "reason": "نامعلوم: a number in what you get is not in its verbatim quote — not accepted",
+   "detail": {
+    "field": "what_you_get_fa",
+    "value": "دریافت ۲۰ دلار اعتبار پیش‌پرداخت (CAD) برای استفاده از مدل‌های DeepSeek-V4.1-Flash-1214 با ۱ میلیون توکن کانتکست.",
+    "quote": "За подтверждение почты на аккаунт автоматом падает $20 CAD prepaid-кредитов.",
+    "numbers": [
+     {
+      "n": "4.1",
+      "in_post": null
+     },
+     {
+      "n": "1214",
+      "in_post": "1-Flash-1214 ($0."
+     },
+     {
+      "n": "1",
+      "in_post": "ca/v1 с двумя моделями по 1M контекста: DeepSeek-V4."
+     }
+    ]
    },
-   "reason": "candidate",
    "run": 1
   },
   "T05": {
@@ -714,7 +724,7 @@
    "reason": "نامعلوم: a number in what you get is not in its verbatim quote — not accepted",
    "detail": {
     "field": "what_you_get_fa",
-    "value": "دریافت ۱۰۰ میلیون توکن برای مدل‌های Mercury 3، Mercury 2.5 و Mercury 2.",
+    "value": "با ثبت‌نام ایمیلی، ۱۰۰ میلیون توکن برای استفاده از مدل‌های Mercury 3، Mercury 2.5 و Mercury 2 دریافت می‌کنید.",
     "quote": "100M tokens",
     "numbers": [
      {
@@ -735,59 +745,19 @@
   },
   "T06": {
    "got": "trial",
-   "cand": {
-    "id": "c-T06",
-    "item_id": "T06",
-    "title_fa": "دوره آزمایشی رایگان Google Workspace",
-    "provider": "Google Workspace",
-    "official_url": "https://enterprise.gemini.google.com/signup/gemini_team/start",
-    "category": "temporary_or_conditional",
-    "domains": [
-     "text"
-    ],
-    "what_you_get_fa": "دسترسی به سرویس‌های Google Workspace با یک حساب کاربری به مدت ۳۰ روز رایگان.",
-    "expires_at": null,
-    "conditions_fa": [
-     "نیاز به ثبت کارت بانکی دارد.",
-     "دوره آزمایشی محدود به ۳۰ روز است.",
-     "در صورت افزودن کاربر ششم، دوره آزمایشی پایان می‌یابد."
-    ],
-    "activity_rule_fa": "نامعلوم",
-    "needs_vpn": "unknown",
-    "phone": "unknown",
-    "phone_country": null,
-    "card_needed": "yes",
-    "steps_fa": [
-     "به لینک ثبت‌نام مراجعه کنید.",
-     "ایمیل کاری خود را وارد کنید.",
-     "تعرفه Team Standard را انتخاب کنید.",
-     "گزینه Try at no cost for 30 days را انتخاب کنید.",
-     "اطلاعات کارت بانکی را برای تایید وارد کنید."
-    ],
-    "status": "unverified",
-    "warning_level": "none",
-    "warning_text_fa": null,
-    "section": "main",
-    "screen_label": "trial",
-    "multi_account_converted": false,
-    "evidence": {
-     "what_you_get_fa": "Попробовать бесплатно в течение 30 дней",
-     "provider": "Google Workspace",
-     "category": "При регистрации Workspace на один домен вы получаете 5 стандартных мест (аккаунтов) с бесплатным пробным периодом на один месяц.",
-     "card_needed": "При регистрации потребуется привязать банковскую карту, но во время пробного периода деньги списываться не будут.",
-     "conditions": "При регистрации потребуется привязать банковскую карту, но во время пробного периода деньги списываться не будут. || Попробовать бесплатно в течение 30 дней || Триал ограничен 5 пользователями; при добавлении 6-го человека пробный период закончится и начнется списание оплаты."
-    },
-    "sources": [
-     "tg-free_ai_api_ru"
-    ],
-    "first_seen": "2026-12-18T20:31:24.197Z",
-    "last_verified": null,
-    "ai": {
-     "screen": "screen",
-     "extract": "gemini/gemini-3.1-flash-lite"
-    }
+   "cand": null,
+   "reason": "نامعلوم: a number in what you get is not in its verbatim quote — not accepted",
+   "detail": {
+    "field": "what_you_get_fa",
+    "value": "دسترسی به سرویس با دوره آزمایشی رایگان به مدت 30 روز برای یک حساب.",
+    "quote": "При регистрации Workspace на один домен вы получаете 5 стандартных мест (аккаунтов) с бесплатным пробным периодом на один месяц.",
+    "numbers": [
+     {
+      "n": "30",
+      "in_post": "com/signup/gemini_team/start Переходите туда, вводите рабочую почту (на своем домене), выбираете тариф Team Standard и нажимаете «Try at no cost for 30 days» (Попробовать бесплатно в течение 30 дней)."
+     }
+    ]
    },
-   "reason": "candidate",
    "run": 1
   },
   "T07": {
@@ -795,18 +765,18 @@
    "cand": {
     "id": "c-T07",
     "item_id": "T07",
-    "title_fa": "دریافت ۵ دلار اعتبار رایگان API",
+    "title_fa": "دریافت ۵ دلار اعتبار API",
     "provider": "CloudTok",
     "official_url": "https://cloudtok.example.cn/pricing",
     "category": "temporary_or_conditional",
     "domains": [
      "coding"
     ],
-    "what_you_get_fa": "با ثبت‌نام با ایمیل، ۵ دلار اعتبار API دریافت می‌کنید.",
+    "what_you_get_fa": "دریافت ۵ دلار اعتبار API برای کاربران جدید.",
     "expires_at": null,
     "conditions_fa": [
-     "فقط برای کاربران جدید است.",
-     "نیازی به اتصال کارت بانکی نیست.",
+     "فقط برای کاربران جدید.",
+     "بدون نیاز به کارت بانکی.",
      "اعتبار پس از ۳۰ روز منقضی می‌شود."
     ],
     "activity_rule_fa": "نامعلوم",
@@ -833,7 +803,7 @@
     "sources": [
      "jim-synthetic"
     ],
-    "first_seen": "2026-12-18T20:31:24.197Z",
+    "first_seen": "2026-12-18T20:39:33.437Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -848,17 +818,17 @@
    "cand": {
     "id": "c-T08",
     "item_id": "T08",
-    "title_fa": "۱۰ دلار اعتبار رایگان برای مدل‌های کدنویسی",
-    "provider": "VortexLab",
+    "title_fa": "۱۰ دلار اعتبار رایگان ورتکس‌لب",
+    "provider": "vortexlab",
     "official_url": "https://vortexlab.example.io/credits",
     "category": "temporary_or_conditional",
     "domains": [
      "coding"
     ],
-    "what_you_get_fa": "دریافت ۱۰ دلار اعتبار یک‌باره برای استفاده از مدل‌های کدنویسی.",
+    "what_you_get_fa": "دریافت ۱۰ دلار اعتبار برای استفاده از مدل‌های کدنویسی.",
     "expires_at": null,
     "conditions_fa": [
-     "این اعتبار فقط برای حساب‌های تازه و به صورت یک‌باره ارائه می‌شود."
+     "این اعتبار فقط یک‌بار به هر حساب جدید تعلق می‌گیرد."
     ],
     "activity_rule_fa": "نامعلوم",
     "needs_vpn": "unknown",
@@ -866,8 +836,8 @@
     "phone_country": null,
     "card_needed": "unknown",
     "steps_fa": [
-     "به وب‌سایت vortexlab.example.io/credits مراجعه کنید.",
-     "با استفاده از یک شماره مجازی ثبت‌نام کنید."
+     "به سایت ورتکس‌لب مراجعه کنید.",
+     "با استفاده از شماره مجازی ثبت‌نام کنید."
     ],
     "status": "unverified",
     "warning_level": "none",
@@ -885,7 +855,7 @@
     "sources": [
      "tg-synthetic"
     ],
-    "first_seen": "2026-12-18T20:31:24.197Z",
+    "first_seen": "2026-12-18T20:39:33.437Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -919,7 +889,7 @@
     "domains": [
      "text"
     ],
-    "what_you_get_fa": "دسترسی به مدل Gemini Decision 2 که می‌تواند تا ۱۰۰۰ تصمیم را در ۱۲۰ تا ۱۷۰ میلی‌ثانیه امتیازدهی کند و خروجی آن رایگان است.",
+    "what_you_get_fa": "دسترسی به مدل Gemini Decision 2 که در ۱۲۰ تا ۱۷۰ میلی‌ثانیه تا ۱۰۰۰ تصمیم را امتیازدهی می‌کند و خروجی آن رایگان است.",
     "expires_at": null,
     "conditions_fa": [],
     "activity_rule_fa": "نامعلوم",
@@ -944,7 +914,7 @@
     "sources": [
      "tg-m4tinbeigi"
     ],
-    "first_seen": "2026-12-18T20:31:24.197Z",
+    "first_seen": "2026-12-18T20:39:33.437Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -1348,7 +1318,31 @@
    "stage": "extract",
    "service": "main",
    "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 1862,
+   "ms": 353,
+   "status": 429,
+   "outcome": "error",
+   "chars": 0,
+   "cached_tokens": 0,
+   "run": 1
+  },
+  {
+   "tag": "keepalive",
+   "stage": "extract",
+   "service": "main",
+   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+   "ms": 198,
+   "status": 429,
+   "outcome": "error",
+   "chars": 0,
+   "cached_tokens": 0,
+   "run": 1
+  },
+  {
+   "tag": "keepalive",
+   "stage": "extract",
+   "service": "main",
+   "model": "zai-org/GLM-5.3-Flash",
+   "ms": 4796,
    "status": 200,
    "outcome": "answer",
    "chars": 2,
@@ -1360,7 +1354,7 @@
    "stage": "screen",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 2964,
+   "ms": 4189,
    "status": 200,
    "outcome": "answer",
    "chars": 3706,
@@ -1372,10 +1366,10 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 1238,
+   "ms": 1428,
    "status": 200,
    "outcome": "answer",
-   "chars": 932,
+   "chars": 828,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1384,10 +1378,10 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 1070,
+   "ms": 1621,
    "status": 200,
    "outcome": "answer",
-   "chars": 914,
+   "chars": 930,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1396,10 +1390,10 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 1069,
+   "ms": 1379,
    "status": 200,
    "outcome": "answer",
-   "chars": 986,
+   "chars": 984,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1408,10 +1402,10 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 1025,
+   "ms": 980,
    "status": 200,
    "outcome": "answer",
-   "chars": 850,
+   "chars": 910,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1420,10 +1414,10 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 1198,
+   "ms": 1532,
    "status": 200,
    "outcome": "answer",
-   "chars": 1070,
+   "chars": 1010,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1432,10 +1426,10 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 1141,
+   "ms": 1250,
    "status": 200,
    "outcome": "answer",
-   "chars": 1043,
+   "chars": 1129,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1444,10 +1438,10 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 1020,
+   "ms": 1207,
    "status": 200,
    "outcome": "answer",
-   "chars": 744,
+   "chars": 754,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1456,10 +1450,10 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 1201,
+   "ms": 1841,
    "status": 200,
    "outcome": "answer",
-   "chars": 1188,
+   "chars": 1176,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1468,10 +1462,10 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 1652,
+   "ms": 1360,
    "status": 200,
    "outcome": "answer",
-   "chars": 1484,
+   "chars": 1470,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1480,10 +1474,10 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 1339,
+   "ms": 1471,
    "status": 200,
    "outcome": "answer",
-   "chars": 1435,
+   "chars": 1292,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1492,10 +1486,10 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 4985,
+   "ms": 1264,
    "status": 200,
    "outcome": "answer",
-   "chars": 1393,
+   "chars": 1402,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1504,10 +1498,10 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 1287,
+   "ms": 1549,
    "status": 200,
    "outcome": "answer",
-   "chars": 1191,
+   "chars": 1095,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1516,10 +1510,10 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 1012,
+   "ms": 1065,
    "status": 200,
    "outcome": "answer",
-   "chars": 734,
+   "chars": 807,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1528,10 +1522,10 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 7755,
+   "ms": 1486,
    "status": 200,
    "outcome": "answer",
-   "chars": 1072,
+   "chars": 1203,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1540,10 +1534,10 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 973,
+   "ms": 1193,
    "status": 200,
    "outcome": "answer",
-   "chars": 779,
+   "chars": 809,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1552,10 +1546,10 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 4605,
+   "ms": 1399,
    "status": 200,
    "outcome": "answer",
-   "chars": 1563,
+   "chars": 1569,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1564,10 +1558,10 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 903,
+   "ms": 935,
    "status": 200,
    "outcome": "answer",
-   "chars": 849,
+   "chars": 820,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1576,10 +1570,10 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 1126,
+   "ms": 2293,
    "status": 200,
    "outcome": "answer",
-   "chars": 1069,
+   "chars": 1009,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1588,7 +1582,7 @@
    "stage": "screen",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 1328,
+   "ms": 1408,
    "status": 200,
    "outcome": "answer",
    "chars": 1136,
@@ -1600,10 +1594,10 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 853,
+   "ms": 1627,
    "status": 200,
    "outcome": "answer",
-   "chars": 790,
+   "chars": 784,
    "cached_tokens": 0,
    "run": 1
   }
