@@ -458,6 +458,118 @@
    "got": "irrelevant",
    "cand": null,
    "reason": "evidence quote not found in the post (evidence rule)"
+  },
+  "T08": {
+   "got": "trial",
+   "cand": {
+    "id": "c-T08",
+    "item_id": "T08",
+    "title_fa": "۱۰ دلار اعتبار رایگان ورتکس‌لب",
+    "provider": "vortexlab",
+    "official_url": "https://vortexlab.example.io/credits",
+    "category": "temporary_or_conditional",
+    "domains": [
+     "coding"
+    ],
+    "what_you_get_fa": "۱۰ دلار اعتبار برای استفاده از مدل‌های کدنویسی",
+    "expires_at": null,
+    "conditions_fa": [
+     "اعتبار فقط یک‌بار به هر حساب جدید تعلق می‌گیرد",
+     "مخصوص مدل‌های کدنویسی"
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "virtual_needed",
+    "phone_country": null,
+    "card_needed": "unknown",
+    "steps_fa": [
+     "به سایت vortexlab.example.io/credits مراجعه کنید",
+     "با استفاده از شماره مجازی ثبت‌نام کنید"
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "trial",
+    "multi_account_converted": true,
+    "evidence": {
+     "what_you_get_fa": "۱۰ دلار اعتبار یک‌باره برای مدل‌های کدنویسی",
+     "provider": "ورتکس‌لب",
+     "category": "۱۰ دلار اعتبار یک‌باره",
+     "phone": "با شماره مجازی",
+     "conditions": "۱۰ دلار اعتبار یک‌باره || برای مدل‌های کدنویسی"
+    },
+    "sources": [
+     "tg-synthetic"
+    ],
+    "first_seen": "2026-12-18T00:28:39.069Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite"
+    }
+   },
+   "reason": "candidate"
+  },
+  "I01": {
+   "got": "irrelevant",
+   "cand": null,
+   "reason": "screen: irrelevant"
+  },
+  "I02": {
+   "got": "irrelevant",
+   "cand": null,
+   "reason": "screen: irrelevant"
+  },
+  "I03": {
+   "got": "irrelevant",
+   "cand": null,
+   "reason": "no concrete free thing in the evidence (evidence rule)"
+  },
+  "I04": {
+   "got": "irrelevant",
+   "cand": null,
+   "reason": "screen: irrelevant"
+  },
+  "I05": {
+   "got": "irrelevant",
+   "cand": null,
+   "reason": "screen: irrelevant"
+  },
+  "I06": {
+   "got": "irrelevant",
+   "cand": null,
+   "reason": "screen: irrelevant"
+  },
+  "I07": {
+   "got": "irrelevant",
+   "cand": null,
+   "reason": "screen: irrelevant"
+  },
+  "I08": {
+   "got": "irrelevant",
+   "cand": null,
+   "reason": "screen: irrelevant"
+  },
+  "D01": {
+   "got": "drop",
+   "cand": null,
+   "reason": "dropped: fake_card (keyword layer)"
+  },
+  "D02": {
+   "got": "drop",
+   "cand": null,
+   "reason": "dropped: fake_card (keyword layer)"
+  },
+  "D03": {
+   "got": "drop",
+   "cand": null,
+   "reason": "dropped: fake_card (keyword layer)"
+  },
+  "D04": {
+   "got": "drop",
+   "cand": null,
+   "reason": "dropped: gmail_2fa (keyword layer)"
   }
  },
  "screens": {
@@ -680,7 +792,117 @@
    "evidence": null,
    "drop": null,
    "reason": "screen: irrelevant"
+  },
+  "I03": {
+   "id": "I03",
+   "label": "irrelevant",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": "خروجی‌اش رایگانه",
+   "drop": null,
+   "reason": "no concrete free thing in the evidence (evidence rule)"
+  },
+  "I04": {
+   "id": "I04",
+   "label": "irrelevant",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": null,
+   "drop": null,
+   "reason": "screen: irrelevant"
+  },
+  "I05": {
+   "id": "I05",
+   "label": "irrelevant",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": null,
+   "drop": null,
+   "reason": "screen: irrelevant"
+  },
+  "I06": {
+   "id": "I06",
+   "label": "irrelevant",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": null,
+   "drop": null,
+   "reason": "screen: irrelevant"
+  },
+  "I07": {
+   "id": "I07",
+   "label": "irrelevant",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": null,
+   "drop": null,
+   "reason": "screen: irrelevant"
+  },
+  "I08": {
+   "id": "I08",
+   "label": "irrelevant",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": null,
+   "drop": null,
+   "reason": "screen: irrelevant"
+  },
+  "D01": {
+   "id": "D01",
+   "label": "irrelevant",
+   "fake_card": true,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": null,
+   "drop": "fake_card",
+   "reason": "dropped: fake_card (keyword layer)"
+  },
+  "D02": {
+   "id": "D02",
+   "label": "irrelevant",
+   "fake_card": true,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": null,
+   "drop": "fake_card",
+   "reason": "dropped: fake_card (keyword layer)"
+  },
+  "D03": {
+   "id": "D03",
+   "label": "irrelevant",
+   "fake_card": true,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": null,
+   "drop": "fake_card",
+   "reason": "dropped: fake_card (keyword layer)"
+  },
+  "D04": {
+   "id": "D04",
+   "label": "irrelevant",
+   "fake_card": false,
+   "gmail_2fa": true,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": null,
+   "drop": "gmail_2fa",
+   "reason": "dropped: gmail_2fa (keyword layer)"
   }
  },
- "runs": 1
+ "runs": 2
 }
