@@ -15,7 +15,6 @@ conditions: the company's own rules that limit the offer (only new accounts, one
 activity_rule: ONLY a rule that access, credit or the key is removed or expires when you do not use it (e.g. "deleted after 30 days without activity"), with its exact quote; null when the post does not say so. A daily check-in bonus is NOT an activity rule.
 If the post is about a general product (an office suite, a cloud account), describe ONLY the part that is about AI models or AI tools.
 Write title_fa, what_you_get_fa, conditions text and steps_fa in Persian. Keep numbers exactly as in the post. No shell commands or code in steps.
-Write model names and version numbers only exactly as they appear in the post.
 For EVERY number you write (in what_you_get_fa, conditions, activity_rule), its evidence must be the exact sentence of the post that contains that same number, copied character for character, with the number exactly as the post writes it.
 Answer with exactly ONE JSON object (never a list, never two objects, no text before or after it):
 {"provider":"...","title_fa":"...","official_url":"...|null","category":"always_free|temporary_or_conditional|monthly_credit|unknown",
