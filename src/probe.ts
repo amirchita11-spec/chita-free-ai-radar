@@ -31,3 +31,6 @@ for (const g of groups) {
 }
 console.log(lines.join("\n"));
 if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, ["## step 2 one-time probe", "", "```", ...lines, "```", ""].join("\n"));
+// The first probe printed its result in 171 s but the open browser kept the process alive until the job timeout.
+await ladder?.close().catch(() => undefined);
+process.exit(0);
