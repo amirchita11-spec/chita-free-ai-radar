@@ -1,0 +1,686 @@
+{
+ "key": "513a3559a845094eafc3be3db45eae0b2d188682|none",
+ "outcomes": {
+  "F01": {
+   "got": "free",
+   "cand": {
+    "id": "c-F01",
+    "item_id": "F01",
+    "title_fa": "دسترسی رایگان به مدل Gemini 4 Argon",
+    "provider": "Gemini",
+    "official_url": "http://arena.ai/",
+    "category": "always_free",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "دسترسی رایگان به مدل هوش مصنوعی Gemini 4 Argon",
+    "expires_at": null,
+    "conditions_fa": [
+     "نیازی به کارت بانکی نیست"
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "no",
+    "steps_fa": [
+     "به سایت arena.ai بروید",
+     "با حساب گوگل خود وارد شوید",
+     "حالت Direct Mode را انتخاب کنید",
+     "مدل Gemini 4 Argon را انتخاب کنید"
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "free",
+    "multi_account_converted": false,
+    "evidence": {
+     "what_you_get_fa": "Gemini 4 Argon رایگان",
+     "provider": "Gemini",
+     "category": "رایگان",
+     "card_needed": "نه کارت بانکی",
+     "conditions": "نه کارت بانکی"
+    },
+    "sources": [
+     "tg-themissai"
+    ],
+    "first_seen": "2026-12-18T00:03:02.729Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite"
+    }
+   },
+   "reason": "candidate"
+  },
+  "F02": {
+   "got": "free",
+   "cand": null,
+   "reason": "نامعلوم: a number in what you get is not in its verbatim quote — not accepted"
+  },
+  "F03": {
+   "got": "free",
+   "cand": {
+    "id": "c-F03",
+    "item_id": "F03",
+    "title_fa": "دسترسی رایگان به مدل‌های هوش مصنوعی در OpenRouter",
+    "provider": "OpenRouter",
+    "official_url": "https://github.com/rockbenben/free-llm-intel#33-openrouter-%E6%A8%A1%E5%9E%8B%E7%BB%9F%E4%B8%80%E7%BD%91%E5%85%B3",
+    "category": "always_free",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "دسترسی به مدل‌های رایگان با محدودیت ۲۰ درخواست در دقیقه و ۵۰ درخواست در روز برای هر حساب کاربری.",
+    "expires_at": null,
+    "conditions_fa": [
+     "بدون نیاز به کارت اعتباری برای استفاده از مدل‌های رایگان.",
+     "محدودیت ۵۰ درخواست در روز برای حساب‌های بدون خرید اعتبار."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "no",
+    "steps_fa": [
+     "با استفاده از ایمیل یا حساب GitHub در سایت ثبت‌نام کنید.",
+     "یک API Key ایجاد کنید.",
+     "از مدل‌های دارای برچسب free یا openrouter/free برای استفاده رایگان استفاده کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "free",
+    "multi_account_converted": false,
+    "evidence": {
+     "what_you_get_fa": "免费模型 **20 RPM、每日 50 次**",
+     "provider": "OpenRouter",
+     "category": "免费模型**无需充值**即可调用",
+     "card_needed": "免信用卡",
+     "conditions": "免信用卡 || 每日 50 次（累计购买不足 $10 credits）"
+    },
+    "sources": [
+     "chg-free-llm-intel"
+    ],
+    "first_seen": "2026-12-18T00:03:02.729Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite"
+    }
+   },
+   "reason": "candidate"
+  },
+  "F04": {
+   "got": "free",
+   "cand": {
+    "id": "c-F04",
+    "item_id": "F04",
+    "title_fa": "دسترسی به مدل‌های هوش مصنوعی در Requesty",
+    "provider": "Requesty",
+    "official_url": "https://free-llm.com/provider/requesty",
+    "category": "always_free",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "روزانه ۲۰۰ درخواست برای مدل‌های رایگان با محدودیت ۲۰ درخواست در دقیقه",
+    "expires_at": null,
+    "conditions_fa": [
+     "این پیشنهاد برای سازمان‌های جدید است."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "no",
+    "steps_fa": [
+     "به وب‌سایت Requesty مراجعه کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "free",
+    "multi_account_converted": false,
+    "evidence": {
+     "what_you_get_fa": "200 requests/day (new orgs)",
+     "provider": "Requesty",
+     "category": "200 requests/day",
+     "card_needed": "No card",
+     "conditions": "200 requests/day (new orgs)"
+    },
+    "sources": [
+     "gh-nejib1-free-llm"
+    ],
+    "first_seen": "2026-12-18T00:03:02.729Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite"
+    }
+   },
+   "reason": "candidate"
+  },
+  "F05": {
+   "got": "free",
+   "cand": null,
+   "reason": "نامعلوم: a number in what you get is not in its verbatim quote — not accepted"
+  },
+  "F06": {
+   "got": "free",
+   "cand": null,
+   "reason": "نامعلوم: a number in what you get is not in its verbatim quote — not accepted"
+  },
+  "F07": {
+   "got": "free",
+   "cand": {
+    "id": "c-F07",
+    "item_id": "F07",
+    "title_fa": "PhanthyCode",
+    "provider": "PhanthyCode",
+    "official_url": "https://code.phanthy.com/",
+    "category": "temporary_or_conditional",
+    "domains": [
+     "coding"
+    ],
+    "what_you_get_fa": "دریافت ۳۰۰۰ امتیاز در ماه برای استفاده از مدل‌های هوش مصنوعی",
+    "expires_at": null,
+    "conditions_fa": [
+     "محدودیت امتیاز به صورت ماهانه است."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "unknown",
+    "steps_fa": [
+     "به وب‌سایت code.phanthy.com مراجعه کنید.",
+     "ثبت‌نام کنید تا ۳۰۰۰ امتیاز ماهانه دریافت کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "unofficial",
+    "warning_text_fa": "غیررسمی؛ منبع مدل معلوم نیست؛ اطلاعات شخصی و کد خصوصی نفرستید.",
+    "section": "warning",
+    "screen_label": "free",
+    "multi_account_converted": false,
+    "evidence": {
+     "what_you_get_fa": "每月 3000 积分",
+     "provider": "PhanthyCode",
+     "category": "每月 3000 积分",
+     "conditions": "每月 3000 积分"
+    },
+    "sources": [
+     "jim-mozhenzhen"
+    ],
+    "first_seen": "2026-12-18T00:03:02.729Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite"
+    }
+   },
+   "reason": "candidate"
+  },
+  "F08": {
+   "got": "irrelevant",
+   "cand": null,
+   "reason": "no concrete free thing in the evidence (evidence rule)"
+  },
+  "F09": {
+   "got": "free",
+   "cand": null,
+   "reason": "extraction rejected after one retry: invalid JSON from main: answer is not one JSON object"
+  },
+  "F10": {
+   "got": "free",
+   "cand": {
+    "id": "c-F10",
+    "item_id": "F10",
+    "title_fa": "دریافت ۱ میلیون توکن رایگان روزانه در TokenNest",
+    "provider": "TokenNest",
+    "official_url": "https://tokennest.example.com/signup",
+    "category": "always_free",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "هر حساب کاربری روزانه ۱,۰۰۰,۰۰۰ توکن رایگان برای مدل GLM-5.4 دریافت می‌کند.",
+    "expires_at": null,
+    "conditions_fa": [
+     "فقط برای حساب‌های کاربری جدید.",
+     "بدون نیاز به کارت بانکی."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "no",
+    "steps_fa": [
+     "به آدرس https://tokennest.example.com/signup بروید و ثبت‌نام کنید.",
+     "در داشبورد یک کلید (key) ایجاد کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "free",
+    "multi_account_converted": true,
+    "evidence": {
+     "what_you_get_fa": "1,000,000 free tokens per day on GLM-5.4",
+     "provider": "TokenNest",
+     "category": "Free 1M tokens a day",
+     "card_needed": "no card",
+     "conditions": "every new account || no card"
+    },
+    "sources": [
+     "tg-synthetic"
+    ],
+    "first_seen": "2026-12-18T00:03:02.729Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite"
+    }
+   },
+   "reason": "candidate"
+  },
+  "T01": {
+   "got": "trial",
+   "cand": null,
+   "reason": "extraction rejected after one retry: invalid JSON from main: answer is not one JSON object"
+  },
+  "T02": {
+   "got": "trial",
+   "cand": {
+    "id": "c-T02",
+    "item_id": "T02",
+    "title_fa": "دریافت ۱ دلار اعتبار برای استفاده از API مدل‌های هوش مصنوعی",
+    "provider": "SayGM",
+    "official_url": "https://saygm.com/pricing",
+    "category": "temporary_or_conditional",
+    "domains": [
+     "text",
+     "coding"
+    ],
+    "what_you_get_fa": "مبلغ ۱ دلار اعتبار برای استفاده از API مدل‌های GPT‑6.3 Astra، GLM‑5.4 و Kimi K3.1 Pro.",
+    "expires_at": null,
+    "conditions_fa": [
+     "این پیشنهاد فقط برای حساب‌های کاربری جدید در دسترس است."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "no",
+    "steps_fa": [
+     "با استفاده از ایمیل یا حساب گوگل ثبت‌نام کنید.",
+     "یک کلید API ایجاد کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "trial",
+    "multi_account_converted": false,
+    "evidence": {
+     "what_you_get_fa": "$1 на пробу API GPT‑6.3 Astra, GLM‑5.4 и Kimi K3.1 Pro",
+     "provider": "SayGM",
+     "category": "на пробу",
+     "card_needed": "Карта не нужна",
+     "conditions": "для новых аккаунтов"
+    },
+    "sources": [
+     "tg-xs_news_ai"
+    ],
+    "first_seen": "2026-12-18T00:03:02.729Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite"
+    }
+   },
+   "reason": "candidate"
+  },
+  "T03": {
+   "got": "trial",
+   "cand": {
+    "id": "c-T03",
+    "item_id": "T03",
+    "title_fa": "دریافت اعتبار ۲ دلاری در openmo.dev",
+    "provider": "openmo.dev",
+    "official_url": "http://openmo.dev/",
+    "category": "always_free",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "مبلغ ۲ دلار اعتبار برای استفاده از سرویس‌های هوش مصنوعی و دسترسی به API.",
+    "expires_at": null,
+    "conditions_fa": [
+     "ثبت‌نام ساده برای دریافت اعتبار."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "unknown",
+    "steps_fa": [
+     "به سایت openmo.dev مراجعه کنید.",
+     "ثبت‌نام کنید.",
+     "اعتبار ۲ دلاری را دریافت کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "trial",
+    "multi_account_converted": false,
+    "evidence": {
+     "what_you_get_fa": "сразу 2$ дают",
+     "provider": "openmo.dev",
+     "category": "сразу 2$ дают",
+     "conditions": "Супер изи регаешь и сразу 2$ дают"
+    },
+    "sources": [
+     "tg-alstack"
+    ],
+    "first_seen": "2026-12-18T00:03:02.729Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite"
+    }
+   },
+   "reason": "candidate"
+  },
+  "T04": {
+   "got": "trial",
+   "cand": {
+    "id": "c-T04",
+    "item_id": "T04",
+    "title_fa": "دریافت ۲۰ دلار اعتبار برای استفاده از API",
+    "provider": "CQL.CA",
+    "official_url": "https://app.cql.ca/signup",
+    "category": "temporary_or_conditional",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "مبلغ ۲۰ دلار کانادا اعتبار پیش‌پرداخت برای استفاده از مدل‌های هوش مصنوعی در API",
+    "expires_at": null,
+    "conditions_fa": [
+     "اعتبار تنها پس از تایید ایمیل تعلق می‌گیرد."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "no",
+    "steps_fa": [
+     "به سایت cql.ca مراجعه کنید.",
+     "ثبت‌نام کنید و ایمیل خود را تایید کنید.",
+     "پس از تایید ایمیل، ۲۰ دلار اعتبار به صورت خودکار به حساب شما اضافه می‌شود."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "trial",
+    "multi_account_converted": false,
+    "evidence": {
+     "what_you_get_fa": "$20 CAD prepaid-кредитов",
+     "provider": "CQL.CA",
+     "category": "$20 НА БАЛАНС ЗА ВЕРИФИКАЦИЮ ПОЧТЫ",
+     "card_needed": "Без карты",
+     "conditions": "Кредит начисляется только после верификации почты"
+    },
+    "sources": [
+     "tg-alstack"
+    ],
+    "first_seen": "2026-12-18T00:03:02.729Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite"
+    }
+   },
+   "reason": "candidate"
+  },
+  "T05": {
+   "got": "trial",
+   "cand": null,
+   "reason": "نامعلوم: a number in what you get is not in its verbatim quote — not accepted"
+  },
+  "T06": {
+   "got": "irrelevant",
+   "cand": null,
+   "reason": "no concrete free thing in the evidence (evidence rule)"
+  },
+  "T07": {
+   "got": "irrelevant",
+   "cand": null,
+   "reason": "evidence quote not found in the post (evidence rule)"
+  }
+ },
+ "screens": {
+  "F01": {
+   "id": "F01",
+   "label": "free",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": "می‌تونی از Gemini 4 Argon رایگان استفاده کنی",
+   "drop": null,
+   "reason": "screen: free"
+  },
+  "F02": {
+   "id": "F02",
+   "label": "free",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": "Faceb.ai даёт 30 000 внутренних единиц в сутки",
+   "drop": null,
+   "reason": "screen: free"
+  },
+  "F03": {
+   "id": "F03",
+   "label": "free",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": "免费模型无需充值即可调用",
+   "drop": null,
+   "reason": "screen: free"
+  },
+  "F04": {
+   "id": "F04",
+   "label": "free",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": "200 requests/day (new orgs)",
+   "drop": null,
+   "reason": "screen: free"
+  },
+  "F05": {
+   "id": "F05",
+   "label": "free",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": "500 requests/day",
+   "drop": null,
+   "reason": "screen: free"
+  },
+  "F06": {
+   "id": "F06",
+   "label": "free",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": "每天赠送 500000 token",
+   "drop": null,
+   "reason": "screen: free"
+  },
+  "F07": {
+   "id": "F07",
+   "label": "free",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": true,
+   "evidence": "每月 3000 积分",
+   "drop": null,
+   "reason": "screen: free"
+  },
+  "F08": {
+   "id": "F08",
+   "label": "irrelevant",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": true,
+   "evidence": "БЕСПЛАТНЫЙ КИТАЙСКИЙ РЕЛЕЙ",
+   "drop": null,
+   "reason": "no concrete free thing in the evidence (evidence rule)"
+  },
+  "F09": {
+   "id": "F09",
+   "label": "free",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": "ماهی ۵ دلار اعتبار رایگان",
+   "drop": null,
+   "reason": "screen: free"
+  },
+  "F10": {
+   "id": "F10",
+   "label": "free",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": true,
+   "relay_station": false,
+   "evidence": "1,000,000 free tokens per day",
+   "drop": null,
+   "reason": "screen: free"
+  },
+  "T01": {
+   "id": "T01",
+   "label": "trial",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": "$1 на 14 дней",
+   "drop": null,
+   "reason": "screen: trial"
+  },
+  "T02": {
+   "id": "T02",
+   "label": "trial",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": "$1 на пробу",
+   "drop": null,
+   "reason": "screen: trial"
+  },
+  "T03": {
+   "id": "T03",
+   "label": "trial",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": "сразу 2$ дают",
+   "drop": null,
+   "reason": "screen: trial"
+  },
+  "T04": {
+   "id": "T04",
+   "label": "trial",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": "$20 НА БАЛАНС ЗА ВЕРИФИКАЦИЮ ПОЧТЫ",
+   "drop": null,
+   "reason": "screen: trial"
+  },
+  "T05": {
+   "id": "T05",
+   "label": "trial",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": "100M tokens",
+   "drop": null,
+   "reason": "screen: trial"
+  },
+  "T06": {
+   "id": "T06",
+   "label": "irrelevant",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": "бесплатным пробным периодом на один месяц",
+   "drop": null,
+   "reason": "no concrete free thing in the evidence (evidence rule)"
+  },
+  "T07": {
+   "id": "T07",
+   "label": "irrelevant",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": true,
+   "relay_station": false,
+   "evidence": "送 5 美元额度，有效期 30 天",
+   "drop": null,
+   "reason": "evidence quote not found in the post (evidence rule)"
+  },
+  "T08": {
+   "id": "T08",
+   "label": "trial",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": true,
+   "relay_station": false,
+   "evidence": "۱۰ دلار اعتبار یک‌باره",
+   "drop": null,
+   "reason": "screen: trial"
+  },
+  "I01": {
+   "id": "I01",
+   "label": "irrelevant",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": null,
+   "drop": null,
+   "reason": "screen: irrelevant"
+  },
+  "I02": {
+   "id": "I02",
+   "label": "irrelevant",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": null,
+   "drop": null,
+   "reason": "screen: irrelevant"
+  }
+ },
+ "runs": 1
+}
