@@ -1,0 +1,306 @@
+Microsoft for Startups | Microsoft This is the Trace Id: 59e806c9bf17637dde71742803f9f4e0
+Skip to main content
+Microsoft for Startups
+Support
+Blog
+Success Stories
+Enterprise Readiness
+Investor information
+Startups hub
+Set up your Azure account
+Best ways to use Startup credits
+Introduction to Azure
+Build applications with Azure
+Azure documentation
+Microsoft Developer
+AI learning hub
+Microsoft Foundry Discord community
+Get started
+Sign in
+Microsoft 365
+Azure
+Copilot
+Windows
+Surface
+XBOX
+Deals
+Small Business
+Support
+Windows Apps
+Outlook
+OneDrive
+Microsoft Teams
+OneNote
+Microsoft Edge
+Moving from Skype to Teams
+Computers
+Shop XBOX
+Accessories
+VR & mixed reality
+Certified Refurbished
+Trade-in for cash
+XBOX Game Pass Ultimate
+PC Game Pass
+XBOX games
+PC games
+Microsoft AI
+Microsoft Security
+Dynamics 365
+Microsoft 365 for business
+Microsoft Power Platform
+Windows 365
+Small Business
+Digital Sovereignty
+Azure
+Microsoft Developer
+Microsoft Learn
+Support for AI marketplace apps
+Microsoft Tech Community
+Microsoft Marketplace
+Software companies
+Visual Studio
+Microsoft Rewards
+Free downloads & security
+Education
+Gift cards
+Licensing
+Unlocked stories
+View Sitemap
+Take your startup further with Imagine Cup, Microsoft’s annual startup competition
+Apply today
+Access <strong>up to $150K USD in Startup credits</strong> to build, test, and scale on Azure with AI‑ready cloud infrastructure. Run real production workloads backed by enterprise‑grade security, privacy, and Microsoft’s global customer ecosystem. Unlock more credits as you grow on Azure.</p> <p>&nbsp;</p> " data-en-title="Build fast, scale smart, and sell more with Microsoft" size="m" alignment="center"> Build fast, scale smart, and sell more with Microsoft
+Access up to $150K USD in Startup credits to build, test, and scale on Azure with AI‑ready cloud infrastructure. Run real production workloads backed by enterprise‑grade security, privacy, and Microsoft’s global customer ecosystem. Unlock more credits as you grow on Azure.
+Get started now
+Your partner in tech Startup spotlight Founder experiences Events, news and founder stories Free access to tools Start building today Build like the best
+Join the ranks of these startups that are scaling to the next level with Microsoft.
+Read Success Stories
+with innovation that scales" size="m"> Your partner in tech
+Accelerate your path to success
+with innovation that scales
+Build fast
+Iterate from idea to MVP with Startup credits, Foundry model testing, and GitHub→Azure CI/CD
+Scale smart
+Run production at scale with enterprise security, governance, and identity for AI workloads on managed AKS
+Sell more
+Go to market through Microsoft Commercial Marketplace with buy agreements and partner distribution
+Get started today Startup Spotlight
+Launch the next big thing
+How Microsoft for Startups helps startups build fast, scale smart, and sell more
+Unlock your Microsoft for Startups benefits A practical guide to using Startup credits across GitHub, Azure Kubernetes Service (AKS), and AI
+Learn how startups are growing with Microsoft for Startups.
+Learn more FOUNDER EXPERIENCES
+Hear directly from founders who are shaping the future of innovation
+Why startup founders and leaders partner with Microsoft to build and grow their businesses.
+“The bar for enterprise AI isn’t whether it can hold a conversation. It’s whether it can resolve the request end to end, inside the systems a company already runs. Microsoft for Startups helped us build toward that from day one, and it’s now working at enterprise scale.” Jonathan Corbin CEO & Founder, Maven AGI
+Read the story “This is my third venture and I have never seen such a beneficial go-to-market program for founders … especially in the enterprise segment.” Thea Myhrvold, CEO and Founder, GetBee
+“Snorkel AI is proud to partner with Microsoft to help organizations rapidly and cost-effectively harness the power of data and AI.” Paroma Varma, Co-Founder and Head of Research, Snorkel AI
+“By leveraging Azure … and the expert technical guidance from Microsoft for Startups, we accelerated the development of our product platform.” Brent Poynton, CTO, Strolll
+Read full story “The Microsoft for Startups program has enabled TruLite Health to accelerate our commercial success …” Alan Roga, CEO and Founder, TruLite Health
+“Azure’s advanced AI capabilities enable Typeface to deliver brand-aligned content at scale …” Vishal Sood, CPO of Typeface
+Events, news and founder stories
+Discover valuable insights into the startup journey
+Explore articles, hear directly from founders and investors, and stay up to date with the latest news on Microsoft for Startups.
+Read the blog Startup stories Building fintech for greater financial access: How Welcount uses AI to serve more customers
+See how Welcount uses Azure and AI to expand financial access for newcomers across Europe.
+Read the blog Resolution, not deflection: How Maven uses AI agents to transform the enterprise customer journey
+Learn how Maven’s AI agents resolve support issues faster and improve customer satisfaction.
+Read the blog From AI promise to enterprise-ready growth: Why data quality matters
+Explore why reliable, high-quality data is essential for enterprise-ready AI growth.
+Read the blog How Neubird AI uses agentic AI on Azure to transform cloud operations and incident response
+Discover how Neubird AI uses Azure to modernize incident investigation and cloud operations.
+Read the blog How Notch ships action-taking AI agents safely in regulated customer support
+See how Notch builds secure AI agents for regulated customer-support environments.
+Read the blog How Overcut builds secure, enterprise ready agentic workflows on Azure
+Learn how Overcut builds secure agentic workflows for complex enterprise delivery stacks.
+Read the blog How AI-powered collaborations are transforming healthcare and life sciences
+Explore how startups and enterprises are applying AI across care, research, and population health.
+Read the blog Operationalize supply chain sustainability with Microsoft for Startups and TrusTrace
+Discover how TrusTrace helps supply chains improve traceability, compliance, and sustainability.
+Read the blog Shaping the future: Lessons from women founders in AI
+Learn how women founders are advancing innovation, leadership, and AI technology.
+Read the blog 5 prevalent AI themes for both startups and enterprise
+Explore five AI themes shaping how startups and enterprises build, adopt, and scale.
+Read the blog News Y Combinator and Microsoft partner to support the next generation of AI startups
+Learn how Y Combinator and Microsoft are supporting the next generation of AI startups.
+Read the blog A faster go-to-market path for startups: Intellectual Property co-sell at Microsoft for Startups
+Learn how IP co-sell, Marketplace access, and go-to-market support can accelerate enterprise sales.
+Read the blog Plansom uses Microsoft’s Foundry SDKs to bring result management into Microsoft Teams
+See how Plansom Agent helps leaders set goals, automate follow-through, and track progress in Teams.
+Read the blog Positive progress: Microsoft for Startups highlights benefits of GPT-5 on Azure
+Explore how GPT-5 on Azure improves CRM automation, context awareness, and complex business logic.
+Read the blog Build fast, scale smart, and sell more: Microsoft for Startups evolves to better serve the startup ecosystem
+See how Microsoft for Startups helps founders build faster, scale smarter, and sell more.
+Read the blog Microsoft for Startups introduces Catalysts: AI-powered breakthroughs with Microsoft Azure and NVIDIA
+Discover how Azure and NVIDIA GPUs help startups accelerate AI innovation at scale.
+Read the blog Founder advice Build AI agents for real enterprise workflows: 6 lessons from Datox
+Learn six lessons for designing AI agents with enterprise context, controls, and accountability.
+Read the blog Three architecture decisions behind PONS’s legal AI platform on Microsoft Azure
+Explore key architecture decisions for building AI in regulated industries on Azure.
+Read the blog How to deploy Fireworks AI on Microsoft Foundry: A startup architecture blueprint
+Learn a practical Foundry architecture for deploying Fireworks AI models with flexibility and scale.
+Read the blog Architecture beats models: A startup’s guide to speed and scale on Azure
+Learn why AI application architecture can matter more than model choice for performance and scale.
+Read the blog What Microsoft 365 E7 means for startups building enterprise AI agents
+Explore how enterprise readiness, governance, and deployment affect AI agent success.
+Read the blog Biotech’s AI upgrade: An operating system built for science
+Discover how biotech companies are shifting toward AI-native operating models for science.
+Read the blog From agents to enterprise: 5 signals that matter when you’re building AI for real customers
+Explore five signals shaping enterprise-ready AI, from trust and integration to deployment.
+Read the blog From vision to venture: When AI startups move from promise to proof
+Learn why reliability, cost, latency, and trust matter when AI reaches real customers.
+Read the blog From writing code to supporting work: How AI is reshaping startup teams
+Explore how AI is changing startup work across systems, teams, infrastructure, and operations.
+Read the blog How Nimble helps enterprises move AI agents from prototype to production
+See how Nimble helps teams move AI agents to production with web data and stronger governance.
+Read the blog 5 key marketing tips for early-stage business startup founders
+Get five practical marketing tips for navigating the B2B market and building sustainable growth.
+Read the blog Tapping into Experts: How Satori Turbocharged their Business with Guidance from Microsoft Sales Leaders
+See how Satori used Microsoft for Startups experts to gain guidance from sales leaders.
+Read the blog Using AI to augment your sales process
+Explore how startups can use AI and sales automation to strengthen their sales process.
+Read the blog Experts on AI: A series of fireside chats about LLMs and AI best practices
+Explore expert perspectives on LLMs, AI best practices, and building intelligent applications.
+Read the blog Use your conviction to help change minds and open new markets — Jeu George, Orkes
+Learn from Orkes co-founder Jeu George on using conviction to build new markets.
+Read the blog Events and community engagement Microsoft Build 2026: 5 top announcements every startup should know
+Explore five Build updates for AI startups, from model choice to Marketplace discovery.
+Read the blog Microsoft for Startups introduces a clearer path from AI development to enterprise growth
+Discover a unified program that helps founders build faster, scale on Azure, and grow with enterprises.
+Read the blog 11 Startups to watch at Microsoft Build 2026
+Meet 11 startups making engineering decisions that help AI ship, scale, and perform in production.
+Read the blog Microsoft Build 2026 sessions every startup should attend
+Find Build sessions on agentic AI, custom models, hands-on labs, and multi-agent frameworks.
+Read the blog Microsoft Ignite 2025 Recap: innovation, AI momentum, and resources for Founders
+Revisit Ignite 2025 and the AI innovation, resources, and momentum shared with founders.
+Read the blog 5 startups to watch
+Meet five startups building agentic AI, multimodal experiences, and real-world cloud solutions.
+Read the blog Microsoft Ignite 2025: Turning vision into enterprise impact
+See how Ignite brings startups and enterprises together to build what’s next.
+Read the blog Microsoft Ignite 2025: A front-row seat to the future of AI innovation
+Explore why Ignite is designed for startups moving quickly in the next era of AI innovation.
+Read the blog Microsoft for Startups Africa AI + Azure Tour: Connecting founders, funders, and innovators across the continent
+Follow the Africa AI + Azure Tour as it connects startup communities across four major tech hubs.
+Read the blog Thought leadership Why AI startups and investors are heading to Panathēnea 2026
+Discover why Panathēnea brings founders, investors, and AI growth opportunities together in Athens.
+Read the blog FYAI: Why startups will help accelerate global AI transformation
+Explore why startups are positioned to accelerate AI transformation across industries and workflows.
+Read the blog Model ML leverages Azure for innovative agentic service in highly regulated markets
+See how Model ML applies Azure-powered AI to financial-services analysis and decision-making.
+Read the blog Free access to tools Microsoft ecosystem advantage
+Build where your customers already work across Microsoft 365, Teams, Dynamics, and Copilot where agent based experiences are already taking shape, with more than 3,000 skills, agents, and MCPs via Agent 365.
+Frequently asked questions
+Collapse All Expand All 01
+What is Microsoft for Startups, and how do I apply?
+Microsoft for Startups is a program that helps founders overcome common startup challenges by providing access to AI services, expert guidance, and essential technology. The program offers benefits like free Startup credits, AI tools, and resources to help you build, scale, and sell your solutions.
+02
+What is the Microsoft for Startups portal?
+The Microsoft for Startups portal supports startups by providing access to various resources, benefits, and programs. Startups can tap into pre-built marketing materials, industry-leading AI services, expert guidance, and essential technology to help build and scale their businesses.
+03
+What are Microsoft for Startups technical benefits?
+Microsoft for Startups provides a range of technical benefits designed to help startups build and scale their businesses. These benefits include:
+Free Startup credits: Startups receive Startup credits to help them get started with building their solutions
+quickly and efficiently on the Azure platform.
+Access to AI tools: Startups can leverage industry-leading AI services and tools for software development, enabling them
+to create innovative and intelligent applications.
+Technical resources: Startups have access to various resources that assist in building better products, scaling faster, and
+increasing sales. This includes documentation, guides, and support to help with replication and modernization journeys.
+04
+What can I use Startup credits for?
+Startup credits can be applied across eligible Azure services to support your startup from early development through production workloads.
+Build and test your product
+Use credits for core development and testing needs, including:
+Virtual Machines
+Storage and networking
+Developer workflows with GitHub and Azure DevOps
+Build with AI and data servics
+Apply credits to eligible AI and data services, such as:
+Foundry Tools
+Azure OpenAI services
+Azure Machine Learning
+Run and scale in production
+Support real, customer‑facing products with production‑ready services:
+Application hosting with Azure App Service
+Containerized workloads with Azure Kubernetes Service
+05
+How do Startup credits work over time?
+After you're approved for Microsoft for Startups, you can start building right away with Startup credits for early development and testing, and unlock up to $5,000 in Startup credits through business verification. As your product evolves and you adopt more Azure services with sustained usage, additional Startup credits unlock, supporting your path from MVP to production. Startups can unlock up to $150,000 in Startup credits over time as they build and scale on Azure, all within one unified program that grows with you.
+06
+What happens after my Startup credits are used?
+Once your Startup credits are fully used, you can continue running your workloads on Azure as a standard customer. Your applications and production environments stay live without disruption, and you simply transition to Azure’s standard pay‑as‑you‑go pricing as your business grows. This ensures continuity as you move from startup support to long‑term scale.
+07
+How does Microsoft for Startups help me sell to customers?
+Microsoft for Startups helps startups reach enterprise buyers by enabling publication to the Microsoft Commercial Marketplace. Customers can purchase using existing contracts and Azure budgets, making procurement easier. Eligible startups can also access partner distribution and Microsoft seller co‑sell opportunities to shorten sales cycles and scale revenue.
+08
+What kind of support is available through Microsoft for Startups?
+Microsoft for Startups supports founders with technical resources, documentation, and guidance to help build, deploy, and scale on Azure. Startups can access AI tools, cloud infrastructure guidance, and best practices early on. As startups grow and adopt more services, additional technical and go‑to‑market support options may become available based on usage and eligibility.
+09
+Who is Microsoft for Startups designed for?
+Microsoft for Startups is designed for early‑stage startups building software products, including AI‑powered and cloud‑based applications. The program supports founders and teams from idea and MVP stages through scaling production workloads and selling to customers.
+010
+Can I apply if I already use another cloud provider?
+Yes. You can apply whether you’re just getting started or already using another cloud. Every startup joins Microsoft for Startups the same way. Apply through our website, get started with Startup credits, and begin building on Azure right away. There’s no requirement to migrate everything at once. You can start where it makes sense and unlock more credits and support over time as you build and scale on Azure.
+Ready to start building?
+Join thousands of startups innovating on Azure. Claim your benefits today.
+Build fast, scale smart, and sell more
+Unlock more credits as you grow on Azure.
+Get started now
+Follow Microsoft for Startups
+Surface Laptop Ultra
+Surface Pro
+Surface Laptop
+Surface RTX Spark Dev Box
+Explore Copilot
+Explore Microsoft products
+Windows 11 apps
+Account profile
+Download Center
+Microsoft Store support
+Returns
+Order tracking
+Certified Refurbished
+Why buy from Microsoft Store
+Flexible Payments
+Microsoft in education
+Devices for education
+Microsoft Teams for Education
+Microsoft 365 Education
+How to buy for your school
+Educator training and development
+Deals for students and parents
+AI for education
+Microsoft AI
+Microsoft Security
+Dynamics 365
+Microsoft 365
+Microsoft Power Platform
+Microsoft Teams
+Microsoft Copilot
+Small Business
+Azure
+Microsoft Developer
+Microsoft Learn
+Support for AI marketplace apps
+Microsoft Tech Community
+Microsoft Marketplace
+Software companies
+Visual Studio
+Careers
+About Microsoft
+Company news
+Privacy at Microsoft
+Investors
+Diversity and inclusion
+Accessibility
+Sustainability
+English (United States)
+Your Privacy Choices
+Consumer Health Privacy
+Sitemap
+Contact Microsoft
+Privacy
+Manage cookies
+Terms of use
+Trademarks
+Safety & eco
+Recycling
+About our ads

@@ -1,0 +1,55 @@
+Developer Program | NVIDIA Developer
+NVIDIA Developer Program
+Supporting the Community That's Changing the World
+Developers are the inspired technical minds transforming the world around us with new innovations. You are key contributors to the advancement of every field—and the foundation of NVIDIA’s success. Start your journey with accelerated applications today with free access to advanced tools, learning resources, and a dedicated community. The NVIDIA developer program is designed to quickly get you up to speed, sharpen your skills with industry-leading training, and help you keep up with technological advancements in AI and accelerated computing through the latest news and research.
+Master AI with Google Cloud & NVIDIA
+Connect with Peers & Experts
+Participate in an exclusive forum to connect with fellow developers, share insights, and learn from the best in the field. Get answers from both Google and NVIDIA experts.
+Accelerate Your Skills
+Be the first to take exclusive joint learning pathways. Master cutting-edge NVIDIA tools and frameworks that work with the Google Cloud environment.
+Earn Credits
+Get Google Cloud and NVIDIA credits to learn, prototype and experiment with AI technologies upon learning achievements.
+Join the Community
+Developer Resources
+Non-member Access
+Developer Program
+Community Access
+Tools & Technology
+NVIDIA NIM™ and
+NVIDIA Omniverse for research, development, and testing
+CUDA Toolkit
+Nsight Tools
+Early Access Programs
+Academic Grant Programs*
+Training
+Deep Learning Institute (DLI)
+NVIDIA On-Demand
+Limited Access
+Developer Videos and Webinars
+Limited Access
+GPU Technology Conference (GTC)
+Community
+Developer Newsletter
+General Access
+Personalized Content
+Developer Forums
+Read-Only
+Expert Help, Recognition, and Networking Opportunities
+Exclusive Developer Events
+Technical Resources
+Technical Blogs
+Read-Only
+Hardware & Product Documentation
+Research Papers
+White Papers & Technical How-Tos
+NVIDIA GPU Cloud [NGC] Catalog
+* Academic grants available for qualified researchers
+Additional Resources and Programs
+Innovate with GPU-Optimized Software
+Experience best-in-class tech to develop and run AI and accelerated applications. Access a collection of software and performance analysis tools avaliable across industries and use cases, from Generative AI and HPC to autonomous vehicles, robotics, simulation, and more. These SDKs and tools can be accessed in multiple ways, including containers, pre-trained models, and Helm charts from the NGC catalog , applications from Linux repositories, and source code from NVIDIA's GitHub repositories .
+Accelerating Higher Education and Research
+NVIDIA offers an array of benefits to developers, educators, and researchers in academia, including NVIDIA DLI Teaching Kits , DLI Programs for Educators , Higher Education and Research Grants , Educational Pricing , and Graduate Fellowships .
+Supporting Cutting-Edge Startups with NVIDIA Inception
+NVIDIA Inception —the leading accelerator of AI, data science, and HPC startups—supports startups worldwide with go-to-market support, expertise, and technology. Startups get access to training through NVIDIA’s Deep Learning Institute, preferred pricing on hardware through our global network of distributors, invitations to exclusive networking events, and more.
+Ready to become part of the community? Join the NVIDIA Developer Program or sign up for a newsletter in your areas of interest.
+Get News

@@ -1,0 +1,995 @@
+Pricing Plans - SiliconFlow | Transparent Pay-as-You-Go
+Models
+Products
+Pricing
+Docs
+Blog
+About
+Contact
+Get Started
+🎉 MOSS-Image is available on SiliconFlow. Try it NOW.
+🎉 MOSS-Image is available on SiliconFlow. Try it NOW.
+Transparent Pricing
+High-performance inference at competitive prices. Pay only for what you use with no hidden fees or commitments.
+Get Started
+Contact Sales
+Transparent Pricing
+High-performance inference at competitive prices. Pay only for what you use with no hidden fees or commitments.
+Get Started
+Contact Sales
+FLUX.2 [flex]
+$0.06/Image
+FLUX.2 [pro]
+$0.03/Image
+Z-Image-Turbo
+$0.005/Image
+FLUX.2 [flex]
+$0.06/Image
+FLUX.2 [pro]
+$0.03/Image
+Z-Image-Turbo
+$0.005/Image
+FLUX.2 [flex]
+$0.06/Image
+FLUX.2 [pro]
+$0.03/Image
+Z-Image-Turbo
+$0.005/Image
+FLUX.2 [flex]
+$0.06/Image
+FLUX.2 [pro]
+$0.03/Image
+Z-Image-Turbo
+$0.005/Image
+FLUX.2 [flex]
+$0.06/Image
+FLUX.2 [pro]
+$0.03/Image
+Z-Image-Turbo
+$0.005/Image
+FLUX.2 [flex]
+$0.06/Image
+FLUX.2 [pro]
+$0.03/Image
+Z-Image-Turbo
+$0.005/Image
+FLUX.2 [flex]
+$0.06/Image
+FLUX.2 [pro]
+$0.03/Image
+Z-Image-Turbo
+$0.005/Image
+FLUX.2 [flex]
+$0.06/Image
+FLUX.2 [pro]
+$0.03/Image
+Z-Image-Turbo
+$0.005/Image
+Serverless Pricing
+Flexible token pricing, high usage limits, and convenient postpaid billing—built to scale with your needs.
+DeepSeek
+DeepSeek released the first open‑weight model and has gained global attention for building highly capable, cost‑efficient LLMs. Models such as DeepSeek‑V3.2 and DeepSeek‑R1 are competitive with top international models, delivering remarkable performance in reasoning, coding, and mathematical problem‑solving.
+DeepSeek released the first open‑weight model and has gained global attention for building highly capable, cost‑efficient LLMs. Models such as DeepSeek‑V3.2 and DeepSeek‑R1 are competitive with top international models, delivering remarkable performance in reasoning, coding, and mathematical problem‑solving.
+Model Name
+Context Length
+Context Length
+Input
+Cached Input
+Output
+Actions
+DeepSeek-V4.1-Flash-1017
+1049K
+0.15
+0.003
+0.6
+Details
+Model Name
+DeepSeek-V4.1-Flash-1017
+1049K
+Context Length
+Input (/M Tokens)
+0.15
+Cached Input (/M Tokens)
+0.003
+0.6
+Output (/M Tokens)
+DeepSeek-V4.1-Flash-1017
+1049K
+0.15
+0.003
+0.6
+Details
+DeepSeek-V4.1-Flash
+1049K
+0.15
+0.003
+0.6
+Details
+Model Name
+DeepSeek-V4.1-Flash
+1049K
+Context Length
+Input (/M Tokens)
+0.15
+Cached Input (/M Tokens)
+0.003
+0.6
+Output (/M Tokens)
+DeepSeek-V4.1-Flash
+1049K
+0.15
+0.003
+0.6
+Details
+DeepSeek-V4-Flash-Vision-Exp
+1049K
+0.44
+0.028
+1.32
+Details
+Model Name
+DeepSeek-V4-Flash-Vision-Exp
+1049K
+Context Length
+Input (/M Tokens)
+0.44
+Cached Input (/M Tokens)
+0.028
+1.32
+Output (/M Tokens)
+DeepSeek-V4-Flash-Vision-Exp
+1049K
+0.44
+0.028
+1.32
+Details
+DeepSeek-V4-Pro-0813
+1049K
+1.32
+0.044
+3.96
+Details
+Model Name
+DeepSeek-V4-Pro-0813
+1049K
+Context Length
+Input (/M Tokens)
+1.32
+Cached Input (/M Tokens)
+0.044
+3.96
+Output (/M Tokens)
+DeepSeek-V4-Pro-0813
+1049K
+1.32
+0.044
+3.96
+Details
+DeepSeek-V4-Flash-0731
+1049K
+0.22
+0.014
+0.66
+Details
+Model Name
+DeepSeek-V4-Flash-0731
+1049K
+Context Length
+Input (/M Tokens)
+0.22
+Cached Input (/M Tokens)
+0.014
+0.66
+Output (/M Tokens)
+DeepSeek-V4-Flash-0731
+1049K
+0.22
+0.014
+0.66
+Details
+Load More
+Prices shown are per 1 million tokens.
+Qwen
+Open-source AI model family built by Alibaba Cloud, ranging from sub-1B to 480B+ parameters, designed to scale to any use case, from deep reasoning and math to autonomous coding.
+Open-source AI model family built by Alibaba Cloud, ranging from sub-1B to 480B+ parameters, designed to scale to any use case, from deep reasoning and math to autonomous coding.
+Model Name
+Model Name
+Context Length
+Context Length
+Input
+Cached Input
+Output
+Actions
+Qwen3.8-2.4T-A95B
+1049K
+2.0
+0.25
+6.0
+Details
+Model Name
+Qwen3.8-2.4T-A95B
+1049K
+Context Length
+Input (/M Tokens)
+2.0
+Cached Input (/M Tokens)
+0.25
+6.0
+Output (/M Tokens)
+Qwen3.8-2.4T-A95B
+1049K
+2.0
+0.25
+6.0
+Details
+Qwen3.8-27B
+262K
+0.425
+0.085
+2.55
+Details
+Model Name
+Qwen3.8-27B
+262K
+Context Length
+Input (/M Tokens)
+0.425
+Cached Input (/M Tokens)
+0.085
+2.55
+Output (/M Tokens)
+Qwen3.8-27B
+262K
+0.425
+0.085
+2.55
+Details
+Qwen3.6-27B
+262K
+0.3
+3.2
+Details
+Model Name
+Qwen3.6-27B
+262K
+Context Length
+Input (/M Tokens)
+0.3
+3.2
+Output (/M Tokens)
+Qwen3.6-27B
+262K
+0.3
+3.2
+Details
+Qwen3.6-35B-A3B
+262K
+0.24
+0.15
+1.8
+Details
+Model Name
+Qwen3.6-35B-A3B
+262K
+Context Length
+Input (/M Tokens)
+0.24
+Cached Input (/M Tokens)
+0.15
+1.8
+Output (/M Tokens)
+Qwen3.6-35B-A3B
+262K
+0.24
+0.15
+1.8
+Details
+Qwen3.5-9B
+262K
+0.1
+0.15
+Details
+Model Name
+Qwen3.5-9B
+262K
+Context Length
+Input (/M Tokens)
+0.1
+0.15
+Output (/M Tokens)
+Qwen3.5-9B
+262K
+0.1
+0.15
+Details
+Load More
+Prices shown are per 1 million tokens.
+Z.ai
+Zhipu AI builds the ChatGLM family of LLMs, develops LLMs as Agents. The latest model, GLM-4.7, delivers frontier-level performance in coding, creative writing, and role-play scenarios.
+Zhipu AI builds the ChatGLM family of LLMs, develops LLMs as Agents. The latest model, GLM-4.7, delivers frontier-level performance in coding, creative writing, and role-play scenarios.
+Model Name
+Model Name
+Context Length
+Context Length
+Input
+Cached Input
+Output
+Actions
+GLM-5.3-Flash
+1049K
+0.15
+0.03
+0.5
+Details
+Model Name
+GLM-5.3-Flash
+1049K
+Context Length
+Input (/M Tokens)
+0.15
+Cached Input (/M Tokens)
+0.03
+0.5
+Output (/M Tokens)
+GLM-5.3-Flash
+1049K
+0.15
+0.03
+0.5
+Details
+GLM-5.3
+1049K
+1.4
+0.26
+4.4
+Details
+Model Name
+GLM-5.3
+1049K
+Context Length
+Input (/M Tokens)
+1.4
+Cached Input (/M Tokens)
+0.26
+4.4
+Output (/M Tokens)
+GLM-5.3
+1049K
+1.4
+0.26
+4.4
+Details
+GLM-5.2
+1049K
+1.302
+0.26
+4.092
+Details
+Model Name
+GLM-5.2
+1049K
+Context Length
+Input (/M Tokens)
+1.302
+Cached Input (/M Tokens)
+0.26
+4.092
+Output (/M Tokens)
+GLM-5.2
+1049K
+1.302
+0.26
+4.092
+Details
+GLM-5.1
+205K
+1.19
+0.6
+3.74
+Details
+Model Name
+GLM-5.1
+205K
+Context Length
+Input (/M Tokens)
+1.19
+Cached Input (/M Tokens)
+0.6
+3.74
+Output (/M Tokens)
+GLM-5.1
+205K
+1.19
+0.6
+3.74
+Details
+GLM-5
+205K
+0.95
+0.2
+2.55
+Details
+Model Name
+GLM-5
+205K
+Context Length
+Input (/M Tokens)
+0.95
+Cached Input (/M Tokens)
+0.2
+2.55
+Output (/M Tokens)
+GLM-5
+205K
+0.95
+0.2
+2.55
+Details
+Load More
+Prices shown are per 1 million tokens.
+Moonshot AI
+Moonshot AI stands out for breakthroughs in long-context language models. Its flagship product, Kimi, is especially well suited for research, legal work, and complex information synthesis. The latest release, Kimi K2 Thinking, is a state-of-the-art thinking agent with deep reasoning and tool orchestration.
+Moonshot AI stands out for breakthroughs in long-context language models. Its flagship product, Kimi, is especially well suited for research, legal work, and complex information synthesis. The latest release, Kimi K2 Thinking, is a state-of-the-art thinking agent with deep reasoning and tool orchestration.
+Model Name
+Model Name
+Context Length
+Context Length
+Input
+Input
+Cached Input
+Output
+Output
+Actions
+Actions
+Kimi-K2.5
+262K
+0.5
+0.15
+2.5
+Details
+Model Name
+Kimi-K2.5
+262K
+Context Length
+Input (/M Tokens)
+0.5
+Cached Input (/M Tokens)
+0.15
+2.5
+Output (/M Tokens)
+Kimi-K2.6
+262K
+0.77
+0.14
+3.4
+Details
+Model Name
+Kimi-K2.6
+262K
+Context Length
+Input (/M Tokens)
+0.77
+Cached Input (/M Tokens)
+0.14
+3.4
+Output (/M Tokens)
+Kimi-K2.7-Code
+262K
+0.85916
+0.17993
+3.8
+Details
+Model Name
+Kimi-K2.7-Code
+262K
+Context Length
+Input (/M Tokens)
+0.85916
+Cached Input (/M Tokens)
+0.17993
+3.8
+Output (/M Tokens)
+Kimi-K3
+1049K
+2.7
+0.27
+13.5
+Details
+Model Name
+Kimi-K3
+1049K
+Context Length
+Input (/M Tokens)
+2.7
+Cached Input (/M Tokens)
+0.27
+13.5
+Output (/M Tokens)
+Kimi-K3.1-Pro
+1049K
+2.0
+0.2
+10.0
+Details
+Model Name
+Kimi-K3.1-Pro
+1049K
+Context Length
+Input (/M Tokens)
+2.0
+Cached Input (/M Tokens)
+0.2
+10.0
+Output (/M Tokens)
+Kimi-K3.1-Pro
+1049K
+2.0
+0.2
+10.0
+Details
+Kimi-K3
+1049K
+2.7
+0.27
+13.5
+Details
+Kimi-K2.7-Code
+262K
+0.85916
+0.17993
+3.8
+Details
+Kimi-K2.6
+262K
+0.77
+0.14
+3.4
+Details
+Kimi-K2.5
+262K
+0.5
+0.15
+2.5
+Details
+Prices shown are per 1 million tokens.
+MiniMaxAI
+Specialized in multimodal capabilities, MiniMax develops advanced models that seamlessly integrate text, voice, and vision, with notable achievements in natural-sounding text-to-speech and voice cloning.
+Specialized in multimodal capabilities, MiniMax develops advanced models that seamlessly integrate text, voice, and vision, with notable achievements in natural-sounding text-to-speech and voice cloning.
+Model Name
+Model Name
+Context Length
+Context Length
+Input
+Input
+Cached Input
+Output
+Output
+Actions
+Actions
+MiniMax-M3
+1049K
+0.3
+0.06
+1.2
+Details
+Model Name
+MiniMax-M3
+1049K
+Context Length
+Input (/M Tokens)
+0.3
+Cached Input (/M Tokens)
+0.06
+1.2
+Output (/M Tokens)
+MiniMax-M3
+1049K
+0.3
+0.06
+1.2
+Details
+MiniMax-M3.1-Flash
+1049K
+0.15
+0.015
+0.6
+Details
+Model Name
+MiniMax-M3.1-Flash
+1049K
+Context Length
+Input (/M Tokens)
+0.15
+Cached Input (/M Tokens)
+0.015
+0.6
+Output (/M Tokens)
+MiniMax-M3.1-Flash
+1049K
+0.15
+0.015
+0.6
+Details
+Prices shown are per 1 million tokens.
+OpenAI
+OpenAI is a pioneering AI research organization that helped spark today's generative AI revolution. Its GPT series brought LLMs into the mainstream and is currently led by GPT-5.2 and o3, which set industry benchmarks for natural language understanding, generation, and reasoning.
+OpenAI is a pioneering AI research organization that helped spark today's generative AI revolution. Its GPT series brought LLMs into the mainstream and is currently led by GPT-5.2 and o3, which set industry benchmarks for natural language understanding, generation, and reasoning.
+Model Name
+Model Name
+Context Length
+Context Length
+Input
+Input
+Cached Input
+Output
+Output
+Actions
+Actions
+gpt-oss-120b
+131K
+0.05
+0.075
+0.45
+Details
+Model Name
+gpt-oss-120b
+131K
+Context Length
+Input (/M Tokens)
+0.05
+Cached Input (/M Tokens)
+0.075
+0.45
+Output (/M Tokens)
+gpt-oss-120b
+131K
+0.05
+0.075
+0.45
+Details
+gpt-oss-20b
+131K
+0.04
+0.18
+Details
+Model Name
+gpt-oss-20b
+131K
+Context Length
+Input (/M Tokens)
+0.04
+0.18
+Output (/M Tokens)
+gpt-oss-20b
+131K
+0.04
+0.18
+Details
+Prices shown are per 1 million tokens.
+Others
+Model Name
+Model Name
+Context Length
+Context Length
+Input
+Input
+Cached Input
+Output
+Output
+Actions
+Actions
+gemma-4-26B-A4B-it
+262K
+0.14
+0.05
+0.4
+Details
+Model Name
+gemma-4-26B-A4B-it
+262K
+Context Length
+Input (/M Tokens)
+0.14
+Cached Input (/M Tokens)
+0.05
+0.4
+Output (/M Tokens)
+gemma-4-26B-A4B-it
+262K
+0.14
+0.05
+0.4
+Details
+gemma-4-31B-it
+262K
+0.75
+0.25
+1.0
+Details
+Model Name
+gemma-4-31B-it
+262K
+Context Length
+Input (/M Tokens)
+0.75
+Cached Input (/M Tokens)
+0.25
+1.0
+Output (/M Tokens)
+gemma-4-31B-it
+262K
+0.75
+0.25
+1.0
+Details
+Ling-flash-2.0
+131K
+0.14
+0.57
+Details
+Model Name
+Ling-flash-2.0
+131K
+Context Length
+Input (/M Tokens)
+0.14
+0.57
+Output (/M Tokens)
+Ling-flash-2.0
+131K
+0.14
+0.57
+Details
+LongCat-2.0
+1049K
+0.75
+0.015
+2.95
+Details
+Model Name
+LongCat-2.0
+1049K
+Context Length
+Input (/M Tokens)
+0.75
+Cached Input (/M Tokens)
+0.015
+2.95
+Output (/M Tokens)
+LongCat-2.0
+1049K
+0.75
+0.015
+2.95
+Details
+Seed-OSS-36B-Instruct
+262K
+0.21
+0.57
+Details
+Model Name
+Seed-OSS-36B-Instruct
+262K
+Context Length
+Input (/M Tokens)
+0.21
+0.57
+Output (/M Tokens)
+Seed-OSS-36B-Instruct
+262K
+0.21
+0.57
+Details
+Load More
+Prices shown are per 1 million tokens.
+Image Generation
+Generate high-quality images from text prompts with our state-of-the-art image generation models.
+Model Name
+Price (/image)
+Actions
+FLUX 1.1 [pro]
+0.04
+Details
+Model Name
+FLUX 1.1 [pro]
+0.04
+Price (
+/ Image
+FLUX 1.1 [pro]
+0.04
+Details
+FLUX 1.1 [pro] Ultra
+0.06
+Details
+Model Name
+FLUX 1.1 [pro] Ultra
+0.06
+Price (
+/ Image
+FLUX 1.1 [pro] Ultra
+0.06
+Details
+FLUX.1 Kontext [max]
+0.08
+Details
+Model Name
+FLUX.1 Kontext [max]
+0.08
+Price (
+/ Image
+FLUX.1 Kontext [max]
+0.08
+Details
+FLUX.1 Kontext [pro]
+0.04
+Details
+Model Name
+FLUX.1 Kontext [pro]
+0.04
+Price (
+/ Image
+FLUX.1 Kontext [pro]
+0.04
+Details
+FLUX.1-dev
+0.014
+Details
+Model Name
+FLUX.1-dev
+0.014
+Price (
+/ Image
+FLUX.1-dev
+0.014
+Details
+Load More
+Prices shown are per image generated or edited.
+Video Generation
+Create dynamic videos from text descriptions with our cutting-edge video generation models.
+Model Name
+Price (/video)
+Actions
+MiniMax-H3
+0.08
+Details
+Model Name
+MiniMax-H3
+0.08
+Price (
+/ Second
+MiniMax-H3
+0.08
+Details
+Prices shown are per video generated.
+Audio Models
+Process and generate audio with our high-quality speech recognition and synthesis models.
+Model Name
+Output (/M UTF-8 bytes)
+Actions
+Fish-Speech-1.5
+15.0
+Details
+Model Name
+Fish-Speech-1.5
+15.0
+Price (
+/ M UTF-8 bytes
+Fish-Speech-1.5
+15.0
+Details
+FunAudioLLM/CosyVoice2-0.5B
+7.15
+Details
+Model Name
+FunAudioLLM/CosyVoice2-0.5B
+7.15
+Price (
+/ M UTF-8 bytes
+FunAudioLLM/CosyVoice2-0.5B
+7.15
+Details
+Prices for transcription and translation are per minute of audio. Text-to-Speech prices are per 1,000 characters.
+Frequently Asked Questions
+How does billing work?
+You're billed based on your usage. For chat models, you're charged per token for both input and output. For image, video, and audio models, pricing varies based on the specific task and output quality.
+Are there any minimum commitments?
+No, there are no minimum commitments. You only pay for what you use, and you can start with $1 in free credits.
+Can I set spending limits?
+Yes, you can set monthly spending limits in your account dashboard to control costs and prevent unexpected charges.
+Do you offer volume discounts?
+Yes, we offer volume discounts for high-usage customers. If your usage is substantial, please contact our sales team who can create a custom pricing plan tailored to your needs.
+How do I get started?
+Sign up for an account, get your API key, and start using our models right away. We provide comprehensive documentation and code examples to help you integrate quickly.
+Ready to accelerate your AI development?
+Get Started for Free
+Ready to accelerate your AI development?
+Get Started for Free
+Ready to accelerate your AI development?
+Get Started for Free
+PAGES
+Home
+Models
+Products
+Docs
+Pricing
+Blog
+Articles
+About
+Contact
+MODELS
+Image
+Video
+LLM
+Audio
+PRODUCTS
+Overview
+Inference
+Fine-tuning
+Reserved GPUs
+BIZYAIR
+Multimodal Model APIs
+Playground
+Cloud ComfyUI
+Subscribe for updates
+Subscribe
+© 2026 SiliconFlow
+Terms
+Privacy
+PAGES
+Home
+Models
+Products
+Docs
+Pricing
+Blog
+Articles
+About
+Contact
+MODELS
+Image
+Video
+LLM
+Audio
+PRODUCTS
+Overview
+Inference
+Fine-tuning
+Reserved GPUs
+BIZYAIR
+Multimodal Model APIs
+Playground
+Cloud ComfyUI
+Subscribe for updates
+Subscribe
+© 2026 SiliconFlow
+Terms
+Privacy
+PAGES
+Home
+Models
+Products
+Docs
+Pricing
+Blog
+Articles
+About
+Contact
+MODELS
+Image
+Video
+LLM
+Audio
+PRODUCTS
+Overview
+Inference
+Fine-tuning
+Reserved GPUs
+BIZYAIR
+Multimodal Model APIs
+Playground
+Cloud ComfyUI
+Subscribe for updates
+Subscribe
+© 2026 SiliconFlow
+Terms
+Privacy

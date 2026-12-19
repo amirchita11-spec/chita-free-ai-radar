@@ -1,0 +1,203 @@
+Free AI Credits & Deals | TokenPlanHub
+TokenPlanHub AI Plans
+English 中文
+Collected daily · human reviewed 🔥 Free AI Credits & Deals
+This page tracks 90 live AI deals from 60 providers. 58 of them cost nothing to start — 34 free trials and 24 free-forever offers — and those are shown first by default. 32 limited-time discounts are one tap away, while 51 expired entries sit in a collapsed list at the bottom and are not recommendations.
+90
+Live deals
+58
+Free to start
+60
+Providers
+Ending soon
+⏳ Ending soon
+Live deals ending within 10 days, soonest first.
+Discount 2 days left
+Xing4.1-Preview: 80% Off From Dec 16 to Dec 20
+SiliconFlow
+Discount 3 days left
+Qianfan Token Plan: Double 12 — 50% Off First Purchase (from ¥4.9) + Off-Peak 80% Off
+Baidu Cloud (Qianfan)
+Free Trial 4 days left
+Qoder International: Ultimate Tier Daily Free Quota + 60% Off, Dec 16-21
+Qoder (Alibaba)
+Discount 4 days left
+Ark Agent/Coding Plan: MiniMax M4 at 20% Off Until Dec 21
+Volcengine (ByteDance)
+Discount 6 days left
+GLM Coding Plan: GLM-5.3-Flash Burns Half the Credits Until Dec 24
+Zhipu AI (Z.ai)
+Deals by type
+Deal type Live entries Example providers Best for
+Free Trial 34 ScaleDown, Qoder (Alibaba), Vercel Test model quality and quota before paying
+Free Forever 24 Unisound (Token Hub), Huawei Cloud, CCode Light long-term use, usually no card required
+Discount 32 Tencent Cloud (TokenHub), SiliconFlow, Qoder (International) Provider already chosen, want a cheaper first year
+Free ways to start
+Free 58 Free Trial 34 Free Forever 24 Discount 32 All deals 90
+Free Trial NEW ★ Editor’s pick
+Until 12/31
+Unlimited Free API Usage for December: 5 Task-Specific Models at $0
+ScaleDown's pricing page carries an 'Unlimited Free Usage for December' banner: through 2026-12-31 all five task-specific models - Extract, Summarize, Classify, Compress and Tool Calling - list $0.00 per million tokens for input and output with no rate limits, an offer the company announced on December 1 alongside its $5M pre-seed. Outside the promotion the same models bill $0.05 per million text input and $0.15 per million image input, with output always free, and new accounts get 50M free tokens with no credit card. These are constrained-decoding utility models for structured field extractio
+ScaleDown Claim it →
+Free Trial NEW
+Permanent
+ModelBest Platform: MiniCPM-V 4.7 Vision & MiniCPM-OCR (4 Models) Free for a Limited Time
+ModelBest's official platform price list marks four models 'Free for a limited time' at zero credits per million tokens for both input and output: MiniCPM-V-4.7-1B and MiniCPM-V-4.7-35B-A3B (multimodal understanding - image Q&A, chart understanding and video understanding; text, image and video input; 256K context), plus MiniCPM-OCR-1.0 and MiniCPM-OCR-Jev (document parsing, key-information extraction and OCR candidate scoring). The docs page was last updated 2026-11-12 and states that model and pricing changes are announced one week in advance; no end date is published. Access is OpenAI-compa
+ModelBest Claim it →
+Free Trial
+GLM Coding Plan: Free 7-Day Trial Card With 2,000 Credits
+Zhipu hands out a free 7-day GLM Coding Plan trial card carrying 2,000 credits to anyone who has never subscribed to GLM Coding Plan - one card per user, valid until the seventh day after claiming, with unused credits expiring at that point and no top-up or transfer. Claim it on the BigModel activity page (also listed in Alipay's AI Wallet / Huabei compute marketplace as a ¥0 card), then create a Coding-Plan-type API key under Personal Plan > Plan Overview; Coding Plan keys, team keys and standard API keys are managed separately and cannot be mixed. The credits cover GLM-5.4, GLM-5.3 and GLM-5
+Zhipu AI (BigModel) Claim it →
+Free Forever
+Kilo Code Free: $0 Platform With Free Model Routing
+The Kilo Code extensions (VS Code, JetBrains, CLI) are free for individual developers with no platform subscription. The “Auto Free” setting routes requests to free models through Kilo Gateway where available; you can also bring your own Anthropic, OpenAI, Google, Bedrock or Azure keys, or run local models with Ollama / LM Studio. Inference is billed separately only if you top up Kilo Gateway credits (exact provider rates, no markup); the optional Kilo Pass starts at $19/mo with up to 50% bonus credits.
+Kilo Code Claim it →
+Inferbase Free Plan: 5,000 Requests/Month, No Card
+Permanent $0 plan on an OpenAI-compatible gateway that puts one API in front of every model. 5,000 requests a month, counted the same whether routed or pinned, managed or on your own key. Managed inference is capped at 100 requests and $0.50 of model usage a day, and to models priced up to $2.00 per 1M output tokens. No card required; once the monthly requests run out, managed calls pause until the 1st of the next month, and your own provider keys keep working.
+Inferbase Claim it →
+Free Plan: DeepSeek V4.1 Flash & MiMo V2.6 Flash at $0
+Standing $0 plan on Token Harbor's OpenAI- and Anthropic-compatible gateway. A rotating lineup of :free model IDs, currently deepseek-v4.1-flash, mimo-v2.6-flash and TH-Rudder, draws on a rolling 7x24-hour allowance measured by list-price value rather than a request count (no public figure; the dashboard shows only a percentage). Free routes are disabled by default and must be switched on in the dashboard, never charge your balance, and simply stop accepting requests once the allowance is used. Account limits are 60 requests/min and 1,800/hour. No credit card required. Caveat: prompts sent ove
+Token Harbor Claim it →
+Together AI Free Credits
+$5 free credits on signup for Llama, Qwen and other open models.
+Together AI Claim it →
+New User ¥15 Voucher
+New domestic users who complete real-name verification on Kimi Open Platform receive a ¥15 voucher. Cannot be used for Kimi K3; usable on supported models.
+Moonshot AI (Kimi) Claim it →
+Google AI Pro 1-Year Free for Eligible College Students
+Back-to-School 2026: eligible US college students get 12 months of Google AI Pro free (Gemini Spark, increased usage, 5TB storage); eligible students outside the US get 12 months of Google AI Plus free (Gemini Omni, 4x usage, 400GB storage) plus bundled discounts on AI Pro and YouTube Premium. Signup through 2026-12-31; auto-renews at listed price after 12 months (set a reminder at 11 months). Requires 18+, personal Google account, SheerID school verification. Mainland China cannot directly access Gemini services.
+Google Claim it →
+AtomCode CodingPlan Free Tier
+Open-source AI coding agent (MIT license, Rust-based). Login via AtomGit OAuth for free CodingPlan access to GLM-5.2, DeepSeek-V4-Flash, Qwen3-VL-8B-Instruct. Lite: 500 slots/day (30-day renewable). Pro Trial: 150 slots/day (7-day renewable, opens 10:00 daily). 5-hour rolling quota, unlimited renewal.
+AtomCode (AtomGit) Claim it →
+TokenHub New User Free Trial Package
+One-time free trial for new users: 1M tokens per language/multimodal model, 50 image generations, 50 video credits, 100 3D credits. Valid 1 year. Campaign until Dec 31, 2026.
+Tencent Cloud (TokenHub) Claim it →
+Cohere Free Trial Key
+Trial key with 1,000 API calls/month across Chat, Embed and Rerank endpoints.
+Cohere Claim it →
+Cloudflare Workers AI Free
+10,000 free requests per day across text generation, classification and speech models.
+Cloudflare Claim it →
+Qdrant Free Forever Cluster
+1 GB free forever cluster on managed Qdrant, no credit card required.
+Qdrant Claim it →
+Deepgram $200 Free Credits
+$200 free credits on signup for speech-to-text and text-to-speech APIs, no credit card required.
+Deepgram Claim it →
+$300 Cloud Credits
+New users get $300 in free credits for 90 days on Google Cloud.
+Google Cloud Claim it →
+Claude API: Free Test Credits for New Accounts
+Anthropic has no permanently free API tier, but new API accounts receive a small amount of free credits for testing; extended trials for enterprise evaluation are available via sales. Batch API (50% off) and prompt caching (up to 90% cheaper reads) are the main cost levers.
+Anthropic Claim it →
+Copilot Free for Students
+GitHub Copilot free for verified students via Student Developer Pack.
+GitHub Claim it →
+GroqCloud Free Inference
+Free tier for ultra-fast LLM inference on Groq hardware.
+Groq Claim it →
+40+ Free Products
+Always-free access to 40+ products including Watson APIs.
+IBM Cloud Claim it →
+TRAE Free Basic Tier
+AI-native IDE with permanent free tier covering 90% dev scenarios; 600M+ users.
+ByteDance (TRAE) Claim it →
+Step-3.7-Flash Free via Hermes
+Free step-3.7-flash model access via Hermes terminal Nous Portal subscription.
+Hermes + StepFun Claim it →
+Free Models Router: Qwen + R1
+Free Qwen series and DeepSeek R1 models via OpenRouter Free Models Router.
+OpenRouter Claim it →
+70+ Models Free API (12mo Key)
+70+ production-grade models free including DeepSeek, Kimi, GLM, MiniMax, Qwen; key valid 12 months.
+NVIDIA NIM Claim it →
+Text/Image/Video 3 Models Free
+Three models all free: Agnes-2.0-Flash text, Agnes-Image-2.0-Flash, Agnes-Video-V2.0 video.
+Agnes AI Claim it →
+Free Credits
+25M Tokens Free on Registration
+Register and verify to get 25 million free tokens; includes DeepSeek V4 Flash model.
+China Mobile YunNeng Claim it →
+1M Tokens Free for New Users
+New users get 1 million free tokens for Qwen3.7-Plus and DeepSeek-V4-Flash models.
+Alibaba Cloud Bailian Claim it →
+Limited Offer
+Nex-N2-Pro Free + ¥14 Coupon
+Nex-N2-Pro model time-limited free; new users also get ¥14 voucher for token purchases.
+SiliconFlow Claim it →
+Up to 25M Tokens Free: 500K per Model Across 50+ Models
+Any registered Volcengine account gets a free inference quota on Ark, granted per model and shared by all sub-accounts under the main account (a base model and its fine-tuned variants share one pool). Each model carries 500,000 free tokens, adding up to 25M+ tokens across the 50+ models on the platform. Claim it in the Ark console under 开通服务 (one-click authorisation). The quota only offsets pay-as-you-go online-inference tokens - not plugins, knowledge bases, batch inference or context-cache storage. Turn on 安心体验模式 (Safe Trial Mode) so calls stop automatically once the free quota is used up an
+Volcengine (ByteDance) Claim it →
+Special Program
+Developer Support: 1 Year Free
+Qualified developers get 1-year free access via OpenAI Developer Support Program.
+OpenAI Claim it →
+K12 Teachers: 1 Year Free
+Qualified K12 educators get 1-year free access via OpenAI K12 Teacher Program.
+Claim free credits in three steps
+STEP 1
+Pick a free offer
+The default view puts zero-cost offers first — look for the Free Trial and Free Forever badges.
+STEP 2
+Claim on the official site
+Each card links straight to the provider. We never resell or charge; eligibility follows the official terms.
+STEP 3
+Compare long-term cost
+Before your credits run out, use the pricing comparison to see each provider’s cost per million tokens.
+Expired Deals (51) Free Trial · QBot Launch: 1,000 Free QBot Credits for Every Subscriber Ended
+Discount · Token Plan: December Credits — GLM-5.3 60% Off, DeepSeek V4.1 Flash 70% Off Ended
+Free Trial · TRAE China: New Users Get MiniMax M4 Free for 7 Days (Return Run) Ended
+Free Trial · Orchestrator API: DeepSeek V4.1 Flash and GLM 5.3 Flash at $0 Through Dec 15 Ended
+Free Trial · Xing4.1-Preview Launch: 1 Billion Free Tokens Ended
+Free Trial · Xing4.1-Preview: Free Calls Until Dec 15 Ended
+Free Trial · Qoder: MiniMax M4 Free for 5 Days on CN and International Ended
+Free Trial · SWE-2.1: Free in Devin Desktop and Devin CLI Through Dec 8 Ended
+Free Trial · Kimi for Science: Up to ¥150,000 of API Credits for Researchers Ended
+Discount · Black Friday: 1,000 Bonus Credits with Pro Annual Ended
+Discount · Token Plan: Kimi K3.1 Pro 10% Off Until Dec 15 Ended
+Free Trial · 11.11 Campaign: Unlimited Flagship-Model Tokens in the SCNet Client Ended
+Discount · Token Plan: GLM-5.3 45% Off, GLM-5.3-Flash 30% Off, Kimi K3 25% Off Ended
+Discount · Gemini 4 Argon & Carbon Intro Price: 50% Off Through Nov 30 Ended
+Discount · Token Plan: DeepSeek V4-Pro 30% Off, V4.1-Flash 60% Off (Extended to Nov 30) Ended
+Discount · Double 11: Qoder CN Pro at ¥19.9 for the First Month Ended
+Free Trial · CodeArts 码力续航计划: Daily 10M Free Tokens Ended
+Discount · Token Plan: Hunyuan Hy4 Credits at 25% of List Price Ended
+Discount · Token Plan: Hunyuan Hy4 Flash at 50% of List Price Ended
+Discount · Qwen4-Max Preview Debut: Credits at 20% of Standard in Token Plan Ended
+Discount · GPT-5.6 Sol API 20%+ Price Cut (3 Months) Ended
+Free Trial · Ling-3.2-flash: Free API for the First Two Weeks Ended
+Free Trial · Fable 5.2 Free for a Week on Pro and Team Ended
+Free Trial · Hunyuan Hy4 Launch: Free Usage Nov 4 - Nov 15 Ended
+Discount · 11.11 Flash Sale: 50M Tokens for ¥0.1 (New Users, Ends Nov 14) Ended
+Discount · Launch Offer: $10 Sign-up Credit + 30% Off All Models Ended
+Discount · Coding Plan 75% Off First 2 Months Ended
+Free Trial · Ling 3.1 Flash 1019: Free on Vercel AI Gateway Ended
+Free Trial · Students & Teachers: 1000 Free AI Credits Ended
+Free Trial · ChatGPT Plus: 4 Months Free for Students Ended
+Free Trial · Search & Fetch APIs Free Until Nov 1 Ended
+Free Trial · M3.1 Flash: Unlimited Use in MiniMax Code for Subscribers Ended
+Free Trial · 1024 Programmer's Day: 2,000 Free SOTA Credits Ended
+Free Trial · AutoClaw Weekly Perks: Up to 132M Free GLM-5.3-Flash Tokens Ended
+Discount · M Plan Launch Offer: 50% Off the First Month (Ended Oct 14) Ended
+Free Trial · Hy4 Preview Free Trial: New Rules Through Oct 10 Ended
+Free Trial · Hy3 Model Free Until Aug 31 Ended
+Free Trial · Qwen3.8-Max 1100 Free Calls Ended
+Free Trial · Baidu Comate Test Version 7-Day Unlimited Round 2 Ended
+Free Trial · GLM Coding Plan: Flash × ZCode Nightly Free Usage Ended
+Free Trial · ZCode Weekend: 300M Free GLM-5.3-Flash Tokens Ended
+Discount · GLM-5.2 Nightly 100M Free Tokens Ended
+Discount · GLM-5.3 Launch: ZCode 1.5x Quota Boost Ended
+Discount · Claude Code +50% Weekly Usage Boost Extended to Aug 31 Ended
+Free Trial · GLM 5.2 Free for eve Agents Ended
+Free Trial · Step Plan Free Trial up to 120 Days Ended
+Free Trial · ZCode Weekend: 100M Free GLM-5.3 Tokens Ended
+Limited Offer · V4-Pro 75% Price Cut Ended
+Limited Offer · DeepSeek-V3.2 50% Off + Model Market 60% Off Ended
+Limited Offer · Massive Token Giveaway: 15-Day Free Trial Ended
+Free Trial · 7-Day Pro Free Trial Ended
+Frequently asked questions
+How often are AI deals on TokenPlanHub updated? Deal data is collected automatically once a day and reviewed by hand. Every entry carries the date it was added; when a promotion ends it moves into the collapsed "Expired" section instead of being deleted, so it stays auditable.
+What's the difference between a free trial and a free-forever offer? A free trial is capped by time or credits and requires a paid decision afterwards; free-forever means a standing free tier, usually without a payment method. Of the 90 live deals listed here, 34 are free trials and 24 are free forever.
+Why do some deals show an end date and others do not? Entries with an end date are time-limited promotions that move to "Expired" once that date passes. Entries without one are standing free credits or new-user grants, shown as "Permanent".
+Where does this data come from, and does TokenPlanHub charge for it? Every entry comes from the provider's official site or announcement and keeps a link back to the source. TokenPlanHub only compares and organises the offers — it does not resell them and charges nothing for the listing.

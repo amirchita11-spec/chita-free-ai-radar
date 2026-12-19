@@ -1,0 +1,243 @@
+New free LLM models — 30-day feed
+LLM Perks
+Telegram App
+EN
+Русский RU English EN Deutsch DE Français FR Español ES
+New free models
+The feed builds automatically from each four-hour provider check.
+86 new endpoints in 30 days 122 removed in 14 days Updated: December 19, 2026 at 01:59 AM UTC
+Alerts on Telegram
+December 18, 2026 · 1 endpoint
+Model Provider AA Index Date
+DeepSeek V4.1 Flash 1214 DeepSeek-V4.1-Flash-1214-Free
+Openference
+40.6
+December 18, 2026 at 01:59 PM UTC
+December 17, 2026 · 1 endpoint
+Grok 4 20 Non Reasoning grok-4.20-non-reasoning:free
+UnoRouter
+December 17, 2026 at 02:44 AM UTC
+December 16, 2026 · 2 endpoints
+DeepSeek V4.1 Flash 1214 deepseek/deepseek-v4.1-flash-1214-free
+OrcaRouter
+December 16, 2026 at 02:44 PM UTC
+L Lyria 4 google/lyria-4
+OpenRouter
+December 16, 2026 at 02:44 AM UTC
+December 15, 2026 · 14 endpoints
+T Toolcall Fast scaledown/toolcall-fast:free
+December 15, 2026 at 10:44 PM UTC
+Nemotron 3.5 Decision 8B nvidia/nemotron-3.5-decision-8b
+NVIDIA Build
+December 15, 2026 at 06:44 PM UTC
+Claude Opus 4.5 claude-opus-4-5:free
+December 15, 2026 at 06:44 AM UTC
+Claude Sonnet 4.5 claude-sonnet-4.5:free
+Gemini 4 Argon gemini-4-argon:free
+Gemini 4 Neon gemini-4-neon:free
+GLM 4.7 glm-4.7:free
+GPT 5.6 Sol gpt-5.6-sol:free
+GPT 5.6 Terra gpt-5.6-terra:free
+GPT 6 Astra gpt-6-astra:free
+GPT 6 Sol gpt-6-sol:free
+GPT 6.2 Astra gpt-6.2-astra:free
+GPT 6.2 Sol gpt-6.2-sol:free
+Qwen4 35B qwen/qwen4-35b-a3b
+24.7
+December 15, 2026 at 02:44 AM UTC
+December 14, 2026 · 1 endpoint
+GLM 5.3 z-ai/glm-5.3:free
+31.6
+December 14, 2026 at 11:16 AM UTC
+December 11, 2026 · 2 endpoints
+C clef-2 @cf/cloudflare/clef-2
+Cloudflare Workers AI
+December 11, 2026 at 08:05 PM UTC
+Oc MiniMax M4 Economy oc-minimax-m4-economy
+December 11, 2026 at 04:05 PM UTC
+December 9, 2026 · 2 endpoints
+F Flint 1.1 flint-v1.1-free
+OpenCode Zen
+December 9, 2026 at 11:29 PM UTC
+Inkling 2 Mini thinkingmachines/inkling-2-mini
+20.1
+December 9, 2026 at 07:29 AM UTC
+December 8, 2026 · 4 endpoints
+M Muse Ember 1.1 muse-ember-1.1:free
+December 8, 2026 at 11:29 PM UTC
+M Muse Ember 1.1 meta/muse-ember-1.1:free
+December 8, 2026 at 07:29 PM UTC
+Muse Ember 1.1 muse-ember-1.1-free
+40.8
+Oc GLM 5.4 Economy oc-glm-5-4-economy
+December 8, 2026 at 11:29 AM UTC
+December 7, 2026 · 3 endpoints
+Grok 4.5 grok-4.5:free
+December 7, 2026 at 03:29 AM UTC
+Grok 4.6 grok-4.6:free
+Qwen 3.8 27B Uncensored qwen3.8-27b-uncensored:free
+December 5, 2026 · 3 endpoints
+Pplx Decider V1.3 perplexity-ai/pplx-decider-v1.3
+December 5, 2026 at 07:29 PM UTC
+T Tinsel Alpha stealth/tinsel-alpha
+December 5, 2026 at 03:29 AM UTC
+T Tinsel Alpha tinsel-alpha-free
+December 4, 2026 · 3 endpoints
+S Subq Savant 1.4 subq-savant-1.4-free
+December 4, 2026 at 11:29 PM UTC
+Qwen4 35B Uncensored Qwen4-35B-A3B-Uncensored-Free
+Gemini 3.5 Flash gemini-3.5-flash:free
+December 4, 2026 at 07:29 PM UTC
+December 3, 2026 · 4 endpoints
+Solar Mini 4.5 upstage/solar-mini-4-5:free
+Nous Portal
+24.5
+December 3, 2026 at 07:29 PM UTC
+F Flint flint-latest:free
+December 3, 2026 at 07:29 AM UTC
+F Flint ~recursive/flint-latest:free
+December 3, 2026 at 03:29 AM UTC
+F Flint 1.1 flint-v1.1:free
+December 2, 2026 · 11 endpoints
+F Flint 1.1 recursive/flint-v1.1:free
+December 2, 2026 at 11:29 PM UTC
+Inkling 2 Small thinkingmachines/inkling-2-small
+30.7
+December 2, 2026 at 07:29 PM UTC
+Index Homura 2B index-homura-2b:free
+Index Homura 9B index-homura-9b:free
+Index Nailong 2B index-nailong-2b:free
+Index Nailong 9B index-nailong-9b:free
+Index Translate 2B index-translate-2b:free
+Index Translate 35B index-translate-35b-a3b:free
+Index Translate 9B index-translate-9b:free
+Step 5 step-5:free
+Inkling 2 Mini Uncensored Inkling-2-Mini-Uncensored-Free
+December 2, 2026 at 03:29 AM UTC
+December 1, 2026 · 2 endpoints
+T Toolcall scaledown/toolcall:free
+December 1, 2026 at 03:29 PM UTC
+Mistral Large mistral-large:free
+December 1, 2026 at 03:29 AM UTC
+November 30, 2026 · 1 endpoint
+G Glyph Cluster glyph-cluster:free
+November 30, 2026 at 07:29 AM UTC
+November 29, 2026 · 1 endpoint
+Q Qwen4 Max qwen4-max:free
+November 29, 2026 at 03:29 AM UTC
+November 28, 2026 · 3 endpoints
+P PLaMo 3.0 Prime plamo-3.0-prime:free
+November 28, 2026 at 11:29 PM UTC
+P PLaMo 3.1 Prime plamo-3.1-prime:free
+C Command A Plus 05 2026 command-a-plus-05-2026:free
+November 28, 2026 at 11:29 AM UTC
+November 27, 2026 · 3 endpoints
+O Ofl 26B Uncensored OFL-26B-Uncensored-Free
+November 27, 2026 at 11:29 PM UTC
+P Phonellm Mini Alpha 2 phonellm-mini-alpha-2:free
+November 27, 2026 at 02:58 AM UTC
+S Solar Mini 4 solar-mini-4:free
+November 26, 2026 · 12 endpoints
+GPT 6.1 Sol gpt-6.1-sol:free
+November 26, 2026 at 10:58 PM UTC
+Claude Haiku 4.5 claude-haiku-4.5:free
+November 26, 2026 at 02:58 PM UTC
+Claude Sonnet 5.5 claude-sonnet-5-5:free
+Gemini 3 Pro gemini-3-pro:free
+GPT 5.4 gpt-5.4:free
+GPT 5.4 Mini gpt-5.4-mini:free
+GPT 6 gpt-6:free
+Grok 4.1 grok-4.1:free
+Q Qwen3 235B qwen3-235b-instruct:free
+Grok 4.7 grok-4.7:free
+November 26, 2026 at 10:58 AM UTC
+Gemma 4 31B gemma-4-31b:free
+4.4
+November 26, 2026 at 02:58 AM UTC
+S Seaglass Alpha seaglass-alpha-free
+November 25, 2026 · 6 endpoints
+DeepSeek V3.2 deepseek-v3.2:free
+November 25, 2026 at 10:58 PM UTC
+H Hy4flash hy4flash:free
+K K EXAONE 2.5 k-exaone-2.5:free
+Mercury 3 mercury-3:free
+T Tagflow Code 27B tagflow-code-27b:free
+DeepSeek V4.1 Flash deepseek/deepseek-v4.1-flash-1017-free
+TokenRouter
+November 25, 2026 at 02:58 AM UTC
+November 23, 2026 · 1 endpoint
+Q Qwen4 Max qwen4-max-free
+November 23, 2026 at 10:58 AM UTC
+November 20, 2026 · 5 endpoints
+Gemini 4 Hydrogen gemini-4-hydrogen:free
+November 20, 2026 at 10:35 PM UTC
+K Keli orcarouter/keli
+November 20, 2026 at 10:35 AM UTC
+K Kiri orcarouter/kiri
+H Heri orcarouter/heri
+Ernie 5.5 Flash Preview ernie-5.5-flash-preview:free
+November 20, 2026 at 06:35 AM UTC
+November 19, 2026 · 1 endpoint
+G Gliner2 Pii fastino/gliner2-pii
+November 19, 2026 at 11:36 PM UTC
+No longer free
+Endpoints that disappeared from online providers in the last 14 days.
+December 18, 2026 at 09:59 PM UTC
+M Muse Glimmer 30B muse-glimmer-30b:free
+DeepSeek V4 Flash deepseek-v4-flash:free
+December 18, 2026 at 05:59 PM UTC
+Gemini Flash Lite gemini-flash-lite-latest:free
+Kimi K3.1 Pro kimi-k3.1-pro:free
+Llama 3.2 11B Vision llama-3.2-11b-vision:free
+MiniMax M3.1 Flash minimax-m3.1-flash:free
+Step 5 Preview step-5-preview:free
+December 18, 2026 at 09:59 AM UTC
+Gemini Flash gemini-flash-latest:free
+Gemini Robotics ER 2 Preview gemini-robotics-er-2-preview:free
+GPT 4o Mini gpt-4o-mini:free
+A Agnes 3.0 Flash agnes-3.0-flash:free
+December 18, 2026 at 05:59 AM UTC
+Q Qwen3 Coder Plus qwen3-coder-plus:free
+December 18, 2026 at 01:59 AM UTC
+GLM 4 1v Thinking Flash glm-4.1v-thinking-flash:free
+December 17, 2026 at 05:59 PM UTC
+DeepSeek V4 Flash deepseek-v4-flash-0731:free
+December 17, 2026 at 01:59 PM UTC
+DeepSeek V4.1 Flash deepseek-v4.1-flash-1017:free
+December 17, 2026 at 05:59 AM UTC
+GPT-4o gpt-4o:free
+MiniMax M3 minimax-m3:free
+A Auto orcarouter/auto
+December 16, 2026 at 10:44 PM UTC
+GPT 5 Mini gpt-5-mini:free
+DeepSeek V4 Flash deepseek/deepseek-v4-flash-free
+December 16, 2026 at 10:44 AM UTC
+DeepSeek V4.1 Flash deepseek/deepseek-v4.1-flash-free
+H Hy3 tencent/hy3-free
+H Hy4 Preview tencent/hy4-preview-free
+M Muse Ember 1.1 muse-ember-1.1
+Meta Model API
+December 16, 2026 at 06:44 AM UTC
+M Mindshub Air mindshub-air:free
+GLM 4 Flash glm-4-flash:free
+L LFM 3.1 7B lfm-3-1.7b:free
+MiniMax M2 minimax-m2:free
+Llama 3.2 3B llama-3.2-3b:free
+Llama 4 Scout llama-4-scout:free
+S Syn Pro syn-pro:free
+December 15, 2026 at 02:44 PM UTC
+Claude Fable 5.1 claude-fable-5.1:free
+December 15, 2026 at 10:44 AM UTC
+Claude Fable 5 claude-fable-5:free
+Claude Haiku 4.5 claude-haiku-4-5-20251001:free
+Claude Opus 4.6 claude-opus-4.6:free
+Claude Opus 4.7 claude-opus-4.7:free
+Claude Opus 4.8 claude-opus-4.8:free
+Claude Opus 5.5 claude-opus-5.5:free
+Claude Opus 5 claude-opus-5:free
+Claude Sonnet 4.6 claude-sonnet-4.6:free
+Claude Sonnet 5 claude-sonnet-5:free
+DeepSeek V4 Pro deepseek-v4-pro:free
+Gemini 3.7 Flash gemini-3.7-flash:free
+GLM 4.6 glm-4.6:free
+GLM 5 glm-5:free

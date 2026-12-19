@@ -495,6 +495,6 @@ DeepGPT
 Latest Models
 PrunaAI / p-image-2 Wan-AI / HappyWan nvidia / NVIDIA-Nemotron-3.5-Decision-8B-NVFP4 deepseek-ai / DeepSeek-V4.1-Flash-1214 Lightricks / LTX-Layout-to-Render
 Featured Models
-tencent / Hy4 deepseek-ai / DeepSeek-V4.1-Flash-1214 deepseek-ai / DeepSeek-V4.1-Flash moonshotai / Kimi-K3.1-Pro Qwen / Qwen4-35B-A3B
+black-forest-labs / FLUX-2-klein-9b deepseek-ai / DeepSeek-V4.1-Flash-1017 nvidia / NVIDIA-Nemotron-3-Ultra-550B-A55B zai-org / GLM-5.2 tencent / Hy4
 © 2026 DeepInfra. All rights reserved.
 Privacy Policy Terms of Service

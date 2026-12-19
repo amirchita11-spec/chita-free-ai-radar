@@ -1,0 +1,371 @@
+Pricing: GPUs on demand, pay only for what you use | Lightning AI
+Contact us Log in
+Open app
+Products Models
+Agents
+Infrastructure
+Open source
+Solutions Enterprise
+Frontier Labs
+Academia
+Startups
+Resources Customer Stories
+Blog
+Videos
+Docs
+Security
+Pricing Careers
+H100 · 2,048 AVAILABLE
+A100 · 3,072 AVAILABLE
+L40S · 1,536 AVAILABLE
+H200 · 1,024 AVAILABLE
+L4 · 4,096 AVAILABLE
+H100 · 896 AVAILABLE
+T4 · 6,144 AVAILABLE
+H200 · 512 AVAILABLE
+L40S · 768 AVAILABLE
+L4 · 2,304 AVAILABLE
+From the PyTorch Lightning creators
+GPUs on demand. Pay only for what you use.
+Start with a free CPU Studio, then pay as you go. No contracts, no minimums, no idle spend. Upgrade to Enterprise to bring your own cloud, use your AWS/GCP credits, and get SOC 2, HIPAA and 24/7 support.
+Run 1 Studio free 24/7*. No credit card. No commitments.
+Get started free
+*Free Studios run 24/7 but require restart every 4 hours. No restrictions in Pro or higher.
+CPU GPU TPU Clusters
+1 2 4 8
+Default (CPU) 16 GB Free
+Large (CPU) 32 GB $0.51 /hr
+X-Large (CPU) 64 GB $0.99 /hr
+Data prep 128 GB $2.22 /hr
+Data prep max 256 GB $3.60 /hr
+Data prep ultra 384 GB $4.79 /hr
+T4 16 GB $0.55 /hr
+L4 24 GB $0.79 /hr
+L40S 48 GB $3.54 /hr
+RTXP 6000 96 GB $4.64 /hr
+H200 141 GB $4.50 /hr
+L4 24 GB $1.19 /hr
+RTXP 6000 96 GB $4.71 /hr
+H200 141 GB $4.50 /hr
+T4 16 GB $0.88 /hr
+L4 24 GB $1.20 /hr
+L40S 48 GB $2.97 /hr
+RTXP 6000 96 GB $4.66 /hr
+H200 141 GB $4.50 /hr
+L4 24 GB $1.25 /hr
+L40S 48 GB $4.21 /hr
+RTXP 6000 96 GB $4.63 /hr
+H100 80 GB $5.82 /hr
+H200 141 GB $4.50 /hr
+B200 180 GB $9.86 /hr
+1 TPU 32 GB $3.05 /hr
+4 TPU 32 GB $3.03 /hr
+8 TPU 32 GB $3.03 /hr
+8 TPU 95 GB $4.72 /hr
+Reserve A100, H100, H200, B200 clusters on baremetal, SLURM or Kubernetes.
+Inquire
+Billed by the second.
+Start small, Scale big
+From solo projects to Enterprise AI, choose a plan that grows with you.
+Monthly Annual
+Academic pricing
+Free
+$0
+Built for students and hobbyists
+Choose Free
+Up to 2 seats
+Up to 2 concurrent GPUs
+50GB of persistent storage
+Pay as you go
+32 core CPUs
+Single GPUs
+1 free Studio with 4 hour restarts
+Up to 80% off on interruptible
+Pro
+Save 60% Academic pricing
+$50 /mo $50 $ 20 10 /mo
+Built for developers and researchers
+Choose Pro 240 annual credits 100 annual credits
+Up to 5 seats
+Up to 6 concurrent GPUs
+200GB of persistent storage
+All Free features
+64 core CPUs
+Multi GPUs
+1 free 24/7 Studio
+Connect your S3 buckets
+Distributed data prep
+Reserve machines for jobs
+Teams
+Most popular Save 15%
+$140 /mo $140 $ 119 /mo
+Built for research labs and teams
+Choose Teams 600 annual credits
+Up to 10 seats
+Up to 12 concurrent GPUs
+2TB of persistent storage
+All Pro features
+96 core CPUs
+Full-node GPUs
+Multi-node training
+Use via AWS marketplace
+Real-time cost controls
+Spending limits
+Enterprise
+Custom
+Built for security-first organizations
+Request a quote Custom credits
+Unlimited seats
+Unlimited concurrent GPUs
+Unlimited persistent storage
+All Teams features
+Priority GPU access
+Instant access to H200s
+Use your AWS or GCP credits
+Use your own VPC and images
+Role-based access controls
+SAML/SSO and SOC 2 Type 2
+99.95% uptime SLA
+Dedicated Slack and ML Engineer
+Compare plans
+All 94 features, side by side.
+Free $0
+Choose Free
+Pro $50/mo $20/mo
+Choose Pro
+Teams $140/mo per user $119/mo per user
+Choose Teams
+Enterprise Custom
+Request a quote
+Compute
+GPU & CPU ceilings, credits, cost controls
+Free credits
+40 monthly / 240 annually
+50 monthly / 600 annually
+Custom
+Max GPUs per Studio
+Max concurrent GPUs
+12
+Unlimited
+A100, H100, H200 session limit
+4 hours
+Unlimited
+Unlimited
+Unlimited
+Max CPUs per Studio
+32
+64
+192
+192
+Reserve machines for jobs
+Organization level cloud cost management
+Use your own AWS or GCP account
+Free active CPU Studios
+Free active CPU Studio session limit
+4 hours
+Unlimited
+Unlimited
+Unlimited
+Max inactive Studios
+Unlimited
+Unlimited
+Unlimited
+Unlimited
+Additional CPU/GPU credits
+Pay-as-you-go
+Pay-as-you-go
+Pay-as-you-go
+Bulk pricing
+T4, L4, L40S session limit
+Unlimited
+Unlimited
+Unlimited
+Unlimited
+Cloud providers
+All
+All
+All
+All
+Interruptible instances
+Change Studio between CPU and GPUs
+Use without an AWS or GCP account
+Basic cloud cost management
+Set up a custom machine
+Studio runtime
+IDEs, notebooks, SSH, auto-sleep
+Ready-to-code (no CUDA setup, etc...)
+Build templates with Base Studios
+Unlimited
+Customize auto sleep behavior
+Auto switch to CPU when inactive
+Advanced configuration for Base Studios
+Bring your own images
+Connect internal pip/conda mirrors
+Custom resource tagging
+Setup once, reuse any time
+Code from the browser
+Connect local IDE (VSCode, PyCharm, ...)
+Notebooks on the browser
+Sudo access
+Terminal access
+Connect via SSH
+Background execution limit
+Unlimited
+Unlimited
+Unlimited
+Unlimited
+Monitor system metrics real-time
+Studio auto sleep
+Data
+Buckets, storage limits, dataset tooling
+Persistent storage limit
+50 GB
+200 GB
+2 TB
+Unlimited
+Free storage
+10 GB
+10 GB
+10 GB
+10 GB
+Additional storage
+Pay-as-you-go
+Pay-as-you-go
+Pay-as-you-go
+Unlimited
+Connect S3, GCS and R2 buckets
+High-performance storage (EFS/Filestore)
+Visualize/explore datasets
+Upload data
+Create cloud-agnostic folders
+Collaboration
+Teamspaces, org management, seats
+Seat price
+$0
+$0
+$140 per user/month
+Custom
+Auto join
+Multiplayer live collaboration
+Teamspaces
+Unlimited
+Unlimited
+Unlimited
+Unlimited
+Private shared file system
+Control data access
+Create organizations
+Publish private Studios
+Publish public Studios
+Credits Auto-Reload
+AI workflows
+Training, data prep, endpoints, model APIs
+Multi-node training (max GPUs)
+12
+Unlimited
+Distributed data prep (max CPU machines)
+32
+Unlimited
+Model APIs req/min
+15
+20
+30
+Custom
+Model APIs tok/min
+120,000
+120,000
+150,000
+Custom
+Build your own Quests
+Add your own plugins
+Design your own ML platform
+Enterprise AI Hub add-on
+Public models
+Private models
+Community templates
+Pretrain, finetune models
+Foundation model auto-babysitting
+Distributed data prep
+Host and share AI apps
+Share public app links
+Deploy no-code model endpoints
+Deploy full control model endpoints
+Access Studio plugins
+Security
+SSO, RBAC, VPC, encryption, compliance
+SAML/SSO
+Role-based access controls
+SOC2 (type 2) compliance
+Lightning in your VPC
+Use your own AWS account
+Audit logs
+KMS Encryption
+Bring your own encryption keys
+Secrets
+End-to-end data encryption
+Lightning on prem
+Bring your own images
+Connect to internal pip/conda mirrors
+Support
+Community, expert support, SLA, services
+Learn AI and deep learning
+Visit our courses
+Visit our courses
+Visit our courses
+Onsite classes available
+PyTorch Lightning support
+Join our 6k+ community
+Join our 6k+ community
+Join our 6k+ community
+24/7 expert support
+Platform support
+Join our 6k+ community
+Join our 6k+ community
+Join our 6k+ community
+24/7 expert support
+Uptime SLA
+99.95%
+Expert model performance tuning
+Custom gen AI model trained & deployed
+AI strategy design
+Show all features
+Lightning on your private cloud
+Use AWS/GCP commits, keep data private in your VPC. Run a secure, customized AI platform, without managing infrastructure.
+Talk to our team
+Use cloud credits
+Maximize AWS/GCP commitments.
+Fully customizable
+Build your dream AI platform —
+zero infra management.
+SOC2 · HIPAA
+Enterprise-grade security
+for your data.
+Lightning Agnostic Storage Layer
+You pay to store data, not to use it.
+The bill is set by what you keep, not how hard your team works.
+Storage $ 0.10 /GB-month The only line on your bill.
+Egress $ 0 /GB out AWS meters this at $0.09/GB.
+Requests $ 0 /1K requests AWS meters writes at $0.005/1K.
+How the bill scales as data moves
+AWS meters every move. Lightning charges for what you keep.
+How the team works Moves AWS total Lightning total You save
+Store and leave it 1 $116.61 $102.40 Save 12%
+Normal iteration 5 $485.25 $102.40 Save 79%
+Heavy experimentation 10 $946.05 $102.40 Save 89%
+Same 1 TB dataset in every row; a move is the full TB leaving storage. US-East, 1 TB = 1,024 GB. AWS S3 Standard vs. Lightning storage, public list rates.
+You have to try it to believe it.
+450,000+ builders love Lightning AI
+“We simply wouldn’t have had the compute access or the ability to iterate so fast. In these past 4-5 months, we’ve been able to do 1.5-2 years worth of work.” Niall Lyons Staff deep learning researcher at Infineon
+“The ability to easily scale from development to testing, to extensive market simulations is a game-changer.” Jonathan Masci Co-founder and chief scientist at Nnaisense
+“Suddenly, scaling compute was effortless, live pipelines could be updated in minutes, and shared studios transformed how we collaborate.” Eric Nielson Director of executive data team at Slalom
+Frequently asked questions
+What do you mean by running 24/7? You can create unlimited Studios. At any one time, you can run one (CPU) Studio for free. If you want to run more at the same time, you must buy credits.
+Do you offer a trial? Yes! The free tier is truly free! You can run 1 Studio for free.
+Why do you need my phone number? To prevent abuse of the platform.
+When do purchased Lightning credits expire? After 12 months.
+How do I use AWS/GCP credits? Upgrade to the enterprise tier to use your AWS/GCP credits.
+Which cloud providers does Lightning support? Currently AWS and GCP. Azure support is coming soon.
+Start now with a free CPU Studio
+Start free. No credit card. Instant on-demand GPUs.
+Get started
+Talk to our team

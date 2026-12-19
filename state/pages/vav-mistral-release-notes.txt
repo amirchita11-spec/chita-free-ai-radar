@@ -48,12 +48,45 @@ What's new
 Improvement
 Security
 Deprecation
-all (110)
+all (128)
 type
 tag
 December 2026
+Major release Models API
+Mistral 5 Nano and Mistral 5 Flash in Public Preview
+Learn more
 Studio
 Workflows General Availability
+Learn more
+Studio
+Evaluation SDK updates (0.11.3 to 0.12.0)
+Learn more
+Studio
+Triggers: signal running workflows and pause or resume triggers
+Learn more
+Vibe Code
+Vibe security plugin for Vibe Desktop
+Learn more
+Studio Vibe Work
+Connectors: workspace scoping rollout and Marketplace submissions
+Learn more
+Major release Vibe Work Vibe Code
+Vibe Desktop on Linux
+Learn more
+Studio API
+Agents SDK v1.2
+Learn more
+Studio
+Search Toolkit: workflow-based ingestion
+Learn more
+Major release Studio
+Knowledge in Studio
+Learn more
+Vibe Code
+Vibe CLI 3.1.4 to 3.2.1
+Learn more
+Major release Models
+Mistral Crash Dynamics (Crashtral) early preview
 Learn more
 Vibe Work
 Vibe Slides: generate, refine and deliver PowerPoint decks in Vibe Work
@@ -61,9 +94,30 @@ Learn more
 Studio
 Workflows SDK v4
 Learn more
+Major release API Studio Vibe Work
+Output marking and Content Credentials
+Learn more
+Major release Models API
+Z.ai GLM 5.4 available on Mistral Cloud and the API
+Learn more
 November 2026
+Studio
+DataSync in Private Preview
+Learn more
+Major release Models
+Mistral Multimodal Embed (Clipstral) released
+Learn more
+Major release Vibe Work
+Unified Search in Vibe Work
+Learn more
 Vibe Work Vibe Code
 Vibe Desktop: Work and Code in one app
+Learn more
+Major release API
+Responses API in Public Preview
+Learn more
+Major release Studio API
+Spending limits in the Admin Panel
 Learn more
 Studio
 Build datasets from production telemetry

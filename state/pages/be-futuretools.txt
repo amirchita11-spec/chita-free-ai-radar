@@ -1,0 +1,225 @@
+Future Tools - AI News
+AI News Tools
+Top 20 AI Tools Browse All Tools Newly Added Tools Submit a Tool
+Editorial
+Blog Industry Insights Newsletter Archive
+More
+About Videos ↗ Glossary FAQ
+Subscribe
+Latest AI News
+The most comprehensive AI news feed on the internet -- curated by Matt Wolfe
+*News may update slower on weekends and when Matt's traveling
+Get This In Your Inbox Twice a Week
+Company
+Future Tools The Twice-Weekly AI Briefing
+Join 250,000+ readers getting the most important AI news and tools every Wednesday and Friday. Free forever.
+Subscribe →
+Matt's picks Paywalled
+Dec 12 – 18, 2026
+Today — Friday, December 18, 2026
+News date Date added
+The Entire AI News Picture For This Week - Full Breakdown
+Matt Wolfe on YouTube
+· Show TLDR
+Fri, Dec 18, 2026 · Matt Wolfe on YouTube
+Watch Matt Wolfe's latest YouTube video where he breaks down all of the most important AI news from the past week.
+OpenAI Launches GPT-Live-1.2 With Full-Duplex Video for ChatGPT and API
+openai.com
+Fri, Dec 18, 2026 · openai.com
+OpenAI has launched GPT-Live-1.2, its most capable voice model yet, featuring native full-duplex video that lets ChatGPT listen, speak, and see simultaneously. Available to Plus, Pro, Business, and Enterprise users in ChatGPT on iOS and Android, it supports live video, screen sharing, and step-by-step guidance for real-world tasks like troubleshooting hardware or translating text. The update also adds 15 new voices across 11 languages and exposes full-duplex video to developers via the OpenAI API.
+OpenAI Reveals How It Built ChatGPT's Intelligent UI With New Response System
+OpenAI engineers Andrew Chen and Ethan Kay have detailed how they built Intelligent UI, ChatGPT's new response system that replaces Markdown with a format combining Markdown, JavaScript, and JSX. The system uses a server-side compiler, client runtime, and platform-native renderers to generate custom interfaces for each answer. Unlike prebuilt cards or raw HTML, Intelligent UI balances expressivity, token efficiency, and native platform feel, enabling ChatGPT to produce interactive diagrams, charts, and tools tailored to individual queries at conversational speed.
+OpenAI Launches ChatGPT for Marketing Plugin to Automate Campaigns End-to-End
+OpenAI has launched ChatGPT for Marketing, a plugin that connects ChatGPT to tools like Canva, Adobe, Figma, HubSpot, and Salesforce to automate campaigns end-to-end. The plugin learns a team's workflow by ingesting brand guidelines, templates, customer research, and past campaigns, then helps with research, briefs, visuals, video, and post-launch measurement. Taboola's demand generation director reported campaign build time dropped from one to two hours to under ten minutes using the tool.
+Google Launches Gemini Helium: Faster, Cheaper AI Model for High-Volume Agentic Workloads
+blog.google
+Fri, Dec 18, 2026 · blog.google
+Google has launched Gemini Helium, a faster and cheaper AI model designed for high-volume agentic workloads. Compared to its predecessor Gemini Hydrogen, Helium uses over 40% fewer output tokens at default thinking settings, lowers estimated coding costs by 20–30%, and completes coding turns up to twice as fast. It scores 52.0% on Zapier's AutomationBench v1.5 and leads its class on the Artificial Analysis Intelligence Index v5.1 with a score of 55. Pricing is $1.50 per million input tokens and $7.50 per million output tokens.
+Google's 2026 AI Review: Gemini Advances, Quantum Milestones & Agentic Era Breakthroughs
+Google's 2026 AI year-in-review highlights sweeping advances across models, infrastructure, and science. New Gemini models include Helium, Titanium for cybersecurity, and Robotics 2.5, while eighth-generation TPUs split into specialized training and inference chips. Quantum milestones include a 40x error reduction via magic state cultivation and MIT gaining on-premises quantum computer access. Scientific tools like AlphaGenome 2, AlphaFold Kinome, and Cogentic multi-agent math proofs accelerated discovery, and Project Suncatcher achieved the first TPU-generated AI response from space.
+Yesterday — Thursday, December 17, 2026
+Anthropic's FlashProve Update Hits 3,680 Tokens/sec With Architecture Hiding
+anthropic.com
+Thu, Dec 17, 2026 · anthropic.com
+Anthropic has released an update to FlashProve, its open-source cryptographic proof system for AI inference verification. The update achieves up to 3,680 tokens per second per H100 GPU on 1,token requests, a 30x improvement over the previous 110 tokens/sec. New features include architecture hiding, which obscures model structure using a domain-specific language demonstrated on Llama 4 Maverick and NVIDIA's Nemotron 3 Super, and proof of safeguards, confirming that safety checks ran on requests and replies.
+OpenAI Releases First Public Benefit Impact Report: 1.2B Weekly Users, 90%+ Access Free
+Thu, Dec 17, 2026 · openai.com
+OpenAI has published its first Public Benefit Impact Report, revealing that 1.2 billion people use its products weekly across 180 countries and nearly 150 languages, with more than 90% accessing them for free. Over 300 million users ask health-related questions each week. The report outlines four objectives: advancing AI, distributing benefits broadly, protecting human control, and growing responsibly. OpenAI also notes it paused some training runs this year for safety reasons and operates under a nonprofit-controlled public benefit corporation structure.
+Anthropic Launches Claude Enterprise Frontier Safeguards ZDR Public Beta for Businesses
+claude.com
+Thu, Dec 17, 2026 · claude.com
+Anthropic has launched Enterprise Frontier Safeguards (EFS) with zero data retention (ZDR) in public beta for businesses building on the Claude Platform. Companies can now offer eligible customers access to Claude's most capable models, including Claude Fable 5.2, with ZDR and automated safety monitoring that detects sophisticated misuse patterns across multiple queries without storing data on Anthropic's infrastructure. Developed with over 100 customers including a quarter of the Fortune 100, EFS is available on Claude Platform, AWS, Amazon Bedrock, and Google Cloud.
+Lovable Launches AI-Powered Mobile App Builder With App Store Submission Support
+lovable.dev
+Thu, Dec 17, 2026 · lovable.dev
+Lovable has launched an AI-powered mobile app builder that lets users create native iOS and Android apps through a chat interface, using Expo and React Native. Users can start from scratch or convert an existing web app, sharing the same backend and login. Lovable also handles App Store and Google Play submission, preparing store listings, app icons, screenshots, and checking apps against store guidelines. Built-in features include user accounts, a database, file storage, and AI integrations via Stripe and other connectors.
+Claude adds voice dictation in 60 languages, live translation, and quick write to desktop app
+Anthropic has launched several voice features for Claude's desktop app. Quick write, now in beta on Mac, Windows, and Linux, lets users dictate text directly into almost any app or website using a keyboard shortcut, with Claude cleaning up speech and drafting replies on request. Voice mode now supports 50 languages, up from 15, and dictation covers 60 languages, up from 23. Live translation, in beta on iPhone and Android for Pro, Max, and Ultra plans, lets two people share a phone while Claude translates aloud between them.
+Inkling Interaction Launches: Full-Duplex AI Model for Real-Time Voice, Video & Screen
+thinkingmachines.ai
+Thu, Dec 17, 2026 · thinkingmachines.ai
+Thinking Machines AI has launched Inkling Interaction, a full-duplex AI model supporting real-time voice, video, and screen interaction. Built on the Inkling 2 architecture with roughly 410 billion total and 11.6 billion active parameters, it uses parallel decoding to handle agentic tasks asynchronously without interrupting live conversation. The model tops Artificial Analysis's Speech to Speech Index at 86.9 standalone. Developers can try it in a playground now, with an Interaction API waitlist open to design partners ahead of a broader release.
+Stability AI Launches Stable Audio Signature Models for Custom AI Audio Training
+stability.ai
+Thu, Dec 17, 2026 · stability.ai
+Stability AI has launched Stable Audio Signature Models, a fine-tuning feature that lets anyone train a custom audio model on their own music or sound effects without technical expertise. Built on top of Stable Audio 3, users upload at least 5–10 audio files they own rights to, select a training checkpoint, and generate new material in their personal style. Up to 14 Signature Models can be blended in a single generation. Models are available via StableAudio.com and a Signature Models API endpoint for third-party app integration.
+Meta Launches Muse Realtime Voice Speech-to-Speech Model for AI Agents via API
+research.meta.ai
+Thu, Dec 17, 2026 · research.meta.ai
+Meta has launched Muse Realtime Voice, a speech-to-speech model for AI agents now available via the Meta Model API. It scores 87 on the Artificial Analysis Speech-to-Speech Index at just $1.41 per hour, undercutting rivals like GPT-Realtime-2.1 and Grok Voice 3.0. Key features include asynchronous delegation, which keeps conversations flowing while background tasks complete, over 200 preset voices, plus language support, and customizable response timing and personality.
+Anthropic Launches Claude Conjectures: $100M Grants for AI-Discovered Biology Leads
+Anthropic has launched Claude Conjectures, an open catalog of several hundred AI-generated biology discoveries, backed by up to $100 million in grants for scientists to experimentally test them. Over two months, teams of thousands of Claude agents analyzed public genomics data, producing tens of thousands of candidate findings spanning bacteria, viruses, plants, and animals. Highlights include genetic codes read eight letters at a time, a new family of RNA-guided DNA-cutting enzymes called FRIDGE, and an overlooked group of shark smell-receptor genes.
+Google.org & DeepMind Launch Fund to Help Scientists Validate AI-Generated Hypotheses
+Thu, Dec 17, 2026 · blog.google
+Google.org and Google DeepMind have launched a Research Activation Fund pairing philanthropic funding with compute and AI tools to help scientists experimentally validate AI-generated hypotheses. Nine organizations received grants, including MIT designing longer-lasting mRNA therapies, the University of Pennsylvania engineering immune cells to attack solid tumors, and Imperial College London investigating cancer risk from carcinogens. The initiative uses Gemini models in agentic harnesses like Co-Scientist and Google Antigravity to accelerate discovery across biomedicine, food security, and su
+OpenAI's AI Speaker Device Delayed to Spring, Pivots to Enterprise Use Cases
+theinformation.com Paywalled
+Thu, Dec 17, 2026 · theinformation.com
+OpenAI's anticipated donut-shaped AI speaker, priced above $300, has been delayed from February to March or April at the earliest due to supply chain complexities. CEO Sam Altman and President Greg Brockman are pushing the hardware team to accelerate the release and add enterprise use cases, such as meeting transcription, to align with OpenAI's broader pivot toward business customers. The device, developed by Jony Ive's acquired company Io, features movable mechanical parts and will integrate with OpenAI's agent product Dots and voice-control feature Skydive.
+Mistral Launches Mistral 5 Nano & Flash: Efficient Open Models Built With NVIDIA
+mistral.ai
+Thu, Dec 17, 2026 · mistral.ai
+Mistral AI has launched Mistral 5 Nano and Mistral 5 Flash, two open-weight MoE models developed with NVIDIA under the Nemotron Coalition. Nano runs at 95B parameters with 7B active, fits on a single NVIDIA Hopper GPU, and ties for the highest cyber defense score among open models. Flash, at 422B parameters with 24B active, scores 40.4 on the Artificial Analysis Intelligence Index, matching DeepSeek and Qwen at a smaller size. Both are available now under a modified MIT license.
+Wednesday, December 16, 2026
+Meta Muse Video 2 Tops Google on AI Video Leaderboards, Offers 30-Sec Clips at $2.40
+venturebeat.com
+Wed, Dec 16, 2026 · venturebeat.com
+Meta launched Muse Video 2 and Muse Image 2, displacing Google's Gemini Omni 1.2 Flash atop multiple Arena AI leaderboards. Muse Video 2 leads Google by 56 points in text-to-video and 72 points in image-to-video rankings. Developers can generate up to 30 seconds of video, including dialogue, music, and sound effects, for $2.40 via the Meta Model API. Muse Image 2 costs one cent per image but ranks seventh in Arena's text-to-image leaderboard, behind OpenAI's GPT-Image-2.5 Sunburst.
+Leonardo.AI Launches Lucid Motion API for Text-to-Motion Graphics Video Generation
+docs.leonardo.ai
+Wed, Dec 16, 2026 · docs.leonardo.ai
+Leonardo.AI has launched Lucid Motion, a text-to-motion graphics video generation model available via its REST API. Using the leonardo/lucid-motion model endpoint, developers can generate 5 to 30 second videos at 30 fps featuring animated text, shapes, and 3D elements. Prompts can reference uploaded images, video clips, audio tracks, and 3D models as guidance inputs. The API supports multiple aspect ratios and over 40 visual styles. Lucid Motion is currently in beta, meaning output quality and available options may change.
+Google Launches Gemini Live 1 & Gemini Live Duplex 1 for Real-Time AI Conversations
+Wed, Dec 16, 2026 · blog.google
+Google has launched Gemini Live 1 and Gemini Live Duplex 1, two real-time conversational AI models built on a shared audio-visual foundation. Gemini Live Duplex 1 is Google's first full-duplex model that can see, listen, and speak simultaneously, debuting at number one on the Artificial Analysis Speech-to-Speech Index. Gemini Live 1 is designed for production voice agents at global scale across plus languages and 2,plus voices, achieving 88.0% task completion on Tau-Bench 3.0 Voice. Both are available in Google AI Studio and the Live Interactions API.
+Rivian Launches Point to Point Autonomous Driving Feature via Early Access Program
+rivian.com
+Wed, Dec 16, 2026 · rivian.com
+Rivian has begun rolling out its Point to Point autonomous driving feature through an invite-only Autonomy Early Access Program. The feature lets drivers pick a destination and have their Rivian handle acceleration, steering, stoplights, and intersections on city streets, back roads, and highways under driver supervision. It requires an Autonomy+ subscription and is compatible with all R1 and R2 vehicles model year 2025 or later via software update. LiDAR is not required. A full public rollout in the U.S. and Canada is expected by mid-2027.
+Physical Intelligence's π1 Robot Model Tackles 7-Minute Tasks with Action-Native Pre-Training
+pi.website
+Wed, Dec 16, 2026 · pi.website
+Physical Intelligence has released π1, a new robot foundation model capable of completing tasks up to nearly 7 minutes long, a major leap from its predecessor π0.7's second horizon. π1 uses action-native multi-modal pre-training, treating robotic actions as a first-class modality alongside images, video, and language. Evaluated across 300+ procedurally generated instructions and 600 hours of testing, π1 outperforms prior models on throughput and task progress, handling complex dexterous tasks like assembling wire harnesses, cooking, and putting away laundry.
+Google Pays $1B FTC Settlement, Drops Forced AI Search Policy for Schools
+theverge.com
+Wed, Dec 16, 2026 · theverge.com
+Google has reversed its policy forcing schools to allow AI features in search products, settling with the FTC for $1 billion over COPPA violations. The settlement, the largest of its kind, resolves claims Google deceptively rolled out AI to minors without parental consent. Google VP Chris Phillips announced school administrators can now choose a version of Search without AI Overviews, AI Mode, or Lens. Parents of children in eight states had filed a class action lawsuit, and multiple school districts had considered leaving Google's ecosystem entirely.
+Anthropic & Arm Expand Model Hardware Standard to Robots, Sensors, and Device Fleets
+Wed, Dec 16, 2026 · anthropic.com
+Anthropic, Arm, and HHMI Janelia Research Campus are expanding the Model Hardware Standard (MHS), a specification allowing AI agents to safely operate physical devices, to robots, sensors, and large device fleets. Currently in research preview, MHS lets agents control equipment from a single interface with per-device safety limits. Partners include Infineon, NXP Semiconductors, Universal Robots, AWS, and Oracle. The trio plans to make MHS open source, enabling any hardware maker to connect devices to AI agents.
+Anthropic Launches "Sign in with Claude" Beta for Plugin Developers and Users
+Wed, Dec 16, 2026 · claude.com
+Anthropic has launched a "Sign in with Claude" beta, letting users create accounts or log into supported plugins using their Claude account. Available on Free, Pro, Max, Ultra, and Team plans, the feature aims to reduce sign-up drop-offs for plugin developers and simplify login management for users. Launch partners include Airtable, Zapier, Vercel, Webflow, Supabase, Sentry, and over a dozen others, with HubSpot and Plaud coming soon. Developers can add support via Claude Console.
+Google Vids Offers 25 Free AI Videos Through January 31 Using Omni & Lyria Models
+Google is offering a seasonal promotion through January 31, 2027, allowing anyone with a personal Google or Google Workspace account to generate up to 25 free AI videos in Google Vids. This is a significant increase from the standard four video generations per month. The offer uses Google's Omni 2.1 Flash and Lyria 3.5 models, and suggested uses include creating 2027 promotional content, building year-end highlight reels from 2026 footage, and experimenting with templates, avatars, captions, and music. Users can start at vids.new.
+Google Launches Immersive Audio Overviews Beta in Gemini Notebook with Music & Custom Voices
+Google has launched Immersive Audio Overviews in beta for Gemini Notebook, expanding on a feature that has already generated over 250 million Audio Overviews. The new format lets users customize their experience with music, sound effects, multiple speakers, languages, and accents. Notebook will suggest formats based on uploaded sources, or users can build their own. The feature is rolling out on web and mobile for eligible consumer, Workspace, and Education accounts for users 18 and older.
+Nous Research Launches Hermes Mobile for iOS & Android with Voice and Agent Approvals
+alphasignal.ai
+Wed, Dec 16, 2026 · alphasignal.ai
+Nous Research has launched Hermes Mobile for iOS, iPadOS, and Android, moving the app from closed beta to general availability alongside a redesigned desktop client and a new web client. The app acts as a remote control surface for an existing Hermes gateway, either self-hosted or via Hermes Cloud, rather than running the agent on-device. Features include chat, tool-call approvals, voice Live Mode, SSH and Mosh terminal access, and multimodal input. The MIT-licensed Hermes Agent codebase has roughly 265,000 GitHub stars.
+Google Launches Gemini Titanium, a Frontier AI Model Built for Cyber Defense
+Google has launched Gemini Titanium, a frontier cybersecurity AI model designed for cyber defense. Available to approved partners through the new Fairwind Beacon tier, Titanium excels at vulnerability discovery, exploitation, penetration testing, patching, reverse engineering, and AI red teaming. In testing, it found 5x more Chrome vulnerabilities than competing models, discovered 140 previously unknown flaws, and helped Wiz's Red Agent achieve a full cloud access bypass in 15 minutes. Partners include CrowdStrike, Palo Alto Networks, and SentinelOne.
+Adobe Adds Toggle to Disable Generative AI in Photoshop and Lightroom
+Adobe is adding a toggle to disable generative AI features across its Creative Cloud apps, starting with Photoshop and Lightroom. Found under Settings in the Generative AI menu, the switch turns off tools like Generative Fill, Generative Expand, and Generative Remove, while leaving non-generative AI tools like Select Subject intact. The move follows pressure from creatives, news organizations, and agencies concerned about transparency, including a New York Times warning to photographers about Photoshop metadata flagging editorial images as AI-generated. Illustrator and InDesign support arrives
+4 States Sue OpenAI, Google, Meta & Anthropic to Halt "Ultrahazardous" AI Development
+The attorneys general of New Mexico, Rhode Island, Kentucky, and New Hampshire have sued OpenAI, Anthropic, Google, Meta, SpaceX, DeepSeek, Moonshot AI, and Alibaba, arguing that advanced AI development constitutes ultrahazardous activity comparable to handling biohazardous waste or nuclear weapons. Filed in the US District Court for the District of Rhode Island, the lawsuit cites negligence, federal child privacy violations, and public nuisance, and asks a judge to issue a nationwide injunction halting development of AI models capable of causing large-scale harm.
+Meta Launches Muse Video 2 and Muse Image 2 for AI-Powered Video and Image Creation
+about.fb.com
+Wed, Dec 16, 2026 · about.fb.com
+Meta has launched Muse Video 2 and Muse Image 2, its most capable AI models for video and image creation and editing. Muse Video 2 generates individual clips up to 30 seconds long with synchronized audio, extends existing clips, and can chain multiple scenes into longer narratives. Muse Image 2 improves portrait, product, and illustration generation. Both models power Instagram Restyle, the Edits app, and WhatsApp, and are available to developers via the Meta Model API. All generated content carries invisible Content Seal watermarking.
+Tuesday, December 15, 2026
+Meta's Muse AI Agent Launches in India With 20+ Brand Partners on iOS
+Tue, Dec 15, 2026 · about.fb.com
+Meta has launched Muse, its personal AI agent, in India on iOS. Muse can handle tasks like booking travel, sending emails, negotiating refunds, and building personalized plans, working in the background even after the app is closed. It integrates with nearly 20 Indian brand partners including Zomato, Swiggy, MakeMyTrip, and BookMyShow, plus Gmail and Google Calendar. Users can interact via the Muse app or WhatsApp. It is free for most features, with paid subscription tiers available.
+ElevenLabs Launches Voice Design V4 With Regional Accents and Vocal Nuance
+elevenlabs.io
+Tue, Dec 15, 2026 · elevenlabs.io
+ElevenLabs has launched Voice Design v4, available now in ElevenCreative and via ElevenAPI, offering creators greater control over regional accents, vocal nuances, and character consistency. Unlike broad labels like "British" or "American," v4 captures specific distinctions such as Yorkshire or Lebanese Arabic accents. It also supports traits like whispers, lisps, or gravel tones that remain consistent across generations. A blind test across 2,646 comparisons in seven languages showed v4 outperforming v3, Inworld, and Qwen3-TTS on naturalness and accent accuracy.
+Google Gemini Computer Use Now Free on Mac for Personal Accounts
+Tue, Dec 15, 2026 · theverge.com
+Google is making Gemini's computer use feature free on Mac for personal Google accounts in the US, India, Japan, and Korea for users over 18. Previously limited to AI Plus, Pro, and Ultra subscribers, the feature lets Gemini handle tasks in a background window with a live preview, such as pulling specs from PDFs, batch-editing photos, or staging resale listings. The update also adds Apple Mail, Notes, Calendar, and Messages integration to the macOS Gemini app.
+Google Launches Gemini Decision 2 with Faster Latency and Multimodal Support
+Tue, Dec 15, 2026 · blog.google
+Google has launched Gemini Decision 2, an updated decision model that scores inputs across text, images, audio, video, and PDFs, returning probability scores rather than generating text. It ties for first place on the Artificial Analysis Decision Index with a score of 79, up 13 points from its predecessor, and reduces end-to-end API latency to 120–170 ms. Priced at $0.10 per 1M input tokens with no output-token charges, it is available now in Google AI Studio and in public preview in Gemini for business.
+comma.ai Launches openpilot 1.0: End-to-End AI Driving Model Supporting 335 Cars
+blog.comma.ai
+Tue, Dec 15, 2026 · blog.comma.ai
+comma.ai has released openpilot 1.0, an end-to-end AI driving model trained on 10 million minutes of human driving footage. Rather than using hand-coded rules, the system learned behaviors like stopping at red lights and staying in lanes by observing drivers. It supports 335 cars from 26 brands including Toyota, Hyundai, Ford, and Rivian, and installs via the comma four device in five minutes. New features include always-on sleep detection. On NVIDIA's driving benchmark, it outperforms models like NVIDIA Alpamayo and Qwen-Drive.
+OpenAI's GPT-6 Cyber Uses Dynamic Weird Machine Programming to Exploit NGINX Flaw
+Tue, Dec 15, 2026 · openai.com
+OpenAI researcher Dave Aitel has demonstrated a technique called dynamic weird machine programming, in which GPT-6 Cyber exploits a live NGINX HTTP/2 heap corruption vulnerability by adapting its payload in real time based on disclosed heap memory contents. Unlike static exploits that fail under varying conditions, the AI-driven exploit achieved code execution in every trial on a Rocky Linux server under heavy load. The flaw, tracked as CVE-2026-123007, is fixed in NGINX versions 1.31.9 and 1.30.7. OpenAI urges defenders to reassess exploitability assumptions and incorporate AI-assisted vulner
+Anthropic Integrates Claude Science Into Main Claude App for Web, Desktop & Mobile
+Tue, Dec 15, 2026 · claude.com
+Anthropic has integrated Claude Science into the main Claude app on web, desktop, and mobile, retiring the standalone app by December 16, 2026 for most plans and January 8, 2027 for Enterprise. Researchers can now search scientific databases, run multi-hour GPU analyses on their own computing clusters, and generate reproducible figures with embedded code. Team and Enterprise users can share work with colleagues. Claude Science has been applied in astrophysics, chemistry, and physics, and remains included in all paid plans at no extra cost.
+Google Launches Lyria 4 in Flow Music With Stem Editing and Lyric Translation
+Google has launched Lyria 4, its newest AI music generation model, inside Google Flow Music. The model introduces stem editing, audio references, targeted inpainting, and melody-preserving lyric translation across multiple languages. Users can upload vocal samples, instrument riffs, or hummed melodies to guide song creation, and rework specific sections without starting over. Lyria 4 plans song structure before generating audio, supporting tracks up to five minutes. All outputs carry SynthID watermarks for transparency. Artists including electronic duo Mathame and producer Patrick Jordan-Patri
+Google Flow Agent Launches for AI Ultra Subscribers, Turns Briefs Into 60s Videos
+Google has launched a redesigned Flow agent in early access for Google AI Ultra subscribers, enabling users to create multi-shot videos up to 60 seconds long from plain-language briefs. The agent handles shot planning, visual generation, voiceover narration, music syncing via Lyria, and logo animation in a single chat thread. It offers Standard and Deep Thinking modes, supports 16:9, 9:16, and 1:1 export formats, and allows targeted edits without restarting. Wider rollout is planned for early 2027.
+Fei-Fei Li: Open-Source AI Essential for Science as Frontier Labs Cut Transparency
+drfeifei.substack.com
+Tue, Dec 15, 2026 · drfeifei.substack.com
+Stanford AI pioneer Fei-Fei Li, now Chief Scientist at AMD after its acquisition of World Labs, argues in a Substack essay that open-source AI is essential for scientific progress as frontier labs reduce transparency. She cites Stanford's Foundation Model Transparency Index, which found average lab disclosure scores dropped from 58 to 40 out of 100 in one year. Li warns that concentrating AI at a few private companies risks excluding entire scientific disciplines, and contends open models enable safer, more accountable AI development.
+Talos Engine Launches as Rust-Based Game Engine Built for AI Vibe Coding
+Sean Pinnock on X
+Tue, Dec 15, 2026 · Sean Pinnock on X
+Sean Pinnock has launched Talos Engine, a Rust-based game engine designed specifically for AI agent-driven "vibe coding" of games. In head-to-head tests, AI agents using Talos completed tasks 2–3× faster using half to a third fewer tokens than competing engines. Key features include deterministic simulation for reliable bug replay, sub-one-second compile times, parallel headless game instances, and an "Argus" layer giving agents deep engine visibility. The engine also supports rollback networking tested at 9,000 inputs per second with 5,000 connections.
+Muse AI App Now Available on Windows Desktop
+Muse on X
+Tue, Dec 15, 2026 · Muse on X
+Muse AI, a creative AI application previously available on other platforms, is now rolling out as a native desktop app for Windows users. The announcement was made by Muse on X, marking an expansion of the app's platform availability. No additional details about specific features, pricing, or a precise release date were included in the announcement, but Windows users can now access Muse directly from their desktop environment.
+Anthropic Index: AI Boosts Productivity 6% in Exposed Industries, Jobs Unchanged
+Tue, Dec 15, 2026 · anthropic.com
+Anthropic's Economic Index report finds labor productivity has grown 6 percentage points faster annually in the most AI-exposed industries since 2025, a group including computer systems, data processing, banks, and software. Despite this, unemployment and wages remain unaffected by AI exposure. Claude users report AI could handle 44% of work tasks autonomously, up from 36% in April. Meanwhile, US computing major enrollment has dropped nearly 20% since 2024, signaling shifting career expectations as AI reshapes the nature of work.
+NVIDIA Launches Nemotron 3.5 Decision, an 8B Model for Fast AI Agent Decision-Making
+developer.nvidia.com
+Tue, Dec 15, 2026 · developer.nvidia.com
+NVIDIA launched Nemotron 3.5 Decision, an open 8B model for fast AI agent decision-making. Instead of generating text, it takes a state, question, and options as input and returns probabilities for each option. It offers fast mode for multiple questions on the same input and accurate mode for long inputs. On the Hugging Face Decision Index, it achieves roughly 18ms median latency on an NVIDIA RTX PRO 6000. Partners including CrowdStrike, Harvey, SAP, and ServiceNow use it for security checks, routing, and triage.
+OpenAI: Enterprise AI use doubled in 2026, frontier firms now 8x ahead of typical firms
+OpenAI's 2026 enterprise report shows typical firms more than doubled AI usage, yet the gap between typical and frontier firms (top 10%) widened from 4.9x in May to 8.1x in November. Agentic products including ChatGPT Work, Codex, and Dots now account for 76% of enterprise output tokens, up from 3% a year earlier. Asana used parallel Codex agents to complete a five-year migration in two weeks, while BNY cut legal review time by 75% using contract-checking agents.
+Monday, December 14, 2026
+Kodiak AI Launches Commercial Driverless Trucking on Texas Highways for Ikea
+techcrunch.com
+Mon, Dec 14, 2026 · techcrunch.com
+"Kodiak AI has launched commercial driverless trucking on public highways, with one autonomous big rig hauling Ikea freight daily on Interstate 45 between Dallas and Houston without a human safety operator. The milestone puts Kodiak in direct competition with Aurora, which runs a similar driverless freight service in Texas. Kodiak, which went public in September 2025, spent four years and 800,000 miles preparing with Ikea. The company plans to expand to five driverless trucks by end of 2026."
+OpenAI Skydive Lets ChatGPT Control Your Mac in Real Time at 26x Faster Speed
+Mon, Dec 14, 2026 · openai.com
+OpenAI launched Skydive, a new interface in the ChatGPT desktop app for macOS that lets AI control your computer via voice or text commands in real time. Powered by the GPT-6.1 Terra model, Skydive is up to 26 times faster than existing ChatGPT computer use on its Fastest tier. It streams a live video feed of your desktop instead of taking periodic screenshots, completing OSWorld tasks in about 2 minutes versus 11 minutes previously. Available now to Pro and Business Premium users outside the EEA, UK, and Switzerland.
+Anthropic Launches Claude Partner Network Reseller Program in Japan and Korea
+Mon, Dec 14, 2026 · claude.com
+Anthropic has launched a reseller program for its Claude Partner Network, starting in Japan and Korea with nine initial partners: Classmethod, KDDI iret, NEC Corporation, Nomura Research Institute, and Serverworks in Japan, and Samsung SDS, LG CNS, Megazone Cloud, and SK AX in Korea. Partners sell Claude directly to customers in local languages and currencies. Enterprise adoption of Claude in Japan has grown tenfold since October 2025. Anthropic has committed $100 million to support partner training, technical support, and shared marketing.
+ChatGPT Merges Chat and Work Into Unified Experience With Adjustable Reasoning
+ChatGPT on X
+Mon, Dec 14, 2026 · ChatGPT on X
+OpenAI has merged ChatGPT's Chat and Work modes into a single unified experience, rolling out first to Pro users and then Plus and Business users later this week across mobile, web, and desktop. Users can now move from quick questions to building websites, creating slides, or browsing the web in one conversation. A reasoning slider lets users control how deeply ChatGPT thinks through tasks, and with higher reasoning enabled, any model can use the built-in browser and create or edit cloud files.
+Claude Now Lets Pro, Max & Ultra Users Build Custom iPhone & Android Home Screen Widgets
+Anthropic has added custom home screen widget creation to Claude on iOS and Android, available in beta for Pro, Max, and Ultra plan subscribers. Users can ask Claude to build widgets for meeting prep, launch countdowns, store orders, or scoreboards, with widgets refreshing every 15 to 60 minutes even when the app is closed. Each widget can connect to one approved app or website. Requires iOS 26.4 or Android 12 or later. Widget creation counts toward plan usage limits.
+Anthropic Launches Auto Model Router for Claude Enterprise, Matching Tasks to Haiku, Sonnet, or Opus
+Anthropic has launched a model router called Auto for Claude Enterprise, now in beta. Once an admin enables it, Auto reads the first message of each new chat and selects among Claude Haiku 5.5, Sonnet 5.5, or Opus 5.5 based on task complexity. Simple tasks like grammar fixes go to Haiku, everyday work to Sonnet, and multi-step or high-stakes tasks to Opus. Anthropic's testing found Auto roughly cost neutral overall. There is no additional charge for the router itself.
+DeepSeek Launches V4.1-Flash-1214 With Agentic AI, Computer Use & Self-Improvement
+api-docs.deepseek.com
+Mon, Dec 14, 2026 · api-docs.deepseek.com
+DeepSeek has released V4.Flash-1214, now live across web, app, and API with stronger agentic capabilities and faster task completion via parallel tool calls. The model features a Computer Use Agent that can read screens and operate computers autonomously, improved vibe coding that can recreate 3D scenes from video, and self-improvement capabilities targeting its own training infrastructure. It rivals open-source models several times its size on benchmarks and is available on Hugging Face and ModelScope.
+Google Launches New Gemini Agent With Proactive AI Capabilities in 4 Countries
+Mon, Dec 14, 2026 · blog.google
+Google has launched a new Gemini agent with proactive AI capabilities, rolling out today in the U.S., Canada, Australia, and South Korea across Android, iOS, web, macOS, and Windows at no cost. The agent maintains one continuous conversation thread, offers morning briefings from Gmail and Calendar, and can make phone calls, monitor deals via Google Pay, and complete background web tasks in hardware-isolated virtual machines. New agentic capabilities in Gemini Live are also launching globally across 70+ languages.
+Google Upgrades Gemini Live Into Proactive AI Agent With Multitasking and Background Tasks
+Google has upgraded Gemini Live into a proactive AI agent, rolling out globally on Android and iOS in 70+ languages. The updated assistant can now multitask while you speak, take action on what you show via camera or screen sharing, and continue working after you hang up — notifying you when tasks are complete. It integrates with Gmail, Calendar, Drive, Docs, and Sheets. Daily users have doubled in six months, and voice responses are now over 30 percent faster.
+Sunday, December 13, 2026
+Apple's Siri AI Gains Complex Task Support & 4 New Languages in iOS 27.3 Update
+apple.com
+Sun, Dec 13, 2026 · apple.com
+Apple's iOS 27.3 update expands Siri AI with support for complex tasks across apps like Calendar, Messages, Mail, Photos, and Health, plus four new languages — Chinese (Traditional), Norwegian, Turkish, and Vietnamese. Siri can now handle natural-language requests like organizing trip photos or sorting emails into folders. The update also redesigns the Health app with a new Insights tab and Health Age metric, adds Vertical Tabs to Safari, brings Siri AI to HomePod mini 2, and introduces Fitness+ Gym Strength workout plans.
+Free subscriber bonus
+Get the AI Income Database , free when you join
+38 + real ways people are making side-hustle money with AI right now. Each one comes with the playbook and the exact tools to pull it off. No fluff and no course to buy. It's the bonus every new subscriber gets on day one.
+38+ proven AI side-hustles, from first dollar to scale
+The exact tools for each one, picked from the 4,500+ we track
+Get the database free
+Joins the twice-weekly AI briefing read by 250,000+ people. Free forever, unsubscribe anytime.
+Podcast Shownotes Creator
+Playbook · recommended tools · what it pays
+AI-Based Affiliate Sites
+Children's Book Author
++ 35 more inside
+Unlocked instantly when you subscribe

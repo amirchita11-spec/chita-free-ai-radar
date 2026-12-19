@@ -1,0 +1,263 @@
+Pricing: AI Model APIs & Sandboxes | Novita AI
+Pricing
+Pricing to seamlessly scale from idea to enterprise
+Explore pricing for our Model APIs and Sandbox resources. Find the right plan to match your needs with transparent rates and flexible options.
+Explore Pricing by Product
+Serverless Endpoints
+Dedicated Endpoints
+Agent Sandbox
+Batch inference is available at an introductory 50% discount on input and output tokens for supported models. Learn More
+All LLM Image Audio Video AI Search Cache
+All
+DeepSeek
+Advanced AI models from DeepSeek, offering cutting-edge reasoning capabilities and competitive pricing for enterprise and research applications.
+Model Tier Context Input(/Mt) Cache Write(/Mt) Cache Read(/Mt) Output(/Mt) Actions
+DeepSeek V4.1 Flash 1214 - 1M $0.3
+- $0.006
+$1.2
+More
+DeepSeek V4.1 Flash 1017 - 1M $0.3
+- $0.006
+$1.2
+More
+DeepSeek V4.1 Flash - 1M $0.3
+- $0.006
+$1.2
+More
+DeepSeek V4 Pro 0813 - 1M $1.32
+- $0.044
+$3.96
+More
+DeepSeek V4 Flash 0731 - 1M $0.44
+- $0.028
+$1.32
+More
+DeepSeek V4 Pro - 1M $1.6
+- $0.135
+$3.2
+More
+Z.ai
+GLM series models from Tsinghua University, featuring advanced Chinese language understanding and generation capabilities.
+Model Tier Context Input(/Mt) Cache Write(/Mt) Cache Read(/Mt) Output(/Mt) Actions
+GLM 5.4 - 1M $1.4
+- $0.26
+$4.4
+More
+GLM 5.3 FlashX - 1M $0.37
+- $0.075
+$1.25
+More
+GLM 5.3 Flash - 1M $0.15
+- $0.03
+$0.5
+More
+GLM 5.3 - 1M $1.4
+- $0.26
+$4.4
+More
+GLM 5.2 - 1M $1.4
+- $0.26
+$4.4
+More
+GLM 5.1 - 205K $1.38
+- $0.26
+$4.4
+More
+GLM 5 - 203K $1
+- $0.2
+$3.2
+More
+GLM 4.7 - 205K $0.6
+- $0.11
+$2.2
+More
+GLM 4.6 - 205K $0.55
+- $0.11
+$2.2
+More
+GLM 4.5 Air - 131K $0.13
+- $0.025
+$0.85
+More
+Moonshot AI
+Model Tier Context Input(/Mt) Cache Write(/Mt) Cache Read(/Mt) Output(/Mt) Actions
+Kimi K3.1 Pro Highspeed - 1M $4
+$4(5m) · $8(1h)
+$0.2
+$20
+More
+Kimi K3.1 Pro - 1M $2
+$2(5m) · $4(1h)
+$0.2
+$10
+More
+Kimi K3 - 1M $3
+$3(5m) · $6(1h)
+$0.3
+$15
+More
+Kimi K2.6 - 262K $0.8
+- $0.16
+$3.4
+More
+Qwen
+Qwen series models offering efficient language processing with various parameter sizes, from lightweight to enterprise-grade solutions.
+Model Tier Context Input(/Mt) Cache Write(/Mt) Cache Read(/Mt) Output(/Mt) Actions
+Qwen3.8 Flash - 1M $0.15
+$0.2(5m)
+$0.016
+$0.47
+More
+Qwen4 35B A3B - 1M $0.057
+$0.071(5m) · $0.113(1h)
+$0.02
+$0.339
+More
+Qwen3 VL Plus [1, 32K) 262K $0.144
+$0.18(5m)
+$0.014
+$1.434
+More
+[32K, 128K) 262K $0.216
+$0.27(5m)
+$0.022
+$2.151
+[128K, 256K) 262K $0.431
+$0.539(5m)
+$0.043
+$4.301
+Qwen4 Max - 1M $1.413
+$1.767(5m) · $2.827(1h)
+$0.071
+$4.24
+More
+Qwen3.8 27B - 1M $0.42
+- $0.085
+$3
+More
+Qwen3.8 2.4T A95B - 1M $2
+- $0.25
+$6
+More
+Qwen3.8 Max - 1M $2
+$2.5(5m) · $2.5(30m)
+$0.25
+$6
+More
+Qwen3.5 27B - 262K $0.3
+- - $2.4
+More
+Qwen MT Plus - 16K $0.259
+- - $0.775
+More
+inclusionAI
+Model Tier Context Input(/Mt) Cache Write(/Mt) Cache Read(/Mt) Output(/Mt) Actions
+Ling 3.1 Flash 1019 - 1M $0.3
+- $0.06
+$0.9
+More
+Ling 3.0 Flash Fin - 262K $0.075
+- $0.015
+$0.22
+More
+Ling 3.0 Flash - 262K $0.06
+- $0.012
+$0.18
+More
+Ling 3.0 Flash VL - 262K $0.075
+- $0.015
+$0.22
+More
+Ling 3.0 Flash Sante - 262K $0.075
+- $0.015
+$0.22
+More
+Mind Lab
+Model Tier Context Input(/Mt) Cache Write(/Mt) Cache Read(/Mt) Output(/Mt) Actions
+Macaron V1 Venti - 1M $0.825
+- $0.165
+$2.475
+More
+Macaron V1 Tall - 262K $0.2475
+- $0.044
+$1.43
+More
+StepFun
+Model Tier Context Input(/Mt) Cache Write(/Mt) Cache Read(/Mt) Output(/Mt) Actions
+Step 5 - 1M $1
+- $0.1
+$2.7
+More
+Step 5 Preview - 1M $1
+- $0.1
+$2.7
+More
+Step 3.7 Flash - 262K $0.2
+- $0.04
+$1.15
+More
+Tencent
+Model Tier Context Input(/Mt) Cache Write(/Mt) Cache Read(/Mt) Output(/Mt) Actions
+Hy4 - 1M $0.417
+$0.834
+- $0.021
+$0.042
+$1.2505
+$2.501
+More
+Hy4 Flash - 1M $0.07
+- $0.003
+$0.281
+More
+Hy3 - 262K $0.14
+- $0.035
+$0.58
+More
+Xiaomi
+Model Tier Context Input(/Mt) Cache Write(/Mt) Cache Read(/Mt) Output(/Mt) Actions
+MiMo V2.6 Flash - 1M $0.14
+- $0.0028
+$0.28
+More
+MiMo V2.6 Pro - 1M $0.435
+- $0.0036
+$0.87
+More
+Model Name Context Price
+BAAI:BGE-M3 8K $0.01/Mt
+API Name Mode Pricing
+EXA neuralSearch $0.007/request
+deepSearch $0.012/request
+deepReasoningSearch $0.015/request
+additional_result $0.001/result (beyond 10 results)
+answer $0.005/request
+contentText $0.001/item
+contentHighlight $0.001/item
+contentSummary $0.001/item
+Tavily basicSearch $0.008/request
+advancedSearch $0.016/request
+basicExtract $0.0016/url
+advancedExtract $0.0032/url
+regularMapping $0.0008/page
+instructedMapping $0.0016/page
+Crawl Extract + Mapping Cost
+FAQ
+Novita AI Pricing FAQs
+How are LLM API input, output and cached tokens billed?
+Apply each model’s rates to the corresponding billable input, output, cache-read and cache-write usage, where supported. For a rate quoted per million tokens, divide the relevant usage by 1,000,000 and multiply by that rate. Distinguish cached input from ordinary input when calculating charges, and avoid counting it twice. Check the billing guide and the selected model’s cache rules.
+Are Novita LLM APIs free to use?
+Novita LLM API inference is usage-based. If your account has eligible trial credits, they can cover usage according to the offer terms. Check available credit before testing. Sandbox free allowances apply to Sandbox usage; LLM calls made by an agent are billed separately. Follow the Quickstart to confirm credit and send your first request.
+How can I reduce LLM API costs?
+Choose a model that meets your quality requirements, remove unnecessary input and set a suitable output budget. Use prompt caching for eligible repeated input and batch inference for supported tasks that do not need immediate responses. Estimate cost with your actual billable input, output and cached-token usage and the applicable rates shown on this page.
+How does serverless API pricing compare with dedicated endpoint pricing?
+Serverless LLM APIs charge for billable token usage. Dedicated Endpoints charge for running GPU replicas with per-second granularity. To compare them, estimate your expected request volume, token usage, required capacity and replica runtime. The lower-cost option depends on the model and workload; compare a token-based estimate with the GPU-runtime estimate for the same required performance.
+Are failed or cancelled LLM API requests billed?
+Under Novita’s LLM billing rules , requests rejected with HTTP 400, 401, 403 or 429, and listed platform errors such as 500, 503 or 504, are not charged. A client disconnection after inference begins can be recorded as HTTP 499 and charged for actual token usage. Use max_tokens to control the output budget before sending a request.
+How are image, video and audio APIs priced?
+Billing units vary by model and task and may include images, tokens, characters or media duration. Apply the rate and unit listed for the selected service, including any resolution, duration or voice-setting conditions. Estimate these charges separately from LLM input and output token costs.
+How is Agent Sandbox usage billed?
+For paid Sandbox usage, compute charges depend on allocated CPU, memory and runtime in seconds. Pausing or stopping a sandbox stops compute charges. Templates and snapshots share a 60 GiB free storage allowance; retained usage above that allowance is billed separately. Free-tier limits follow the current offer. LLM calls made by an agent are billed separately. See Sandbox pricing for details.
+Your Next Step
+Ready to build?
+Start with a model API, or talk through your production requirements.
+Start with the docs Talk to sales

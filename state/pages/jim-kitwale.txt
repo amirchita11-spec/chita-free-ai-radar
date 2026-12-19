@@ -1,0 +1,71 @@
+Free AI credits + free AI tools · KitWale Skip to content
+Kit Wale
+Search tools ⌘K
+Tools
+✉ Weekly email About Contact Privacy
+← Kit Wale kaam ke free tools
+Search 118 free tools… ⌘K
+Explore all
+Everything on KitWale ✕
+Money & investing SIP, FD, EMI, post office rates 9 tools IPO centre Lot size, allotment status, official links 3 tools Tax & salary CTC to in-hand, old vs new regime, hike 5 tools Start a business CIN, PAN, GST, PF: steps and checklist 7 tools Students Exam photos, age limit, CGPA, attendance 5 tools New this week New tools, official sources and resources → Govt jobs Forms open now, last dates, apprenticeships → • Near you Hospitals, CGHS, schools, holidays → Govt schemes for you Check what you can get, in a minute → Careers Trending roles, skills, salary bands → Learn Free guides, courses an
+Quick settings
+English हिंदी 🌙 Dark ☀️ Light 📲 Add to home screen
+KitWale
+✉ Contact About 💡 Suggest a tool
+Founder Wale Lessons
+▶ YouTube ◎ Instagram
+☆ Save
+Share
+🟢 WhatsApp
+▦ QR
+🤝 Tell a friend
+Free AI credits, AI tools and repos
+Amounts appear only when the official page states them. These programmes change often, so each row shows when it was last checked.
+Credits and programmes
+Claude for Startups (Anthropic) Startups with institutional equity funding, founded within 4 years
+API credits + priority rate limits; up to $100k extra via partner VCs. The $1,000 + Claude Team offer was reported paused (Oct 2026).
+Official ↗
+Checked 5 Dec
+Report outdated
+Google for Startups Cloud Program (AI) AI-first startups
+Up to $350,000 Google Cloud credits (Google's page)
+OpenAI for Startups Mostly via VC partners
+Conflicting reports: no amount shown until it appears on an OpenAI page
+AWS Activate Startups (higher tier needs a provider)
+Tiered credits: amount from official page at build
+amount at build
+Microsoft for Startups Startups
+Azure credits by tier: amount from official page at build
+Cloudflare for Startups Startups (top tiers need partner funding)
+NVIDIA Inception AI startups
+Free programme: benefits as listed officially
+GitHub Student Developer Pack Verified students
+Free bundle of developer tools (official list)
+IndiaAI compute portal Indian startups, academia, researchers
+Subsidised GPUs, govt-announced average ≈ ₹65–67 per GPU-hour
+Free AI tools by use
+Study Claude (free tier) · ChatGPT (free tier) · Gemini · NotebookLM (notes from your PDFs) · Perplexity
+Coding GitHub Copilot free tier + Student Pack · Gemini Code Assist (free tier) · Ollama / LM Studio (local models) · Google AI Studio free tier
+Design Canva (free / Education) · Figma (education plan) · Adobe Express (free) · Penpot · Krita · Inkscape (open source)
+Writing + interview General assistants for drafts · KitWale resume builder (in-browser) · Grammarly free tier
+Voice Whisper (open-weight speech-to-text) · Audacity
+Indian languages Bhashini (Govt of India) · AI4Bharat IndicTrans2 (22 languages) · Sarvam models + cookbook · Krutrim
+Open-weight models (free to download; licence per model): Llama, Mistral, Qwen, Gemma, DeepSeek, gpt-oss, Sarvam. Each listed with its licence type so students know what they can use commercially.
+Open-source repos (GitHub, fetched 5 Dec 2026)
+Repo For ★ Last push
+codecrafters-io/build-your-own-x Learn by rebuilding real tech 5,67,555 2026-11-19
+public-apis/public-apis Free APIs for projects 5,03,062 2026-12-04
+EbookFoundation/free-programming-books Free programming books 4,03,253 2026-12-03
+donnemartin/system-design-primer System design interviews 3,79,388 2026-09-15
+jwasham/coding-interview-university CS study plan 3,65,406 2026-11-07
+ossu/computer-science Free self-taught CS degree 2,12,226 2026-11-09
+ollama/ollama Run open models locally 1,89,210 2026-12-05
+ripienaar/free-for-dev Free tiers for SaaS/PaaS/IaaS 1,44,849 2026-12-04
+yangshun/tech-interview-handbook Coding interview prep 1,43,882 2026-08-07
+microsoft/generative-ai-for-beginners 21 GenAI lessons 1,24,901 2026-12-05
+AI4Bharat/IndicTrans2 Indian-language translation 504 2025-10-03
+ctrlaltvikas/Indian-government-API-List Official Govt of India APIs 106 2026-10-20
+Not endorsement. No affiliate links. Don't upload exam papers, ID documents or company secrets to any AI tool.
+Weekly: new tools, deadlines, money tips One email a week. Unsubscribe anytime. You'll get a confirmation email first (double opt-in).
+Email
+Subscribe

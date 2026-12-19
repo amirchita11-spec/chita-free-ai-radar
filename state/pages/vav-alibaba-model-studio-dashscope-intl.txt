@@ -1,0 +1,357 @@
+Free quota for new users_Alibaba Cloud Model Studio(Model Studio) - Alibaba Cloud Model Studio - Alibaba Cloud Documentation Center
+-->
+Document Center
+All Products
+Search
+Document Center
+Alibaba Cloud Model Studio
+Models
+Model Billing
+Free quota for new users
+all-products-head
+This Product
+This Product
+All Products
+Alibaba Cloud Model Studio:Free quota for new users
+Document Center
+Alibaba Cloud Model Studio:Free quota for new users
+When you first activate Alibaba Cloud Model Studio (Singapore region) , the platform automatically grants you a free quota for various models.
+Note
+Only models in the Singapore region are entitled to free quotas; other regions have no free quota.
+Before activating Alibaba Cloud Model Studio, you must first complete sign-up . After completing sign-up, you can activate Model Studio, obtain free quotas, and start a free trial.
+After the free quota is used up, billing automatically switches to pay-as-you-go. To avoid unexpected charges, you can enable Free Quota Only in advance; the service automatically stops once the quota is exhausted.
+Important Starting September 15, you must complete your account information before activating Model Studio. After completing your information, you can activate Model Studio, receive a free quota, and start your free trial. Worry-free mode (Free Quota Only) is disabled by default; enable it in the console if needed. Users who activated before September 15 but have not completed their account information can continue using their remaining free quota. After it is exhausted, you must complete your account information to continue on a pay-as-you-go basis.
+Rules
+Validity period
+The free quota is valid for 90 days, starting from the date you activate Alibaba Cloud Model Studio, the model is released, or your model request is approved (whichever is later). After the quota expires or is exhausted, you will be charged for continued use of the model inference service.
+Important Users who activated Alibaba Cloud Model Studio before September 8, 3:00 UTC may have a free quota validity of less than 90 days; users who activated after that date have a validity of 90 days. See Notice on Validity Adjustment for New User Free Quotas of Alibaba Cloud Model Studio .
+Once the free quota expires, it automatically becomes invalid regardless of whether it has been fully used. Specifically:
+The free quota countdown is not paused by inactivity — unused quota still expires when the validity period ends.
+After expiry, any remaining quota is automatically voided and will not be reissued or extended.
+Re-registering a new account does not grant an additional new user free quota.
+Scope
+The free quota only covers charges for real-time inference (invocations).
+Warning The free quota does not cover batch invocation , model fine-tuning , model deployment , custom models (fine-tuned or deployed models), PAI-DSW, or OSS storage and request fees.
+Notes
+An Alibaba Cloud account and its RAM users share a single free quota.
+For example, if the total free quota for qwen-max is 1,000,000 tokens, and the Alibaba Cloud account uses 100,000 tokens while a RAM user uses 200,000 tokens, the remaining free quota for qwen-max is 700,000 tokens.
+Free quotas of different models (including different snapshot versions of the same model) are independent of each other; they are not interchangeable or shared.
+Each model has its own independent free quota (typically 1 million tokens), which cannot be merged or transferred across models.
+Snapshot versions with a date suffix (such as qwen-max-2026-05-17 ) and the latest version without a date (such as qwen-max ) are treated as two separate models, each with its own quota.
+When a model's quota is used up, the system does not automatically switch to another model with remaining quota. To use another model's free quota, you need to manually change the model parameter in your code or tool configuration.
+Obtain the free quota
+Visit Alibaba Cloud Model Studio - Singapore region . After reading and agreeing to the agreement, the system will automatically activate Alibaba Cloud Model Studio and grant the free inference quota (free quota is only supported in the Singapore region; other regions have no free quota).
+If the service agreement does not pop up, it means you have already activated Alibaba Cloud Model Studio and obtained the free quota.
+The free quota is automatically granted by the system upon first activation of Alibaba Cloud Model Studio; no manual claim or product purchase is required. Before activating Model Studio, you must first complete sign-up . After completing sign-up, activate Model Studio to obtain and use the free quota; once the free quota is used up, billing automatically switches to pay-as-you-go.
+After you activate the service, it may take some time for your free quota to take effect — typically up to two hours. If you do not see your quota immediately after activation, wait and check again later. In the model list, models that have a free quota are marked with a blue quota bar.
+The first time you activate Alibaba Cloud Model Studio, the system automatically grants your free quota — you do not need to manually claim it or purchase any product.
+View remaining quota
+You can view a model's free quota in the following three ways.
+You can check the free quota for your models in three ways.
+Method 1: From the model usage page
+On the Free quota page in the console, view the remaining free quota and expiration time of all models. You can filter by model type or search for a model.
+Method 2: From the Model Gallery page
+After activating Alibaba Cloud Model Studio, go to the model list ( Singapore ) in the console. Click the target model to view its remaining quota on the model details page.
+The free quota displayed in the console is updated at minute-level granularity (you need to manually refresh the page).
+Method 3: View on the Model Usage page
+On the Model Usage page in the console, view the usage and remaining free quota of each model.
+Use the free quota
+Real-time calls to large models (in the Singapore region) automatically deduct from the free quota. See Get started with Alibaba Cloud Model Studio .
+Free Quota Only
+Free Quota Only (some users call it "worry-free mode"). Once this feature is enabled, when the free quota is exhausted, the service stops responding and returns an HTTP 403 error with the error code AllocationQuota.FreeTierOnly ; no further charges will be incurred.
+This feature is disabled by default. To automatically stop the service when the free quota is exhausted and avoid unexpected charges, you can enable it yourself in the console.
+How to enable
+Method 1: Enable on the Free quota page
+Enable for a single model:
+Go to the Free quota page in the console.
+Find the target model in the list and enable the Free Quota Only switch in the Actions column on the right (models without free quota cannot be enabled; after successful enablement, the switch shows the Enabled status).
+If the Status column of the target model shows Not Supported , the model does not offer a free quota and this feature cannot be enabled for it; you can enter the model name in the search box at the top of the page to quickly locate and view the status of the target model.
+Batch Enable:
+Go to the Free quota page in the console.
+Click Free Quota Only Batch Operation and select Batch Enable from the drop-down menu.
+Select the target models and click Batch Enable . To enable it for all supported models that are not yet enabled, click Enable for All Models .
+In the confirmation dialog, click Enable Free Quota Only .
+In the upper-right corner of the All Models page, click the Free Quota Only Batch Operation drop-down button and select Batch Enable or Batch Disable .
+Method 2: Enable on the Models page
+Take qwen3.8-max as an example. Go to the qwen3.8-max model details page (Singapore region) and enable the Free Quota Only switch.
+If a model does not show the switch, it means the model's free quota is exhausted or expired, or the model itself does not offer a free quota.
+How to disable
+This feature is disabled by default and can be turned off at any time after being enabled. On the Free Quota page, you can turn off the Free Quota Only switch for a single model in the Actions column, or select Batch Disable from the batch operations drop-down menu.
+The Model Studio mobile app does not currently support enabling or disabling this feature. Use a computer to access the console for this operation.
+It takes some time for an enable or disable configuration change to take effect. Wait a while before retrying calls. If you keep calling while the configuration change is taking effect, billing may still occur after the free quota is used up due to the delayed effect. The feature cannot be enabled for models whose free quota is already exhausted (see the "How to enable" section in this document). In this case, to stop billing, you can delete the API Key (see "How to avoid charges" in this document) or purchase a Savings Plan .
+The Not Enabled or Not Supported status shown in the console is a protection status prompt of "Free Quota Only" rather than a feature fault, and no additional manual service activation is required. After you turn off the switch, the status sync is delayed; wait about half an hour and retry to restore pay-as-you-go calls. Enabling this feature is not recommended in production environments, as the service may become unavailable once the quota is exhausted.
+Removed free quotas
+The free quotas of some models have been removed by the platform. After removal, new users no longer receive the free quota for these models; quotas already granted to existing users remain usable until they expire or are exhausted.
+When new models are launched later, the platform will still issue free quotas for them.
+List of models with removed free quotas
+qwen3.7-flash
+qwen3.7-max
+deepseek-v4.1-flash-1017
+qwen3.8-max-0902
+deepseek-v4-pro
+kimi-k3
+wan2.7-t2v
+wan3.0-video-prime
+wan2.7-i2v
+wan2.7-r2v
+wan2.7-videoedit
+wan2.7-t2v-2026-04-25
+wan2.7-i2v-2026-04-25
+wan2.7-t2v-2026-06-12
+wan2.7-r2v-2026-06-12
+qwen3.5-omni-plus-realtime-2026-03-15
+qwen3.5-omni-flash-realtime
+qwen3.5-omni-flash-2026-03-15
+qwen3.5-omni-flash
+qwen3.5-omni-flash-realtime-2026-03-15
+qwen3.5-omni-plus-2026-03-15
+happyhorse-1.0-i2v
+happyhorse-1.0-t2v
+happyhorse-1.0-r2v
+qwen3-asr-flash-realtime-2026-02-10
+qwen3-asr-flash-2026-02-10
+qwen3-tts-instruct-flash-realtime
+qwen3-tts-instruct-flash-realtime-2026-01-22
+qwen3-tts-instruct-flash
+qwen3-tts-instruct-flash-2026-01-26
+qwen3-tts-vc-2026-01-22
+qwen3-tts-vd-2026-01-26
+qwen3.5-livetranslate-flash-realtime
+qwen3.5-livetranslate-flash-realtime-2026-05-19
+qwen-audio-3.0-asr-flash
+qwen-audio-3.0-asr-flash-filetrans
+qwen-audio-3.0-asr-flash-streaming
+qwen-audio-3.0-realtime-flash
+qwen-audio-3.0-realtime-plus
+qwen-audio-3.0-tts-flash
+qwen-audio-3.0-tts-plus
+deepseek-v3.2
+deepseek-v4-flash
+fun-asr-2025-08-25
+fun-asr-2025-11-07
+fun-asr-mtl
+fun-asr-mtl-2025-08-25
+fun-asr-realtime-2025-11-07
+glm-5.1
+glm-5.2
+qvq-max
+qvq-max-2025-03-25
+qvq-max-latest
+qwen-flash
+qwen-flash-2025-07-28
+qwen-image
+qwen-image-2.0
+qwen-image-2.0-2026-03-03
+qwen-image-2.0-pro
+qwen-image-2.0-pro-2026-03-03
+qwen-image-2.0-pro-2026-04-22
+qwen-image-2.0-pro-2026-06-22
+qwen-image-edit
+qwen-image-edit-max
+qwen-image-edit-max-2026-01-16
+qwen-image-edit-plus
+qwen-image-edit-plus-2025-10-30
+qwen-image-edit-plus-2025-12-15
+qwen-image-max
+qwen-image-max-2025-12-30
+qwen-image-plus
+qwen-image-plus-2026-01-09
+qwen-max
+qwen-max-2025-01-25
+qwen-mt-turbo
+qwen-omni-turbo
+qwen-omni-turbo-2025-03-26
+qwen-omni-turbo-realtime
+qwen-omni-turbo-realtime-2025-05-08
+qwen-plus
+qwen-plus-2025-04-28
+qwen-plus-2025-07-14
+qwen-plus-2025-07-28
+qwen-plus-2025-09-11
+qwen-plus-2025-12-01
+qwen-plus-latest
+qwen-turbo
+qwen-turbo-2025-04-28
+qwen-turbo-latest
+qwen-vl-max
+qwen-vl-max-2025-04-08
+qwen-vl-max-2025-08-13
+qwen-vl-max-latest
+qwen-vl-ocr-2025-11-20
+qwen-vl-plus
+qwen-vl-plus-2025-01-25
+qwen-vl-plus-2025-05-07
+qwen-vl-plus-2025-08-15
+qwen-vl-plus-latest
+qwen-voice-design
+qwen2.5-14b-instruct
+qwen2.5-14b-instruct-1m
+qwen2.5-32b-instruct
+qwen2.5-72b-instruct
+qwen2.5-7b-instruct
+qwen2.5-7b-instruct-1m
+qwen2.5-omni-7b
+qwen2.5-vl-32b-instruct
+qwen2.5-vl-3b-instruct
+qwen2.5-vl-72b-instruct
+qwen2.5-vl-7b-instruct
+qwen3-0.6b
+qwen3-1.7b
+qwen3-14b
+qwen3-235b-a22b
+qwen3-235b-a22b-instruct-2507
+qwen3-235b-a22b-thinking-2507
+qwen3-30b-a3b
+qwen3-30b-a3b-instruct-2507
+qwen3-30b-a3b-thinking-2507
+qwen3-32b
+qwen3-4b
+qwen3-8b
+qwen3-asr-flash-2025-09-08
+qwen3-asr-flash-filetrans-2025-11-17
+qwen3-asr-flash-realtime-2025-10-27
+qwen3-coder-30b-a3b-instruct
+qwen3-coder-480b-a35b-instruct
+qwen3-coder-flash
+qwen3-coder-flash-2025-07-28
+qwen3-coder-next
+qwen3-coder-plus
+qwen3-coder-plus-2025-07-22
+qwen3-coder-plus-2025-09-23
+qwen3-livetranslate-flash-2025-12-01
+qwen3-livetranslate-flash-realtime
+qwen3-livetranslate-flash-realtime-2025-09-22
+qwen3-max
+qwen3-max-2025-09-23
+qwen3-max-2025-10-30
+qwen3-max-2026-01-23
+qwen3-max-preview
+qwen3-next-80b-a3b-instruct
+qwen3-next-80b-a3b-thinking
+qwen3-omni-30b-a3b-captioner
+qwen3-omni-flash
+qwen3-omni-flash-2025-09-15
+qwen3-omni-flash-2025-12-01
+qwen3-omni-flash-realtime
+qwen3-omni-flash-realtime-2025-09-15
+qwen3-omni-flash-realtime-2025-12-01
+qwen3-tts-flash-2025-09-18
+qwen3-tts-flash-2025-11-27
+qwen3-tts-flash-realtime-2025-09-18
+qwen3-tts-flash-realtime-2025-11-27
+qwen3-tts-vc-realtime-2025-11-27
+qwen3-tts-vc-realtime-2026-01-15
+qwen3-tts-vd-realtime-2025-12-16
+qwen3-tts-vd-realtime-2026-01-15
+qwen3-vl-235b-a22b-instruct
+qwen3-vl-235b-a22b-thinking
+qwen3-vl-30b-a3b-instruct
+qwen3-vl-30b-a3b-thinking
+qwen3-vl-32b-instruct
+qwen3-vl-32b-thinking
+qwen3-vl-8b-instruct
+qwen3-vl-8b-thinking
+qwen3-vl-flash
+qwen3-vl-flash-2025-10-15
+qwen3-vl-flash-2026-01-22
+qwen3-vl-plus-2025-09-23
+qwen3-vl-plus-2025-12-19
+qwen3.5-122b-a10b
+qwen3.5-27b
+qwen3.5-35b-a3b
+qwen3.5-397b-a17b
+qwen3.5-flash
+qwen3.5-flash-2026-02-23
+qwen3.5-plus
+qwen3.5-plus-2026-02-15
+qwen3.5-plus-2026-04-20
+qwen3.6-27b
+qwen3.6-35b-a3b
+qwen3.6-flash
+qwen3.6-flash-2026-04-16
+qwen3.6-max-preview
+qwen3.6-plus
+qwen3.6-plus-2026-04-02
+qwen3.7-flash-2026-07-15
+qwen3.7-max-2026-05-17
+qwen3.7-max-2026-05-20
+qwen3.7-max-2026-06-08
+qwen3.7-max-preview
+qwen3.7-plus-2026-05-26
+qwq-plus
+text-embedding-v3
+wan2.2-animate-mix
+wan2.2-animate-move
+wan2.2-i2v-flash
+wan2.2-i2v-plus
+wan2.2-kf2v-flash
+wan2.2-t2i-flash
+wan2.2-t2i-plus
+wan2.2-t2v-plus
+wan2.5-i2i-preview
+wan2.5-i2v-preview
+wan2.5-t2i-preview
+wan2.5-t2v-preview
+wan2.6-i2v
+wan2.6-i2v-flash
+wan2.6-image
+wan2.6-r2v
+wan2.6-r2v-flash
+wan2.6-t2i
+wan2.6-t2v
+FAQ
+Will I be notified when the free quota is about to run out or has run out?
+Yes. When the remaining quota drops to 20% or is fully exhausted, the system sends notifications via in-site messages and email.
+Does an exhausted free quota mean I have never purchased the model?
+No. The free quota is a new-user-exclusive benefit automatically issued by the system when you first activate Alibaba Cloud Model Studio. It requires no manual claim and no product purchase, and is unrelated to whether you have purchased the model. Each model (including different snapshot versions of the same model) has its own independent free quota, so an exhausted quota only means the complimentary tokens of that model have been used up; it does not mean you have no permission to call the model.
+Whether you can continue calling after the quota is exhausted depends on whether Free Quota Only is enabled. For details, see "What happens when the free quota is used up?" in this document.
+What happens when the free quota is used up?
+If Free Quota Only is enabled, calls cannot continue after the free quota is used up; you must disable Free Quota Only to continue with pay-as-you-go billing.
+If Free Quota Only is not enabled, ongoing calls will not be interrupted; tokens beyond the quota are billed at the input/output prices shown in the console, and fees are deducted from your Alibaba Cloud account on a post-paid, pay-as-you-go basis, which may leave the account in arrears.
+Arrears restrictions are isolated by commodity code. When a commodity code falls into arrears, the services corresponding to that commodity code become unavailable — even models with remaining free quota cannot be called — and they recover after the arrears are settled; services of other commodity codes are unaffected. You can query commodity codes in the bills.
+Before calling, we recommend checking the remaining quota of the model and configuring budget management .
+How do I view free quota usage records or bills?
+Usage records are generated a few minutes after a call ends. Query steps:
+On the Bill Details page, select the billing month, set Product Name to Model Studio (Large Model Service Platform) , and click Search .
+In the upper-right corner of the bill list, click the icon, find Fee Information , check Subscription Deduction Amount , and click OK .
+Find the bill entry whose Fee Type is Free Quota ; the Deducted Usage is the usage already deducted from the free quota.
+Why have I been charged?
+Common causes:
+The model you used has no free quota left.
+The free quota does not cover fees incurred by OpenAI-compatible Batch (file input) .
+Free quota data in the console updates at minute-level intervals and requires manual refresh. If not refreshed in time, the page may show remaining quota that is actually exhausted, resulting in call charges. Refresh the page before operations and rely on the latest display.
+IDE plugin auto-completion causes rapid token consumption. When calling models with IDE plugins such as Cline or CodeBuddy, the plugin automatically includes the full code context and conversation history; a single conversation may consume thousands of tokens, far more than an ordinary short conversation.
+You can confirm charge details via How do I view the models that incurred charges? and How do I view model call records? .
+Large models are billed by actual token consumption. As long as a call is initiated, quota is consumed regardless of whether the output contains hallucinations or factual errors; restoring used quota or issuing refunds due to output quality issues is not supported. Pay-as-you-go charges after the free trial ends or the quota is used up are normal usage, and incurred fees cannot be refunded. We recommend enabling Free Quota Only to prevent unexpected charges.
+How do I view the models that incurred charges?
+A few minutes after a call ends, on the Bill Details page, select the billing month, set Product Name to Model Studio (Large Model Service Platform) , and click Search . Check the model that incurred charges in the Asset/Resource Instance ID Instance ID (billing granularity) column.
+How do I view model call records?
+Model call data is visible in monitoring charts within minutes after a call. Go to the model monitoring page ( Singapore or Beijing ), select Operations Management > Monitoring in the left navigation pane to open the monitoring overview page, set query conditions (for example, time range and workspace), then find the target model in the Models area and click View Details to view its call statistics. For details, see the Monitoring documentation.
+Monitoring data is updated at minute-level and is for reference only; it does not serve as a billing basis.
+How can I avoid being charged?
+Once the free quota is exceeded, fees are automatically deducted from your account balance. You can reduce the risk of being charged in the following ways:
+Delete created API Keys: Go to the API Key (Singapore) or API Key (Beijing) page of Alibaba Cloud Model Studio and delete created API Keys. After deletion, models can no longer be called via API, and no call charges will be incurred.
+Set up spending alerts : a notification email is sent when the monthly spending exceeds the alert threshold.
+In the Alert product dropdown, select a specific product (such as Model Studio model deployment , Model Studio model inference , Model Studio model training ), enter an amount (such as 0.01 ) in the Alert threshold input box, then click increase to add the alert rule.
+Why do calls fail even though free quota remains?
+Check whether your Alibaba Cloud account has overdue payments. Overdue-payment restrictions are isolated by commodity code: when a commodity code has an overdue payment, the service corresponding to that commodity code becomes unavailable, and models cannot be called even if free quota remains, until the overdue payment is settled. You can query commodity codes in the bills.
+Why can't I see the free quota and validity period?
+If the free quota column shows No free quota or the Free Quota section is not displayed, one of the following reasons may apply:
+The free quota has expired or been used up : The free quota is valid for 90 days, counted from the date you activated Alibaba Cloud Model Studio, the model release date, or the model application approval date (whichever is later). Once expired or used up, it is no longer displayed, and subsequent model calls will be billed.
+The region or service deployment scope of the model is not covered by a free quota : Only models in the Singapore region have free quota; other regions have no free quota.
+The model itself does not offer a free quota : Some models are not included in the new-user free quota program. To determine whether a model has a free quota, go to Models in the console, open the model detail page, and check whether the free quota section shows a remaining amount (see "View remaining quota > Method 2: View through the Models page" in this topic). Models whose detail page shows no free quota do not have one.
+Why did the free quota claim fail?
+When you see the message "Free quota claim failed: each user can claim the free quota only once", it means that another account of yours (identified by the same ID document, phone number, email address, or other associated information) has already claimed the free quota. Alibaba Cloud determines whether multiple accounts belong to the same user based on association information from registration, logon, and usage. Each user can enjoy the new-user free quota only once.
+Calls to model services from the current account will be billed based on actual usage. Make sure that your account balance is sufficient.
+Which type of API Key can consume the free quota?
+An API Key is not bound to a specific model. The same API Key can call all models, so you do not need to create a separate API Key just to use the free quota.
+For real-time calls, the system automatically prioritizes the free quota for deduction; no manual configuration is required.
+Why is the free quota for OAuth authentication not displayed in the console?
+OAuth authentication provides an independent free quota (2,000 calls per day), which is separate from the API Key free quota system in the Model Studio console.
+The console free quota page only shows the Token quota of API Keys; it does not show the call records or free quota consumption of OAuth authentication. The absence of related records on the page does not mean that the OAuth free quota is invalid.
+To view the call records of OAuth authentication, log in to the Model Studio console and select Operations management > Monitoring in the left navigation pane.
+What is the relationship between the new-user free quota and savings plans?
+The new-user free quota and savings plans are independent of each other; purchasing a savings plan does not grant additional free quota. Each model has its own free quota (usually 1 million tokens), which cannot be merged across models or transferred.
+Is it normal for large model calls to be slow or have latency?
+No. The new user free quota is independent of savings plans. Purchasing a savings plan does not grant any additional free quota. Each model has its own independent free quota (typically 1,000,000 tokens), and this amount is not affected by any savings plan you purchase.
+Thank you! We've received your feedback.

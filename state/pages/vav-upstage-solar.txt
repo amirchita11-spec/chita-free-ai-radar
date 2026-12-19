@@ -1,0 +1,375 @@
+Pricing | Upstage AI
+/* 가격 텍스트를 언제나 굵게(볼드) — JS가 textContent를 교체해도 유지됨 */
+.di-input-price,
+.di-parse-input,
+.di-ocr-input,
+.di-ie-input,
+.di-receipt-input,
+.di-logistics-input { font-weight: 700; }
+Solar Mini 4.5 is now live. Get 70% off through Jan 6 (UTC).
+Try it now →
+Solar Mini 4.5 is now live. Get 70% off through Jan 6 (UTC).
+Try it now →
+Solutions
+Resources
+Company
+Pricing
+Try demo Try demo Contact us
+🇺🇸
+en
+Pricing
+Flexible pricing for every stage of growth
+Generative intelligence
+Document intelligence
+Solar Pro 4
+New
+Agentic LLM built for multi-step real work: tool calling, terminal tasks, and long-document reasoning
+Input
+0.30
+1M tokens
+Input(Cached)
+0.06
+1M tokens
+Output
+1.20
+1M tokens
+2026-08-05T22:00:00Z|2026-08-11T00:00:00Z|free
+2026-08-11T00:00:00Z|2026-09-11T00:00:00Z|input=0.03|cached=0.006|output=0.12
+2026-09-11T00:00:00Z|2026-10-20T00:00:00Z|input=0.09|cached=0.018|output=0.36|note=short
+2026-10-20T00:00:00Z||input=0.15|cached=0.03|output=0.60
+2026-11-23T05:00:00Z||input=0.15|cached=0.03|output=0.60|c-input=0.09|c-cached=0.018|c-output=0.36|c-doc=https://console.upstage.ai/docs/guides/contributor-mode?utm_source=text-link&utm_medium=web-pricing-api&utm_campaign=pricing-update&utm_content=solar-pro4-contributor
+Solar Mini 4.5
+New
+Compact LLM with stronger agentic performance: fast and cost-efficient for high-volume agent work
+Input
+0.10
+1M tokens
+Input(Cached)
+0.01
+1M tokens
+Output
+0.40
+1M tokens
+2026-11-23T05:00:00Z|2026-12-16T00:00:00Z|input=0.01|cached=0.001|output=0.04|note=short
+2026-12-16T00:00:00Z|2027-01-07T00:00:00Z|input=0.03|cached=0.003|output=0.12|note=short
+2027-01-07T00:00:00Z||input=0.08|cached=0.008|output=0.32
+Solar Mini 4
+Compact model that runs agents at scale: just 3B active parameters for high-frequency, cost-sensitive work
+* End of service on 2026-12-30 (KST).
+Input
+0.10
+1M tokens
+Input(Cached)
+0.01
+1M tokens
+Output
+0.40
+1M tokens
+2026-09-22T05:00:00Z|2026-10-11T00:00:00Z|input=0.03|cached=0.003|output=0.12
+2026-10-11T00:00:00Z||input=0.05|cached=0.005|output=0.20
+Embed
+Embedding model for accurate semantic search and retrieval.
+* End of service on 2026-12-31 (UTC). We recommend migrating to Embed 2.
+0.10
+1M tokens
+1M tokens
+1M tokens
+Embed 2
+New
+Our next-generation embedding model — faster retrieval for accurate semantic search.
+0.02
+1M tokens
+1M tokens
+1M tokens
+File Search
+Beta
+Search API for natural-language retrieval across
+your own documents.
+Storage
+Free
+Processing
+Free
+Search
+Free
+* All prices shown are exclusive of 10% VAT.
+Document Parse
+Converts complex documents into structured, LLM-ready formats.
+Standard
+0.01
+Page
+Enhanced
+0.03
+Page
+Auto mode: Automatically selects Standard or Enhanced per page to optimize cost and accuracy. Learn more
+2026-11-16T00:00:00Z|2027-02-16T00:00:00Z|standard=0.005
+Document OCR
+Extracts text from any document.
+0.0015
+Page
+Page
+Auto mode: Automatically selects Standard or Enhanced per page to optimize cost and accuracy. Learn more
+Document Classify
+Universal classification for any document.
+0.004
+Page
+Page
+Auto mode: Automatically selects Standard or Enhanced per page to optimize cost and accuracy. Learn more
+Information Extract
+Extracts structured key fields from any document.
+Standard
+0.04
+Page
+Enhanced
+0.06
+Page
+Auto mode: Automatically selects Standard or Enhanced per page to optimize cost and accuracy. Learn more
+* All prices shown are exclusive of 10% VAT.
+Build and deploy document agents via API.
+Every agent includes 10 free runs — test with real documents, no credit card required.
+Parse
+Converts documents into structured, AI-ready data
+Standard
+$0.01
+/ Pages
+Enhanced
+$0.03
+/ Pages
+Extract
+Identifies and extracts key fields from documents
+Standard
+$0.03
+/ Pages
+Enhanced
+$0.05
+/ Pages
+Classify
+Beta
+Automatically sorts documents by type
+Free
+* Pricing may change
+Instruct
+Beta
+Add custom LLM steps using natural language prompts
+Free
+* Pricing may change
+* Each agent is billed as the sum of the steps it runs. See FAQ for pricing examples. / All prices shown are exclusive of 10% VAT.
+Why Upstage Studio?
+Try Studio for free
+No code, full control
+Combine steps into custom workflows — just click and configure.
+See results instantly
+Run your agent and preview results in real time.
+API-ready from day one
+Every agent gets its own API endpoint — ready to integrate.
+Commitment tiers
+Prepaid plans that reward you based on your commitment. Get bonus credits, higher rate limits, and faster support at higher tiers — pay once and use credits as you need.
+Get Started with API
+Monthly
+Yearly
+Save 20% with yearly billing
+* Commitment tier credits are shared across Console and Studio . One account, all products. All prices shown are exclusive of 10% VAT.
+Explore
+$100+
+/monthly prepaid
+Benefits
++10% bonus credits on prepaid amount
+Rate limits
+Tier 1 limits apply by default
+Example: Solar Pro 3 (30 req/sec), Information Extract (10 req/sec)
+View all model limits
+Support
+Community support only
+Build
+$500+
+/monthly prepaid
+Benefits
++15% bonus credits on prepaid amount
+Rate limits
+Tier 2 limits apply
+Example: Solar Pro 3 (50 req/sec), Information Extract (20 req/sec)
+View all model limits
+Support
+Email support with a 3-business-day response time
+Scale
+$5,000+
+/monthly prepaid
+Benefits
++20% bonus credits on prepaid amount
+Rate limits
+Tier 3 limits apply
+Example: Solar Pro 3 (80 req/sec), Information Extract (40 req/sec)
+View all model limits
+Support
+Priority support with guaranteed 1-business-day response time
+* Commitment tier credits are shared across Console and Studio . One account, all products. All prices shown are exclusive of 10% VAT.
+Explore
+$1,200+
+/yearly prepaid
+Benefits
++30% bonus credits (up to $360 yearly)
+Tier 1 limit
+Tier 1 limits apply by default
+Example: Solar Pro 2 (30 req/sec), Information Extract (10 req/sec)
+View all model limits
+Support
+Community support only
+Build
+$6,000+
+/yearly prepaid
+Benefits
++35% bonus credits (up to $2,100 yearly)
+Tier 2 limit
+Tier 2 limits apply
+Example: Solar Pro 2 (50 req/sec), Information Extract (20 req/sec)
+View all model limits
+Support
+Email support with a 3-business-day response time
+Scale
+$60,000+
+/yearly prepaid
+Benefits
++40% bonus credits (up to $24,000 yearly)
+Tier 3 limit
+Tier 3 limits apply
+Example: Solar Pro 2 (80 req/sec), Information Extract (40 req/sec)
+View all model limits
+Support
+Priority support with guaranteed 1-business-day response time
+Enterprise
+Custom pricing
+Tailored for mission-critical workloads. Flexible rate limits and dedicated support built around your operations.
+Contact sales
+Upstage x AWS | AI Initiative
+AI support program for educational and public interest organizations
+AI access for schools, hospitals, and nonprofits We provide eligible institutions with free access to Solar Pro (LLM) and Document Parse for up to one year — helping you explore and adopt AI without cost barriers.
+Get free access
+Frequently asked questions
+Get Started with API
+Contact us
+Q.
+How do I terminate auto-recharge?
+Auto-recharge can be terminated anytime via the Edit button. Terminating will only stop the next scheduled recharge, while already purchased credits remain available.
+Q.
+How do I set up auto-recharge?
+You can enable auto-recharge from the Billing > Credit page by clicking Start auto-recharge.
+Recharge amount: Set your preferred amount (bonus included)
+Frequency: Choose monthly or yearly
+Billing date: Pick your preferred date
+Preview (Commitment benefits): Preview bonuses and tier benefits before confirming
+Q.
+What is the validity period of commitment bonus credits?
+Bonus credits are valid only during your Commitment period. Even bonus credits from additional recharges will expire once the Commitment period ends. To maximize your benefits, it’s best to make larger payments at the beginning of your Commitment period.
+Q.
+What is the commitment tier?
+It’s a tiered system that provides benefits based on your purchase amount:
+Bonus Credits: Additional credits up to +10% depending on purchase size
+Rate Limit Benefits: Higher requests per second and more pages processed (Tier 1–3)
+Automatic Tier Management: Explore, Build, Scale—adjusted automatically by monthly purchase
+Eligibility: Applies when monthly purchases are $100 or more
+Q.
+What is the refund policy?
+Important: Purchased credits are generally non-refundable.
+Refundable: Only if there is no API usage history
+Non-refundable: If the API has been used at least once
+* You must agree to the refund policy before purchase
+* If you would like a refund, please submit a request through our Help Center.
+Q.
+What payment methods are supported?
+We currently support credit card payments.
+Visa, Mastercard, and other major cards accepted
+Card information is securely encrypted
+Payment methods can be updated anytime
+Other methods: If you need a payment option other than credit card, please contact our Help center
+Q.
+How do I purchase credits?
+Go to Billing > Credit in the console
+Click "Purchase credits"
+Enter your desired amount or choose a preset
+Check the box to agree to the refund policy
+Click “Confirm and pay” to complete your purchase
+Q.
+What are credits?
+Credits are a prepaid balance system for Upstage AI API services. Even if your credits run out, your API usage won’t be interrupted—charges will be billed to your registered payment method. By pre-purchasing credits, you can also receive various bonus benefits.
+document.addEventListener("DOMContentLoaded", function () {
+const sets = document.querySelectorAll(".ab-test-topbar-set");
+if (sets.length === 0) return;
+const randomIndex = Math.floor(Math.random() * sets.length);
+sets.forEach((set, idx) => {
+set.style.display = idx === randomIndex ? "block" : "none"; // 또는 "inline-flex", 레이아웃에 따라 조정
+});
+});
+/* ═══════════════════════════════════════════════════════════════
+Solar Pro 4 — Promotional Pricing Phases
+Pricing API page - standalone module (replaces Enhanced Pricing System v2.3)
+v1.2 - 2026-08-06
+Card markup holds STANDARD pricing; this script overwrites it
+during the free and discounted phases. If this script fails,
+standard pricing remains visible - never a stale promo price.
+═══════════════════════════════════════════════════════════════ */
+(function () {
+'use strict';
+var CONFIG = {
+modelTitle: 'Solar Pro 4',
+cardSelector: '.pricing-card-v2',
+unit: ' / 1M tokens',
+/* Standard prices baked into the card markup. Same order as the DOM rows. */
+standard: ['$0.30', '$0.06', '$1.20'],
+phases: [
+id: 'free',
+start: '2026-08-05T22:00:00Z' /* open: 2026-08-06 07:00 KST */,
+end: '2026-08-11T00:00:00Z' /* 2026-08-11 09:00 KST */,
+prices: ['Free', 'Free', 'Free'],
+showUnit: false,
+note: {
+en: '* Free until 2026-08-10 (UTC).',
+ko: '* 2026-08-10(UTC)까지 무료로 제공합니다.',
+},
+},
+id: 'discount',
+start: '2026-08-11T00:00:00Z',
+end: '2026-09-11T00:00:00Z',
+prices: ['$0.03', '$0.006', '$0.12'],
+showUnit: true,
+note: {
+en: '* 90% off until 2026-09-10 (UTC). 70% off applies from 2026-09-11 (UTC).',
+ko: '* 2026-09-10(UTC)까지 90% 할인가가 적용됩니다. 2026-09-11(UTC)부터 70% 할인가가 적용됩니다.',
+},
+},
+id: 'discount70',
+start: '2026-09-11T00:00:00Z',
+end: '2026-10-11T00:00:00Z',
+prices: ['$0.09', '$0.018', '$0.36'],
+showUnit: true,
+note: {
+en: '* 70% off until 2026-10-10 (UTC). Standard pricing applies from 2026-10-11 (UTC).',
+ko: '* 2026-10-10(UTC)까지 70% 할인가가 적용됩니다. 2026-10-11(UTC)부터 정상가로 전환됩니다.',
+},
+},
+],
+debug: false,
+};
+var STYLE_ID = 'sp4-promo-style';
+var CSS = '.sp4-was{font-size:14px!important;font-weight:400!important;color:#70757F!important;' + 'text-decoration:line-through;text-decoration-thickness:1px;margin-right:8px;white-space:nowrap}' + '.sp4-was *{font-size:inherit!important;font-weight:inherit!important;color:inherit!important}' + '.sp4-price-cell{white-space:nowrap}';
+function log() {
+if (CONFIG.debug && window.console) console.log.apply(console, ['[SP4]'].concat([].slice.call(arguments)));
+/* Test hook. Always real time in production. */
+function now() {
+return typeof window.__SP4_NOW__ === 'number' ? window.__SP4_NOW__ : Date.now();
+function currentPhase() {
+var t = now();
+for (var i = 0; i = Date.parse(p.start) && t standard pricing */
+function isKorean() {
+return /(^|\/)ko(\/|$)/.test(location.pathname) || (document.documentElement.lang || '').toLowerCase().indexOf('ko') === 0;
+function findCard() {
+var cards = document.querySelectorAll(CONFIG.cardSelector);
+for (var i = 0; i touch nothing (blocks MutationObserver feedback) */
+if (card.getAttribute('data-sp4-phase') === want) return;
+injectStyle();
+var rows = card.querySelectorAll('.pricing-feature-v2');
+if (rows.length !== CONFIG.standard.length) {
+log('unexpected row count:', rows.length);
+return;
+if (!phase) {
+/* Restore standard pricing. Only touch cells we previously overwrote,
+since a tab re-render may have already restored the original markup. */
+for (var i = 0; i

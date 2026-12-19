@@ -1,0 +1,250 @@
+What’s new — Free LLM API Tokens
+Skip to content
+Free LLM API Tokens
+What’s new
+This page lists providers added, changed or removed on the tracker, grouped by date. Later entries are computed from the git history of data.json . We never invent a date or an entry.
+Subscribe: RSS feed . Machine-readable copy: changes.json .
+Added Abliterator .
+Packet.ai Token Factory: official page states the free period ended on December 16; marked as ended.
+Vercel AI Gateway: official changelog update dated 16 Dec 2026 lists December 15, 2026 as the final free day for Meta Muse Ember 1.1; the promo note was removed.
+OpenRouter: official models API on 16 Dec 2026 lists scaledown/toolcall-fast:free and no longer lists meta/muse-ember-1.1:free.
+OrcaRouter: official free-package endpoint on 16 Dec 2026 lists deepseek/deepseek-v4.1-flash-1214-free and z-ai/glm-5.3-flash-free.
+SubQ Savant: official pricing page still says free for a limited time; kept.
+Openference: official free list unchanged, with free models through 31 Dec 2026 or later; kept.
+Added GrexLabs .
+Added NoRefuse .
+OpenRouter: official models API on 15 Dec 2026 lists z-ai/glm-5.3:free and ~z-ai/glm-latest:free.
+SubQ Savant: the earlier promo ended at 2026-12-14T08:00:00Z, but the official pricing page now says free for a limited time under a holiday promo with no end date, and the models docs still list Free. Kept.
+NaraRouter: official pricing page still lists SubQ Savant 1.4 on the Free plan.
+Vercel AI Gateway: official changelog states Meta Muse Ember 1.1 is free through Tuesday, December 15.
+Packet.ai Token Factory: official page still lists free until 16 Dec 2026; kept.
+Added Vaaya .
+Added Malibu .
+Added Kitani .
+Added Inferway .
+Added CommentLLM .
+Added AbliteratedLLM .
+Added AbliteratedAI .
+Added Unlid .
+Openference: official free list now lists Qwen4-35B-A3B-Uncensored-Free through 31 Dec 2026.
+OpenRouter: official models API on 14 Dec 2026 does not list particle-ai/particle-1:free.
+NaraRouter: official pricing page lists GLM 5.3 Flash Free and Mistral Medium Free on the Free plan, and still lists SubQ Savant 1.4.
+SubQ Savant: official models docs still list SubQ Savant 1.4 pricing as Free; the pricing page promo end is 2026-12-14T08:00:00Z. Kept.
+Added an Uncensored filter. Tagged entries whose official pages describe uncensored, unfiltered or abliterated models.
+Added BF16 .
+Added Fortytwo .
+OpenRouter: official models API lists meta/muse-ember-1.1:free and no longer lists stealth/tinsel-alpha.
+NaraRouter: official pricing page still lists a Free plan of 7M tokens per day, with Liquid LFM 3-1.7b, Muse Ember 1.1 Free and SubQ Savant 1.4.
+Openference: official free list still includes Qwen4-35B-A3B-Uncensored-Free through 11 Dec 2026; kept.
+SubQ Savant: official pricing page still says free until December 13; kept.
+Added AetherComputee .
+Added Inpherio .
+Added Kado .
+Added UncensoredLabs .
+Added SubQ Savant .
+Packet.ai Token Factory: official page still lists $0 per token until 16 Dec 2026; kept.
+OpenRouter: official models API still has no baidu/ernie-5.5-flash-preview:free; no new :free model since the 7 Dec 2026 check.
+Added Cartesia .
+Added HeyGen Voice Turbo .
+OpenRouter: official models API no longer lists baidu/ernie-5.5-flash-preview:free.
+Openference: official free list no longer includes GLM-5.3-Flash-Free (ended 4 Dec 2026). DeepSeek-V4.1-Flash-1017-Free is listed through 31 Jan 2027; Inkling-2-Mini-Uncensored-Free through 31 Dec 2026; Qwen4-35B-A3B-Uncensored-Free through 11 Dec 2026.
+Hetzner Inference API: official product pages now describe a generally available API billed per million tokens; the previous free experiment is described in the past tense.
+Added Openference .
+100milionseek: official homepage now states the standard 100 million tokens/day allowance; the 1T milestone bonus of 500 million tokens/day ended at 02:14 UTC on 3 Dec 2026.
+OpenRouter: official models API no longer lists inclusionai/ling-3.2-flash:free; baidu/ernie-5.5-flash-preview:free remains on the :free list.
+Mistral (La Plateforme): official usage-limits docs state Free mode includes a Vibe and Studio allowance but no API usage (HTTP 402 / code 2314). Pro, Education and Team include API usage.
+Vercel AI Gateway: official changelog dated 2 Dec 2026 states Fish Audio S3 Pro and Transcribe 2 Pro are free through 31 Dec 2026 (now tagged as voice).
+FreeModel: official Free plan docs now state 1,000,000 tokens every 30 days on 6 models, 30 requests/min and 400,000 tokens/min, with one-time Telegram verification.
+Cerebras: official rate-limit table now lists gpt-oss-120b at 90K total TPM and 1M TPH (plus the existing 5 RPM, 30K uncached TPM and 1M TPD).
+Gemini API: official pricing still lists a Free tier on Gemini 4 Hydrogen, Gemini 4 Live, Gemini Decision 1 (input) and Gemma 4; Carbon, Neon and Argon are not available on the Free tier.
+Added Openference: official page lists time-limited free models GLM-5.3-Flash-Free (through 4 Dec 2026 UTC, inclusive), DeepSeek-V4.1-Flash-1017-Free and Inkling-2-Mini-Uncensored-Free (through 31 Dec 2026). Accounts without a plan need at least $1 in credits on file, which free calls never spend.
+Vercel AI Gateway: official pricing now states the free tier includes $5/month in credits on Free Tier eligible models. Free credits start at the first AI Gateway request and stop applying if AI Gateway Credits are purchased.
+Earlier updates (26 days) 1 Dec 2026
+Added LLMsRelay .
+Added SilvR AI .
+Added BytePlus ModelArk .
+Added Deepgram .
+Added ElevenLabs (ElevenAPI) .
+Anthropic API: official pricing now says new accounts do not include free credits; Max, Ultra and Team plans still include monthly Claude API credits.
+Zhipu BigModel: official pricing lists CogVideoX-Flash as a free video generation model.
+Agnes AI: official FAQs confirm free API access to video models at /v1/videos.
+Added BytePlus ModelArk, including the official Seedance 1.0 new-user video-token grant.
+Tagged Cloudflare Workers AI image and audio models on the official 10,000 Neurons/day free allocation.
+Zhipu BigModel: official pricing lists CogView-3-Flash as a free image generation model.
+BytePlus ModelArk: official new-user trial includes 200 free Seedream images (now tagged).
+Agnes AI: official FAQs confirm free image generation at /v1/images/generations.
+Groq: official Speech to Text docs list whisper-large-v3 and whisper-large-v3-turbo on the free tier (25 MB upload cap).
+Scaleway Generative APIs: official serverless free tier includes 60 minutes of audio transcription.
+SiliconFlow: official $1 signup credit can be spent on image models listed on siliconflow.com pricing.
+NFlashX: official README lists nflashx-vision-1.0-flash for image generation; video is documented as coming soon.
+Added SmarToken .
+Added Hanzo AI .
+Added Felo API Platform .
+Added HiLinkup .
+Qiniu Cloud Conatus: official campaign extended to 31 Dec 2026 15:59 UTC.
+LLM7.io: official docs no longer publish the previous 100,000 tokens/24h figure.
+IteraCompute: official page now states the Free promotion has ended.
+Ant Ling: launch free window has ended; official FAQ still describes a daily-resetting free quota (amount not published).
+IBM watsonx.ai: OpenAI-compatible flag set to Unspecified (was empty).
+Added Public AI Inference Utility .
+Added Baseten .
+Fireworks AI: official billing FAQ again describes a $1 starter credit.
+100milionseek: 1T milestone raises the daily allowance to 500 million tokens until 3 Dec 2026 02:14 UTC.
+Added Packet.ai Token Factory .
+Added Qiniu Cloud Conatus Free .
+Added Sarvam AI (Token Factory) .
+Added AI Horde .
+Added LLM.kiwi .
+Added APIsFreeLLM .
+Added Sail Research .
+Added Cerebellum .
+Added Tinker (Thinking Machines Lab) .
+Added Infomaniak AI Services .
+Added One AI API Key .
+Added FreeModel .
+Added Plugsky .
+Added Dahl Inference .
+Added Kiosapi.id .
+Added MegaNova .
+Added Moark (Gitee AI) .
+Added Wallaby .
+Added Kimi (Moonshot) .
+Added iFlytek Spark .
+Added Xiaomi MiMo .
+Added AxForge .
+Added BlockRun .
+Added BeatAPI .
+Added Merkium .
+Added LLMTR .
+Added cheapllm.shop .
+Added SimpleLLM .
+Added PLaMo API (Preferred Networks) .
+Added SEA-LION API (AI Singapore) .
+Removed YepAPI from the list.
+Removed FreeTheAI from the list.
+Removed Flexlora from the list.
+Removed Mango Inference from the list.
+Removed Novita AI from the list.
+Removed Teapot Router from the list.
+Alibaba Cloud Model Studio: new-user free quota is 1 million tokens per eligible model for 90 days, Singapore region only; listed models include qwen4-max, qwen3.8-max, qwen3.8-flash, qwen3.8-27b, deepseek-v4.1-flash and glm-5.3.
+Groq: qwen/qwen3.8-27b is on the free-tier rate-limit table at 30 requests/min, 1,000 requests/day and 200,000 tokens/day.
+OpenRouter: baidu/ernie-5.5-flash-preview:free and inclusionai/ling-3.2-flash:free are listed among current :free models.
+NVIDIA Build / NIM: free hosted endpoints include moonshotai/kimi-k3.1-pro and z-ai/glm-5.3-flash. The free endpoint for deepseek-ai/deepseek-v4.1-flash is listed as deprecated.
+Tencent Cloud TokenHub: official OpenAI-compatible base URL added. Claiming or enabling a model freezes $30 for Hunyuan language models and $10 for other language models.
+SiliconFlow: official pricing FAQ states new accounts can start with $1 in free credits. Latest DeepSeek V4, Qwen 3.8, GLM-5.3 and Kimi models are listed at paid per-token rates.
+ModelScope API-Inference: usage is deducted in Magicubes; concurrency is dynamically adjusted; official examples include Qwen3.5 models.
+Re-verified all listings against official pages; removed 6 dead or paid-only providers (Flexlora, FreeTheAI, Teapot Router, YepAPI, Mango Inference, Novita AI).
+Added 9 verified providers: AxForge, BlockRun, BeatAPI, Merkium, LLMTR, cheapllm.shop, SimpleLLM, PLaMo API (Preferred Networks), and SEA-LION API (AI Singapore).
+Added Logfare .
+Added A4F .
+100milionseek: 400M tokens/day milestone window ended 19:14 UTC on 20 Nov 2026; allowance is back to 100M tokens/day.
+Maritaca AI: S5-free is no longer listed on official pricing; API models are billed per token.
+Ant Ling: Ling-3.2-flash launch free window was 2 weeks from 5 Nov 2026; official pricing updated 19 Nov 2026 lists paid rates. A remaining free-quota amount is not published.
+Inception (Mercury): API remains available through 28 Dec 2026 and will not be served after that date.
+Added Flonno .
+Added HPC-AI Model APIs .
+Added DGrid .
+Added Nebius Token Factory .
+Added ReadyServer LLM API .
+Added Scaleway Generative APIs .
+Added Aiven AI Gateway .
+Added Volcengine Ark .
+Added Zhipu BigModel .
+Added Ant Ling .
+IteraCompute: free Auto access for new users ends 08:00 UTC on 24 Nov 2026.
+APInex: daily free allowance now 25M tokens/day, unlocked by a single $5+ top-up; free tier 15 RPM.
+Cloudflare Workers AI: 10,000 Neurons/day resets 00:00 UTC; nine models now need paid billing.
+OpenRouter: free-model limits are 20 requests/min and 50/day; 1,000/day after at least 10 credits purchased.
+Z.ai: GLM-4.7-Flash, GLM-4.5-Flash and GLM-4.6V-Flash are free; GLM-5.3-Flash is paid.
+Vercel AI Gateway: nvidia/nemotron-3.5-lightning-free has been free since 14 Oct 2026; a separate credit amount is not published.
+IteraCompute: cutoff restated as 08:00 UTC on 24 Nov 2026; one request at a time; max output 8,192 tokens.
+Offer type badges now use Free forever, Free credit, and Free with paid plan.
+Added 100milionseek .
+Added Teapot Router .
+Added Synap .
+Gemini 4 Hydrogen and Gemini Decision 1 now listed as free of charge on the Free Tier (Nov 2026).
+Added Baichuan AI .
+Added Baidu Qianfan .
+Added AMD Token Lab .
+Added NFlashX .
+Added Qora API .
+Added Vectoree .
+Added GonkaRouter .
+Added Speka .
+Added Braintrust .
+Added Liquid AI .
+Added Together AI .
+Added Novita AI .
+Added NLP Cloud .
+Added IBM watsonx.ai .
+Added optional free_type, phone_required and data_training fields, plus filters, a public JSON schema, and copy-paste starter snippets.
+Added NovAI .
+Added Zro (MoonMath) .
+Added Hyperbolic .
+Added ArcaneAPI .
+Added 1vy .
+AI21 Labs Jamba API retired on 9 Aug 2026; free trial gone.
+Added FreeInference (Harvard MadSys Lab) .
+Added Inferbase .
+Ollama Cloud no longer has a free cloud tier (pay-as-you-go per token).
+Added EXAONE API Platform (LG K-EXAONE 2.5) .
+Added Regolo.ai .
+Added OpenPaths .
+Added LLM EU .
+Added Boundless API .
+Added Mango Inference .
+Added LLMCloud .
+Added Nscale .
+Added Maritaca AI (S5-free) .
+Added Hetzner Inference API (Experiments) .
+Added Lightning AI Model APIs .
+Added nabh.cloud .
+Added Mervex .
+Added Orq AI Gateway .
+Added OpenAny .
+Added JoinGonka Gateway .
+Added ngrok.ai AI Gateway .
+Added Infercom (SambaNova EU) .
+Added AI21 Labs (Jamba) .
+Added Tencent Cloud TokenHub .
+Added Helyx AI .
+Added SenseNova Token Plan .
+Added PEKPIK LLM .
+Added Aevon .
+Added Api.Airforce .
+Added Tencent EdgeOne Makers Models .
+Added Typhoon API (OpenTyphoon) .
+Added River AI (River Inference) .
+NaraRouter Free plan cut from 3 models to 1 (laguna-s-2.1); still 7M tokens/day, 15 RPM.
+BazaarLink free models down from 7 to 6.
+Added Experiential Labs .
+Added Runcrate .
+Added InferAll .
+Added Flux Router .
+First published copy of this list in the repository (73 providers).
+Added Flexlora, IteraCompute, Inception.
+NaraRouter free models cut from 5 to 3 (still 7M tokens/day, 15 RPM).
+Rechecked Infron, Token Harbor and AMD Token Factory docs.
+Earlier notes recorded in the first published data file Earlier notes recorded in the first published data file
+These lines were already in data.json when the repository was first published on 26 Oct 2026. The dates below are the dates stored in that file, not later git commits.
+Added GW BUS, EURI by Euron, APIBridge, rout.my.
+APInex free allowance cut from 10M to 3M tokens/day.
+Added Aion Labs, Frenix, MixRoute, Bay of Assets / Routeriva.
+Added Router9, Ramp Router, Bytez, ModelScope API-Inference.
+Added OpenCode Zen, Electron Hub, Pollinations.
+BazaarLink free list grew from 2 to 7 models.
+Added Onomeo, LLM Gateway.
+Added Vikasit AI, xKiro, BlazeAPI, CrowLLM.
+Added AIHubMix, Routeway, Clean APIs, Agnes AI, AMD Radeon Cloud Token Factory, Vercel AI Gateway.
+Hugging Face free monthly credits ended; SambaNova Free needs card + purchase; Fireworks signup credit removed.
+Added OrcaRouter, Nous Portal.
+NaraRouter free models cut from 10 to 5.
+Added TrustedRouter, Batchrate, ParalonCloud.
+Added FreeTheAI, Requesty, Kilo Gateway, OVHcloud AI Endpoints.
+Added Gonka Broker, FreeAIapikey, Vireonix, Infron, Token Harbor.
+APInex free rate dropped to 5 RPM per IP.
+Added DreamPrompting, LLM7.io, AnyAPI, Y-API daily key.
+Added BazaarLink, YepAPI, WanAPIs, TokenFaucet.
+Added Free.ai, UnoRouter.
+Added NaraRouter, NVIDIA Build.
+Initial list: Gemini, Groq, OpenRouter, Cloudflare, SambaNova, Mistral, Z.ai, Cohere, Hugging Face, SiliconFlow, Ollama Cloud, Cerebras, Fireworks, Alibaba Model Studio, Google Cloud express mode, Anthropic, APInex.

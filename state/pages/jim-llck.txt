@@ -1,0 +1,950 @@
+AI 免费额度 / 白嫖专区 - 蓝蓝仓库
+跳到正文
+蓝蓝仓库 全球 AI 之窗
+搜索 AI 工具、网站… Ctrl K
+AI工具
+AI对话助手 24
+AI绘画与图像 24
+AI视频与数字人 30
+AI音乐与语音 24
+AI写作与设计 25
+AI效率与自动化 24
+AI开发工具 24
+AI商业工具 23
+AI垂直应用 23
+AI模型与算力 24
+云服务器推荐
+云服务器推荐 43
+开发者
+开发工具 45
+代码管理 44
+API服务 44
+数据库 44
+容器与 CI/CD 44
+监控日志 44
+云服务 43
+技术社区 44
+在线工具 44
+网络安全 44
+设计创意
+UI设计工具 11
+图标资源 10
+字体资源 10
+图片与插画素材 10
+配色工具 10
+原型设计 10
+学习教育
+在线课程 12
+编程学习 10
+语言学习 12
+考试考证 12
+电子图书 10
+教育平台 10
+技能培训 10
+学术文献 9
+笔记与效率工具 10
+办公协作 14
+法律法规 6
+政务办事 9
+影音娱乐
+视频平台 8
+音乐服务 9
+流媒体 10
+游戏工具 8
+播客音频 10
+视频编辑 12
+直播平台 10
+可用性标注
+国内可用 需海外网络 需海外网络 可用性标签由自动检测与域名推测生成，未在大陆网络逐一实测，仅供参考；发现不准请反馈。
+白嫖专区 · AI 免费额度
+只收 官方正规渠道 ：官方免费额度、注册赠送、免费模型、学生 / 开发者计划、限时活动。不收泄露的 Key、共享账号、批量注册等灰色资源。
+链接有效 来源为官方页面，链接每日自动检测通过；额度以官方最新说明为准
+待核实 线索，尚未确认
+已过期 活动已结束
+AI 白嫖清单
+6 个平台 · 最后核实 2026-12-19
+额度以官方为准，每日自动核对。每个数字都来自对应的官方页面，对不上会自动下架等人工复核。
+平台 注册送 每天 / 每月 有效期 / 条件 网络 核实
+七牛云 AI 大模型推理 站长推荐
+新用户 300 万 Tokens 资源包
+之前未用过推理服务的账号；产生计费后自动发放，约 1 小时延迟；用完转按量计费
+国内可用
+12-19
+智谱开放平台 BigModel 站长推荐
+GLM-4.7-Flash 调用免费（输入/输出均免费）
+官方定价页标注免费；其他模型按量计费
+硅基流动 SiliconFlow
+实名认证后领 16 元通用代金券
+邀请好友注册并实名，双方各得 16 元；代金券 180 天有效；活动至 2026-12-31
+阿里云百炼
+各模型独立免费额度（通常 100 万 Token）
+首次开通自动发放，90 天有效；仅华北 2（北京）地域；无需实名即可领取
+火山方舟（火山引擎）
+注册即送免费推理额度（官方未写具体数，以控制台为准）
+不同模型分别计算、主账号共享；可开安心体验模式避免扣费
+OpenRouter 免费模型
+:free 模型每天 50 次、每分钟 20 次
+累计购买满 10 credits 后每天 1000 次
+需海外网络
+七牛云 AI 大模型推理 站长推荐 国内可用
+注册送 新用户 300 万 Tokens 资源包 条件 之前未用过推理服务的账号；产生计费后自动发放，约 1 小时延迟；用完转按量计费
+智谱开放平台 BigModel 站长推荐 国内可用
+每天 / 每月 GLM-4.7-Flash 调用免费（输入/输出均免费） 条件 官方定价页标注免费；其他模型按量计费
+硅基流动 SiliconFlow 国内可用
+注册送 实名认证后领 16 元通用代金券 条件 邀请好友注册并实名，双方各得 16 元；代金券 180 天有效；活动至 2026-12-31
+阿里云百炼 国内可用
+注册送 各模型独立免费额度（通常 100 万 Token） 条件 首次开通自动发放，90 天有效；仅华北 2（北京）地域；无需实名即可领取
+火山方舟（火山引擎） 国内可用
+注册送 注册即送免费推理额度（官方未写具体数，以控制台为准） 条件 不同模型分别计算、主账号共享；可开安心体验模式避免扣费
+OpenRouter 免费模型 需海外网络
+每天 / 每月 :free 模型每天 50 次、每分钟 20 次 条件 累计购买满 10 credits 后每天 1000 次
+250 项有效 + 19 条待核实线索 · 17 项已过期
+链接有效
+免费模型
+AMD Radeon Cloud Token Factory：免费模型 API（每日 pts 额度）
+AMD
+官方文档：Token Factory 在中国站托管多款模型，OpenAI 兼容接口，不消耗 GPU 积分、调用免费。领取：在 developer.amd.com.cn 注册/登录后打开 Token Factory，复制 rc- 开头 API Key 即可调用。有每日 pts 用量上限（北京时间 0 点重置）及每分钟请求/并发限制，具体额度因账号而异，以控制台「积分与用量」或 GET /v1/usage 为准。未见官方邀请双份。试用向，不适合生产。（线索 TG @SLIVERKISS_BLOG/1014；核对 2026-11-01）
+注册赠送
+七牛云 AI 推理新用户 300 万 Token
+七牛云
+官方文档写明：AI 推理新用户首次创建 API Key 或完成首次体验后，赠送全模型通用 300 万 Token 资源包，用完转按量计费，请留意余额。（2026-10-29 核对）
+GLM-4.5-Flash 免费 API
+智谱 AI
+智谱开放平台的 GLM-4.5-Flash 模型官方文档标注「完全免费开放使用」，注册开放平台账号即可调用，兼容 OpenAI 接口格式。
+硅基流动：多款模型免费调用
+官方价格页将下列模型标注为「免费」：翻译模型 Hunyuan-MT-7B；对话模型 Xing4.0-29B；文档理解 PaddleOCR-VL-1.5；向量与重排 BAAI/bge-m3、bge-reranker-v2-m3、bge-large-zh-v1.5、bge-large-en-v1.5；文生图 Kolors（按图片免费）；语音 XingChenGSR V1.0、XingChenASR V3.2-Ultra、XingChenASR-Diarize-V3.0、XingChenASR V3.2，以及 SenseVoiceSmall。领取：在硅基流动官网注册后按价格页调用对应模型。（官网 2026-11-14 核对）
+学生计划
+GitHub 学生开发者包
+GitHub Education
+官方页面写明对学生免费：通过学生身份认证后，可免费使用一批开发者工具与云服务额度（具体权益如 GitHub Copilot 等以官方页面为准）。国内学生也可申请（需学校邮箱或学生证明）。
+免费额度
+商汤日日新公测可调用 DeepSeek V4.1 Flash（通用积分池 120000/5h）
+商汤 SenseNova
+商汤日日新 SenseNova LLM API（Base URL：https://token.sensenova.cn/v1）模型总览列出 DeepSeek V4.1 Flash（Model ID：deepseek-flash，1017版）。公测通用积分池滚动5小时上限120,000、周窗口1,200,000，自2026-10-27由60,000/600,000上调；Flash-Lite专属池60,000/5小时、600,000/周，消费返赠活动已于2026-10-27下线。需注册、手机号验证并在控制台创建sk-开头API Key。额度属公测期权益，后续可能调整。官方文档：https://platform.sensenova.cn/docs（核对日期2026-11-05）
+阿里云百炼：新人每模型约 100 万 Token 免费额度
+官方文档：首次开通百炼（华北2北京）自动发放各模型新人免费额度，通常每模型约 100 万 Token，有效期 90 天；仅抵扣实时推理，主账号与 RAM 共享。领取：完成实名认证后开通百炼即可自动到账，无需另购。未见邀请双方各得类双份。额度用尽可开「用完即停」避免扣费。（官网 2026-11-01 核对；线索来源：FLAH / freellmapihub.com）
+B站 Index-Translate：免费公网翻译 API（兼容 OpenAI）
+哔哩哔哩 Index-Translate
+B站官方开源翻译模型 Index-Translate，官网开放 35B-A3B 免费公网 API，兼容 OpenAI 接口，地址 https://index-translate.bilibili.com/v1 ，模型名 Index-Translate-35B-A3B；文本覆盖 150 种语言，支持图片翻译。领取：无需注册，直接按 OpenAI 格式调用即可（2026-11-03 实测不带 key 可正常返回），也可在官网在线体验，或用 GitHub 仓库里的 call_api.py 脚本。无邀请双份。官网未写调用上限，适合个人翻译、沉浸式翻译插件接入。（官网 2026-11-03 核对；线索来源：Telegram @SLIVERKISS_BLOG）
+Qoder CN 体验版免费：新用户试用 2 周含 300 Credits，每日可领 100 Credits
+Qoder CN
+Qoder CN（阿里巴巴出品的 AI 编程智能体，官网 qoder.com.cn）官方计费说明写明：个人体验版免费，含为期 2 周的试用及 300 Credits，以及有限次数的补全；体验额度有限，官网未写试用结束后的具体条数上限，此处不代填。领取：在 qoder.com.cn 注册或登录个人账号即可使用体验版。另据官方活动页「每日领取 100 Credits」：2026 年 9 月 18 日 10:00 起，Qoder CN 个人用户（含体验版、试用期和付费个人用户；企业订阅不适用）每天可在 Qoder CN 桌面端主动领取 100 通用 Credits，领取窗口为每日 10:00 至次日 10:00 前，需主动领取，错过不可补领；每笔自领取之日起 30 天内有效，结束时间另行公告。官方另有邀请活动（2026 年 10 月 29 日起，结束时间待定）：好友注册后 7 天内发起至少 1 次任务或对话，邀请人获 50 Credits；7 天内累计 3 天活跃，邀请人再获 100 Credits；被邀请人这两项无奖励。双方同时有奖仅出现在好友注册后 30 天内首次付费订阅个人专业版/高级版/旗舰版时（邀请人 1000 Credits、被邀请人 500 Credits），不是注册即送双份。（官网 2026-11-11 核对；线索来源：Telegram @SLIVERKISS_BLOG/
+限时活动
+MOSS API：Nex-N2.6 限时免费调用（0 积分，需 API Key）
+MOSS API
+MOSS API 官方模型页写明：Nex N2.6 由 MOSS API 提供推理服务，计费为「限时免费」，展示「0 积分」；响应中的 usage 字段仍会返回 Token 用量。官方快速开始页同样写明：「Nex N2.6 限时免费，调用消耗 0 积分。所有有效的MOSS API Key 均可调用。」官方模型列表也将 nex-n2.6 的计费标准列为「限时免费」「0 积分」。文档未写该限时免费的结束日期。日常接入使用模型别名 nex-n2.6，需要固定版本时使用快照 nex-n2.6-2026-11-05。可用于文本对话、图片和视频理解，以及由客户端执行的函数调用；生成接口支持同步与流式。生产请求地址为 https://api.mosi.cn，OpenAI SDK 的 base_url 填 https://api.mosi.cn/v1。领取：打开 https://platform.moss.cn/app/api-keys/ 创建 API Key，再按文档调用。未在官网个人路径中看到邀请双方同时获免费额度。Nex AGI 官方仓库也将该 MOSS 文档列为 API 入口之一。同一模型在 OpenRouter 的标价为每百万 token 输入 $0.12、输出 $0.40，不是本条免费路径。权重另在 Hugging Face（nex-agi/Nex-N2.6）以 Apache-2.0 
+云知声 U Plan Free：每周 2500 积分，另有 5 小时窗口 500 积分
+云知声 Unisound
+云知声 MaaS 官方 U Plan 文档写明：Free 档「免费领」，每周积分 2500，另有 5 小时动态窗口积分 500；未用完的额度不累积到下一窗口、也不结转到下一计费周期。周积分自套餐下单时起按 7 天刷新。可用模型包括通用文本 U2-Flash、医疗 U2-Med 等。Free 档另含套餐周期内赠送额度：U2-ASR 8 小时、U2-TTS 4 万字、U2-OCR 与 U2-OCR-Med 各 737.5 万 Token、U2-RadiMed 47.5 万 Token。领取：打开 maas.unisound.com/token-plan 领取 Free 档。无官方邀请双份。（官网 2026-11-14 核对；线索来源：Telegram @SLIVERKISS_BLOG/1044）
+Kimi 开放平台：国内新用户完成实名认证送 15 元 API 代金券（发放起 3 个月内有效）
+Kimi
+Kimi 开放平台官方帮助中心写明：国内手机号注册的新用户，注册后完成实名认证即可获赠 15 元代金券；代金券自发放之日起 3 个月内有效，过期自动失效。代金券自动应用于 API 调用消耗，无需手动激活，余额优先于充值余额扣减，可在控制台「费用明细」查看剩余额度。官方平台文档「账号与财务」写明：该券可用于 Kimi K3.1 Pro，不可用于高速版 Kimi K3.1 Pro Highspeed。领取：打开 https://platform.kimi.com 用国内手机号注册，登录用户中心完成个人实名认证后发放。无官方邀请双份。（官网 2026-11-16 核对；线索来源：Telegram @SLIVERKISS_BLOG/1056）
+百度千帆：新用户 17 个指定模型各送 100 万 Tokens（有效期 3 个月）
+百度千帆
+官网「新用户免费额度」文档（更新时间 2026-11-11）写明：2025年10月24日0点起，访问千帆大模型平台，阅读并同意用户协议后，系统将自动开通千帆大模型平台并发放新用户免费Tokens额度。首次开通时自动发放指定模型免费额度，文档列出17个服务，每个赠送100万Tokens、有效期3个月：ERNIE-4.5-Turbo-128K、ERNIE-4.5-Turbo-32K、ERNIE-4.5-Turbo-VL、ERNIE-X1-Turbo-32K、DeepSeek-R1、DeepSeek-R1-250528、DeepSeek-V3-250324、DeepSeek-V3.1-250821、DeepSeek-V3.1-Think-250821、Kimi-K2-Instruct、Qwen3-235B-A22B-Instruct-2507、Qwen3-30B-A3B-Instruct-2507、Qwen3-Coder-30B-A3B-Instruct、Qwen3-Coder-480B-A35B-Instruct、bge-large-en、bge-large-zh、qianfan-sug-8k。该额度仅支持抵扣预置模型服务在线推理（调用）消耗的Tokens，不支持抵扣批量推理（调用）消耗的Tokens。剩余额度可在千帆控制台模型广场的模型版本详情页，以及计费方式为「免费额度」的计费详情
+百川智能：新注册用户赠送 80 元额度（约合 Baichuan2-Turbo 1000 万 Tokens，有效期 3 个月）
+百川智能
+官网价格页「赠送金说明」写明：2024 年 5 月 22 日下午起新注册的用户，免费赠送金由 8 元提升至 80 元，相当于Baichuan 2-Turbo 1000 万 Tokens，有效期 3 个月，账号注册后生效。领取：打开 platform.baichuan-ai.com/prices，注册账号后赠送金即生效。无官方邀请双份。（官网 2026-11-22 核对；线索来源：Perq https://perq.sh/offers/baichuan-signup-credit）
+小米 MiMo：TTS 系列模型限时免费（mimo-v2.5-tts / voiceclone / voicedesign）
+小米 MiMo
+官网中文定价页写明：TTS 系列限时免费：mimo-v2.5-tts、mimo-v2.5-tts-voiceclone、mimo-v2.5-tts-voicedesign（国内定价与海外定价两栏说明相同）。该页另写明：Xiaomi MiMo API 的按量计费使用开放平台普通 API Key，并按实际 Token 用量消耗账户余额，与 Token Plan 套餐额度不互通。领取：打开定价页，使用开放平台普通 API Key 调用上述 TTS 模型。页面未写明限时截止日期。无官方邀请双份。（官网 2026-11-23 核对；线索来源：Perq https://perq.sh/offers/xiaomi-mimo-tts-free）
+模力方舟（Gitee AI）：免费体验访问令牌每天 100 次调用
+模力方舟
+官方「新手入门」文档写明：使用 Gitee 账号登录后，每个账号每天可以免费调用各种模型，共 100 次。官方「访问令牌」文档写明：系统默认会创建「免费体验访问令牌」，无需购买资源即可体验接口调用，使用该令牌不会产生任何扣费；该令牌无法编辑或删除，体验次数有限制，请勿用于生产环境。官方 FAQ 写明：选择「免费体验访问令牌」即可免费体验，每位用户每日拥有 100 次免费调用次数。API 为 OpenAI 兼容，官方推荐基址为 https://api.moark.com/v1。领取：打开 moark.com，用 Gitee 账号登录，使用系统默认的免费体验访问令牌调用模型广场。无官方邀请双份。（官网 2026-11-27 核对；线索来源：FLAH https://freellmapihub.com/）
+OpuAs：免注册、免 Key 获取一场完整足球比赛 JSON 样本
+OpuAs
+官方样本页写明：One complete Champions League match, as JSON. No key needed. This is a real finished match served by the OpuAs API — shot-level xG with spatial coordinates, the full event timeline, pass network and lineups。页面另写 The sample above is free forever，并提供 See the full match JSON — no signup 链接。样本 JSON 由 opuas.kaimoweb.cloud/api/sample 直接返回，包含比赛概览、胜率时序、射门级 xG、事件时间线、传球网络和赛前阵容等字段，样本场次会随最新完赛比赛更新。领取：打开样本页查看，或直接访问 /api/sample 获取 JSON，无需注册、无需 Key。未见官方邀请双份。（官网 2026-12-12 核对；线索来源：Telegram https://t.me/SLIVERKISS_BLOG/1094 ）
+豆包教师专属会员：认证教师身份免费领 6 个月
+豆包
+豆包教育官网 doubao.com/education 页面标题为「豆包教师工作台 · 教师专属会员」，页面描述写明：认证教师身份，免费领取 6 个月教师专属会员。页面导航有「领取教师专属会员」入口，页面浮动按钮写「认证领取教师会员」。领取：打开 doubao.com/education，完成教师身份认证后领取教师专属会员。页面未写明活动截止时间。未见官方邀请双份。（官网 2026-12-12 核对；线索来源：Telegram https://t.me/SLIVERKISS_BLOG/1095 ）
+AMD AI 开发者计划：入门额度三选一（Instinct 云 $100 / Fireworks $50 / Token Lab 10 points）
+AMD 官网 Cloud Credits 页写明：AMD AI Developer Program 成员可申请入门额度，三选一。AMD Instinct Developer Cloud：共计 100 美元（约 50 小时）免费额度，激活后 30 天有效，需填写申请表，审核通过后邮件发送激活说明。Fireworks AI：共计 50 美元（约 2000 万至 5000 万 tokens）免费额度，需填写申请表；促销码须在发放起 90 天内兑换，兑换后额度用完为止。Token Lab：符合条件的成员在账号激活后获赠 10 points，有效期 30 天，无需单独提交额度申请，登录即可查看 API key 与剩余点数。领取：打开 https://developer.amd.com/cloud-credit/ 加入计划后按页面三选一。无官方邀请双份。（官网 2026-11-17 核对；线索来源：Perq https://perq.sh/offers/amd-ai-developer-program）
+OVHcloud Public Cloud 免费试用：首个项目送 US$200 额度（一个月）
+OVHcloud
+OVHcloud 官网 Public Cloud 免费试用页写明：提供 US$200 免费额度，用于创建首个 Public Cloud 项目，试用期为一个月。新老客户均可申请，前提是从未创建过 Public Cloud 项目（无论该项目是否仍在使用）。优惠须在创建首个 Public Cloud 项目时激活；激活后有效期为 1 个月，仅可用于 OVHcloud Public Cloud 产品与功能，不含免费或公测服务。开始试用前须在账户中添加有效支付方式；额度用尽后将通过该支付方式自动计费。领取：打开 https://www.ovhcloud.com/en/public-cloud/free-trial/ 创建账户并激活首个项目。无官方邀请双份。（官网 2026-11-17 核对；线索来源：Perq https://perq.sh/offers/ovhcloud-public-cloud-free-trial）
+Amazon Q Developer 免费档：每月 50 次 agentic 请求 + 1000 行 Java 升级转换
+Amazon Q Developer
+Amazon Q Developer 官网定价页写明：提供长期有效的 Free Tier。其中 IDE 插件与 CLI 的 agentic 请求（含问答聊天与 agentic 编程）为每月 50 次；Java 升级转换能力为每月 1000 行代码。Free Tier 面向以 IAM 用户或 AWS Builder ID 登录的用户；IDE 中的 Free Tier 额度仅向 Builder ID 用户提供。IAM 用户的额度按账户计，Builder ID 用户的额度按用户计。领取：打开 https://aws.amazon.com/q/developer/ 使用 AWS Builder ID 或 IAM 用户登录，在 IDE 或 CLI 中使用。无官方邀请双份。（官网 2026-11-17 核对；线索来源：Perq https://perq.sh/offers/amazon-q-developer-free）
+Agora：每月前 1 万分钟合并 RTC 时长免费
+Agora
+Agora 官网定价页写明：Agora RTC（视频通话、语音通话与直播）每月前 1 万分钟合并 RTC 时长免费。录音（Recording）已包含在该每月前 1 万分钟合并 RTC 免费时长内。领取：打开 https://www.agora.io/en/pricing/ 了解方案，并在 https://console.agora.io/ 注册账号使用。无官方邀请双份。（官网 2026-11-17 核对；线索来源：Perq https://perq.sh/offers/agora-free-minutes）
+Mux 免费计划：每月 10 万投递分钟与 10 万 Mux Robots 单元，最多存 10 个视频
+Mux
+Mux 官网定价页写明：Free 计划可启动视频项目，开始使用无需信用卡。该计划每月提供 10 万免费投递分钟（delivery minutes）和 10 万免费 Mux Robots（AI 工作流）单元，最多存储 10 个视频，仅支持点播。领取：打开 https://www.mux.com/pricing 选择 Start for free，或在 https://dashboard.mux.com/signup 注册。无官方邀请双份。（官网 2026-11-17 核对；线索来源：Perq https://perq.sh/offers/mux-free）
+Plivo：新账号注册送 10 美元免费额度，无需信用卡
+Plivo
+官网定价页 Pay as you go 一栏写明 $10 in free credits. No credit card required. 页尾再次写明 Get $10 in free credits. No credit card required. Deploy your first agent in under 10 minutes. 领取：打开 https://www.plivo.com/pricing/ ，点击 Sign up for free 注册新账号。未见官方邀请双份。（官网 2026-12-12 核对；线索来源：Perq https://perq.sh/ ）
+Dust Free：免费席位含 500 credits（终身额度，非每月）
+Dust
+官网定价页 Business 方案下 Free 席位标价 0€，写明 500 credits · Lifetime。FAQ 写明 Free: 0€, 500 credits lifetime. Best for occasional users or people trying Dust. 页面说明 A credit is Dust's unit for measuring AI usage. 领取：在定价页点击 Start for free 注册。未见官方邀请双份。（官网 2026-12-12 核对；线索来源：Perq https://perq.sh/ ）
+OpusClip Free：永久免费，每月 60 credits，最高 1080p，带水印
+OpusClip
+官网定价页写明 Free、Free forever、$0 USD /mo：60 credits per month、Up to 1080p rendered clips、Auto reframe、AI captions with emoji and keyword highlighter、Has watermark、No editing、After 3 days, the clips will no longer be exportable。领取：点击 Create an account 注册账号。未见官方邀请双份。（官网 2026-12-12 核对；线索来源：Perq https://perq.sh/ ）
+Emergent Free：每月 10 个免费 credits
+Emergent
+官网定价页写明 Free 方案 Get started with essential features at no cost，$0 / month，10 free monthly credits，并列出 Unlock all core platform features、Build elegant Web and Mobile experiences、Instant access to the most advanced models。领取：在定价页点击 Get started 或 Sign up 注册。未见官方邀请双份。（官网 2026-12-12 核对；线索来源：Perq https://perq.sh/ ）
+Rork Free：Design mode 每月 5 个 design credits，每天最多 5 个
+Rork
+官网定价页 Free 方案写明 Design your app for free.，$0，Design mode: explore app designs，5 design credits/mo, max 5/day。领取：在定价页 Free 栏点击 Get Started 注册。未见官方邀请双份。（官网 2026-12-12 核对；线索来源：Perq https://perq.sh/ ）
+Bright Data MCP 免费档：每月 5,000 次请求
+Bright Data
+官网 MCP Server 定价页顶部写明 NEW! Start with Bright Data's MCP server and get 5,000 free monthly requests。Free Tier 栏写明 5K requests，包含 Search the web、Extract as Markdown、Fetch any webpage、Structured data from 100+ domains。FAQ 写明 For our new MCP users, we are offering a FREE tier；Are there limitations for Bright Data free tier? Yes, there is a limit of 5000 request per month. 并写明 Bright Data provides a free tier of 5K requests/month to new MCP users. 超出后 Pay as you go 为 $1.5/1K requests。领取：打开 https://brightdata.com/pricing/mcp-server ，在 Free Tier 下点击 Start free 注册 Bright Data 账号，再到用户设置页获取 API token，配置
+dearCC：经审批的成员可申请共享基金中的免费 AI credits（面向应届毕业生）
+dearCC
+官网 AI credits 页（https://ai.dearcc.org ，跳转至 https://www.dearcc.org/ai ）写明 FREE FOR APPROVED dearCC MEMBERS、Over $200,000 of AI credits、A shared fund for the dearCC community.，由 Vercel AI Gateway 提供，可在连接的应用中使用 OpenAI、Anthropic、Google 等模型。FAQ 写明 This program provides free AI credits to approved dearCC members. 以及 Is usage unlimited? No. Access comes from a shared fund of over $200,000 for the dearCC community. There isn’t a fixed number of chats. 额度用完后可在 dashboard 选择 Request more access，The dearCC team reviews each request. 官网写明 dearCC 是面向 new graduates 的免费项目，未写每人固定额度。领取：在 https://dearcc.org/join
+OpenRouter 免费模型（:free）
+OpenRouter
+模型 ID 以 :free 结尾，或官方模型列表接口中定价为 0 的模型可免费调用（有速率限制）。2026-11-14 官方模型列表接口中共有 17 个免费模型，含 particle-ai/particle-1:free、google/gemma-4-26b-a4b-it:free、nvidia/nemotron 系列等。
+Gemini API 免费层
+Google AI Studio
+Gemini API 官方价格页为多款模型提供 Free Tier（免费层，有调用频率限制，免费层数据可能被用于改进产品）。2026-11-14 官方价格页写明 Gemini 4 Hydrogen（gemini-4-hydrogen）在免费层的输入、输出和上下文缓存均为 Free of charge。需要可访问 Google 服务的网络与账号。
+Groq 免费计划
+Groq
+GroqCloud 提供 Free Plan，可免费调用其托管的开源模型（按模型限制每分钟/每日请求数与 token 数），推理速度快。
+Privatemode 注册送 500 万对话 Token
+Privatemode AI
+加密推理服务 Privatemode 的免费档：无需绑卡，注册即得初始 5M（500 万）对话 Token，可用网页版对话和推理 API，用完按量计费。（官方定价页 2026-10-30 核对；线索来源：TG 频道 @SLIVERKISS_BLOG）
+SubQ Snap 新用户 1 亿 Token
+Subquadratic
+长上下文决策模型 SubQ Snap（384K 上下文）官网写明新用户免费获得 100M（1 亿）Token，适合做分类、排序、判断类调用。（官网 2026-10-30 核对；线索来源：TG 频道 @SLIVERKISS_BLOG）
+v0 学生计划：免费使用 1 年
+Vercel v0
+v0 学生页写明：用在读学校邮箱完成学生认证，可免费使用 v0 一年；仅限页面列出的合作学校（目前以海外高校为主）。频道原帖说法为“送 $20、有效一个月”，以官方页为准。（2026-10-30 核对；线索来源：TG 频道 @SLIVERKISS_BLOG）
+IFM K2-Horizon 每天免费 Token 额度
+IFM
+阿联酋 IFM 平台托管 K2-Horizon 等模型 API，注册后创建 API Key 即可调用。官方 Limits 写明每个 Key 每天 1000 万 Token（输入+输出合计，UTC 0 点重置）；频道消息称控制台有时显示 3000 万，以官方文档与账号实际显示为准。接口兼容 OpenAI。（官网 2026-10-31 核对；线索来源：TG 频道 @SLIVERKISS_BLOG）
+邀请奖励
+Novita 邀请好友：双方各得 $10 API 额度（可推广拿双份）
+Novita AI
+官网邀请页写明：Refer a friend，双方各得 $10 LLM API credits，累计上限 $500。另有联盟计划：推荐客户可获其合格用量 10% 佣金，最长 180 天。领取：登录后打开邀请/联盟页获取专属链接并分享；好友按页内规则完成注册或用量后到账。数字以官网为准。（官网 2026-11-01 核对；线索来源：Perq https://perq.sh/）
+AWS Free Tier：注册送 $100，完成探索再赚最高 $100
+Amazon Web Services
+官网 Free Tier：新用户开 Free plan 账号立即获得 $100 credits；按指引探索关键服务最多再赚 $100，合计最高 $200，可用约 6 个月。Free plan 账号会在开户约 6 个月后或额度用尽后自行关闭。领取：打开 AWS Free Tier 页创建免费账号并按控制台任务推进。此为「注册一份 + 做任务再赚一份」，不是拉人邀请。（官网 2026-11-01 核对；线索来源：Perq https://perq.sh/）
+Exa Starter：每月 $10 + 注册赠 $10（无需绑卡）
+Exa
+官网定价 Starter Free：$10 credits every month，另加 $10 onboarding bonus；写明 No payment method required。领取：打开定价页 Start for free / 注册拿 API Key。搜索与网页内容接口按量计价，免费额度用完后可再充值。（官网 2026-11-01 核对；线索来源：Perq https://perq.sh/）
+Airtop Free：每月 1000 积分 + 一次性 10000 积分
+Airtop
+官网定价 Free $0/mo：每月 1,000 Credits，并含 10,000 one-time credits；另有会话与 Agent 数量限制。领取：打开定价页 Get started 注册免费档。付费档另计，免费档数字以定价页为准。（官网 2026-11-01 核对；线索来源：Perq https://perq.sh/）
+Cloudflare Workers AI：每天 10000 Neurons 免费
+Cloudflare
+官方文档：Workers AI 在 Free 与 Paid 计划均含每天 10,000 Neurons 免费额度；超额在 Paid 上按 $0.011 / 1,000 Neurons 计费。部分模型需已绑定付费方式。领取：Cloudflare 账号开通 Workers AI 后按文档调用。（官网 2026-11-01 核对；线索来源：Perq https://perq.sh/）
+E2B Hobby：一次性 $100 沙箱额度（无需绑卡）
+E2B
+官网定价 Hobby：FREE，含 $100 one-time usage credit，并写明 No credit card required。用于按秒计费的代码沙箱等；Pro 起另有月费。领取：打开定价页 Start for Free 注册 Hobby。（官网 2026-11-01 核对；线索来源：Perq https://perq.sh/）
+Modal Starter：每月 $30 免费算力额度
+Modal
+官网定价 Starter：$0 + compute / month，含 $30 / month free credits，适合个人与小团队起步。领取：注册 Modal 并选用 Starter，额度按月发放；超额按 GPU/CPU 价目计费。（官网 2026-11-01 核对；线索来源：Perq https://perq.sh/）
+Jina：每个新 API Key 送 1000 万 Token
+Jina AI
+官网 Reader/API 页写明：Every new API key comes with 10M free tokens，可在 Embeddings、Reranker、Reader 等产品间共用。领取：打开 Jina 页获取 API Key，在 API Key & Billing 查看余额。用完可自助充值；无 Key 时 Reader 基础用法也可限速试用。（官网 2026-11-01 核对；线索来源：Perq https://perq.sh/）
+Voyage AI：每账号首 2 亿 Embedding Token 免费
+Voyage AI
+官方定价表：voyage-4-large / voyage-4 / voyage-4-lite / voyage-context-4 / voyage-code-4 等当前 embedding 模型均为每账号 200 million free tokens；部分旧模型为 50 million。领取：注册 Voyage（MongoDB）账号后按文档调用，免费额用完再按表计价。（官网 2026-11-01 核对；线索来源：Perq https://perq.sh/）
+AI21：新账号送 $10 试用额度（无需绑卡）
+AI21 Labs
+官网定价页 Free Trial：$10 credits for 7 days，No credit card needed；官方文档另写 good for three months，两处不一致，按更短的 7 天预期。领取：打开定价页 Start Now for FREE 注册即可在额度内调用 API/SDK/Playground；用尽或过期后按用量付费。未见邀请双份。（官网 2026-11-02 核对；线索来源：Perq https://perq.sh/）
+Vercel AI Gateway：每月含 $5 免费额度
+Vercel
+官方文档：AI Gateway Free tier 为 Monthly credit $5 / month included，模型子集可用且有速率限制；付费档为按购买额度。免费额度在首次发起 AI Gateway 请求后开始计算。领取：Vercel 团队账号开通 AI Gateway 后直接调用。（官网 2026-11-01 核对；线索来源：Perq https://perq.sh/）
+学生优惠
+Kiro 学生计划：每月 1000 积分免费一年
+Amazon Kiro
+官网 Students：符合条件的在校生经 SheerID 验证后，1,000 credits per month free for one year，无需绑卡；积分不跨月结转。领取：注册/登录 Kiro → Settings 的 Students 选学校并验证。学校未在名单内可登记兴趣；年满 18 岁。一年到期回 Free 档（约 50 credits/月）。（官网 2026-11-01 核对；线索来源：Perq https://perq.sh/）
+Deepgram：注册送 $200 语音额度（无需绑卡、不过期）
+Deepgram
+官网定价 Pay as you go：Free $200 credit then pay-as-you-go；FAQ 写明无需信用卡、额度不过期，约可覆盖七百小时级 Nova-3 转写。领取：打开定价页免费注册后按量抵扣 STT/TTS/Voice Agent 等。未见邀请双方各得类双份。（官网 2026-11-01 核对；线索来源：FLAH / freellmapihub.com；Perq https://perq.sh/）
+AssemblyAI：注册送 $50 免费额度（无需绑卡）
+AssemblyAI
+官网定价权威说明：注册赠 $50 free credits，无需信用卡；可用于预录/流式语音转写、Speech Understanding 与 LLM Gateway 等。领取：打开定价页注册拿 API Key。免费档并发较低，付费后提升。未见邀请双份。（官网 2026-11-01 核对；线索来源：FLAH / freellmapihub.com；Perq https://perq.sh/）
+Speechmatics：注册送 $100 语音额度（无需绑卡）
+Speechmatics
+官网定价：Start with $100 in free credits, no card required；signupCredits=100，CTA「Start free • $100 in credits」。额度可用于 Speech-to-Text 与 TTS 等按积分计费。领取：打开定价页免费注册。未见邀请双份。（官网 2026-11-01 核对；线索来源：FLAH / freellmapihub.com；Perq https://perq.sh/）
+Gladia：新账号送 €50 语音转写额度
+Gladia
+官网定价：Start with 50€ free；FAQ 写明新账号得 €50 免费额度，有效一年，约可覆盖数百小时异步转写（视模型）。领取：注册 Self-serve 后预存钱包抵扣按量计费。未见邀请双份。（官网 2026-11-01 核对；线索来源：FLAH / freellmapihub.com；Perq https://perq.sh/）
+LlamaParse Free：每月 1 万 credits 文档解析
+LlamaIndex LlamaParse
+官网定价 Free $0/月：Included credits 10K；FAQ 写明每月约 1 万免费 credits（基础解析可低至 1 credit/页）。领取：打开定价页 Start for free 注册。未见邀请双份。（官网 2026-11-01 核对；线索来源：FLAH / freellmapihub.com；Perq https://perq.sh/）
+Cartesia Free：每月 2 万 credits TTS/STT
+Cartesia
+官网定价 Free $0：20K credits / month，另含约 $1 prepaid agents / month；可用于 Sonic TTS 与 Ink STT。领取：打开定价页注册免费档。未见邀请双份。（官网 2026-11-01 核对；线索来源：FLAH / freellmapihub.com；Perq https://perq.sh/）
+Tavily Researcher：每月 1000 API credits（无需绑卡）
+Tavily
+官网定价/FAQ：Sign up for a free account… You start with 1,000 free API credits per month with no credit card required；每月 1 日重置。另有学生免费档单独说明。领取：注册后在控制台取 API Key。未见拉新双方各得类双份。（官网 2026-11-01 核对；线索来源：Perq https://perq.sh/）
+Firecrawl Free：每月 1000 credits 抓取/搜索
+Firecrawl
+官网定价 Free：Credits 1,000 per month，$0，无需信用卡；约可刮 1000 页或折合搜索额度。领取：打开定价页 Start for free。未见邀请双份。（官网 2026-11-01 核对；线索来源：Perq https://perq.sh/）
+Steel Launch：一次性 $30 浏览器自动化额度
+Steel
+官网定价 Launch：$0 per month + usage，Included usage: $30 of credits, one time；无需信用卡，含并发会话等限制。领取：打开定价页免费开 Launch。未见邀请双份。（官网 2026-11-01 核对；线索来源：Perq https://perq.sh/）
+Hyperbrowser Free：含 5000 credits 起步
+Hyperbrowser
+官网定价 Free：$0 to start · 5,000 credits included（约合 $5，因 1000 credits=$1）；含浏览器/沙箱/抓取/Agent 四类产品，1 并发。领取：注册免费档。未见邀请双份。（官网 2026-11-01 核对；线索来源：Perq https://perq.sh/）
+Runloop：试用送 $50 用量（无需绑卡）
+Runloop
+官网定价：Try Our Pro Plan for Free，$50 Usage Credit，No Credit Card Required；用于 Devbox 沙箱等按量算力。领取：打开定价页免费试用。试用有运行中 Devbox/蓝图等上限。未见邀请双份。（官网 2026-11-01 核对；线索来源：Perq https://perq.sh/）
+Pinecone Inference Starter：每月每模型 500 万 Embedding Token
+Pinecone
+官网定价 Starter Free：Inference Embedding 表写明 llama-text-embed-v2 / multilingual-e5-large / pinecone-sparse-english-v0 各含 5M tokens/mo；Rerank bge-reranker-v2-m3 含 500 requests/mo。领取：Start for Free 开 Starter。未见邀请双份。另 Standard 有 $300 试用属付费试用，不记入本条。（官网 2026-11-01 核对；线索来源：FLAH / freellmapihub.com）
+ElevenLabs Free：每月约 1 万字符 TTS 等共享额度
+ElevenLabs
+官网 API 定价表 Free / Pay as you go：Text to Speech 含约 10,000 characters（约 10 分钟）量级起步额度，STT 等亦有免费档包含量。领取：注册后使用 Free 计划；升档另计。未见邀请双方各得类双份。（官网 2026-11-01 核对；线索来源：FLAH / freellmapihub.com；Perq https://perq.sh/）
+注册即送
+Dify Cloud Sandbox：免费版送 200 条模型消息额度
+Dify
+Dify 云端 Sandbox 免费版，官方定价页写明送 200 message credits，可在 Dify 里试用 OpenAI、Anthropic、Gemini、xAI、通义的模型，按模型类型扣额度，用完可换成自己的 API key 继续用。免费版含 1 个工作区、5 个应用、50 个知识库文档、50MB 知识库存储、每月 5000 次 API 调用。领取：在官网注册 Dify Cloud 账号，默认就是 Sandbox 免费版，无需付费。无官方邀请双份。（官网 2026-11-04 核对；线索来源：Perq https://perq.sh/）
+每日额度
+You.com Web Search API：通过 MCP 每天免费 100 次搜索（免账号）
+You.com
+You.com 官方定价页写明：通过 MCP 服务器调用 Web Search API，每天最多 100 次免费查询，不需要 API Key、不需要注册账号、不需要绑卡，适合给 AI 智能体接入实时联网搜索做原型。超出后按 $5/千次付费。领取：按官网 MCP 配置文档把 You.com MCP 加进自己的 AI 客户端即可。无官方邀请双份。（官网 2026-11-05 核对；线索来源：Perq https://perq.sh/）
+Nebius AI Builder Program：免费加入送 $25 推理额度 + Tavily/LangSmith 等合作方额度
+Nebius
+Nebius AI Builder Program 免费加入，官网 FAQ 写明会员可得：$25 Nebius Token Factory 推理额度（跑开源大模型）、$25 Tavily 搜索额度、$100 LangSmith 额度，另有 Toloka、Tandem 合作方额度，以及 $1 的 Nebius 认证课程。领取：官网填表加入，验证邮箱后在后台领取各项额度。额度主要用于学习、测试和实验。无官方邀请双份。（官网 2026-11-05 核对；线索来源：Perq https://perq.sh/）
+Fish Audio S2.1-Pro Free：语音合成 API 免费模型（支持中文）
+Fish Audio
+Fish Audio 官方文档写明：s2.1-pro-free 与收费版 S2.1-Pro 是同一个模型，0 元使用，在合理使用限制内免费，支持中文在内的 83 种语言，适合开发测试、原型和小型业务（不含首包延迟和 DPA 保障）。领取：注册 Fish Audio 拿到 API Key，调用 TTS 接口时 model 填 s2.1-pro-free。无官方邀请双份。（官网 2026-11-05 核对；线索来源：Perq https://perq.sh/）
+Bolt 免费版：每月 100 万 tokens，每日 30 万，永久免费且不用信用卡
+Bolt
+Bolt 的 Free 档：官网定价页写明 Free $0/month、Free forever, no card required，每月 100 万 tokens、每日上限 30 万 tokens，tokens 不结转，含公开与私有项目、网站托管等（以定价页为准）。领取方式：打开 bolt.new 注册并登录账号，即自动进入 Free 档，无需绑卡、无需申请。无官方邀请双份。（官网 2026-11-07 核对；线索来源：Perq https://perq.sh/）
+v0 免费版：$0/月，每天 7 条消息，可部署到 Vercel 并同步 GitHub
+Vercel (v0)
+Vercel v0 的 Free 档：官网定价页写明 Free $0/month，每天 7 条消息（7 message/day limit），包含免费使用 v0、把应用部署到 Vercel、用 Design Mode 可视化编辑、与 GitHub 同步。领取方式：打开 v0.app 用账号登录，Free 档额度自动生效，无需绑卡。无官方邀请双份。（官网 2026-11-07 核对；线索来源：Perq https://perq.sh/）
+Google Jules 免费档：每 24 小时 15 个任务、3 个并发，Gemini 2.5 Pro
+Google (Jules)
+Google Jules 的基础档：官方 Limits and Plans 页写明 Daily Tasks（滚动 24 小时）为 15 个、Concurrent Tasks 为 3 个，Model Access 提供 Gemini 2.5 Pro。领取方式：打开 jules.google 用 Google 账号登录，即进入基础档并享有上述每日额度，无需付费订阅。无官方邀请双份。（官网 2026-11-07 核对；线索来源：Perq https://perq.sh/）
+Lovable 免费版：每天 5 个 build credits，每月最多 30 个 + 20 Cloud credits
+Lovable
+Lovable 的 free plan：官网写明每天发放 5 个 build credits（每月上限 30 个），另有每月 20 个 Cloud credits，官网称在 Lovable 上开始构建是免费的。领取方式：打开 lovable.dev 注册账号即可进入 free plan，额度按日发放，无需付费。无官方邀请双份。（官网 2026-11-07 核对；线索来源：Perq https://perq.sh/）
+Base44 免费版：$0，每月 25 message credits + 100 integration credits
+Base44
+Base44 的 Free 档：官网写明 $0，每月 25 message credits、每月 100 integration credits；credits 是 AI 消息与集成操作的月度用量额度。领取方式：打开 base44.com 注册账号即自动进入 Free 档，无需绑卡付费。无官方邀请双份。（官网 2026-11-07 核对；线索来源：Perq https://perq.sh/）
+Kilo Code 免费用法：Auto Free $0/月，免托管额度，可 BYOK 或本地模型
+Kilo Code
+Kilo Code 的免费档：官网写明 Auto Free, BYOK, or local 为 $0/mo，无需托管 credit；Auto Free 会通过 Kilo Gateway 在可用时路由到免费模型，也支持 BYOK 自带密钥或本地模型运行。领取方式：打开 kilo.ai 注册并安装插件，选择 Auto Free 或配置自己的密钥/本地模型即可，$0 无需充值。无官方邀请双份。（官网 2026-11-07 核对；线索来源：Perq https://perq.sh/）
+Google Antigravity 个人档：$0/月，无需订阅，Tab 补全与命令请求不限量
+Google Antigravity
+Google Antigravity 的个人档：官网 Pricing 页写明 For Individuals $0/month，无需订阅计划即可体验 Antigravity，可使用多种 agent 模型，Tab 补全与 Command 请求不限量，仅有基础每周速率限制（官网未写具体数字，此处不代填）。领取方式：打开 antigravity.google 下载并登录即可使用个人档，无需付费。无官方邀请双份。（官网 2026-11-07 核对；线索来源：Perq https://perq.sh/）
+Cognition Devin 免费档：$0，少量 agent 编码配额，inline edits 与补全不限量
+Cognition (Devin)
+Cognition Devin 的 Free 档：官网写明 Free $0，包含少量与 agent 一起编码的配额（Light quota to code with agents，官网未写具体次数，此处不代填），模型可选范围有限（Limited model availability），inline edits 与 Tab 补全不限量。领取方式：打开 devin.ai/pricing 注册账号选择 Free 档即可，无需付费。无官方邀请双份。（官网 2026-11-07 核对；线索来源：Perq https://perq.sh/）
+OpenCode 限时免费模型：DeepSeek V4.1 Flash、GLM-5.3-Flash、MiMo-V2.6-Flash 等
+OpenCode
+OpenCode 的 Console 模型列表：官方文档列出多个 Free 模型（如 DeepSeek V4.1 Flash Free、GLM-5.3-Flash Free、MiMo-V2.6-Flash Free、Nemotron 系列 Free 等），文案写明 limited-time free / free on OpenCode for a limited time，部分 free-tier chat 模型需在 OpenCode 内使用，部分有地区限制。领取方式：打开 opencode.ai 安装客户端并在模型列表选择标 Free 的模型直接调用，无需付费（具体 token 数量以官方文档为准）。无官方邀请双份。（官网 2026-11-07 核对；线索来源：Perq https://perq.sh/）
+OpenAI Codex 免费可用：$0/月，随 ChatGPT Free 一起提供
+OpenAI (Codex)
+OpenAI Codex 的免费入口：官方定价页写明 Free 档可 Explore Codex capabilities on quick coding tasks，价格 $0/month，ChatGPT Work 与 Codex 均包含在 ChatGPT Free（以及更高档）中。领取方式：打开 chatgpt.com/codex 用 ChatGPT 账号登录，Free 账号即可直接使用 Codex，无需额外订阅。无官方邀请双份。（官网 2026-11-07 核对；线索来源：Perq https://perq.sh/）
+MongoDB Atlas 免费版：M0 永久免费，512 MB 存储
+MongoDB
+MongoDB 的 Atlas Free（M0）档：官网定价页写明 Free $0/hour、Free forever，M0 集群 512 MB 存储、共享 RAM、共享 vCPU；FAQ 写明免费档含 512 MB 存储、32 MB 排序内存、最高 100 次操作/秒。领取方式：从定价页 Free 档的 Explore Atlas 与 Get started with a free tier 入口进入 Atlas 注册页，注册账号即可使用。无官方邀请双份。（官网 2026-11-08 核对；线索来源：Perq https://perq.sh/offers/mongodb-atlas-free）
+Convex 免费档：每月含 100 万次函数调用、20 GB-hours
+Convex
+Convex 的 Free & Starter 档：官网定价页写明每月含 100 万次函数调用、20 GB-hours action compute、0.5 GB 数据库存储、1 GB 文件存储、0.5 GB 搜索存储，超出部分按页面单价计费，页面提供 Start for Free 入口。领取方式：打开 convex.dev/pricing 点 Start for Free 注册账号即开通免费档。无官方邀请双份。（官网 2026-11-08 核对；线索来源：Perq https://perq.sh/offers/convex-free）
+Blacksmith 免费档：每月 3,000 分钟 GitHub Actions
+Blacksmith
+Blacksmith 的免费档：官网定价页在 Ubuntu x64、Ubuntu ARM、Windows x64、macOS M4 各档均写明 3,000 free min/mo.，页面写明 Try for free、No credit card required，并写明 Start with 3,000 free minutes per month。领取方式：打开 blacksmith.sh/pricing 点 Try for free 注册并接入 GitHub Actions。无官方邀请双份。（官网 2026-11-08 核对；线索来源：Perq https://perq.sh/offers/blacksmith-free）
+Ably 免费档：500 月活用户，$0/月
+Ably
+Ably 的 Free 档：官网定价页写明 Free $0/month、500 MAUs、Free for everyone、No commitment，含 Community & email support (best effort)。领取方式：打开 ably.com/pricing 点 Start for free 注册账号即进入 Free 档。无官方邀请双份。（官网 2026-11-08 核对；线索来源：Perq https://perq.sh/offers/ably-free）
+ZenRows 免费版：每月 5,000 credits，无需信用卡
+ZenRows
+ZenRows 的 Free 档：官网定价页写明 $0/mo、5,000 credits/month · no card，除 standalone Residential Proxies 外全部功能解锁，5 concurrent requests，Community support，Monthly refresh, no rollover。领取方式：打开 zenrows.com/pricing 点 Start building free 注册账号即开通免费档。无官方邀请双份。（官网 2026-11-08 核对；线索来源：Perq https://perq.sh/offers/zenrows-free）
+Scrapfly 注册即送：1,000 API credits，无需信用卡
+Scrapfly
+Scrapfly 的 FREE 档：官网定价页写明 1,000 credits on signup，Every product, no credit card, no time limit，可用于 prototypes 和 smoke tests。领取方式：打开 scrapfly.io/pricing 点 Get Free Key 注册账号即送 1,000 credits。无官方邀请双份。（官网 2026-11-08 核对；线索来源：Perq https://perq.sh/offers/scrapfly-free）
+Kaggle 每周 30 小时免费 GPU（NVIDIA Tesla P100）
+Kaggle
+Kaggle 官方文档写明：Kaggle 免费提供 NVIDIA Tesla P100 GPU，每周有 GPU 使用配额，每周重置，配额为 30 小时，视需求和资源有时更高。GPU 主要加速 TensorFlow、PyTorch 等深度学习训练，pandas、scikit-learn 这类库用不上。领取：注册 Kaggle 账号，在 Notebook 编辑器的设置里打开 GPU 加速器即可；交互会话空闲 60 分钟才会自动停止，不用时手动停掉能省配额。无官方邀请双份。（官网 2026-11-10 核对；线索来源：Telegram @SLIVERKISS_BLOG/1032）
+Rime 免费档：每月 $50 语音用量，无需绑卡
+Rime
+Rime（语音合成/识别）的 Free 档：官网写明 $0/月、No card required，每月含 $50 用量并按月续发，可在 Prism、Mist v3、Coda v2 和 Rime STT 等模型上使用；用完可切到按分钟计费的 Flex 档。领取：在 rime.ai/pricing 点 Get started for free 注册即可。无官方邀请双份。（官网 2026-11-10 核对；线索来源：Perq https://perq.sh/offers/rime-free）
+PostHog 每月免费额度：100 万事件、5000 次录屏、100 万次功能开关请求
+PostHog
+PostHog（产品分析）官网定价页写明每月免费额度、每月重置，有没有绑卡额度都一样：Analytics 100 万 events、Session replay 5K recordings、Feature flags 100 万 requests、Error tracking 10 万 exceptions、Surveys 1500 responses、AI Observability 每月 10 万 events 等。领取：在 posthog.com 注册即可，用量在免费额度内不收费。无官方邀请双份。（官网 2026-11-10 核对；线索来源：Perq https://perq.sh/offers/posthog-free）
+Langfuse Hobby 免费版：每月 5 万 units，无需绑卡
+Langfuse
+Langfuse（LLM 应用观测与评测）的 Hobby 档：官网写明免费、No credit card required，含全部平台功能（有限制）、每月 50k units、30 天数据访问、2 个用户、GitHub 社区支持，适合个人项目和 POC。领取：在 langfuse.com 注册 Cloud 账号即为 Hobby 档。无官方邀请双份。（官网 2026-11-10 核对；线索来源：Perq https://perq.sh/offers/langfuse-hobby-free）
+deepset Studio 免费版：100 pipeline hours、50 个文件
+deepset
+deepset Studio（AI 应用与智能体构建平台）免费档：官网写明 $0，面向个人原型开发，含 1 个 workspace、1 个用户、100 pipeline hours、50 个文件（单个最大 10MB）、2 条开发 pipeline、云端部署和 Discord 社区支持。领取：在 deepset.ai/pricing 点 sign up for free 注册即可。无官方邀请双份。（官网 2026-11-10 核对；线索来源：Perq https://perq.sh/offers/deepset-studio-free）
+Hookdeck Developer 免费版：每月 1 万事件，$0
+Hookdeck
+Hookdeck（Webhook 与事件网关）的 Developer 档：官网写明 Always $0/month，含最多 10,000 events、3 天保留、1 个用户。领取：在 hookdeck.com 点 Get started 注册即为 Developer 档。无官方邀请双份。（官网 2026-11-10 核对；线索来源：Perq https://perq.sh/offers/hookdeck-free）
+Deno Deploy 免费版：每月 100 万请求、20 GiB 出站、10 小时 CPU
+Deno
+Deno Deploy 的 Free 档：官网定价页写明 $0，每月 1M 次入站请求、20GiB 出站流量、10 hr Active CPU（只在代码实际运行时计算 CPU）、5 个自定义域名、1 天日志保留。领取：用 GitHub 等账号登录 Deno Deploy 即可部署，无需付费。无官方邀请双份。（官网 2026-11-10 核对；线索来源：Perq https://perq.sh/offers/deno-deploy-free）
+Val Town 免费版：每天 10 万次运行，公开 val 不限量
+Val Town
+Val Town（在线写 TypeScript 小服务/定时任务）的 Free 档：官网写明 $0，含 MCP 集成、每天 100,000 次运行、公开 val 不限量、15 分钟定时间隔、单次运行 1 分钟、日志保留 3 天，不含自定义域名。领取：在 val.town 点 Sign up 注册即可。无官方邀请双份。（官网 2026-11-10 核对；线索来源：Perq https://perq.sh/offers/val-town-free）
+Render Hobby 免费档：免费 Web 服务 512 MB 内存、Postgres 256 MB
+Render
+Render 的 Hobby 工作区：官网写明 $0/月 + 计算资源费，面向个人项目和原型；Free 计算档可免费开 Web 服务（512 MB RAM）、Render Postgres（256 MB RAM、100 连接）和 Key Value 实例，免费档有用量限制，静态网站可免费部署。领取：在 render.com 注册即为 Hobby，创建服务时选 Free 实例类型。无官方邀请双份。（官网 2026-11-10 核对；线索来源：Perq https://perq.sh/offers/render-hobby-free）
+Upstash QStash 免费版：每天 1000 条消息、每月 50 GB 带宽
+Upstash
+Upstash QStash（Serverless 消息队列/定时任务）的 Free 档：官网写明 $0，每天最多 1,000 条消息、每月 50 GB 带宽、单条消息最大 1 MB，适合原型和个人项目。领取：在 upstash.com 注册后创建 QStash 即为 Free 档。无官方邀请双份。（官网 2026-11-10 核对；线索来源：Perq https://perq.sh/offers/upstash-qstash-free）
+Mixedbread Starter：注册送 $5 一次性额度，无需绑卡
+Mixedbread
+Mixedbread（向量检索/Embedding 平台）的 Starter 档：官网写明免费、No card required，含 $5 一次性额度、3 个工作区用户、3 个 store、每分钟 100 次查询和 6,000 次上传。领取：在 mixedbread.com 注册即进入 Starter 档。无官方邀请双份。（官网 2026-11-10 核对；线索来源：Perq https://perq.sh/offers/mixedbread-starter-free）
+LiveKit Cloud Build 免费档：每月 1000 分钟智能体会话，无需绑卡
+LiveKit
+LiveKit Cloud（实时语音/视频 AI 智能体）的 Build 档：官网写明 $0/月、No credit card required，每月含 1,000 分钟智能体会话时长、$2.50 LiveKit Inference 额度（约 50 分钟），并含智能体部署、观测等功能。领取：在 livekit.io 点 Start for free 注册即可。无官方邀请双份。（官网 2026-11-10 核对；线索来源：Perq https://perq.sh/offers/livekit-cloud-free）
+Daily 视频 SDK：每月 1 万免费参与者分钟
+Daily
+Daily（实时音视频 SDK）的定价页写明：每月前 10,000 参与者分钟免费，之后按用量阶梯计费（视频/音频通话 10,001–100,000 分钟 $0.0040/分钟）。领取：在 daily.co 注册账号即可使用，用量在 1 万分钟内不收费。无官方邀请双份。（官网 2026-11-10 核对；线索来源：Perq https://perq.sh/offers/daily-video-free）
+Lindy 注册送 $50 免费额度（7 天有效，无需绑卡）
+Lindy
+Lindy（AI 智能体助理）的 Free 档：官网写明 $0，注册送 $50 免费额度，No credit card required，免费额度 7 天内有效；之后付费从每用户每月 $29.99 起。领取：在 lindy.ai 点 Try for free 注册即可。无官方邀请双份。（官网 2026-11-10 核对；线索来源：Perq https://perq.sh/offers/lindy-free-credits）
+Zapier Agents 免费版：每月 400 次 activities
+Zapier
+Zapier Agents 的 Free 档：官网定价页写明 Free Forever，每月可运行自动化行为最多 400 次（400 activities per month），含实时数据源、网页浏览，可在 Chrome 扩展里与智能体交互。领取：用 Zapier 账号登录 Agents 即可使用 Free 档。无官方邀请双份。（官网 2026-11-10 核对；线索来源：Perq https://perq.sh/offers/zapier-agents-free）
+fal.ai MiniMax H3 Max：工具页每天免费 5 次（免登录，5 秒），登录 Sandbox 每天再 5 次（最长 15 秒）
+fal.ai
+fal.ai 官方教程页写明：MiniMax H3 Max 工具页每天免费 5 次生成，无需账号；每次免费生成为 5 秒、768p、带同步音频；次数按滚动 24 小时窗口重置。登录 fal 后，可通过 Sandbox 每天再获得 5 次，单段最长可到 15 秒。工具页支持输入图片和提示词，图生视频无需 API 密钥；超过 5 秒需使用已登录的 Sandbox 或付费 API。官方对比页同样写明：工具页每天 5 次 5 秒免费（无需账号），登录后 Sandbox 每天再 5 次、最长 15 秒。产品页确认提供免费次数，但写明免费次数取决于当前活动与资格，页面会显示剩余次数和补给时间；该工具页生成的是 5 秒、768p 片段。未在官网个人注册路径中看到邀请双份奖励。领取：打开 https://fal.ai/minimax-h3-max 即可使用免登录额度，登录后可使用 Sandbox 额外额度。（官网 2026-11-11 核对；线索来源：Telegram @SLIVERKISS_BLOG/1041）
+Kiro 免费档：每月 50 credits，含开源权重模型与 Claude Sonnet 4.5
+Kiro 官网定价页写明：Kiro Free 为 $0 per month，含 50 credits，以及 Open-weight models and Claude Sonnet 4.5。领取：打开 kiro.dev/pricing 下载并使用 Free 档。无官方邀请双份。（官网 2026-11-14 核对；线索来源：Perq https://perq.sh/offers/kiro-free）
+Inception：每个新 API Key 送 1 亿 Mercury 免费 Token
+Inception
+Inception 官方博客写明：Every new Inception API key now includes 100 million free tokens（由原先的 10M 上调），用于 Mercury 模型。领取：在 Inception 创建新的 API Key。无官方邀请双份。（官网 2026-11-14 核对；线索来源：Perq https://perq.sh/offers/inception-mercury-free-tokens）
+Reducto Standard：含 $150 免费用量
+Reducto
+Reducto 官网定价页写明：Standard 档为按量付费，含 $150 in free usage / $150 in free credits included，用完后按标准价格计费。领取：打开 reducto.ai/pricing 选择 Standard 并 Get started。无官方邀请双份。（官网 2026-11-14 核对；线索来源：Perq https://perq.sh/offers/reducto-standard-free）
+Oumi 免费档：企业邮箱注册送 $50 额度，个人邮箱送 $25，有效 3 个月
+Oumi
+Oumi 官网定价页 Free 档写明 $0，Up to $50 in credits for 3 months。同一页常见问题写明：用企业邮箱注册得 $50 额度，用个人邮箱注册得 $25。领取：打开 oumi.ai/pricing 按 Free 档注册。无官方邀请双份。（官网 2026-11-14 核对；线索来源：Perq https://perq.sh/offers/oumi-free）
+Maritaca S5-free：限时不按 token 计费
+Maritaca AI
+Maritaca 官方定价文档写明：S5-free is free of charge for a limited time，tokens are not billed；并说明这是临时上线优惠，可能随时结束。文档同时写明该模型为文本。领取：打开官方定价文档并按平台说明调用 S5-free。无官方邀请双份。（官网 2026-11-14 核对；线索来源：Perq https://perq.sh/offers/maritaca-s5-free）
+Nscale：注册领取 $5 免费额度
+Nscale
+Nscale 官方博客写明：在 Nscale Console 创建账号并 claim your $5 free credit，然后生成 service token 即可使用 serverless inference。领取：打开官网说明并在控制台注册领取。无官方邀请双份。（官网 2026-11-14 核对；线索来源：Perq https://perq.sh/offers/nscale-free-credit）
+Greptile Starter：免费，每月 50 credits，1 个活跃开发者
+Greptile
+Greptile 官网定价页写明：Starter 档 Free，面向个人开发者，How it works 为 1 active developer、50 free credits per month，含 Unlimited repositories。常见问题写明 Starter is free for one developer and includes 50 credits per month。领取：打开 greptile.com/pricing 选择 Starter。无官方邀请双份。（官网 2026-11-14 核对；线索来源：Perq https://perq.sh/offers/greptile-starter-free）
+AgentQL Starter：每月 50 次免费 API 调用，$0
+AgentQL
+AgentQL 官网定价页写明：Starter 档 $0 / monthly，含 50 free API calls/month，超出后按次计费。领取：打开 agentql.com/pricing 选择 Starter 注册。无官方邀请双份。（官网 2026-11-14 核对；线索来源：Perq https://perq.sh/offers/agentql-starter-free）
+Blaxel：最高 $200 免费额度
+Blaxel
+Blaxel 官网定价页写明：Up to $200 in free credits，可使用 Blaxel 的产品。领取：打开 blaxel.ai/pricing 按页面 Start for free 注册。无官方邀请双份。（官网 2026-11-14 核对；线索来源：Perq https://perq.sh/offers/blaxel-free-credits）
+Hatchet：每月 100 万次 task runs 和 100 万 events 免费
+Hatchet
+Hatchet 官网定价页写明：1M runs and 1M events free, every month，之后按 $30 per million runs、$5 per million events 计费。领取：打开 hatchet.run/pricing 注册使用。无官方邀请双份。（官网 2026-11-14 核对；线索来源：Perq https://perq.sh/offers/hatchet-free）
+Keenable Search API：每月 100K 次免费请求，无需绑卡
+Keenable
+Keenable 官网定价页写明：每个组织每月获得 100K 次免费 Search API 请求，额度在组织创建日每月重置（较短月份则在当月最后一天重置），控制台会显示剩余次数和下次重置日期；免费请求会优先消耗。领取：注册并在控制台创建 API Key，无需信用卡，100K 月度请求立即可用。官网还写明：不带 Key 也可试用公共池，额度为每小时 1000 次请求、每个 IP 在每个端点 10 RPS。超出免费额度后，按需付费为 $4 / 1,000 requests（cloud only）。无官方邀请双份。（官网 2026-11-15 核对；线索来源：Perq https://perq.sh/offers/keenable-free）
+Together AI：Ternary Bonsai 27B 输入输出均为 Free
+Together AI
+Together AI 官方模型页写明：Ternary Bonsai 27B 在 Serverless 上 Input price 为 Free / 1M tokens，Output price 为 Free / 1M tokens；官方定价页同样将该模型标为 Free。调用端点为 Prism-ML/Ternary-Bonsai-27B，需使用 Together AI API Key。领取：打开模型页，使用 Together AI 账号创建 API Key 后调用该端点。官网未写截止日期。无官方邀请双份。（官网 2026-11-15 核对；线索来源：Perq https://perq.sh/offers/together-bonsai-free）
+NeevCloud Sandbox：每组织每月 1500 免费分钟，无需绑卡
+NeevCloud
+NeevCloud 官方 Sandbox Free Tier 文档写明：Agentic Studio 每组织每个日历月提供 1,500 免费 Sandbox 分钟，新用户与现有用户均适用；2 vCPU / 4 GB RAM 约合 25 小时（每运行 1 分钟消耗 1 免费分钟），1 vCPU / 2 GB RAM 约合 50 小时（每运行 1 分钟消耗 0.5 免费分钟）。额度在每月 1 日 00:00 UTC 重置，未用完不结转；Sandbox 与 Agent 共用组织额度。免费档覆盖最高 2 vCPU / 4 GB RAM，每组织另有 20 GB 免费磁盘（含暂停中的实例，超出另行计费）。领取：在 console.ai.neevcloud.com 注册，完成 KYC 验证后方可创建 Sandbox。2026 年 11 月发行说明写明无需信用卡，完成账户验证即可。官方推荐计划仅奖励推荐人，受邀方不获推荐积分，故无官方邀请双份。（官网 2026-11-15 核对；线索来源：Perq https://perq.sh/offers/neevcloud-sandbox-free）
+Valyu Search API：工作邮箱每月 2000 credits，个人邮箱每月 1000（首月免绑卡）
+Valyu
+Valyu 官网定价页写明：未订阅套餐的账号每月可获免费 credits——用工作邮箱注册每月 2000 credits，无需绑卡；用个人或大学邮箱每月 1000 credits，首月无需绑卡，之后需添加一张信用卡才会继续每月发放，该卡不会被扣费，一张卡只解锁一个账号。额度按月重置，未用完不结转。首月前 1000 credits（工作邮箱）或前 500 credits（个人邮箱）可用于标准套餐中的全部数据源；之后免费额度覆盖网页搜索、arXiv 和 PubMed。领取：打开 platform.valyu.ai 注册即可获得当月免费额度。无官方邀请双份。（官网 2026-11-16 核对；线索来源：Perq https://perq.sh/offers/valyu-free）
+Workato 免费版：$0/月，一次性 5 万 credits，需工作邮箱或 SSO，无需信用卡
+Workato
+Workato 官网免费注册页写明：Free 档为 $0/month，提供一次性 50,000 credits（页面亦写作 50K one-time credits），用于开始构建 AI workflows；使用工作邮箱或 SSO 登录，无需信用卡、无需安装。FAQ 写明 Free 与 Pro 核心平台能力相同，主要差别是额度：Free 为一次性发放 50,000 credits，Pro 为每月循环额度。领取：打开 workato.com/free，用工作邮箱或 SSO 登录即可进入 Free 档。无官方邀请双份。（官网 2026-11-16 核对；线索来源：Perq https://perq.sh/offers/workato-free）
+GitHub Codespaces：个人免费账号每月 120 小时计算 + 15 GB-month 存储
+GitHub
+GitHub 官方计费文档写明：所有 GitHub 个人账号都包含 Codespaces 免费计算时长和存储额度。GitHub Free 个人账号每月 120 小时计算时间、15 GB-month 存储；GitHub Pro 为每月 180 小时、20 GB-month。组织账号和企业计划不含免费额度。计算时长在每个计费周期开始时重置为全额；存储按小时累计，在每个计费周期开始时归零。超出免费额度且未绑定有效付款方式时，用量会被阻止。领取：用 GitHub 个人账号打开 github.com/codespaces 即可使用。无官方邀请双份。（官网 2026-11-16 核对；线索来源：Perq https://perq.sh/offers/github-codespaces-free）
+Cloudflare R2 免费档：每月 10 GB-month 存储，A 类 100 万次 / B 类 1000 万次，出站流量免费
+Cloudflare 官方 R2 定价文档写明：每月免费额度为存储 10 GB-month、Class A 操作 100 万次请求、Class B 操作 1000 万次请求，出站到互联网的流量（Egress）免费。该免费档仅适用于 Standard storage，不适用于 Infrequent Access storage。领取：注册 Cloudflare 账号后，在控制台创建 R2 存储桶即可使用上述免费额度。无官方邀请双份。（官网 2026-11-16 核对；线索来源：Perq https://perq.sh/offers/cloudflare-r2-free）
+Mailgun 免费档：每天 100 封邮件，含 Email API 与 SMTP
+Mailgun
+Mailgun 官网定价页写明：Free 档包含每天 100 封邮件（100 emails per day），以及 RESTful email APIs 和 SMTP relay、邮件分析与报告、1 天日志保留。FAQ 写明免费计划每个账号限 1 个用户。领取：打开 mailgun.com/pricing 选择 Free 并注册即可。无官方邀请双份。（官网 2026-11-16 核对；线索来源：Perq https://perq.sh/offers/mailgun-free）
+Brevo 免费档：账号通过审核后每天最多发送 300 封邮件，无需信用卡
+Brevo
+Brevo 官网定价页写明：Free forever，注册无需信用卡。FAQ 写明创建账号后会自动进入 Free 计划，可上传联系人；待 Brevo 批准账号发送后，每天最多可发送 300 封邮件。注册只需邮箱和组织名称。领取：打开 brevo.com/pricing 选择 Sign up free 注册即可。无官方邀请双份。（官网 2026-11-16 核对；线索来源：Perq https://perq.sh/offers/brevo-free）
+Hugging Face ZeroGPU：免费账户每天 5 分钟 GPU，最多免费托管 2 个 Space
+Hugging Face
+官方文档写明：ZeroGPU 会按需为 Spaces 动态分配并释放 NVIDIA RTX Pro 6000 Blackwell GPU。已有 ZeroGPU Spaces 对所有用户免费开放。每日 GPU 配额按账户档位计算：未登录 2 分钟，Free 账户 5 分钟，PRO 与 Team 组织成员 40 分钟，Enterprise 组织成员 60 分钟；配额在首次使用 GPU 后的 24 小时整点重置。信用良好的个人免费账户（已验证邮箱、注册超过 30 天）最多可免费托管 2 个 ZeroGPU Space。领取：注册 Hugging Face 账号后，打开 huggingface.co/spaces 即可使用或托管。无官方邀请双份。（官网 2026-11-18 核对；线索来源：Perq https://perq.sh/offers/hf-zerogpu-spaces-free）
+Firebase Spark 免费计划：各产品有免费用量，无需绑定付款方式
+Firebase
+官网定价页写明：No-cost（Spark plan）含 Generous no-cost usage limits，并且 No payment method needed。Spark 计划可使用多项无费用产品（如 Analytics、Cloud Messaging 等），部分产品设有免费用量上限。领取：用 Google 账号打开 Firebase 控制台创建项目，选择 Spark 计划即可。无官方邀请双份。（官网 2026-11-18 核对；线索来源：Perq https://perq.sh/offers/firebase-spark-free）
+Krea 免费计划：每天 100 units，0 美元/月
+Krea
+官网定价页写明：Free 档为 $0/month，提供 100 units / day。FAQ 写明 Free plan includes a daily compute allowance that refills every day，用完后需等待次日重置或升级付费计划。领取：打开 krea.ai/pricing，选择 Get Free 注册即可。无官方邀请双份。（官网 2026-11-18 核对；线索来源：Perq https://perq.sh/offers/krea-free）
+Algolia 免费计划：每月 1 万次搜索请求、5 万条记录，无需信用卡
+Algolia
+官网定价页写明：Free 档可 start for free，No credit card required，包含 10K search requests/month、50K records included、5K recommendation requests/month、5K crawls/month。领取：打开 algolia.com/pricing，选择 Build for free 注册即可。无官方邀请双份。（官网 2026-11-18 核对；线索来源：Perq https://perq.sh/offers/algolia-free）
+Vercel Hobby：0 美元/月托管，含 CI/CD、CDN、WAF 与 Fluid 计算
+官网定价页写明：Hobby 为 $0/mo，The perfect starting place for your web app，包含 Automatic CI/CD、Web Application Firewall、Global automated CDN、Fluid compute、DDoS Mitigation，以及 Traffic & performance insights。FAQ 写明 Our Hobby plan is free；免费 Hobby 账户受用量上限限制，不能加购用量。领取：打开 vercel.com/pricing，选择 Start deploying 注册即可。无官方邀请双份。（官网 2026-11-18 核对；线索来源：Perq https://perq.sh/offers/vercel-hobby-free）
+Browserless 免费计划：每月 1,000 units，约 8 小时浏览器时间，0 美元/月，无需信用卡
+Browserless
+官网定价页写明：Free 档为 $0/month，包含 Monthly units 1,000、Browser time 8 hours（方案对比表写约 8 hours）、Agent runs 40（方案对比表写约 40）、Concurrent browsers 2，并标注 No card required。领取：打开 browserless.io/pricing，选择 Free 档 Get Started，或访问 https://www.browserless.io/signup/email?plan=free 注册。无官方邀请双份。（官网 2026-11-19 核对；线索来源：Perq https://perq.sh/offers/browserless-free）
+Google Colab 免费托管 Jupyter：可使用 GPU 和 TPU，资源不保证
+Google Colab
+官网 FAQ 写明：Colab is a hosted Jupyter Notebook service that requires no setup to use and provides free of charge access to computing resources, including GPUs and TPUs；并写明 Yes. Colab is free of charge to use。关于限制，FAQ 写明 Colab resources are not guaranteed and not unlimited, and usage limits sometimes fluctuate。领取：打开 colab.research.google.com 即可使用。无官方邀请双份。（官网 2026-11-19 核对；线索来源：Perq https://perq.sh/offers/google-colab-free）
+SearchApi 注册赠送 100 次免费请求，无需信用卡
+SearchApi
+官网定价页写明：Sign up for 100 free requests，并写明 No credit card required. No commitment. Cancel anytime。领取：打开 searchapi.io/pricing，按页面 Sign up for 100 free requests 注册，或访问 https://www.searchapi.io/users/sign_up。无官方邀请双份。（官网 2026-11-19 核对；线索来源：Perq https://perq.sh/offers/searchapi-free）
+VModel 新用户注册赠送 10 美元额度，无需订阅或信用卡
+VModel
+官网 API 定价文档写明：new users receive free credits upon registration, with no subscription or credit card required；Free Credits 一节写明 $10 free credit for new users upon signup，以及 No credit card required，Valid for all models (image, video, text, etc.)。领取：打开 vmodel.ai 注册即可。无官方邀请双份。（官网 2026-11-19 核对；线索来源：Perq https://perq.sh/offers/vmodel-free-credits）
+Railway：新账号 30 天试用一次性送 5 美元额度，其后 Free 计划每月 1 美元额度，无需信用卡
+Railway
+官网定价页写明：Free Trial 为 $0，Included usage 为 $5 one-time credit (30 days)，并写明 No credit card required，上限 Up to 2 vCPU / 1 GB per service；Free 计划为 $0/month，Included usage 为 $1/month，并写明 No credit card required，Services are serverless: they sleep after 5 to 10 minutes without outbound traffic and wake on the next request，上限 Up to 1 vCPU / 0.5 GB per service。FAQ 写明 Every new account starts with a 30-day trial that includes a one-time grant of $5 in credits, with no credit card required；When the trial ends or the credits run out, running deployments are stopped. You can then downgrade to the Free plan
+Cognee 免费计划：含 1 个 workspace 和 100M tokens，0 美元/月，无需信用卡
+Cognee
+官网定价页写明：Standard 档为 $0/month，100M tokens included — no card required，以及 1 workspace included, more at $5 each per month；并写明 Unlimited users & API calls、Agentic integrations (Claude Code, Codex, MCP)。另写明 Cognee is open source. Run the full memory engine locally or on your own stack — free, forever。领取：打开 cognee.ai/pricing，选择 Standard 免费档开始使用。无官方邀请双份。（官网 2026-11-20 核对；线索来源：Perq https://perq.sh/offers/cognee-free）
+KRAFTON Raon-1 mini API 限时免费（可能有单用户限额）
+KRAFTON
+官网英文页 FAQ 写明：To celebrate the model's release, API access is currently free for a limited time. Per-user limits on token usage and the number of requests may apply. Any future charges and related policies will be announced separately。关于获取方式，FAQ 写明 Download the weights from Hugging Face, or try the model right away with "Try without signing in" or the box on this page. Signing up is easy with a social login. In the Raon console you can try the Playground with no setup, read the API docs and issue an API key。页面未写具体 Token 数量或截止日期。领取：打开 raon-mini.krafton.ai/en，可先免登录试用，或用社交账号注册后在控制台申请 API key。无官方邀请
+Articul8 Bivia：前 1 万名早期用户获 10 亿 tokens，无需订阅
+Articul8
+官网 Bivia 页写明：Launch offer · First 10,000 early adopters，Get 1 billion tokens free，No subscription。价目写明 $0.042 / M input tokens · $0 output tokens。领取：打开 articul8.ai/bivia，点击 Claim yours 或 Get API key，或访问 https://app.articul8.ai/registration?source=bivia&code=bivia 注册并创建 API key。无官方邀请双份。（官网 2026-11-20 核对；线索来源：Perq https://perq.sh/offers/articul8-bivia-launch）
+Infomaniak AI Services：新用户获 100 万免费 credits，可用一个月（需绑信用卡）
+Infomaniak
+官网入门指南写明：One million free credits allow you to test the service without commitment for one month；并写明 A credit card is required to start using the API。销售页写明 Get 1M free credits, then pay as you go，以及 When you finalise the creation of your account, we will ask you to confirm your identity by registering a valid payment card。领取：打开 infomaniak.com/en/hosting/ai-services，在 Infomaniak Manager 中开通 AI Services 并绑定信用卡。无官方邀请双份。（官网 2026-11-20 核对；线索来源：Perq https://perq.sh/offers/infomaniak-ai-free-credits）
+Snyk 免费计划：0 美元/月，含 SCA/SAST/IaC/容器扫描（Code 每月 100 tests）
+Snyk
+官网方案对比表写明：Free 档为 $0 / month，Projects 为 5，Snyk Code (SAST) 为 100 tests / month。FAQ 写明 If you sign up with our ‘Free’ plan, the limits are: Open Source, 200 tests; Code, 100 tests; IaC, 300 tests; Container, 100 tests。页面还写明 Access to SCA, SAST, IaC & Container，以及 Integrations with IDE, CLI, and source code managers。领取：打开 snyk.io/plans，选择 Free 档开始使用，或访问 https://app.snyk.io/login。无官方邀请双份。（官网 2026-11-20 核对；线索来源：Perq https://perq.sh/offers/snyk-free）
+Smallest.ai：按量付费起步赠送 10 美元免费额度
+Smallest.ai
+官网定价页写明：Pay as you go 写有 Start with $10 in free credits, full access, and a pricing model that grows with you；并写明 Pay only for what you use、Access to our full suite of APIs and models、No commitments or long-term contracts。领取：打开 smallest.ai/pricing，选择 Pay as you go 开始使用。无官方邀请双份。（官网 2026-11-21 核对；线索来源：Perq https://perq.sh/offers/smallest-ai-free-credits）
+Sarvam AI：注册即送价值 100 卢比的免费 API 额度
+Sarvam AI
+官网 API 定价页写明：Start with free credits, then pay only for what you use；FAQ「What should I pay when I get started?」写明 You'll receive ₹100 worth of free credits on signup. Once these credits are used, you can add more credits whenever you need them。定价页另写明 Pay as you go 为 ₹0/month。领取：打开 sarvam.ai/api-pricing，注册账号即可。无官方邀请双份。（官网 2026-11-21 核对；线索来源：Perq https://perq.sh/offers/sarvam-free-credits）
+MixRoute：注册即送 5 美元额度（热门模型可用，无需信用卡）
+MixRoute
+官网定价页写明：Start free with $5 credit on popular models. Top up to unlock all 250+。FAQ 写明 What does the $5 free credit cover? Free models right away, no card needed. Top up to unlock all 250+ models, and the credit works on all of them too。快速入门文档写明 New users receive $5 in free trial credit upon registration。FAQ 另写明 MixRoute is pay as you go, and you don't need a credit card to sign up。领取：打开 mixroute.ai/pricing，按页面注册即可。无官方邀请双份。（官网 2026-11-21 核对；线索来源：Perq https://perq.sh/offers/mixroute-free-credit）
+Notte：Free 方案一次性赠送 10 美元额度，不过期
+Notte
+官网定价页 Free 方案写明：$0；Try the full platform without a card；$10 credits Granted once. No expiry。并写明 Credits cover Sessions, proxies, LLMs, functions；Browser concurrency 5；Session duration 15 min。Detailed pricing 另写明 Free credits $10 once，Non-expiring top-up balance for new accounts。领取：打开 notte.cc/pricing，选择 Free 方案注册即可，无需信用卡。无官方邀请双份。（官网 2026-11-23 核对；线索来源：Perq https://perq.sh/offers/notte-free）
+Rev AI：Pay As You Go 赠送相当于 5 小时 Reverb ASR 的免费额度
+Rev AI
+官网定价页 Pay As You Go 栏目写明：Free credits equivalent to 5 hours of Reverb ASR (free credits can be used for all products)。领取：打开 rev.ai/pricing，按 Pay As You Go 注册或开始使用。无官方邀请双份。（官网 2026-11-23 核对；线索来源：Perq https://perq.sh/offers/rev-ai-free-credits）
+Inworld AI：On-Demand 方案 0 美元起步，含最多 70 分钟 TTS
+Inworld AI
+官网定价页 On-Demand 方案写明：$0 pay as you go；Up to 70 min TTS included；100 custom voices；2 professional voice clones。该方案还写明含 Voice cloning & voice design、Speech-to-Speech access、100+ LLM models via Inworld Inference、Commercial license、Community support。领取：打开 inworld.ai/pricing，选择 On-Demand 方案即可。无官方邀请双份。（官网 2026-11-23 核对；线索来源：Perq https://perq.sh/offers/inworld-on-demand-free）
+deAPI：新用户完成绑卡验证后送 5 美元额度（验卡不扣费，有效期 30 天）
+deAPI
+官网首页写明：$5 in credits after card verification. No charge。领取步骤写明：Create an account, verify a card, get a key and send a request；其中 Verify a card 写明：Stripe checks the card with 3D Secure. Nothing is charged, and $5 in free credits lands on your balance。官方文档 FAQ 写明：Upon registration, you receive a $5 bonus；The bonus is valid for 30 days from the date the account was created (not from email verification)；若在 30 天内充值，剩余赠送额度结转且不再过期；未充值则到期清除。领取：打开 deapi.ai，注册并完成 Stripe 验卡（不扣费）后额度到账。无官方邀请双份。（官网 2026-11-27 核对；线索来源：Perq https://perq.sh/offers/deapi-free-credits）
+Runware：新用户使用商务邮箱注册即送 2 美元额度
+Runware
+官网定价页 FAQ 写明：New users who sign up with a business email receive $2 in free credits to explore the platform and test various models。领取：打开 runware.ai/pricing，使用商务邮箱注册。页面未写明额度有效期。无官方邀请双份。（官网 2026-11-24 核对；线索来源：Perq https://perq.sh/offers/runware-free-credits）
+Civo：新用户注册即送 250 美元额度（首月有效）
+Civo
+官网定价页写明：Sign up and get $250 free credits。同页 FAQ 写明：At Civo, we offer our new customers $250 of free credit for the first month you sign up。官网首页 FAQ 另写明：Sign up for a Civo account and you’ll get $250 in free credit to explore our platform for a full month；以及 Free trial – 1 month, $250 free credit。领取：打开 civo.com/pricing，注册新账号即可。无官方邀请双份。（官网 2026-11-25 核对；线索来源：Perq https://perq.sh/offers/civo-signup-credit）
+SingleStore：首个 Shared 集群免费，Standard 集群起步赠 500 美元额度
+SingleStore
+官网定价页 FAQ「Do I need a credit card to start?」写明：No credit card is needed to sign up. Your first Shared cluster is free for development and testing, and production workloads run on Standard. Standard clusters start with $500 in free credits. When the credits run out, Standard clusters are suspended until you add a payment method。领取：打开 singlestore.com/pricing，注册即可，无需信用卡。无官方邀请双份。（官网 2026-11-25 核对；线索来源：Perq https://perq.sh/offers/singlestore-free-credits）
+Tigris：每月免费额度含 5 GB Standard 存储，出站流量免费
+Tigris
+官网定价页 Free tier 写明：Every month, on every account；No card to start. The allowance below resets monthly and applies before anything is metered。额度：5 GB data storage per month, standard tier；10,000 PUT, COPY, POST and LIST requests per month；100,000 GET, SELECT and all other requests per month。同页另写明：First 5 GB of Standard storage free. First 10,000 Class A and 100,000 Class B requests free；Egress Free。领取：打开 tigrisdata.com/pricing，注册即可，无需信用卡。无官方邀请双份。（官网 2026-11-25 核对；线索来源：Perq https://perq.sh/offers/tigris-free）
+Activepieces：Free 方案每月 1,000 credits，无需信用卡
+Activepieces
+官网定价页 Free 方案写明：$0. Free forever, no card；1,000 credits a month；Unlimited flows；Up to 5 users。同页 FAQ「What happens when I run out of credits?」写明：On Free, your flows stay switched on but any runs past your quota do not go through until credits refresh the next day。领取：打开 activepieces.com/pricing，选择 Free 方案注册即可，无需信用卡。无官方邀请双份。（官网 2026-11-25 核对；线索来源：Perq https://perq.sh/offers/activepieces-free）
+ScrapeGraphAI：Free 方案一次性赠 500 API credits
+ScrapeGraphAI
+官网定价页 Free Plan 写明：$0 /mo；500 API credits, one-time；10 requests/min；1 monitor；1 concurrent crawl。领取：打开 scrapegraphai.com/pricing，选择 Free Plan 注册即可。无官方邀请双份。（官网 2026-11-25 核对；线索来源：Perq https://perq.sh/offers/scrapegraph-free）
+Zyte：试用 Zyte API 赠 5 美元额度（30 天，无承诺）
+Zyte
+官网定价页写明：Start your trial now, pick your monthly commitment later；No commitment or subscription, 30 days to try it out；Try Zyte API with $5 free credit。同页另写明：Start Your Free Trial $5 free credit • No commitment。领取：打开 zyte.com/pricing，开始试用 Zyte API。无官方邀请双份。（官网 2026-11-25 核对；线索来源：Perq https://perq.sh/offers/zyte-api-free-credit）
+Olostep：Trial 方案 0 美元，含 500 次 successful requests
+Olostep
+官网定价页 Trial 方案写明：$0；No credit card required；Includes: 500 successful requests；All requests are JS rendered + utilizing residential IP addresses；Low rate limits。同页 FAQ 写明：Yes, Olostep includes a free plan with 500 requests to help you test the API before upgrading. Paid plans start from $9/month and include 5,000 credits per month。领取：打开 olostep.com/pricing，选择 Trial 方案注册即可，无需信用卡。无官方邀请双份。（官网 2026-11-25 核对；线索来源：Perq https://perq.sh/offers/olostep-free）
+Google Agent Platform express mode：新用户免费层最长 90 天，无需填写结算信息
+Google Cloud
+官网文档《Gemini Enterprise Agent Platform in express mode overview》写明：Agent Platform 的 express mode 面向持有 @gmail.com Google 账号的开发者。其中 New users 写明：New users to Google Cloud can sign up for an express mode account in a free tier to try Agent Platform for free for up to 90 days, within the specified quotas. You don't need to provide billing information to sign up in the free tier。同页另写明该 express mode 独立于 Google Cloud Free Program，且不可通过该计划使用；注册后可获得 API key；免费层期间可在配额内免费使用支持 express mode 的 Agent Platform API。同页还写明：If you are an existing Google Cloud user or after enabling billing, the 90 day free tier is
+Aion Labs：免费层每天 20,000 token，验卡但不扣费
+Aion Labs
+官网定价页 Free Tier 写明：0 美元起步，提供 daily credit allowance，可用于 agent jobs、API 和浏览器聊天；API 访问需在控制台验证支付卡，验证后永不扣费。《Rate Limits》写明：免费层 API key 在 Billing 页经 Stripe 验卡后激活，卡片永不扣费；一张卡只能激活一个免费账号；未激活前 API 调用返回 403 permission_error，浏览器聊天不需要验卡。Free 档限额为每分钟 15 次请求、每分钟 20,000 token，每日 token 上限 20,000。领取：打开 https://www.aionlabs.ai/accounts/signup/ 注册。无官方邀请双份。（官网 2026-11-25 核对；线索来源：FLAH https://freellmapihub.com/）
+MegaNova AI Tier 1：免费注册，部分模型每日 Free Quota 为 50
+MegaNova AI
+官网《Pricing Tiers》写明 Tier 1 为免费注册，无需信用卡。《Free Model Quota》写明额度按账号发放、按模型统计，每天 00:00 UTC 重置。Tier 1 下 Mistral-Small-3.2-24B-Instruct-2506、Manta-Mini-1.0、Manta-Flash-1.0、若干社区微调模型、Qwen3-Embedding-8B、BGE-Reranker-V2-M3 的 Free Quota 为 50，当日合计 550；Manta-Pro-1.0、Faster-Whisper-Large-V3、GLM-4.7-Flash 为 0。同页写明每次请求会返回剩余免费额度。档位对照表将 Tier 1 的 Free Model RPD 写为 50-500。领取：打开 https://console.meganova.ai/register 注册即进入 Tier 1。无官方邀请双份。（官网 2026-11-25 核对；线索来源：FLAH https://freellmapihub.com/）
+SEA-LION API：用 Google 账号领取 Trial API Key，每用户每分钟 10 次
+AI Singapore
+AI Singapore 文档《SEA-LION API》写明：打开 SEA-LION Playground（https://playground.sea-lion.ai/），用 Google 账号登录，在 API Key Manager 点击 Create New Trial API Key 创建密钥；每名用户只能创建 1 个 API Key。同页给出 Instruct、Reasoning、Guard（aisingapore/SEA-Guard）和 Embedding（aisingapore/SEA-LION-ModernBERT-Embedding-600M）的调用说明，聊天接口与 OpenAI API 兼容。截至 2026-06-04，速率限制为每用户每分钟 10 次请求。无官方邀请双份。（官网 2026-11-25 核对；线索来源：FLAH https://freellmapihub.com/）
+Azure Speech Free (F0)：每月 5 小时实时转写、50 万神经语音字符、5 小时语音翻译
+Microsoft Azure
+Azure 定价页 Free (F0) 写明：Speech to Text 标准实时转写每月免费 5 audio hours，自定义实时转写也写每月免费 5 audio hours，脚注说明这两项免费时长共享，且不支持 Batch；Neural 文本转语音每月免费 0.5 million characters；Speech Translation 标准档每月免费 5 audio hours；还可免费托管 1 个模型（未使用的模型 7 天后自动下线）。领取：在 Azure 创建 Speech 资源并选择 Free (F0) 定价层。无官方邀请双份。（官网 2026-11-25 核对；线索来源：FLAH https://freellmapihub.com/）
+Lemonfox.ai：首月免费，含 1,000 万 credits（30 小时转写或 200 万字符语音合成）
+Lemonfox.ai
+官网首页写明 First month for free，以及 Try our APIs for 1 month for free。同页定价为 $5 / month，Includes 10 million credits：30 hours speech-to-text 或 2 million chars text-to-speech。领取：打开 https://www.lemonfox.ai/signup 开始免费试用。无官方邀请双份。（官网 2026-11-25 核对；线索来源：FLAH https://freellmapihub.com/）
+Unstructured：Personal 方案一次性赠 150 美元额度，无需信用卡
+Unstructured
+官网定价页 Personal 方案写明：$150 / free credit；Includes $150 in credit, one time. No card required。领取：打开 unstructured.io/pricing，选择 Personal 方案注册即可，无需信用卡。无官方邀请双份。（官网 2026-11-26 核对；线索来源：Perq https://perq.sh/offers/unstructured-free-pages）
+Sentry：Education 方案免费 1 年（含每月 5 万次错误与 20 美元 Seer 额度）
+Sentry
+官网教育页写明：Unlimited team members, 50K errors, 5GB logs, 5M spans, 500 replays, 1 cron monitor, 1GB attachments, and $20 Seer credits per month for free for 1 year。领取：获得 GitHub Student Developer Pack 后，即可激活免费 Sentry education 账号。同页另写明：If you're a student, teacher, or work in research at a university, you can use Sentry for free。无官方邀请双份。（官网 2026-11-26 核对；线索来源：Perq https://perq.sh/offers/sentry-for-education）
+Cloudflare：美国学生 12 个月免除 Workers Paid 每月 5 美元基础费
+官网学生页写明：Students in the US with a valid .edu email address receive one year of Cloudflare Workers upfront cost waived。领取：用已验证的 .edu 邮箱注册免费账号（已有合格账号可直接进入下一步），将账单邮箱设为 .edu 地址，再到 Workers Plans 页添加 Workers Paid 方案，The $5/mo fee will be automatically waived for 12 months。资格：仅限年满 18 岁、拥有已验证 .edu 账单邮箱的美国学生。12 个月结束后若不升级，账号会回到 Workers Free。超额用量需自行付费。无官方邀请双份。（官网 2026-11-26 核对；线索来源：Perq https://perq.sh/offers/cloudflare-for-students）
+Docker：新用户注册 Agentic Platform 即送 250 美元 Cloud Sandbox 算力额度（截至 2027-01-31）
+Docker
+官网促销页写明：Get $250 in compute credit when you sign up for Docker Agentic Platform till 1/31/2027. Credit card required at signup。条款写明：New Docker Agentic Platform signups receive a one-time $250 compute credit in lieu of the standard $25 credit. Limit one per user and account. Valid credit card required at signup; the card will be charged only for usage beyond the credit. Offer valid through January 31, 2027, 11:59 PM PT。额度在兑换后 6 个月过期。领取：打开 docker.com/c/sbx-promo/，注册 Docker Agentic Platform。无官方邀请双份。（官网 2026-11-26 核对；线索来源：Perq https://perq.sh/offers/docker-sandboxes-250-credit）
+Tabstack：新账号赠 10,000 credits，无需信用卡
+Tabstack
+官网定价页写明：Every new account includes 10,000 free credits with no card required；以及 Start free 10,000 free credits · No credit card required。FAQ「Is a credit card required?」写明：No. Every new account includes the 10,000 credits without one。领取：打开 tabstack.ai/pricing，选择 Start free 注册即可，无需信用卡。无官方邀请双份。（官网 2026-11-26 核对；线索来源：Perq https://perq.sh/offers/tabstack-free-credits）
+Crawl4AI Cloud：Free 方案每月 1,000 credits，无需信用卡
+Crawl4AI Cloud
+官网定价页 FAQ「Is there a free plan?」写明：Yes. The free plan costs $0 and needs no card. It gives you 1,000 credits a month, 10 requests a minute and 2 at a time。同页另写明：You get 20 free credits with no signup. Verify your email to get 1,000 free credits every month。领取：打开 crawl4ai.com/pricing，验证邮箱后领取 Free 方案。无官方邀请双份。（官网 2026-11-26 核对；线索来源：Perq https://perq.sh/offers/crawl4ai-cloud-free）
+Bytez：Free 方案每 4 周刷新 1 美元免费额度
+Bytez
+官网《Billing & Credits》写明 Free 方案为 $0 / month，Get $1 in free credits；可运行不超过 7B 参数的开源模型，并访问所有闭源模型供应商；开源模型并发 1 路，闭源模型每秒 10 次请求；Credits refresh every 4 weeks。Billing Cycle 写明：Billing: None；Credits: $1 free credits, refreshed every 4 weeks；Expiration: Credits expire 4 weeks after grant。闭源模型按供应商定价另加 2% platform fee。领取：打开 https://bytez.com/api 注册，在 API Dashboard 复制 API Key。无官方邀请双份。（官网 2026-11-26 核对；线索来源：FLAH https://freellmapihub.com/）
+Liquid AI：新组织注册 Liquid Console 即送 2 美元 API 额度
+Liquid AI
+官网定价页 Hosted API 写明：Every new organization starts with $2 in free credit。同页写明：Liquid Console — Direct from Liquid. Every new organization gets $2 in free credit。FAQ 写明：Sign up on Liquid Console and each new organization gets $2 in free credit。额度可用于 Liquid 托管的 LFM 与 d1 等按 token 计费模型。领取：打开 https://console.liquid.ai/ 注册并加入 organization，再在 API Keys 页创建密钥。无官方邀请双份。（官网 2026-11-26 核对；线索来源：FLAH https://freellmapihub.com/）
+Public AI Inference Utility：新账号赠 2 美元起步额度
+Public AI Inference Utility
+官网《Plans & Rate Limits》写明：Every new user account receives $2 of free starter credit. This credit is used for API calls at the per-token prices listed on the Billing page。同页写明 Free 档默认每分钟 100 次请求。Quick Start 写明领取步骤：点击右上角 Login 注册，进入 Account → API Keys，点击 Create API Key 创建密钥。无官方邀请双份。（官网 2026-11-26 核对；线索来源：FLAH https://freellmapihub.com/）
+Stability AI：用 Google 账号注册 Developer Platform 即送 25 免费 credits
+Stability AI
+官网 Getting started 写明：可用用户名和密码或 Google 账号创建账户；Creating your account with Google's social login will grant you 25 free credits。平台 FAQ「Is there a free tier?」写明：New accounts start with 25 free credits, and signing up needs no card。定价页写明 1 credit = $0.01，Get started with 25 free credits；例如 Stable Image Core 每次 3 credits、Stable Image Ultra 每次 8 credits。知识库写明新账号获 25 free credits，登录后点击头像进入 API Keys，用 + 生成密钥（最多 10 个有效密钥）。领取：打开 https://platform.stability.ai/ ，使用 Google 账号注册，再到控制台创建 API Key。无官方邀请双份。（官网 2026-11-26 核对；线索来源：FLAH https://freellmapihub.com/）
+PLaMo API：Free 方案注册后即可免费试用，Prime 每百万 token 输入 0 日元
+PLaMo
+官网 API 页写明：Freeプランなら、登録後すぐに無料でお試しいただけます；Free 方案可在注册后立即免费试用 PLaMo 3.1 Prime；PLaMo 3.0 / 3.1 Prime 每 1M tokens 的 Input 为 0 日元；基本功能可免费使用，但有用量和速率限制；也可使用 PLaMo Chat；Web 搜索与 Deep Research 可用，2026 年 11 月 30 日之前的活动期间，搜索每天 60 次、每月 200 次免费，Deep Research 约每天 2 次。官方文档《料金とデータの取り扱い》写明：金融领域试用版 plamo-3.0-fin-beta 在全部方案下输入、输出均为 0 日元，有次数上限。API 页写明该试用版为每名用户 24 小时最多 50 次。领取：打开 https://plamo.preferredai.jp/api 注册，再到 https://console.platform.preferredai.jp/profile 创建 API Key。无官方邀请双份。（官网 2026-11-26 核对；线索来源：FLAH https://freellmapihub.com/）
+Entrim：新用户一次性赠 10 美元额度（需绑卡，经 $1 预授权验证）
+Entrim
+官网 LLM Inference 页写明 $10 free credits，并多次写 $10 credits included；首页也写 Run your real workload through Entrim with $10 free credits。官方服务条款 Fees and Billing 写明：领取 complimentary card-setup credits 时，会对支付卡做 temporary $1 authorization hold 以验证卡片，随后释放，该预授权不是扣费；one-time card-setup complimentary credits 须在账号激活（邮箱验证）后 7 天内领取，逾期失效；2026 年 9 月 2 日 20:00 UTC 及之后发放的该额度，若未完成付费充值，将在发放后 14 天过期。文档写明在 Dashboard 的 API Keys 中创建密钥。领取：打开 https://dashboard.entrim.ai/ 注册并验证邮箱，在 7 天内绑定支付卡领取额度，再到 API Keys 创建密钥。无官方邀请双份。（官网 2026-11-26 核对；线索来源：FLAH https://freellmapihub.com/）
+TokenRouter：deepseek/deepseek-v4.1-flash-1017-free 输入输出均为 $0.0000 / 1M tokens
+TokenRouter
+官网模型页写明该模型标签为 Free Self-hosted Inference；Pricing 为 Billing type: Pay as you go，Input price: $0.0000 per 1M tokens，Output price: $0.0000 per 1M tokens；并写明 Free compute capacity is limited. Service stability and concurrency are not guaranteed. 领取：注册账号后，按 Feature Guide Personal Edition Quick Start，在 API Keys 创建密钥，使用模型标识 deepseek/deepseek-v4.1-flash-1017-free，经 OpenAI 兼容接口 POST /v1/chat/completions 调用；FAQ 写明 base URL 为 https://api.tokenrouter.com/v1。无官方邀请双份。（官网 2026-11-27 核对；线索来源：Telegram @SLIVERKISS_BLOG/1068）
+Langfuse：科研与教育可申请 2,000 美元 Cloud 额度，有效期 12 个月
+官网科研页写明：researchers can get US$2,000 in Langfuse Cloud credits for 12 months；以及 US$2,000 in credits towards any paid Cloud plan, valid for 12 months。同页条款写明：Credits expire 12 months after you redeem the coupon code。领取：用学术邮箱注册 Langfuse Cloud，填写官网科研页上的 Cloud credits 表单，符合资格会收到优惠码邮件，再到 Core 方案兑换。资格：需在认证高校或研究机构就读、任职或有正式隶属，或工作拟用于同行评审发表，且为非商业用途。无官方邀请双份。（官网 2026-11-27 核对；线索来源：Perq https://perq.sh/offers/langfuse-research-grant）
+Searlo：新账号注册即送 3,000 credits，无需信用卡
+Searlo
+官网定价页写明：Free credits 3,000；On sign-up. No credit card。FAQ「How do I get the free credits?」写明：Sign up for a free account and you'll automatically receive 3,000 credits. No credit card required。同页另写明该额度为一次性发放而非每月额度；The free credits you get at sign-up follow the same rule（新用户自领取起 1 年有效）；Accounts created before May 15, 2026 keep unlimited credits。领取：打开 searlo.tech/pricing，注册免费账号即可自动到账，无需信用卡。无官方邀请双份。（官网 2026-11-27 核对；线索来源：Perq https://perq.sh/offers/searlo-free-credits）
+CCode：Free 方案每月 10 美元额度（六个开源模型），用 GitHub 注册且无需信用卡
+CCode
+官网定价页 Free 方案写明：$0 per month；$10 of usage a month；Six open models；No card。FAQ「How does the Free plan work?」写明：Sign up with GitHub, or connect GitHub to an email account, and you get $10 of credits a month on six open models: GLM 5.3, GLM 5.3 Flash, Kimi K3.1 Pro, Qwen 4 Max, Qwen 3.8 Max and DeepSeek V4.1 Flash. Each GitHub account unlocks it for one CCode account。领取：打开 ccode.si/pricing，用 GitHub 注册（或把 GitHub 绑到已有邮箱账号）即可。无官方邀请双份。（官网 2026-11-27 核对；线索来源：Perq https://perq.sh/offers/ccode-free）
+Zed：大学生 Student 方案免费 1 年（每月 10 美元托管 AI 额度与不限量编辑预测）
+Zed
+官网教育页写明：The Student plan includes hosted AI access (GPT Luna) with $10/month in credits and unlimited edit predictions, free for one year for verified university students。资格：Currently enrolled at an accredited university；At least 18 years old；面向全球在校大学生。验证方式：Sign in with a GitHub account older than 30 days, and then share your valid and current university email address；通过 JetBrains 高校域名库核验。12 个月后自动降为 Free 方案。领取：打开 zed.dev/education，用 GitHub 登录并提交学校邮箱申请。无官方邀请双份。（官网 2026-11-27 核对；线索来源：Perq https://perq.sh/offers/zed-for-students）
+Berget AI：Trial 方案一次性赠 5 欧元起始额度（需绑卡，不扣费）
+Berget AI
+官网定价页 Trial 方案写明：€0 / month；€5 free starting credits；Basic rate limits；No monthly cost。定价页 FAQ「Do I need a monthly plan, or can I pay per use?」写明：The Trial plan includes €5 in starting credits so you can try the API without a subscription — a card is required at signup to prevent abuse, but nothing is charged。同段写明：用完后需开通付费方案（from €25 / month in prepaid credits）才能继续使用 API，we don't offer pure pay-as-you-go without a plan。速率限制按账号共享，官网未公布具体数字。API 为 OpenAI 兼容，基址 https://api.berget.ai/v1。领取：打开 berget.ai/en/pricing，注册 Trial 方案并绑定支付卡（官网写明不扣费）。无官方邀请双份。（官网 2026-11-27 核对；线索来源：FLAH https://freellmapihub.c
+Netlify：Free 方案每月 300 credits（硬上限，含 AI Gateway）
+Netlify
+官网定价页 Free 方案写明：$0 / forever；Included credits per month 为 300 credit limit；The free plan is always free, with hard monthly limits that cannot be exceeded or incur any costs。官方文档 Credit-based pricing plans 写明：Monthly credits 为 300 credits/month with credit hard limit；Free 方案无法 auto recharge；未用完的每月额度不结转。同页与 AI 文档写明：AI Gateway 的 AI inference 按 180 credits per $1 USD 计费。AI Gateway 概览写明：该功能可用于含 Free 在内的 Credit-based plans；Free 方案每分钟限额 90 credits；上下文窗口（input prompt）限于 200k tokens；项目须至少有一次 production deploy 后 AI Gateway 才会启用；每次成功的 production deploy 消耗 15 credits。额度与部署、计算、带宽、请求等共用。领取：打开 netlify.com/pr
+Requesty：免费模型无 token 费用，新组织每天 200 次、每分钟 20 次
+Requesty
+官网文档写明：部分模型经 Requesty gateway 免费使用，无 token 费用（文档列出 nvidia/nemotron-3 系列、google/gemma-4-31b-it、mistral/leanstral-1-5、poolside/laguna 等，输入输出均为 Free）；并写 These models are free for now，价格如有变化会在 changelog 提前公布。免费模型用量按组织限额、所有免费模型合计计算：新组织每天 200 次、每分钟 20 次；付费组织每天 1,000 次、每分钟 60 次；每日限额按日重置，超出后免费模型返回限流错误，付费模型不受影响。调用基址为 https://router.requesty.ai/v1。领取：打开 requesty.ai 注册并创建 API Key，按文档调用免费模型。无官方邀请双份。（官网 2026-11-27 核对；线索来源：FLAH https://freellmapihub.com/）
+Kilo Gateway：免费模型可不登录调用，匿名每 IP 每小时 200 次
+Kilo
+Kilo Gateway 官方文档写明：Several models are available at no cost, subject to rate limits；具体免费模型和模型 ID 以 live model catalog 为准，可用性会变化。免费模型对已登录和匿名用户均可调用；匿名用户限速为每 IP 每小时 200 次请求。另提供 kilo-auto/free 路由：Free with limited capability. No credits required，会按会话从当前可用的免费模型中动态选择。文档示例模型 ID 包括 google/gemma-4-26b-a4b-it:free；调用示例基址为 https://ai-gateway.kilo.ai/api/v1。领取：打开官方文档按说明调用，匿名即可试用，也可注册后带密钥使用。无官方邀请双份。（官网 2026-11-27 核对；线索来源：FLAH https://freellmapihub.com/）
+Experiential Labs：Free 方案每天 100 万 token（需 $1 验卡，随后退回）
+Experiential Labs
+官网定价页 Free 方案写明：$0/mo，每天 100 万免费 token，在核心模型之间共享。FAQ 写明：Free 无订阅费、无每月 credits；A temporary $1 card verification charge unlocks free and promotional models，该 $1 会退回，且不计入 credit 余额。核心模型 GPT-6 Luna、DeepSeek V4.1 Flash 和决策接口 Clef 共享一套限额：每分钟 10 次请求、每分钟 25 万 token、每天 100 万输入加输出 token，在 00:00 UTC 重置；计划限额内无按 token 收费。新账号对其余模型共享每分钟 60 次请求、每分钟 100 万 token。领取：打开 experientiallabs.ai/pricing 选择 Free 并完成 $1 验卡。无官方邀请双份。（官网 2026-11-27 核对；线索来源：FLAH https://freellmapihub.com/）
+Google Cloud Text-to-Speech：每月免费额度（Standard/WaveNet 各 400 万字符等）
+官网定价页写明必须启用 billing 才能使用 Text-to-Speech，超出每月免费字符后会自动计费。Free usage limit：Standard 与 WaveNet 语音均为 0 to 4 million characters；Chirp 3: HD、Studio、Neural2、Polyglot (Preview) 语音均为 0 to 1 million characters。页面对 Gemini TTS 等最新模型的 Free usage limit 写的是 Not available。领取：打开 Google Cloud 启用 Text-to-Speech 并开通结算后，在免费字符内调用 API。无官方邀请双份。（官网 2026-11-27 核对；线索来源：FLAH https://freellmapihub.com/）
+Google Cloud Speech-to-Text：V1 API 每月免费 60 分钟（V2 无免费时长）
+官网定价页 Speech-to-Text V1 API 写明：按每月处理的音频分钟计费，每账号每月 0 minute to 60 minute 为 $0.00 (Free)。该免费 60 分钟出现在 Standard 的 Speech Recognition（含 with data logging 与 without data logging），以及 Medical Dictation、Medical Conversation。同一页 Speech-to-Text V2 API 的标准识别从 0 minute 起即按 $0.016 / 1 minute 计价，未写免费时长。领取：打开 Google Cloud 启用 Speech-to-Text，使用 V1 API 并在每月免费 60 分钟内调用。无官方邀请双份。（官网 2026-11-27 核对；线索来源：FLAH https://freellmapihub.com/）
+Google Cloud Vision API：各功能每月前 1,000 单位免费
+官网定价页写明：每种功能应用到一张图像计 1 个 billable unit；Pricing is tiered - the first 1000 units used each month are free。价表中 Label Detection、Text Detection、Document Text Detection、Safe Search (explicit content) Detection、Facial Detection、Landmark Detection、Logo Detection、Image Properties、Crop Hints、Web Detection、Object Localization 等功能均为 0 count to 1,000 count $0.00 (Free)。领取：打开 Google Cloud 启用 Vision API 后，在各功能每月前 1,000 单位内调用。无官方邀请双份。（官网 2026-11-27 核对；线索来源：FLAH https://freellmapihub.com/）
+Oracle Cloud Free Tier：注册送 300 美元额度，30 天内可用于全部 OCI 服务
+Oracle Cloud
+Oracle Cloud Free Tier 落地页写明：Start with a US$300 cloud credit，You’ll have 30 days to use it to test your applications on all OCI services，同时还可使用账户中的 Always Free 服务。官方文档写明：Free Trial 提供 $300 of cloud credits，valid for up to 30 days，可用于任何符合条件的 Oracle Cloud Infrastructure 服务；Always Free 资源在试用结束后仍可继续使用且 never expire。文档还写明：注册时多数用户需要手机号和信用卡，Your credit card will not be charged unless you upgrade your account。领取：打开 oracle.com/cloud/free 注册 Free Tier。无官方邀请双份。（官网 2026-11-27 核对；线索来源：FLAH https://freellmapihub.com/）
+Lightning AI：Model APIs 起步最多 4,000 万免费 token；注册送 credits
+Lightning AI
+官方 Model APIs 文档写明：Users get up to 40 million free tokens to start；Free 档速率限制为每分钟 15 次请求、每分钟 120,000 token。定价页 FAQ 写明：注册即获得 5 个免费 Lightning credits，绑卡再加 25 个，合计最多 30 个起步 credits；若未使用，将在 12 个月内过期；Credits can be used on compute, storage and tokens。定价页同时写 Start free. No credit card；FAQ 说明收集手机号是为了防止滥用。领取：打开 lightning.ai/pricing 选择 Free 注册，按文档获取 API Key 调用 Model APIs。无官方邀请双份。（官网 2026-11-27 核对；线索来源：FLAH https://freellmapihub.com/）
+Azure Document Intelligence：Free (F0) 每月 500 页免费
+Azure 定价页 FAQ 写明：Document Intelligence has a free tier (F0) that enables you to test all the Document Intelligence features。价表 Free - Web/Container 一行写明 All、0 - 500 pages free per month；脚注说明该免费档不支持高级功能，且不含 Query Meter。领取：在 Azure 创建 Document Intelligence 资源并选择 Free (F0) 定价层。无官方邀请双份。（官网 2026-11-27 核对；线索来源：FLAH https://freellmapihub.com/）
+Qoder：开源贡献者可申请 1 个月 Ultra（含 20,000 Credits）
+Qoder
+官网活动页与《Qoder 开发者通行证活动说明》写明：开发者通行证 Ultra（开源贡献者专享）长期开放申请。新用户与当前无付费订阅的个人用户，审核通过后获发 1 个月 Qoder Ultra 订阅（内含 20,000 Credits，价值 $200，自发放日起 1 个月内有效，到期未用完部分清零，账号自动恢复为免费版，不会自动续费）；当前有付费订阅的个人用户获发 20,000 Credits 叠加资源包（自发放日起 3 个月内有效），原有订阅不受影响。团队版与企业版席位不适用，可使用个人账号单独申请；每位符合条件的开发者限领取一次。领取：先注册个人 Qoder 账号，在官网活动页填写 GitHub 主页、Qoder 账号邮箱与 1 至 3 个代表项目并提交申请。须同时满足全部基础条件（拥有 Qoder 账号且在服务支持地区、GitHub 账号注册满 2 年、最近 90 天有公开开源活动），并符合任一项贡献标准（如所维护代码型开源仓库合计 ≥ 1,000 Stars 等）；未达门槛但持续维护活跃开源项目也可申请，由团队人工评估。5 到 7 个工作日内按提交顺序滚动审核，通过后权益直接发放到申请表中的个人 Qoder 账号并邮件通知。本活动免费申领，不附带发帖或拉新要求，无官方邀请双份。本条为 qoder.com 国际版，与已收录的 Qoder CN（qoder.com.cn）账号和
+Gonka Broker：每月至少 100 万 token 免费额度（每月 1 日刷新，无需信用卡）
+Gonka Broker
+官网 Free LLM API 页写明：每个账号含每月免费额度，目录中任意模型至少 100 万 token；无需信用卡，不是一次性试用额度。免费额度在每个自然月 1 日重新发放，未用完的额度会过期。该额度按「当前最贵模型的 100 万 token」计，100 万是下限，更便宜的模型可用更多；页上按当前快照价格的约数为 MiniMax M2 约 100 万、DeepSeek V4 Flash 约 120 万、GLM-5.3-Flash 约 120 万、BGE-M3 约 600 万，精确值以签发时和控制台为准。领取：用邮箱或 Google 注册并创建以 gnk-prx- 开头的 API Key，将 OpenAI SDK 指向 https://proxy.gonkabroker.com/v1。免费请求有公平使用限速。官网推荐计划写明：通过个人链接注册的用户首次充值翻倍（加倍的是付费充值，不是每月免费额度）。（官网 2026-11-27 核对；线索来源：FLAH https://freellmapihub.com/）
+Synap：qwen3-coder-30b 前 7 天每天 10 万 token，之后每天 5 万 token
+Synap
+官网免费页写明：用 Google 登录并创建 API Key 后可调用 qwen3-coder-30b，无需信用卡。前 7 天每天 100,000 token（输入和输出合计），每天 50 次请求、每个 Key 每分钟 10 次；单次回答最长 4,096 个输出 token。额度按 Google 账号或邮箱、以及网络地址各限一份，先到先限。每日 00:00 UTC 重置。第 8 天起改为每天 50,000 token、每天 10 次请求。免费额度在全部免费账号之间另有当日总上限，先用尽则接口提示并在 00:00 UTC 重置。领取：打开 synap402.com/free.html，用 Google 登录，创建以 sk-pool- 开头的 Key，向 https://synap402.com/v1/chat/completions 调用 qwen3-coder-30b。无官方邀请双份。（官网 2026-11-27 核对；线索来源：FLAH https://freellmapihub.com/）
+BytePlus ModelArk：新用户每模型 50 万 token 免费推理额度
+BytePlus ModelArk
+官网 Inference free trial 文档写明：ModelArk 向新用户提供免费推理试用额度，注册 BytePlus 即可获得一定次数的模型推理免费调用。该额度仅用于抵扣按 token 计费的在线推理费用，不能抵扣插件、知识库、控制台批量推理，以及上下文缓存的存储费用；可以抵扣缓存命中、未命中及输出 token。免费额度按模型分别计算、在主账号下共享，文档示例中各模型额度均为 500k token；基座模型与基于它微调的模型共用该额度。Free Tokens Only 模式文档写明：开启后只消耗平台赠送的 500k token 免费额度，接近用尽时服务会暂停以免产生费用。领取：在 console.byteplus.com/auth/signup 注册并完成 BytePlus 用户认证；可在无需登录的模型列表查询各模型免费额度，或登录主账号在模型开通页查看扣减。额度用尽后调用会失败，需手动开通对应模型推理服务才能继续。无官方邀请双份。（官网 2026-11-28 核对；线索来源：FLAH https://freellmapihub.com/）
+Infercom：注册即送 5 欧元 API 额度（90 天有效，无需信用卡）
+Infercom
+官网 Plans 页写明：注册即可获得 5 欧元额度用于体验模型；Free 方案含 5 欧元免费 API 额度，可使用 Production 模型，无需信用卡。页上写明所有开发者都将获得 5 欧元免费额度，用于 Infercom Inference Service（SambaNova Cloud）的测试与开发，初始额度将在 90 天后过期。领取：打开 cloud.infercom.ai/plans 注册。无官方邀请双份。（官网 2026-11-28 核对；线索来源：Perq https://perq.sh/）
+ElevenLabs 学生计划：Creator 方案免费 3 个月，另赠 ElevenReader Ultra 一年
+官网 Students 页写明：学生可免费使用 ElevenLabs Creator 方案 3 个月，需验证学生身份后领取。同页写明：已验证院校的学生和教授使用 .edu（或同等）邮箱注册，可免费获得一年 ElevenReader Ultra。领取：打开 elevenlabs.io/students 注册并验证学生身份以领取 Creator 方案；ElevenReader Ultra 在 elevenreader.io/students 使用 .edu 或同等邮箱注册。无官方邀请双份。（官网 2026-11-28 核对；线索来源：Perq https://perq.sh/）
+AceCloud：新用户赠 ₹20,000（约 200 美元）免费额度（30 天有效，无需信用卡）
+AceCloud
+官网 FAQ 写明：新用户可获得 ₹20,000（约 200 美元；国际账户亦写作 around $200）免费额度，有效期 30 天，领取无需信用卡。额度可用于全部产品，包括 GPU 实例、计算、存储、Kubernetes 和数据库。领取：在 acecloud.ai 用邮箱注册账号，或打开 customer.acecloud.ai/v1/en/register 注册；FAQ 写明验证邮箱后即可进入控制台。无官方邀请双份。（官网 2026-11-29 核对；线索来源：Perq https://perq.sh/）
+Ultralytics Platform：新账号赠云 GPU 训练额度（工作邮箱 25 美元，个人邮箱 5 美元）
+Ultralytics
+官网 QuickStart 文档写明：每个新账号都会获得用于云 GPU 训练的免费额度。工作/公司域名邮箱为 25.00 美元，个人邮箱（Gmail、Yahoo、Outlook 等）为 5.00 美元。文档写明：若先用个人邮箱注册，之后可将账户邮箱改为工作邮箱，以解锁额外 20 美元额度。FAQ 写明开始使用无需信用卡，注册即可获得上述免费训练额度。领取：打开 platform.ultralytics.com，可用 Google、GitHub 或邮箱注册。无官方邀请双份。（官网 2026-11-29 核对；线索来源：Perq https://perq.sh/）
+Qodo 开源计划：符合条件的公开仓库可免费使用 AI 代码审查
+Qodo
+官网 Open Source 文档写明：Qodo 与 Google 合作，为公开开源项目的维护者和贡献者提供免费方案，用于 GitHub 公开仓库的 AI 代码审查，含全托管与定期更新。方案包含在 Pull Request 中生成代码审查、PR 摘要、使用 /ask 提问，以及自动审查建议；Rules 和 PR History 等进阶功能在付费方案中提供。资格：仓库须为公开 GitHub 仓库、保持活跃维护并遵守使用政策，且该仓库有 200+ star，或所在组织至少有一个公开仓库有 200+ star。领取：在 GitHub Marketplace 安装 Qodo for Open Source 应用（github.com/marketplace/qodo-merge-pro-for-open-source），选择仓库后，新开 PR 即可自动审查，或在已有 PR 使用 /review。无官方邀请双份。（官网 2026-11-29 核对；线索来源：Perq https://perq.sh/）
+Wiro 学生计划：在读学生可申请最高 200 美元额度（12 个月有效，无需信用卡）
+Wiro
+官网学生计划页写明：在读学生可获得最高 200 美元 Wiro 额度，额度到达账户之日起 12 个月有效，一次性发放、不自动续期。资格：全球任何地区正在接受高等教育的学生（本科、硕士或博士）；助教、研究人员和训练营学生也可申请，个案审核。申请须使用学校发放的邮箱作为账户邮箱。每人仅一份，券码与申请账户绑定、一次性使用。领取：打开 wiro.ai/student 申请，页上写明人工审核通常在两个工作日内完成，随后发放绑定账户的优惠码，兑换后额度到账，无需付款、无需银行卡。学生额度仅用于学习与个人项目，不可用于付费客户工作。无官方邀请双份。（官网 2026-11-29 核对；线索来源：Perq https://perq.sh/）
+Kimi for Science：入选研究项目最高可获 20,000 美元 API 额度（约 70 亿 tokens）
+官网活动页写明：Kimi for Science 面向自然科学、工程及相关交叉学科的研究人员和研究团队开放申请。入选者最高可获得 20,000 美元 Kimi API 额度（约 70 亿 tokens），具体金额按研究需求和评审结果确定；额度仅用于模型调用，不是现金资助。入选项目还可获得 Kimi 团队技术支持、新模型抢先体验，以及研究与社区资源。领取：打开 www.kimi.ai/news/kimi-for-science-program 提交申请，可多次提交但仅审核最新一份；评审结果发到申请邮箱。首批申请截至 2026 年 12 月 8 日，后续批次将陆续开放。无官方邀请双份。（官网 2026-11-30 核对；线索来源：Perq https://perq.sh/）
+Isaacus：新用户添加支付方式后即赠 100 美元 API 额度（两个月内有效）
+Isaacus
+官网定价页写明：Isaacus API 按量付费，新用户可获得 100 美元免费额度。细则写明：须在 Isaacus Platform 账户中添加支付方式后立即到账，并须在两个月内核销。领取：打开 platform.isaacus.com/accounts/signup/ 注册，添加支付方式后领取。无官方邀请双份。（官网 2026-11-30 核对；线索来源：Perq https://perq.sh/）
+New Relic 学生计划：每月 500 GB 数据与 3 个全平台用户
+New Relic
+官网学生计划页写明：免费学生账号含每月 500 GB 数据，以及 3 个 full platform users，便于协作。资格：在读高校、大学或技术学校学生，以及部分技术训练营学生；须通过教育合作方验证，目前为 GitHub Education（Student Developer Pack）或 Platzi。领取：先注册免费 New Relic 账号。GitHub Education 用户先完成 GitHub 学生认证，再在 New Relic 账号中选择 Help → New Relic for Students → GitHub Education → Authorize with GitHub；Platzi 用户填写含 7 位账号编号的表格，官方写明 5–10 个工作日到账。无学生合作方账号则无法领取。无官方邀请双份。（官网 2026-11-30 核对；线索来源：Perq https://perq.sh/）
+Zapier MCP：2026-11-23 至 2027-01-05 成功的 tool calls 不消耗 tasks
+官网 MCP 用量文档写明：自 2026 年 11 月 23 日 12:00 ET 起，至 2027 年 1 月 5 日 12:00 ET，经 MCP 服务器成功发出的 tool calls 不消耗 tasks。失败的 tool calls 不消耗 tasks；单次会话的 tool calls 数量没有上限。Zapier MCP 使用现有 Zapier 方案，无单独 MCP 计费。领取：按 docs.zapier.com/mcp/get-started/quickstart，将 AI 客户端连接到 Zapier MCP（mcp.zapier.com）。无官方邀请双份。（官网 2026-11-30 核对；线索来源：Perq https://perq.sh/）
+Vectorize Hindsight：使用 GitHub 注册即赠 5 美元额度
+Vectorize (Hindsight)
+官网写明：使用 GitHub 注册即可获得 5 美元免费额度。领取：打开 hindsight.vectorize.io，通过 GitHub 注册 Hindsight Cloud 账号。无官方邀请双份。（官网 2026-12-01 核对；线索来源：Perq https://perq.sh/）
+uRun：前 1,000 名注册赠 1,000 credits，邀请好友双方再各得 1,000 credits
+uRun
+官网定价页 FAQ 写明：限时推出活动，前 1,000 名注册用户各得 1,000 免费 credits；邀请好友后双方再各得 1,000 credits。页面未写剩余名额。credits 是 uRun 的用量单位，官网写明自动充值价为每 credit 0.001 美元。领取：打开 urun.sh/pricing 注册。有官方邀请双份。（官网 2026-12-01 核对；线索来源：Perq https://perq.sh/）
+Chunkify：新账号赠 10 美元欢迎额度（Pay as you go，无需绑卡，额度不过期）
+Chunkify
+官网定价页写明：Pay as you go 方案无月费。新账号使用工作邮箱或个人邮箱注册，并完成注册引导、创建团队后，即可获得 10 美元欢迎额度，无需绑卡，额度不过期。工作邮箱按公司域名领取一次，个人邮箱按账号领取一次；一次性邮箱不可用于注册。领取：打开 chunkify.dev/signup 注册。无官方邀请双份。（官网 2026-12-01 核对；线索来源：Perq https://perq.sh/）
+AWS Quick Free 方案：0 美元/用户/月（单用户，含 1 GB 索引存储）
+AWS
+官网定价页写明：Free 方案为 0 美元/用户/月，最多 1 名用户，每用户 1 GB 索引存储，无基础设施费。该方案可用：与 AI 助手对话、创建并分享自定义聊天 agent、深度研究与报告、桌面应用、Spaces、访问外部应用中的文件、Quick Flows 日常自动化、生成可上线的 Web 应用，以及连接 Slack、Microsoft 365、Google、QuickBooks 等已有工具。可用邮箱或社交账号注册。无官方邀请双份。（官网 2026-12-01 核对；线索来源：Perq https://perq.sh/）
+CloudFerro：注册后可申请 250€ 免费额度
+CloudFerro
+官网写明：可发起免费试用（Start Free Trial），创建账号并申请 250€ 免费额度。领取：打开 cloudferro.com，点击 Start Free Trial，先注册账号再申请。页面未写额度有效期。无官方邀请双份。（官网 2026-12-01 核对；线索来源：Perq https://perq.sh/）
+Context.dev Free 方案：每月 1,000 credits，无需信用卡
+Context.dev
+官网定价页写明：Free Tier 为 0 美元/月，每月 1,000 credits，无需信用卡；可用于 1,000 次抓取或搜索，含 2 路并发、每分钟 10 次请求，并包含 JS 渲染和代理。定价页 FAQ 还写明：免费层含每月 1,000 API credits（足够 1,000 次标准抓取），另加 10,000 次一次性 Logo Link 请求，无需信用卡。领取：打开 context.dev/pricing 注册。无官方邀请双份。（官网 2026-12-02 核对；线索来源：Perq https://perq.sh/）
+Webz.io Free 方案：0 美元/月，每月赠 5 美元额度，无需信用卡
+Webz.io
+官网定价页写明：Free 方案为 0 美元/月，每月包含 5 美元免费额度（$5 free monthly usage credits），无需信用卡；可用于 Search 与 Open Web APIs，历史数据访问有限，支持为自助服务。领取：打开 webz.io/pricing 注册。无官方邀请双份。（官网 2026-12-02 核对；线索来源：Perq https://perq.sh/）
+Merry Shipmas 黑客松：每位参赛者获 100 美元 OpenAI API 额度（2026-12-12 至 19 日）
+NERDCONF (Merry Shipmas)
+官方活动页写明：Merry Shipmas 黑客松线上场次为 2026 年 12 月 12 日（周六）至 19 日（周六）23:59 PT，可从任何地方在线参加；也可在旧金山、班加罗尔、纽约、伦敦现场参加。每位加入的 builder 可获得 100 美元 OpenAI API credits。另有名次奖：第 1 名 1,000 美元、第 2 名 500 美元 Nebius Token Factory credits。领取：打开 luma.com/26pn0mh3 注册。无官方邀请双份。（官网 2026-12-02 核对；线索来源：Perq https://perq.sh/）
+Brainpercent Free 方案：起步赠 5 credits，之后每月 3 credits，无需绑卡
+Brainpercent
+官网定价页写明：Free 方案可先免费体验，起步赠 5 个免费 credits，无需绑卡，之后每月再赠 3 个免费 credits；Free 方案含 1 个品牌，不含已连接渠道。官网还写明 1 个 credit 代表 1 美元用量余额。领取：打开 brainpercent.app/pricing 点击 Start free 注册。无官方邀请双份。（官网 2026-12-02 核对；线索来源：Perq https://perq.sh/）
+Pinecone：Starter 所含 Embedding Token 加倍至 2026-12-31
+官网定价页写明 Promo：所含 embedding tokens 加倍，直至 2026 年 12 月 31 日。Starter（Free，面向试用与小型应用）中，text-embedding-3-large、text-embedding-3-small、llama-text-embed-v2、multilingual-e5-large、pinecone-sparse-english-v0 均为每月 5M tokens included，促销期间加倍至 10M。同一促销也出现在 Builder（20 美元/月）档：上述模型及 gemini-embedding-2 为每月 10M tokens included，促销期间加倍至 20M。领取：打开 pinecone.io/pricing，点击 Start for free 开通 Starter。无官方邀请双份。（官网 2026-12-03 核对；线索来源：Perq https://perq.sh/）
+Ona 开源计划：维护者与贡献者每月最高 200 美元免费额度（需申请）
+Ona
+官网开源计划页写明：面向开源维护者与贡献者，每月最高 200 美元免费额度（Up to $200 in monthly free credits）。资格：至少是一个活跃、成熟开源项目的维护者或核心贡献者；额度取决于开源贡献程度。领取：在 ona.com/open-source 填写申请表（需提供 GitHub 资料及维护或贡献的仓库），审核通过后发放额度；官网写明多数申请会在几天内处理。无官方邀请双份。（官网 2026-12-03 核对；线索来源：Perq https://perq.sh/）
+Composio Free 方案：每月 10,000 次 tool calls，另一次性赠 2 美元额度，无需信用卡
+Composio
+官网定价页写明：Free 方案为 0 美元，面向个人与小型团队入门，无需信用卡；最多 3 名成员，每月 10,000 次 tool calls，可用 2,000+ 应用，并一次性赠 2 美元 credits。FAQ 写明：独自使用或最多 3 人的团队从 Free 开始。领取：打开 composio.dev/pricing 注册。无官方邀请双份。（官网 2026-12-03 核对；线索来源：Perq https://perq.sh/）
+Mem0 Free 方案：前 30 天每月 10,000 次写入与 1,000 次检索（含模型调用）
+Mem0
+官网定价页写明：Free 方案面向用 Mem0 开发与测试的开发者，终端用户不限量。前 30 天：每月 10,000 次 adds、1,000 次 retrievals，模型调用由 Mem0 承担；使用自有 LLM key 时：每月 50,000 次 adds、10,000 次 retrievals。超出限额按用量计费，可自行设置每月上限。领取：打开 mem0.ai/pricing 点击 Get Started 注册。无官方邀请双份。（官网 2026-12-03 核对；线索来源：Perq https://perq.sh/）
+Sourcery：开源仓库免费提供 AI 代码审查与安全检查
+Sourcery
+官网定价页 FAQ 写明：Sourcery 对开源免费；在 GitHub 或 GitLab 的公开仓库安装后，会审查每个 pull request，并对每个 PR 做安全检查。页面同时写明 Open source is free，安装约两分钟，无需信用卡。领取：打开 sourcery.ai/pricing，点击 Start for free，在公开仓库安装。无官方邀请双份。（官网 2026-12-03 核对；线索来源：Perq https://perq.sh/）
+AxForge：新账号每 30 天赠 3M serverless tokens（需验卡，不扣费）
+AxForge
+官网定价页写明：每个新账号在验卡后（不扣费）可获得每 30 天 3M 免费 serverless tokens。Free 方案说明：每个新账号验卡后即可领取；繁忙的对话模型上排队靠后；web search 需付费方案才有；同时并发调用为 1。付费方案的每月 tokens 会替代该免费额度。领取：打开 axforge.ai/pricing 注册新账号并完成验卡。无官方邀请双份。（官网 2026-12-03 核对；线索来源：Perq https://perq.sh/）
+Enhanced Radar API：新账号赠 1,000 美元免费额度（领取需完成引导，含支付方式）
+Enhanced Radar
+官网 API 页与 llms.txt 写明：新账号获赠 1,000 美元免费 API credits（New accounts get $1,000 in free API credits）。API 按量计费、无订阅费。领取：打开 api.enhancedradar.com 注册；也可用 MCP（https://api.enhancedradar.com/api/mcp，OAuth 登录，无需 API key），无账号可在登录时创建。若要创建 REST API key，Quickstart 写明需在 dashboard 完成引导：完善资料、手机验证、身份验证并添加支付方式，再到 Keys 创建密钥。未见官方邀请双份。（官网 2026-12-04 核对；线索来源：Perq https://perq.sh/）
+Nous Portal：免费提供 StepFun Step 3.7 Flash 与 Upstage Solar Mini 4.5
+Nous Research
+官网模型页在 Free Models 下列出当前免费模型：StepFun Step 3.7 Flash（stepfun/step-3.7-flash:free）和 Upstage Solar Mini 4.5（upstage/solar-mini-4-5:free），标为 FREE。总览页写明目录含免费选项及 Portal-only 折扣。领取：打开 portal.nousresearch.com，点击 Create Nous Account 注册后，在模型页选用上述免费模型。免费模型名单以模型页当时列出的为准。未见官方邀请双份。（官网 2026-12-04 核对；线索来源：Perq https://perq.sh/）
+Embedding Studio：新 workspace 赠 10 美元额度，无需绑卡
+Embedding Space
+官网 Credits 文档写明：新 workspace 赠 10 美元额度，无需绑卡（a new workspace $10 of credit, no card）；10 美元约等于 5,000 次 decisions，或在默认 composed policy 下约剩 2,450 次用于测试。单次 decision 为 0.002 美元，一次 reader 读取为 0.001 美元。领取：打开 studio.embedding.in，点击 Get started 或 Sign in 注册并创建新 workspace。未见官方邀请双份。（官网 2026-12-04 核对；线索来源：Perq https://perq.sh/）
+ngrok Free：一次性含 5 美元用量，最多 3 个在线 endpoints
+ngrok
+官网定价页写明 Free 方案：一次性包含 5 美元用量（$5 of one-time included usage），超出额度后不再提供额外用量；最多 3 个在线 endpoints、最多 1GB 数据传输、最多 20k 次 HTTP/S 请求；HTTP/S endpoints 会显示 interstitial 页面；公共 endpoints 使用分配的 dev domain；1 名团队成员；标价 0 美元。Free Plan Limits 文档写明：出站流量 1 GB/月、HTTP 请求 20,000 次/月、TCP 连接 5,000 次/月；在线 endpoints 最多 3 个、并发 agent 3 个、用户 1 名；含 1 个自动分配的 dev domain（例如 your-assigned-name.ngrok-free.app）。领取：打开 dashboard.ngrok.com/signup 注册，或在定价页选择 Start for free。未见官方邀请双份。（官网 2026-12-05 核对；线索来源：Perq https://perq.sh/）
+CircleCI Free：每月 30,000 credits，无需信用卡
+CircleCI
+官网定价页 Free 方案写明：0 美元/月，无需信用卡（No credit card required）；使用 small Docker resource class 时最多 6,000 构建分钟；每月最多 5 名活跃用户；支持 Docker、Windows、Linux、Arm、macOS 与自托管 runner；并发 30x。定价对照表写明 Free 为每月 30,000 免费 credits。Credits 文档写明：Free Plan 组织每月获得 30,000 credits，用于个人（非开源）用量；另含 1 GB 网络传输和 2 GB-months 存储，超出部分从每月 credits 中扣除；credits 用尽后任务将无法运行。公开 Linux 开源构建最多可使用每月 400,000 credits；macOS 开源构建另有每月 30,000 credits。领取：打开 app.circleci.com/signup 注册。未见官方邀请双份。（官网 2026-12-05 核对；线索来源：Perq https://perq.sh/）
+开源计划
+SonarQube for OSS：公开 OSI 许可仓库永久免费，含 Gitar AI Code Review
+SonarSource
+官网定价页 OSS maintainers 一栏写明：永久免费（Free forever）。公开的、采用 OSI 许可的仓库可获得 SonarQube for OSS 和 Gitar AI Code Review for OSS，功能与付费 Pro 方案相同。领取：SonarQube for OSS 打开 sonarcloud.io/create-organization 创建组织；Gitar AI Code Review for OSS 通过定价页给出的官方申请表领取。未见官方邀请双份。（官网 2026-12-05 核对；线索来源：Perq https://perq.sh/）
+SonarQube Team 免费档：私有项目最多 50k LOC，无需绑卡、无到期
+官网定价页 Developers 一栏写明：永久免费（Free forever）。SonarQube Team Plan 对私有项目免费，最多 50k LOC，无需银行卡、无到期（No card, no expiry）。常见问题也写明：免费档可用来在私有项目上试用 SonarQube，私有项目最大 50k LoC。领取：打开 www.sonarsource.com/products/sonarqube/cloud/signup-free/ 注册。未见官方邀请双份。（官网 2026-12-05 核对；线索来源：Perq https://perq.sh/）
+PromptLayer Free：每月 2.5k 次请求与 250 次评测，5 名用户
+PromptLayer
+官网定价页写明 Free（for hackers）方案：0 美元/月；5 名用户；每月 2.5k 次 Requests；1 个 Workspace；每月 250 次 Eval Cell Executions；单个 Dataset 最大 10MB。对照表还写明 Free 含每月 750 次 Agent Node Executions，以及 10 个 Prompts。领取：打开 dashboard.promptlayer.com/create-account 注册。未见官方邀请双份。（官网 2026-12-05 核对；线索来源：Perq https://perq.sh/）
+Confident AI Free Forever：2 个席位、每周 5 次测试运行
+Confident AI
+官网定价页写明 Free Forever 方案：0 美元。限制为 2 个 user seats、1 个 project；每周 5 次 test runs（超出后追加测试会被锁定）；1 GB-month 的 trace spans（超出后追加 spans 会被丢弃）。领取：打开 cloud.confident-ai.com/auth/signup 注册，或在定价页选择 Try Now For Free。未见官方邀请双份。（官网 2026-12-05 核对；线索来源：Perq https://perq.sh/）
+Synthesia Basic：每月 500 credits，含 10 分钟 Studio 视频或配音，无需信用卡
+Synthesia
+官网定价页写明 Basic 方案 0 美元/月，每月 500 credits。免费额度含 10 分钟 Studio 视频制作或配音、3 次 survey responses，以及 500 credits 可用于各项功能。首页写明 Basic 免费、无需信用卡；每月 500 credits，足够制作最多 10 分钟视频或 10 分钟 AI Dubbing。定价页还写明 Basic 档用 Syren 制作的视频最长 3 分钟，且带 Synthesia 水印；未使用的每月额度不结转到下个账期。领取：打开 app.synthesia.io/welcome 注册，或在定价页 Basic 选择 Get started。未见官方邀请双份。（官网 2026-12-06 核对；线索来源：Perq https://perq.sh/）
+Tavus Developer Basic：25 分钟对话视频与 5 分钟视频生成，免预付款
+Tavus
+官网定价页 Developer 方案中，Basic 档写明 Free、无需预付款（No upfront payment），面向需要快速试用的产品开发个人。包含：Whitelabeled APIs；25 分钟 AI conversational video（亦写 25 minutes of AI conversation，支持完整 CVI 视频或仅语音）；5 分钟 AI Video Generation；25 个 stock replicas / stock AI humans；支持 30 种以上语言。同页还写明 No credit card required。领取：打开 platform.tavus.io/auth/sign-up?is_developer=true 注册开发者账号，或从定价页 Basic 选择 get started。未见官方邀请双份。（官网 2026-12-06 核对；线索来源：Perq https://perq.sh/）
+Roboflow 免费档：每月 10 credits，约可训练 30 个模型或跑 8 万次推理，无需信用卡
+Roboflow
+官网定价页写明面向个人和初创的 Free Tier 为 0 美元，每月包含 10 credits，Enough to train ~30 models or run 80,000 inferences。常见问题写明：Free Tier 含每月 10 credits、私有项目、可下载模型权重；无需信用卡，只有购买 credit pack 才会收费。领取：打开 app.roboflow.com/login 注册或登录（定价页 Get Started for Free / Start for Free）。未见官方邀请双份。（官网 2026-12-06 核对；线索来源：Perq https://perq.sh/）
+Roboflow Research：申请后每月 50 credits，15 名成员与 20 个项目
+官网研究页写明面向 researcher or student，可申请 Research Credits。计划功能包括：Enhanced image augmentations；每月 50 credits；15 名 team members；20 个 projects；以及 RF-DETR Research License（可将 Platform Model Licensed 的 RF-DETR 权重用于非商业研究）。领取：打开 research.roboflow.com/credits 申请（页面 Apply for Research Credits / Apply for Credits）。未见官方邀请双份。（官网 2026-12-06 核对；线索来源：Perq https://perq.sh/）
+LandingAI Explore：新账户起步赠 1,000 credits，按量付费且无需信用卡
+LandingAI
+官网定价页 Explore 方案写明面向验证和原型开发的开发者，或不需要 Team 方案功能的非经常性工作。按量付费：$1 buys 100 credits；Start with 1000 free credits。页脚写明 Free tier available. No credit card required。对照表写明 Explore 为 1 个 user seat、Community 支持。领取：打开 ade.landing.ai 注册（定价页 Get Started 链到 ade.landing.ai/plan）。未见官方邀请双份。（官网 2026-12-06 核对；线索来源：Perq https://perq.sh/）
+ClearML Community：3 人及以下团队免费，含 100GB 存储与每月 100 万次 API 调用，无需信用卡
+ClearML
+官网定价页写明可在 ClearML 托管服务器上使用 AI Development Center。Community 方案标为 FREE，面向最多 3 人的团队，适合个人、研究人员、学术界和小型项目团队，价格 0 美元，无需信用卡。包含 Dataset Versioning、Model Training、Experiment Management 等功能，以及 100GB Free Artifact Storage、1GB Metric Events、每月 1M API Calls。领取：打开 app.clear.ml/login 注册或登录（定价页 Get Started）。未见官方邀请双份。（官网 2026-12-06 核对；线索来源：Perq https://perq.sh/）
+Neo4j AuraDB Free：托管图数据库 0 美元，无需信用卡或其它支付方式
+Neo4j
+官网定价页写明 AuraDB Free 面向 Learn and Explore Graphs，价格 0 美元，标注 Start learning，无需信用卡或其它支付方式，并可使用全部 graph tools。官方配额页写明 AuraDB Free 是 perpetual free tier，用于 learning, prototyping, and small projects；上限为 200,000 个 Nodes、400,000 个 Relationships、1GB Storage；Uptime SLA 为 None；每个实例最多 1 个数据库；备份为 On-demand，同时只保留 1 backup。创建实例文档写明每个账号只能创建一个 Free instance。领取：打开 console.neo4j.io 注册（定价页 Start learning / Get started free）。未见官方邀请双份。（官网 2026-12-07 核对；线索来源：Perq https://perq.sh/）
+Nile Free：Postgres 0 美元，无限数据库与租户库，含 5000 万 query tokens 与 1 GB 存储
+Nile
+官网定价页写明 Free 方案面向 prototyping or side projects，价格 0 美元，并写明 No pauses, always available。包含：# of databases Unlimited、# of tenant DBs Unlimited、# of vector embeddings Unlimited；Serverless compute 为 50 million query tokens，超出后每百万 token 0.06 美元；Storage 为 1 GB，额外存储每 GB 1.50 美元；# of connections 为 500；含 Tenant isolation、Autoscaling、Connection pooling、No cold start；Region availability 为 All。常见问题写明多数限额按 workspace 计算，因此免费档可提供 unlimited DBs；免费档数据库不会暂停、没有 cold start。领取：打开 console.thenile.dev 注册（定价页 Start now / Sign up）。未见官方邀请双份。（官网 2026-12-07 核对；线索来源：Perq https://perq.sh/）
+Deepnote Free：最多 3 名编辑与 5 个项目，无限 Basic 机器（5 GB RAM、2 vCPU），永久免费
+Deepnote
+官网定价页写明 Free 是面向 aspiring data analysts and scientists 的免费方案，标注 Free forever。包含：最多 3 名 editors、最多 5 个 projects、Limited Deepnote AI、无限 Basic machines（5 GB RAM, 2 vCPU），以及 7 day revision history。对照表还写明 Viewers 为 Unlimited；AI code completion 每月 10 completions；Deepnote Agent、Generate code、Edit code、Explain code 均为每月 5 calls；Basic 机器在免费档为 Unlimited；Inactivity period 为 15 minutes。领取：打开 deepnote.com/sign-up 注册（定价页 Get started）。未见官方邀请双份。（官网 2026-12-07 核对；线索来源：Perq https://perq.sh/）
+Warp Free：终端 0 美元/月，含 Warp Agent CLI，可自带密钥，最多 30 条云端对话
+Warp
+官网定价页写明 Free 面向希望使用 Warp 现代终端、并可选用 Warp AI 或自带模型的开发者，价格 0 美元/月。包含核心终端功能，以及 Warp Agent CLI access：可在 macOS 或 Linux 的任意终端使用 Warp Agent，包括通过 SSH。可按需购买额外 agent usage，无需订阅。Bring your own AI inference 可用自己的 OpenAI、Anthropic 或 Google API 密钥，或连接 SuperGrok、自定义 OpenAI-compatible endpoint；也可使用 ChatGPT 登录，把订阅中包含的 Work 和 Codex 用量用在 Warp。该自带推理适用于个人用户以及 10 人及以下的组织，且须遵守 Warp 服务条款；更大规模组织需使用 Warp Business 或 Enterprise。另含有限的 cloud agents、Warp Drive 与协作功能；Limited cloud conversation storage 写明 Free includes up to 30 cloud-stored conversations。领取：打开 warp.dev/download 下载，或在 app.warp.dev/login 登录（定价页 Download Now）。未见
+Agenta Hobby：0 美元永久，注册赠 500 credits，每天 75 credits（每月最多 10 天）
+Agenta
+官网定价页写明 Hobby 面向 individuals trying Agenta and building their first agents，价格 $0 forever。包含：注册即送 500 bonus credits；75 free credits a day, on up to 10 days a month；2 concurrent tasks；1 project and 2 team members；Agents get their own computer and browser；AI Drive；1,000+ integrations and MCP servers；可将 agent 发布到 Slack、WhatsApp 和 Telegram；Approvals and tool permissions；Public REST API、API keys 和 Python SDK；可使用自己的 API key 或 ChatGPT subscription；Community support on GitHub。页脚写明 Sign up in seconds, no credit card required。FAQ 写明每日 credits 在当天结束（midnight UTC）过期，用完后没有超额扣费；Hobby 不可另购 credits。领取：打开 cloud
+Sevalla：新用户注册赠 20 美元额度，有效期 1 个月（需绑定信用卡）
+Sevalla
+官网定价页 FAQ 写明 Every new user receives $20 in credits valid for 1 month。可用于试用 demo applications，或绑定信用卡后部署自己的项目。免费额度会优先扣减，用完之前不会实际扣费。该页同时写明需要 card on file 以核实身份并防止滥用，当前绑定卡片时不会扣费；接受 Visa、Mastercard（含 Maestro）、Discover 和 American Express，不接受 PayPal 或支票。另写明 Static site hosting is free，限制包括 1GB size limit/site、100GB free bandwidth、600 free build minutes、100 sites per account，并须遵守 fair use policy。领取：打开 app.sevalla.com 注册（定价页 Get Started）。未见官方邀请双份。（官网 2026-12-08 核对；线索来源：Perq https://perq.sh/）
+HoneyHive Developer：免费，每月 10,000 events，最多 5 名用户，数据保留 30 天，无需信用卡
+HoneyHive
+官网定价页写明 Free / Developer 方案面向 Start building，标注 No credit card required。包含：10,000 events per month；Automated & human evaluations；Up to 5 users；Prompt versioning & deployments；Full observability suite；CI/CD integration；30-day data retention；Community support。对照表还写明 Developer 档 Number of Events per month 为 10,000、Data Retention 为 30d、Max Requests per Minute 为 1,000。领取：打开定价页 Start for free 注册。未见官方邀请双份。（官网 2026-12-08 核对；线索来源：Perq https://perq.sh/）
+Couchbase Capella Free Tier：永久免费 Operational 集群，每组织限 1 个
+Couchbase
+官方文档《Create an Account and Deploy Your Free Tier Operational Cluster》写明，可创建账号并部署 forever free tier operational cluster，没有时间限制，在集群保持可用时不会因到期而产生额外费用。每组织只能有 1 个 free tier operational cluster；超过 72 hours of inactivity 会自动关闭（释放计算资源但保留数据和状态），超过 30 days 无活动则会删除，期间会发邮件提醒。注册可通过 Email、GitHub 或 Google，文档指向 Couchbase Capella Sign-up 页。部署时可选择 AWS、Google Cloud 或 Azure。免费档不提供 Health Advisor dashboard，也不能在 Operational Insights 中部署 free tier 集群。领取：打开 cloud.couchbase.com/sign-up 注册。未见官方邀请双份。（官网 2026-12-08 核对；线索来源：Perq https://perq.sh/）
+Botpress Free：0 美元，100 次 conversations，3 个 seats 与 3 个 AI agents
+Botpress
+官网定价页写明 Free 方案价格 $0，含 100 conversations，并标注 No top-ups or overages。Includes：3 seats；3 AI agents；Help Center；Community support。对照表写明 Free 档 Included conversations 为 100；Seats 为 3；AI agents 为 3；Table rows 为 1K；Vector storage 为 100MB；File storage 为 100MB。FAQ 写明 Free is hard-capped with no add-ons；Credit grant auto-recharge isn't available on Free/Community plans。领取：打开 sso.botpress.cloud/registration 注册（定价页 Get started free）。未见官方邀请双份。（官网 2026-12-08 核对；线索来源：Perq https://perq.sh/）
+Suno Free：0 美元/月永久免费，每天 50 个 song credits
+Suno
+官网定价页写明 Free 方案面向 Turn any idea into a song. No cost, just creativity.，价格 $0 / month，标注 Free forever。包含：Access to [redacted]s；50 song credits per day；Standard features only；Upload up to 8 min of audio；Shared creation queue。不包含：No monthly song downloads；No commercial rights；No add-on song credit purchases；No stem separation。领取：打开定价页 Join Suno for free。未见官方邀请双份。（官网 2026-12-09 核对；线索来源：Perq https://perq.sh/）
+CodeAnt Free：0 美元，最多 10 名开发者，每月 50 次 AI PR reviews，无需信用卡
+CodeAnt AI
+官网定价页写明 CodeAnt Free：Free for teams of up to 10 developers。Start free with GitHub，标注 No card。Also on GitLab, Bitbucket and Azure DevOps。包含：10 private repos, 250K lines，plus all public repos；10 CVE fix PRs a month；50 AI PR reviews a month for the whole company；1 cloud account checked once a month；30 days of history。领取：打开 app.codeant.ai（定价页 Start free with GitHub）。未见官方邀请双份。（官网 2026-12-09 核对；线索来源：Perq https://perq.sh/）
+Nhost Starter：0 美元/月，1 个项目，1 GB 数据库、1 GB 存储、5 GB egress
+Nhost
+官网定价页写明 Starter 面向 Get your idea off the ground for free.，价格 $0 / month。Limit of 1 project. Project paused after 1 week of inactivity。包含：1 GB database；1 GB storage；5 GB egress；Functions；Realtime；APIs；IaC；Automated deployments；Unlimited users；OAuth providers；Community support。FAQ 写明免费组织里可以有多个项目，但同一时间只能有 1 个处于 active，可按需暂停和恢复。领取：打开 app.nhost.io/signup 注册。未见官方邀请双份。（官网 2026-12-09 核对；线索来源：Perq https://perq.sh/）
+Firmable 开发者 API：注册送 100 美元额度，每月 1 日再加 10 美元
+Firmable
+官网开发者定价页写明：The Firmable Data API is live. $100 in free credit when you sign up。Free on sign-up：$100 In credits, the moment you create an account。Every month +$10，40 credits on the 1st of every month, Sydney time。Unused monthly credits lapse at month end。每个 credit 为 $0.25 USD。页面写明 $100 注册额度约等于 400 个公司或个人档案，或 10,000 条 Decisions 回答。可用于 Firmable public API 和 MCP server。领取：打开 platform.firmable.com/sign-up 创建开发者账号。未见官方邀请双份。（官网 2026-12-10 核对；线索来源：Perq https://perq.sh/）
+Voicegain：注册送 50 美元平台额度，无需信用卡
+Voicegain
+官网开发者页写明：Sign up free with $50 of credit — no credit card, no demo call。入门步骤写明 Create a free account. Email and password, or sign in with Google. No credit card required. You get $50 of platform credit on signup。平台提供语音转文字、电话机器人、语音分析和 MRCP ASR。领取：打开 app.voicegain.ai 注册并获取 API key。未见官方邀请双份。（官网 2026-12-10 核对；线索来源：Perq https://perq.sh/）
+Supermemory Free：0 美元，每月含 5 美元用量
+Supermemory
+官网定价页写明 Free 方案价格 $0，$5 of usage included。包含 All plugins: Claude Code, Cursor, Hermes and more；Full search and memory API；1 team seat, unlimited end users；Email support。FAQ 写明 What does the free plan include? $5 of credits every month. Spent on one thing alone, that covers 1 million tokens of memory ingestion, or 5 million tokens of SuperRAG text, or 1 million searches。订阅额度按月重置。领取：打开 console.supermemory.ai，点 Start free。未见官方邀请双份。（官网 2026-12-10 核对；线索来源：Perq https://perq.sh/）
+JigsawStack Free：0 美元/月，每月 100 万 tokens，需在网站页脚放置徽章
+JigsawStack
+官网定价页写明 FREE 方案 $0 / month，Great for side projects。包含 All models；1M tokens free；2-day log retention；Basic email & community support；1 free project；1 team member。并写明 Include the JigsawStack badge on your website footer。对照表写明 Included Tokens 为 1 million / month。免费方案用完当月额度后请求会暂停。领取：打开 jigsawstack.com/dashboard。未见官方邀请双份。（官网 2026-12-10 核对；线索来源：Perq https://perq.sh/）
+VLM Run Starter：0 美元/月，注册送 10 美元余额
+VLM Run
+官网定价页写明 Starter 方案 $0 /mo，Pay-as-you-go，Usage billed in USD，$10 free signup balance。该档另写明 Up to 10 requests/min、Community Discord、Basic Usage Logs。页面导语写明 Start free with a $10 balance。领取：打开 app.vlm.run 注册，点 Get Started for Free。未见官方邀请双份。（官网 2026-12-10 核对；线索来源：Perq https://perq.sh/）
+Ristria Free：每月 1,500 credits，卡片校验后解锁，不扣费
+Ristria
+官网定价页写明 Free 方案 $0 / month。Try every endpoint and MCP tool. A card check unlocks the credits, with no charge. Credits renew every month。Credits / month：1,500。页面写明 One credit is one search with extracted passages, one extraction, one site map or one similarity query。免费档另列 Operations / min 20、Requests in parallel 2，以及 All MCP tools and REST endpoints。领取：点击 Get free API key，打开 app.ristria.com/sign-up。未见官方邀请双份。（官网 2026-12-11 核对；线索来源：Perq https://perq.sh/）
+Sandscale Free：每月 100 小时，同时运行 3 个 box，5 GB 存储
+Sandscale
+官网定价页写明 Free 方案 for trying it out，$0 /month：100 hours a month、3 at once、5 GB storage、One workspace。页面写明 A box counts while it runs: paused time is free。Sandscale 提供给编码智能体用的 microVM 沙箱和云端工作区。领取：点击 Start free，打开 cloud.sandscale.dev/auth/signup。未见官方邀请双份。（官网 2026-12-11 核对；线索来源：Perq https://perq.sh/）
+Landbase：每个新账号送 1,000 credits，无需信用卡
+Landbase
+官网定价页写明 Start with 1,000 free credits。Free to start 一栏写明 1,000 free credits，Every new account gets 1,000 credits to search, qualify and enrich. No credit card required。定价拆解写明 Search 约 25-50 credits，Email Enrichment 1 credit（每个已验证邮箱），Phone Enrichment 10 credits（每个已验证手机号），未验证结果 0 credits。领取：点击 Claim your credits 或 Start for free，打开 platform.landbase.com/sign-up。未见官方邀请双份。（官网 2026-12-11 核对；线索来源：Perq https://perq.sh/）
+CodeGPT Free：每天 10 次 Economy 模型交互，另送 1 美元高级模型欢迎额度
+CodeGPT
+官网定价页写明 Free 方案 AI coding every day, free forever，$0 /mo：10 free interactions every day on Economy models；$1.00 welcome credit for premium models；Bring your own API keys — unlimited。FAQ 写明 Free gives you 10 interactions a day on Economy models, a $1.00 welcome credit for premium models, and unlimited use of your own API keys。页脚写明 Start free with 10 interactions every day. No credit card required。领取：点击 Start For Free，打开 app.codegpt.co/signup。未见官方邀请双份。（官网 2026-12-11 核对；线索来源：Perq https://perq.sh/）
+ScaleDown：2026 年 12 月五个模型不限量免费使用
+ScaleDown
+官网定价页写明 Unlimited Free Usage for December，标价 $0.05 划线后为 $0.00，并列出 All five models included、No rate limits、Flat pricing。表格中文本输入原价 $0.05 / 1M、图像输入原价 $0.15 / 1M 均划线为 $0.00 / 1M，Output 为 Free。官方文档 Introduction 写明 Log in or sign up at scaledown.ai and create a key from your dashboard. It’s self-serve, and free for December。五个模型为 Classify、Extract、Toolcall、Summarize、Compress。领取：在 scaledown.ai/auth 登录或注册，再从控制台创建 API key。未见官方邀请双份。（官网 2026-12-11 核对；线索来源：Perq https://perq.sh/）
+Retell AI：新账号注册送 10 美元免费额度
+Retell AI
+官网首页 FAQ 写明 New accounts get $10 in free credits。另一处写明 Yes. Retell AI gives you $10 in free credits at signup with full platform access and no contract, which covers building an agent, simulation testing, and live test calls, along with 20 free concurrent calls。定价页结构化数据写明 Yes. New accounts get $10 in free credits at signup, with full platform access and no contract。领取：打开 dashboard.retellai.com，点击 Try for free 或 Sign up for free 注册。未见官方邀请双份。（官网 2026-12-11 核对；线索来源：Perq https://perq.sh/）
+Gemini Team Standard：30 天免费试用，最多 5 名用户（需绑卡，试用期内不扣费）
+Google Gemini
+Google Cloud 官方文档 About the free trial 写明：Try the Gemini Team Standard plan with your team for 30 days at no cost before your paid subscription starts。Trial length：30 days, starting on the day that you sign up；Users：1 to 5 users；Cost during the trial：None；Payment method：Required at sign-up. Your card isn't charged during the trial。试用结束后订阅会自动转为付费；添加超过 5 名用户会立即结束试用并开始付费；在订单摘要 Starting 所示日期前取消订阅，不会被收取订阅费。Premium 计划没有免费试用。注册文档写明需用工作邮箱注册，Google 会向该邮箱发送验证码。领取：在 enterprise.gemini.google.com/signup/gemini_team 用工作邮箱在线注册 Standard 计划。未见官方邀请双份。（官方文档 2026-12-12 核对；线索来源：Telegram https://t.me/SLIVERKISS_BLO
+Freepi：Particle-1、DeepSeek V4.1 Flash、GLM 5.3 Flash 限时免费不限量，GitHub 注册领 5,000 credits；邀请好友双方每天各加 5,000 credits
+Freepi
+官网模型页写明 Every model you can use free in Freepi，其中 Particle-1、DeepSeek V4.1 Flash、GLM 5.3 Flash 标注 Free Unlimited: limited time；更新日志 v0.6.14 写明 Free Unlimited for a limited time: Particle, DeepSeek V4.1 Flash and GLM 5.3 Flash use no credits。Credits 页写明 You showed up：+5,000 credits for showing up. Sign up with GitHub to claim it. Your GitHub account must be at least 30 days old. One claim per person。官方邀请：Referrals 页写明 When a friend you invite makes their first request, you both get +5,000 credits a day on top of your normal daily allowance, for 30 days，最多同时 10 位好友。领取：安装 Freepi CLI（npx -y free-p
+待核实
+智谱 BigModel 邀请注册 Token 礼包
+我正在智谱大模型开放平台 BigModel.cn上打造AI应用，智谱新一代旗舰模型 GLM-5.3 已上线，在推理、代码、智能体综合能力达到开源模型 SOTA 水平，通过我的邀请链接注册即可获得 2000万Tokens 大礼包，期待和你一起在BigModel上畅享卓越模型能力。
+硅基流动推荐官计划：认证领 16 元券，邀请双方各得 16 元
+硅基流动官方「推荐官」计划活动页写明：活动持续至 2026 年 12 月 31 日。完成实名认证后，可在活动中心「认证专享礼」领取 1 张 16 元通用代金券；成为推荐官并分享邀请链接或邀请码，好友完成注册且实名认证后，双方各得 16 元通用代金券，活动期内邀请人数不设上限。代金券自获得之日起 180 天内有效，可用于 API 调用、批量推理和微调训练（含 Pro 模型）。领取：打开官网活动说明，注册并完成实名后按「活动中心 → 认证专享礼 / 推荐官计划」操作。（官网 2026-11-14 核对）
+讯飞星辰 MaaS：Spark-X2.6 零门槛领取 10 亿 tokens 免费额度
+科大讯飞
+科大讯飞星辰 MaaS 平台页面标注：“Spark-X2.6 赋能开发者，零门槛领取 10 亿 tokens 免费额度。”页面同时提供热门模型、模型体验、推理服务查询、平台指南及账单查询入口。官方页面：https://maas.xfyun.cn/overview（核对日期：2026-11-05）
+腾讯云 TokenHub：新人每模型 100 万 Tokens 体验包
+腾讯云 TokenHub
+官方文档：TokenHub 每主账号一次免费体验；语言模型与多模态理解模型均提供 100 万 Tokens，有效期 1 年；活动截至 2026-12-31。领取：控制台模型广场「新用户福利」勾选领取，或启用管理页领取，部分模型首次调用自动领。未见邀请双份。免费额度优先消耗，用尽后需开后付费才继续计费。（官网 2026-11-01 核对；线索来源：FLAH / freellmapihub.com）
+知乎数据开放平台：每日免费调用额度（限时优惠），登录创建 Access Secret 即用
+知乎
+知乎数据开放平台官方「服务价格」文档写明：平台提供每日免费调用额度；部分服务共用同一额度组，同一知乎账号下多个 Access Secret 共用该账号额度；每日额度按北京时间 00:00 重置，未用完的次数不结转。文档同时写明：每日免费额度属于限时优惠，后续可能根据活动情况调整。各服务适用的额度及当前剩余次数，以「个人中心 - 用量统计 - 各接口限免额度」为准。文档中写明了以下默认次数：问题推荐与问题回答共用「问题发现」额度，默认每个租户每个自然日 100 次，未实名等低额度用户为 10 次；我的创作全文、评论、账号统计、单篇统计共用「创作能力」额度，默认每个租户每个自然日共计 500 次，未实名等低额度用户为 10 次；PDF 解析与 PPT 生成共用小工具日额度，普通用户每天 10 次，低额度用户每天 2 次。知乎搜索、全网搜索、热榜、直答等接口的具体免费次数，官网文档未公示数字，需在个人中心查看。免费额度用完后，可按文档「服务价格」表付费调用，例如全网搜索 5 元／千次、知乎搜索 20 元／千次。领取：打开 https://developer.zhihu.com/profile 获取 Access Secret，按文档中心的 Bearer 鉴权方式调用。无官方邀请双份。官网未写该限时优惠的结束日期。（官网 2026-11-15 核对；线索来源：Telegram @SLIVE
+硅基流动：Xing4.1-Preview 输入、输出、缓存命中均为免费 / M Tokens（限时免费）
+官网模型页写明 Xing4.1-Preview（模型标识 XingChenAGI/Xing4.1-Preview）在线推理价格：输入 tokens、输出 tokens、缓存命中 tokens 均为免费 / M Tokens，并将该模型标注为「New | 限时免费」。发布日期 2026-11-27，模型厂商为天翼 AI。领取：在硅基流动官网注册后获取 API Key，使用上述模型标识，经 Base URL https://api.siliconflow.cn/v1 调用（官方示例为 POST /v1/chat/completions）。官网未公布免费截止日。无官方邀请双份。（官网 2026-11-27 核对；线索来源：Telegram @SLIVERKISS_BLOG/1070）
+Scaleway Generative APIs 免费档：100 万 tokens 与 60 分钟音频转写
+Scaleway
+Scaleway 官网 Model-as-a-service 定价页写明：Generative APIs（Serverless）提供免费档，含 100 万 tokens 与 60 分钟音频转写，可用于试用模型。领取：打开 https://www.scaleway.com/en/generative-apis/ 注册并使用 Generative APIs。无官方邀请双份。（官网 2026-11-17 核对；线索来源：Perq https://perq.sh/offers/scaleway-generative-apis-free）
+LG K-EXAONE 2.5 API 免费开放（OpenAI 兼容）
+LG AI Research
+LG AI Research 2026-11-09 官方新闻：K-EXAONE 2.5 API 通过 EXAONE API Platform（docs.exaone.ai）免费开放，开发者、创业公司、企业、研究机构等任何人取得 API Key 即可免费用于服务开发和研究。官方文档写明接口兼容 OpenAI（POST https://api.exaone.ai/v1/chat/completions，模型名 k-exaone_v2.5），纯文本模型，最大上下文 524,288 tokens。领取：在 docs.exaone.ai 注册并申请 API Key 后调用。官方未写调用次数上限，此处不代填。无官方邀请双份。（官网 2026-11-10 核对；线索来源：Telegram @SLIVERKISS_BLOG/1033）
+Laminar 免费档：每月 1 GB 追踪数据，数据保留 7 天
+Laminar
+Laminar（AI 智能体追踪与观测平台）的 Free 档：官网定价页写明 $0/月，含 1 GB 数据（无超量计费）、7 天数据访问、1 个项目、1 个席位、社区支持，不含 Signals。领取：在 laminar.sh 注册后即为 Free 档，点 Get Started 开始。无官方邀请双份。（官网 2026-11-10 核对；线索来源：Perq https://perq.sh/offers/laminar-free）
+Make 免费版：每月 1000 credits 自动化额度
+Make
+Make（原 Integromat，可视化自动化平台）官方定价页常见问题写明：Free 档每月 1000 credits（大多数动作消耗 1 credit），含 1 MB 数据存储、1 个 data store；credits 在账期结束时作废。领取：在 make.com 注册即为 Free 档。无官方邀请双份。（官网 2026-11-14 核对；线索来源：Perq https://perq.sh/offers/make-free）
+Regolo.ai 30 天免费试用：每天 1M tokens，可用全部 Core Models，无需信用卡
+Regolo.ai
+官网定价页写明：Free Trial 为 START YOUR 30-DAY FREE TRIAL，Get full access to all Core Models. No credit card required, no commitment；并写明 1M tokens per day、Full access for 30 days, then choose a plan。FAQ 写明 You get 30 days of full, unrestricted access to all Regolo core models — no credit card required. Simply sign up, grab your API key, and start building。领取：打开 regolo.ai/pricing，选择 Start Free Trial，或访问 https://regolo.ai/signup 注册。无官方邀请双份。（官网 2026-11-19 核对；线索来源：Perq https://perq.sh/offers/regolo-free-trial）
+OpenAI 学术研究人员计划：下一轮 5 万名额，获批后本人及最多 2 名合作者免费用 ChatGPT Plus 最长 12 个月
+OpenAI
+OpenAI 2026年11月16日公告写明：正在扩大 ChatGPT 学术研究人员计划，为全球最多20万名研究人员提供免费使用权限；下一轮申请于11月23日（星期一）开放，按先到先得向符合条件者发放5万个新资助名额；每个名额让获资助者及最多两名合作者免费使用 ChatGPT Plus。已在候补名单且符合条件者，会在申请开放前收到激活说明邮件。官方帮助中心写明：当前自助申请获批后获3个免费 Plus 席位，使用期限最长12个月（1个给获批研究者，最多2个给同一机构的合格合作者）；资格为受支持国家符合条件学术机构的研究教职或博士后，近3年有相关领域发表，并计划用于学术研究；领域包括生物科学、化学与材料、计算机科学、地球与行星科学、工程、数学和物理；满足条件不保证获批；目前新申请关闭，新登记进入信息性候补名单；合格合作者包括同一机构的研究学生，但学生合作者资格不能单独作为申请人申报。研究人员使用权限页写明：覆盖除中国和中国香港以外的所有地区；不含 API credits。无官方邀请双份。（官网 2026-11-20 核对；线索来源：Telegram @SLIVERKISS_BLOG/1063）
+Telnyx：Pretrial 账号注册即送 25 美元 AI 额度，无需信用卡
+Telnyx
+官网帮助中心「Telnyx Pretrial Accounts」写明：A Pretrial account lets developers try Telnyx AI products — with no credit card, no payment setup, and no commitment. Sign up, get $25 in AI credits, and start building right away。同页写明另含 One US local phone number，额度在注册后自动到账，覆盖 Telnyx AI 产品用量。领取：打开 telnyx.com/sign-up，用邮箱注册，查收 magic link 登录即可。无官方邀请双份。（官网 2026-11-26 核对；线索来源：Perq https://perq.sh/offers/telnyx-pretrial-ai-credits）
+Morph：Free 方案每月 200 次请求，含 250K credits
+Morph
+官网定价页写明：Free tier: 200 requests/month。订阅方案表 Free 方案为 $0，Credits 为 250K，Rate limits 为 Low；并写明 1 credit ≈ $0.00001，Credits apply to every product (Fast Apply, WarpGrep, Compact)。FAQ「What counts as a request?」写明：Each API call to Fast Apply, WarpGrep, or Compact counts as one request against the free-tier 200/mo cap；超出后按 per-token 或 plan-credit 计价。FAQ「Do credits roll over?」写明：No; credits reset monthly on the subscription date。领取：打开 morphllm.com/pricing 注册 Free 方案。无官方邀请双份。（官网 2026-11-27 核对；线索来源：FLAH https://freellmapihub.com/）
+Hanzo AI：新账号赠 5 美元试用额度（无需信用卡）
+Hanzo AI
+官网 Startups 文档写明：即使未加入创业计划，新账号仍可获得 5 美元免费试用额度，无需信用卡。领取：打开 platform.hanzo.ai 注册并领取 5 美元试用额度。官方 Referral & Affiliate Program 文档写明：通过官方邀请链接注册的组织会立即获得 20 美元平台额度。本条收录的是面向所有新账号的 5 美元试用，不是最高 15 万美元的创业云券。（官网 2026-11-28 核对；线索来源：Perq https://perq.sh/）
+JetBrains Junie Lite：免费基线模型档（开放至 2026-12-31，无需绑卡）
+JetBrains
+官网文档写明：Junie Lite 是 JetBrains 编程助手 Junie 的免费基线模型档，不是试用、也不会倒计时消耗；同时写明该档开放至 2026 年 12 月 31 日。未公布具体配额数字；官方将正常使用描述为 virtually unlimited，但底层模型有容量上限，达到后请求会停止、不会降级到其他模型。凡拥有 JetBrains 账号即可使用（含免费账号以及有效的 AI Pro、AI Ultimate 授权）。在 JetBrains Air 或 Junie CLI 中登录后，首次请求即自动开通，无需单独报名，也无需绑卡；CLI 可用 /model 手动选择。不适用于 Junie API key 认证、Central CLI、AI Seats，以及 JetBrains AI Assistant。当前底层模型为 OpenAI GPT-6 Luna，官方写明可能更换且不另行通知。无官方邀请双份。（官网 2026-11-30 核对；线索来源：Perq https://perq.sh/）
+Tavily 学生计划：免费 4 个月 Project Plan（每月 4,000 API credits）
+官网帮助中心写明：学生可获得 4 个月 Project Plan 免费使用权，含每月 4,000 API credits。验证方式二选一：用官方学生邮箱发信至 support@tavily.com，或向客服提供学生证副本。通过后会收到优惠码；在 Tavily 账户的 Billing 页面，于 Project Plan 下点击 Upgrade，在 Add Promotion Code 栏兑换。官方写明可用于研究、课程和黑客松等学业用途。无官方邀请双份。（官网 2026-11-30 核对；线索来源：Perq https://perq.sh/）
+Flowise Cloud Free：0 美元/月，2 个 Flows & Assistants，每月 100 Predictions，5MB 存储
+Flowise
+官网首页定价区写明 Start building for free, then scale with your users and teams。Free 方案价格 $0 /month，包含：2 Flows & Assistants；100 Predictions / month；5MB Storage；Evaluations & Metrics；Custom Embedded Chatbot Branding；Community Support。领取：打开 cloud.flowiseai.com/register 注册（首页 Get Started 指向 cloud.flowiseai.com/signin）。未见官方邀请双份。（官网 2026-12-08 核对；线索来源：Perq https://perq.sh/）
+Tripo AI Free：0 美元/月，每月 200 credits（约 13 个 3D 模型）
+Tripo AI
+官网定价页写明 Free 方案 Best for Explorers，价格 $0 / Month。Included Credits：200 Monthly Credits ≈ 13 Models，Shared credits across Studio and MCP。该档另写明 1 Concurrent Task、Standard Queue、Public Models · Non-Commercial Use，以及 Limited Edit History, Storage & Exports。FAQ 写明 Tripo AI offers a free trial，New users receive free credits to try AI 3D generation without any upfront payment。领取：打开 studio.tripo3d.ai 注册。未见官方邀请双份。（官网 2026-12-09 核对；线索来源：Perq https://perq.sh/）
+已过期
+WorkBuddy / CodeBuddy：腾讯混元 Hy4 限时免费（11 月 4 日–15 日）
+腾讯 WorkBuddy / CodeBuddy
+腾讯混元 11 月 4 日发布 Hy4 正式版（首次加入视觉理解，支持电脑操作），官方说明 11 月 4 日至 11 月 15 日期间，WorkBuddy / CodeBuddy 为用户提供一定额度的 Hy4 免费使用。领取：下载 WorkBuddy 或 CodeBuddy 客户端，微信或手机号登录，在模型选择里选「混元 Hy4」即可，每日赠送免费额度，订阅用户额度更高。无官方邀请双份。（官方 2026-11-04 核对；线索来源：Telegram @SLIVERKISS_BLOG）
+ZCode 周末福利：每次领取 1 亿 GLM-5.4 Token，可用至 12 月 14 日 09:00（北京时间）
+智谱 ZCode
+ZCode 官方 X 账号 @zcode_ai 于 2026-12-11 发帖写明：This weekend in ZCode: 100M GLM-5.4 tokens per claim, two drops. Claim: Dec 11, 13:00 UTC & Dec 12, 16:00 UTC, while supplies last. Use: Dec 11, 15:00 – Dec 14, 01:00 UTC. Update ZCode, claim from the in-app pop-up, then switch to the Start Plan provider. One per account. 随帖官方海报写明 GLM-5.4 Weekend Gift 100M Tokens，两轮分别于 12 月 11 日 13:00 UTC、12 月 12 日 16:00 UTC 开放，Limited per batch · First come, first served，One claim per account and device. Available only in the official ZCode app。换算北京时间：两轮分别于 12 月 11 日 21:00、12 月 13 日 00:00 开放领取，额度可用至 12 月 14 日 09:00。领取
+Vercel AI Gateway：Meta Muse Ember 1.1 限时免费至 2026-12-15
+Vercel 官方 changelog（2026-12-08）写明 Muse Ember 1.1 from Meta, previously available in stealth as stealth/tinsel-alpha, is now available on AI Gateway, free to use through Tuesday, December 15. 并写明 Requests to meta/muse-ember-1.1 are free through Tuesday, December 15, after which standard billing begins automatically. 模型页价格标为 Free，另注明 Plus $2.50 per 1K web searches，网页搜索部分不免费。领取：使用 Vercel 团队的 AI Gateway API key，以模型名 meta/muse-ember-1.1 经 AI SDK、Chat Completions、Responses 或 Anthropic Messages API 调用；也可运行 npx vercel ai-gateway setup 后在编码助手中选择该模型。这是针对单个模型的限时免费，与每月 $5 免费额度、Hobby 托管不是同一活动。未见官方邀请双份。（官网 
+Kiroween 黑客松免费领 4000 Kiro 积分
+参加 Kiroween 2026 黑客松，可在 Resources 页申请一次性 4000 Kiro 积分（用于 Kiro 模型）。须在 2026-12-01 12:00 PT 前提交申请，兑换码须在 12-04 前兑换，积分有效期至 2026-12-31 23:59 PT；申请会审核，可疑请求可能被拒。（官网 2026-10-31 核对；线索来源：TG 频道 @SLIVERKISS_BLOG）
+HeyGen Voice Turbo：语音合成 API 限时免费（至 11 月 30 日）
+HeyGen
+HeyGen 官方宣布语音模型 HeyGen Voice Turbo 通过 API 免费使用至 2026-11-30，支持 HeyGen 公共音色和用一段录音克隆的即时音色（预览期内创建即时音色免费），返回 WAV 音频链接。领取：注册 HeyGen 账号，在 API keys 页面创建 key，调用 Text to Speech 并选 Turbo 免费模型即可，官方写明不需要信用卡。说明：免费档不保证可用性和延迟，免费容量满时返回 429，需稍后重试；专业音色克隆需用 heygen-voice-1。无官方邀请双份。（官网 2026-11-04 核对；线索来源：Telegram @SLIVERKISS_BLOG）
+Fireworks AI：Muse Glimmer 30B SFT 免费至 11 月 30 日
+Fireworks AI
+Fireworks AI 的 Muse Glimmer 30B SFT 限时免费：官网定价页写明 Muse Glimmer 30B SFT is free through November 30，在 UI 和 Serverless Training API 中使用，No credit card required（免费范围是 Muse Glimmer 30B 的 SFT 训练）。领取方式：打开 fireworks.ai/pricing 点 Start a job，在 UI 或 Serverless Training API 提交 SFT 训练任务。无官方邀请双份。（官网 2026-11-14 核对；线索来源：Perq https://perq.sh/offers/fireworks-muse-glimmer-free）
+MLH Builders Week：参加活动送 1 个月 X Premium（11 月 12 日结束）
+Major League Hacking (MLH)
+MLH 的 Global Hack Week: Builders Week 线上活动时间为美东 2026-11-06 10:00 至 11-12 13:00（北京时间 11-13 02:00）。官方挑战页「SWAG CHALLENGE: Sign up for an X Premium Account」写明：用 MLH 团队邮件发来的促销码链接兑换 1 个月免费 X Premium，提交兑换成功的截图即完成挑战。活动面向 13 岁以上学生、在职开发者等，未满 18 岁需家长同意。领取：登录 MLH 在活动页注册报名，留意注册邮箱里的兑换链接。无官方邀请双份。（官网 2026-11-10 核对；线索来源：Telegram @SLIVERKISS_BLOG/1035）
+IteraCompute Auto：每月 30M 免费 tokens，无需绑卡（活动至 11 月 24 日）
+IteraCompute
+IteraCompute 官方免费页写明：通过统一的 Auto 模型 ID，每月获得 30M 免费 tokens，无需信用卡或充值；输入、缓存读取和输出 token 单价均为 $0。Auto 根据闲置容量在已上架开源模型中分配请求，包括 Qwen3.8-27B、DeepSeek V4.1 等，模型池可能变化。领取：注册并验证邮箱，或使用 Google 登录，再创建允许 Auto 的 API Key。月额度于每月 1 日 00:00 UTC（北京时间 08:00）重置，未用完不结转。本次免费活动于 2026 年 11 月 24 日 00:00（美国太平洋时间）结束。无官方邀请双份。（官网 2026-11-14 核对；线索来源：Telegram @SLIVERKISS_BLOG/1037）
+Cognition SWE-2 Flash：在 Devin Desktop 和 CLI 中免费使用至 2026-11-30
+官网博客（2026.11.04）写明：SWE-2 Flash 现已可在 Devin Desktop 和 CLI 中使用，并标注 Free through 11/30。领取：打开 cognition.com/blog/swe-2-flash，按页面指引在 Devin Desktop 或 CLI 中试用。无官方邀请双份。（官网 2026-11-19 核对；线索来源：Perq https://perq.sh/offers/devin-swe-2-flash-free）
+Envato：MiniMax H3 视频 24 小时不限量（免费账号可用，至 11 月 20 日）
+Envato
+Envato 官方 AI Video 页写明：从 2026 年 11 月 19 日 8am EST 起，可用 MiniMax H3 不限量生成 AI 视频，持续 24 小时；面向 Envato 订阅用户和免费账号用户，适用 Fair Use Policy，活动于 2026 年 11 月 20 日 8am EST 结束（北京时间 11 月 19 日 21:00 至 11 月 20 日 21:00）。领取：注册免费账号或登录已有账号，打开 elements.envato.com/ai/ai-video-generator，选择 MiniMax H3 后生成即可。无官方邀请双份。（官网 2026-11-19 核对；线索来源：Telegram @SLIVERKISS_BLOG/1062）
+Packet.ai Token Factory：API 限时免费至 2026-12-15（DeepSeek / MiniMax / Qwen）
+Packet.ai
+官网 Token Factory 计费文档写明：Token Factory is free until 15 Dec 2026；Usage made before 16 Dec 2026 00:00 UTC is not charged to your wallet, even if it's processed later；在此之前无需先充值，Playground 同样免费至该日。快速入门文档写明：注册 Packet 账号后，在控制台 Serverless → Overview 生成以 hai_tf- 开头的密钥，首次创建密钥时需验证一次手机号。模型文档（2026-11-13 核对）列出当前模型：nvidia-deepseek-v4-1-flash-nvfp4（上下文 131,072）、minimaxai-minimax-m3-1-flash（上下文 131,072）、qwen-qwen2-5-1-5b-instruct（上下文 32,768）。总览文档另写明：若侧栏没有 Serverless，说明该账号尚未开通，需联系 Support；Token Factory isn't available in every country。领取：打开 dash.packet.ai/serverless，按文档生成密钥后调用 https://api.packet.ai/v1。无官方邀请双份。
+PolyAI：12 月 1 日前注册即送 100 美元 API 额度
+PolyAI
+官网定价页 Dialog-RSN-1 API 写明：Free credit was $20 now $100；$100 for sign-ups before 1 Dec。同页另写明：Voice output Free until 1 Dec。领取：打开 poly.ai/pricing，在 1 Dec 前注册并获取 API key。无官方邀请双份。（官网 2026-11-26 核对；线索来源：Perq https://perq.sh/offers/polyai-dialog-signup-credit）
+WorkBuddy 国际版：DeepSeek V4.1 Flash 限时免费（12 月 1 日–14 日）
+腾讯 WorkBuddy 国际版
+官方 X 账号 @WorkBuddy_AI（主页链至 https://www.workbuddy.ai/，该站脚本写明 APP_EDITION=international、IS_INTERNATIONAL_EDITION=true）于 2026-11-30 22:12 UTC（Asia/Shanghai 2026-12-01 06:12）发帖，正文写明 DeepSeek V4.1 Flash is FREE on WorkBuddy from Dec 1 to Dec 14，并写 That's two more weeks to experiment, build, and make something great。随帖官方海报写明 DeepSeek V4.1 Flash Free on WorkBuddy Dec 1–14。同串官方回复给出领取入口：Try WorkBuddy: https://www.workbuddy.ai/。官方帖文与海报未写用量上限、积分是否扣除或时区。国际版官网首页、定价页及文档 Changelog / Credits / Pricing（中英文）均未刊登该条活动。国内版 www.workbuddy.cn 脚本写明 IS_INTERNATIONAL_EDITION=false，静态页亦未见该活动。无官方邀请双份。（官方 X 2026-12-01 核对；线
+Apart Research Agent Attribution Sprint：每名参赛者获 500 美元 Adaption 平台额度（2026-12-11 至 13 日）
+Apart Research
+官网活动页写明：Agent Attribution Hackathon 于 2026 年 12 月 11 日（周五）至 13 日（周日）在线举行，提交截止为 12 月 13 日 23:59 AoE。所有参赛者可获得 500 美元 Adaption Platform credits；获胜团队每名成员可获得 1,000 美元 Adaption credits。领取：在 apartresearch.com 报名 Sprint，再用同一邮箱到 adaptionlabs.ai/app 注册，活动开始前会收到开通邮件。活动页另有官方推荐：好友经专属邀请链接报名并获奖，推荐人可获同等金额奖励（不是注册双方各得一份额度）。（官网 2026-12-02 核对；线索来源：Perq https://perq.sh/）
+Build54 Model Citizens：注册并与 Adaption 共享资料即赠 800 美元 API 额度（报名至 2026-12-10）
+Build54
+官网活动页写明：面向尼日利亚、肯尼亚和卢旺达的学生与开发者，可单人或最多 4 人组队。报名时间为 2026 年 11 月 30 日至 12 月 10 日；线上黑客松为 12 月 11 日 18:00 至 13 日 18:00 WAT（48 小时）。凡注册并与 Adaption 共享资料的参赛者，均可获得 800 美元 Adaption API credits。领取：在 build54.com 报名，开启与 Adaption AI 的资料共享，并用同一邮箱注册 Adaption 账号，额度会加到该邮箱对应账户。无官方邀请双份。（官网 2026-12-02 核对；线索来源：Perq https://perq.sh/）
+Cognition SWE-2.1：在 Devin Desktop 和 CLI 中免费使用至 2026-12-08
+官网文档写明：SWE-2.1 在 Devin Desktop 和 Devin CLI 中对 self-serve 方案免费，直至 2026 年 12 月 8 日（太平洋时间）；不适用于 Devin cloud sessions。2026 年 12 月 9 日至 2027 年 1 月 30 日（太平洋时间）价格为每百万 token 输入 0.50 美元、输出 2.50 美元、缓存读取 0.05 美元；之后恢复标价（每百万 token 输入 2.00 美元、输出 10.00 美元、缓存读取 0.20 美元）。SWE-2.1 Ultrafast 不在本次优惠范围内。领取：打开 docs.devin.ai/desktop/models，在 Devin Desktop 或 Devin CLI 的模型选择器中使用。无官方邀请双份。（官网 2026-12-03 核对；线索来源：Perq https://perq.sh/）
+Archil Holiday Hackathon：加入即得 100 美元 Archil credits，有效期一个月（2026-12-03 至 12-14）
+Archil
+官方活动页写明：Archil 线上节日黑客松，12 天，2026 年 12 月 3 日至 12 月 14 日。Everyone who joins gets $100 in credits。FAQ 写明 Entry is free, and everyone who joins gets $100 in Archil credits to build with. They last a month。领取：点击 Join & get $100，登录或创建 Archil 账号（可用 GitHub、Google），即加上这 100 美元 credits。参赛需有 GitHub 账号和 X 账号；要进入获奖名单还需公开 GitHub 仓库、公开 YouTube 演示，并在 X 发帖。提交截止 12 月 14 日 11:59pm PT。未见官方邀请双份。（官网 2026-12-10 核对；线索来源：Perq https://perq.sh/）
+额度、规则随时可能调整，请以官方页面为准。发现失效或有新福利？欢迎反馈。
+Esc
+↑ ↓ 选择 Enter 打开 回车无结果时进入完整搜索
+链接失效 / 信息有误

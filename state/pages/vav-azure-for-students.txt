@@ -1,0 +1,551 @@
+Azure for Students | Microsoft Azure
+This is the Trace Id: c95f62746bf8d516f80342de3f39cda8
+Skip to main content
+Azure
+Get to know Azure
+Microsoft as Customer Zero
+View all products (200+)
+Microsoft Foundry
+Azure Copilot
+GitHub Copilot
+Azure Kubernetes Service (AKS)
+Azure Cosmos DB
+Azure Database for PostgreSQL
+Azure Arc
+Microsoft Fabric
+Linux virtual machines in Azure
+Foundry Models
+Foundry Agent Service
+Foundry IQ
+Foundry Tools
+Foundry Safety
+Continuous improvement in Microsoft Foundry
+Azure OpenAI in Foundry Models
+Azure Speech in Foundry Tools
+Azure Machine Learning
+View all databases
+Azure Cosmos DB
+Azure DocumentDB
+Azure SQL
+Azure Database for PostgreSQL
+Azure Managed Redis
+Microsoft Fabric
+Azure Databricks
+Linux virtual machines in Azure
+Windows Server on Azure
+Azure Functions
+Azure Virtual Machine Scale Sets
+Azure API Management
+Azure Container Apps
+Azure Kubernetes Service (AKS)
+Azure Kubernetes Fleet Manager
+Azure Container Registry
+Azure Red Hat OpenShift
+Azure Container Instances
+Azure Container Storage
+Azure Arc
+Azure Local
+Microsoft Defender for Cloud
+Azure Monitor
+Microsoft Sentinel
+Azure Catalyst
+View all solutions (40+)
+Cloud solutions for small and medium businesses
+Cloud migration and modernization center
+Data analytics for AI
+Azure Databases
+AI apps and agents
+Microsoft Marketplace
+Microsoft Sovereign Cloud
+AI apps and agents
+Responsible AI with Azure
+AI Infrastructure
+Data analytics for AI
+Machine learning operations (MLOps)
+Low-code application development on Azure
+Integration Services
+Serverless computing
+DevOps
+Migration and modernization center
+.NET apps migration
+Databases on Azure
+Linux on Azure
+Oracle on Azure
+SAP on the Microsoft Cloud
+Adaptive cloud
+High-performance computing (HPC)
+Infrastructure as a service (IaaS)
+Resiliency
+Azure Essentials
+Frontier Accelerate for Azure
+FinOps on Azure
+Microsoft Marketplace
+Azure pricing overview
+Create an Azure account
+Free Azure services
+Flexible purchase options
+Pricing calculator
+FinOps on Azure
+Maximize ROI from AI
+Azure savings plans
+Azure reservations
+Azure Hybrid Benefit
+Virtual Machines
+Azure SQL
+Microsoft Foundry
+Microsoft Fabric
+Azure Kubernetes Service (AKS)
+Microsoft Defender for Cloud
+View more
+Software Development Companies
+Microsoft Marketplace
+Find a partner
+Resources for Azure partners
+Get started with Azure
+Customer stories
+Analyst reports, white papers, and e-books
+Videos
+Learn more about cloud computing
+Documentation
+Explore Azure portal
+Developer resources
+Quickstart templates
+Resources for startups
+Developer community
+Students
+Azure for partners
+Blog
+Events and Webinars
+Learn
+Support
+Contact Sales
+Get started with Azure
+Sign in
+Build in the cloud&nbsp;with Azure for Students for&nbsp;free</h1> "> Build in the cloud with Azure for Students for free
+Use your school email to sign up and renew yearly while you’re a student.
+Start free Not a student? Get started with Azure
+OVERVIEW
+Discover what you can create with Azure</h2> "> Discover what you can create with Azure
+Accelerate learning with Azure tools</h3> ">
+Accelerate learning with Azure tools
+Gain access to industry-leading technology like Azure OpenAI along with extensive resources curated for student developers to accelerate your learning.
+Apply AI and cloud skills in real-world projects</h3> ">
+Apply AI and cloud skills in real-world projects
+Engage in interactive exploration and immediate, real-world application development, data science, and cloud computing—at any level.
+No&nbsp;credit&nbsp;card&nbsp;required</h3> ">
+No credit card required
+Renew your subscription annually and continue to get free access to Azure as long as you're a student.
+ACCOUNT TYPES
+Choose the Azure account&nbsp;that’s&nbsp;right for you</h2> "> Choose the Azure account that’s right for you
+Try Azure for Students or Azure for Students Starter—no credit card required.
+Azure for Students
+Available only to full-time university students*
+No credit card required
+Free monthly amounts of 20+ popular services for 12 months (new Azure customers only)
+Free monthly amounts of 65+ always-free services
+Access to full catalog of services up to free amounts and $100 credit
+Gain access to industry-leading technology like Azure OpenAI along with extensive resources curated for student developers to accelerate your learning
+Engage in interactive exploration and immediate real-world application in development, data science, and cloud computing – at any level
+Renew your subscription annually and continue to get free access to Azure as long as you're a student
+$ 100 credit</h3> ">
+$ 100 credit
+to use on Azure services within 12 months
+Sign up
+Azure for Startups
+Available only to new Azure customers
+$1,000 in Azure credits instantly—no application required
+Unlock up to $5,000 in total credits with business verification
+Credits valid for 90 days (initial) and 180 days (post-verification)
+Access to full Azure catalog up to credit limits
+Spending protection—credit card required only for identity verification and services beyond credit*
+No upfront commitment—cancel anytime. Move to pay-as-you-go pricing after credits expire or are fully used
+Up to $5,000 in Azure credits</h3> ">
+Up to $5,000 in Azure credits
+$1,000 available immediately, plus up to $4,000 more after verification
+Get started
+FREE SERVICES
+Create more with access to free products</h2> "> Create more with access to free products
+Build and create with a host of free products, up to the specified monthly amounts. Some are always free to all Azure customers, and some are free for 12 months to new customers only.
+Popular services AI and machine learning Hybrid and multicloud Compute Containers Databases IoT Management and governance
+Previous
+Next
+Always
+Azure DevOps
+5 users with unlimited private Git repos
+Learn more
+Always
+Azure Speech in Foundry Tools
+0.5 million neural characters per month
+Learn more
+12 months
+Azure Container Registry
+1 Standard tier registry with 100 GB storage and 10 webhooks
+Learn more
+12 months
+Azure Virtual Machines for Linux or Windows
+750 hours each of B1s, B2pts v2 (Arm-based), and B2ats v2 (AMD-based) burstable VMs
+Learn more
+Always
+Azure Data Catalog
+Unlimited users
+Learn more
+Always
+Azure Data Factory
+5 low-frequency activities
+Learn more
+Always
+Azure SQL Database
+100,000 vCore seconds of SQL database serverless usage per month with 32 GB of storage
+Learn more
+Always
+Azure Document Intelligence in Foundry Tools
+500 pages S0 tier
+Learn more
+Always
+Azure Document Intelligence in Foundry Tools
+500 pages S0 tier
+Learn more
+Always
+AI Search
+50 MB storage for 10,000 hosted documents and 3 indexes per service
+Learn more
+Always
+Azure Machine Learning
+Free
+Learn more
+12 months
+Azure Vision in Foundry Tools
+5,000 transactions each for S1, S2, and S3 tiers
+Learn more
+Always
+AI Bot Service
+10,000 premium channel messages and unlimited standard channel messages
+Learn more
+Always
+Azure Translator in Foundry Tools
+2 million characters free tier
+Learn more
+Always
+Content Safety in Foundry Control Plane
+5,000 text records or 5,000 images of the free tier
+Learn more
+Always
+Azure Speech in Foundry Tools
+0.5 million neural characters per month
+Learn more
+Always
+Azure DevOps
+5 users with unlimited private Git repos
+Learn more
+Always
+Azure SQL Database
+100,000 vCore seconds of SQL database serverless usage per month with 32 GB of storage
+Learn more
+Always
+Azure Monitor
+See Azure Monitor pricing details for free amounts per feature
+Learn more
+Always
+Azure Arc
+Free control plane functionality for outside resources and search/indexing for Arc-enabled resources
+Learn more
+12 months
+Azure Database for PostgreSQL
+750 hours of Flexible Server: Burstable B1MS Instance, 32 GB storage, and 32 GB backup storage
+Learn more
+Always
+IoT Edge
+Free, open-source edge runtime
+Learn more
+12 months
+Azure Virtual Machines for Linux or Windows
+750 hours each of B1s, B2pts v2 (ARM-based), and B2ats v2 (AMD-based) burstable VMs
+Learn more
+Always
+App Service
+Up to 10 web or API apps with 1 GB storage and 1 hour per day
+Learn more
+Always
+Azure Kubernetes Service (AKS)
+AKS cluster management is free. You’ll still incur charges for resources consumed by nodes
+Learn more
+Always
+Azure Functions
+1 million requests
+Learn more
+Always
+Azure Container Apps
+180,000 vCPU seconds, 360,000 GiB seconds, and 2 million requests
+Learn more
+Always
+Static Web Apps
+100 GB bandwidth per subscription, 2 custom domains, and 0.5 GB storage per app
+Learn more
+Always
+Batch
+Free
+Learn more
+12 months
+Azure Container Registry
+1 Standard tier registry with 100 GB storage and 10 webhooks
+Learn more
+Always
+Azure App Service
+Up to 10 web or API apps with 1 GB storage and 1 hour per day
+Learn more
+Always
+Azure Kubernetes Service (AKS)
+AKS cluster management is free. You’ll incur charges for resources consumed by nodes
+Learn more
+Always
+Azure Functions
+1 million requests
+Learn more
+Always
+Azure Container Apps
+180,000 vCPU seconds, 360,000 GiB seconds, and 2 million requests
+Learn more
+Always
+Azure Data Factory
+5 low-frequency activities
+Learn more
+Always
+Azure SQL Database
+100,000 vCore seconds of SQL database serverless usage per month with 32 GB of storage
+Learn more
+Always
+Azure Cosmos DB
+1,000 request units per second provisioned throughput with 25 GB storage
+Learn more
+12 months
+Azure SQL Managed Instance
+720 vCore hours of 4-vCore or 8-vCore General Purpose instance – includes 64GB data storage and 64GB backup storage
+Learn more
+Always
+Azure DocumentDB
+A dedicated MongoDB cluster with 32 GB storage
+Learn more
+12 months
+Azure Database for PostgreSQL
+750 hours of Flexible Server—Burstable B1MS Instance, 32 GB storage, and 32 GB backup storage
+Learn more
+12 months
+Azure Database for MySQL
+750 hours of Flexible Server: Burstable B1MS Instance, 32 GB storage, and 32GB backup storage
+Learn more
+Always
+Database Migration Service
+Free Standard Compute
+Learn more
+Always
+Azure Machine Learning
+Free
+Learn more
+Always
+API Management
+1 million monthly calls free with Consumption tier
+Learn more
+Always
+Azure Functions
+1 million requests
+Learn more
+Always
+Azure Cosmos DB
+1,000 request units per second provisioned throughput with 25 GB storage
+Learn more
+Always
+Azure Maps
+1,000 to 5,000 transactions for specific mapping and location insights features
+Learn more
+Always
+IoT Hub
+8,000 messages per day and 0.5 KB message meter size
+Learn more
+Always
+Azure Logic Apps
+4,000 built-in actions with the Consumption plan
+Learn more
+Always
+Notification Hubs
+1 million push notifications with free namespace
+Learn more
+Always
+Azure Monitor
+See Azure Monitor pricing details for free amounts per feature
+Learn more
+Always
+Azure Migrate
+Free
+Learn more
+Always
+Cloud Shell
+5 GB free storage in Azure Files for 12 months
+Learn more
+Always
+Azure Automation
+500 minutes of job runtime
+Learn more
+Always
+Microsoft Cost Management
+Free
+Learn more
+Always
+Azure Advisor
+Unlimited
+Learn more
+Always
+Azure Lighthouse
+Free
+Learn more
+Always
+Azure Resource Manager
+Free
+Learn more
+Back to tabs
+See all free services
+AI products
+Everything you need to build high-quality generative AI at scale</h2> "> Everything you need to build high-quality generative AI at scale
+Use your Azure student account to access powerful AI tools for free and start building today.
+Previous Slide
+Next Slide
+Azure OpenAI
+Bring reasoning and multimodal versatility to your generative AI experiences with secure, scalable access to the latest OpenAI models, including the o1 and GPT-4 series.
+Learn more
+Microsoft Foundry
+Develop and deploy generative AI apps and APIs responsibly with a comprehensive platform.
+Learn more
+Azure AI Search
+Easily find the information you need when you need it with a state-of-the art retrieval system that uncovers hidden patterns with unparalleled precision.
+Learn more
+Content Safety in Foundry Control Plane
+Maintain a more secure digital presence with safeguards that automatically help mitigate harmful content, protect users, and enhance trust.
+Learn more
+Phi open models
+Get powerful small language models (SLMs) with groundbreaking performance at low cost and low latency.
+Learn more
+Foundry models
+Experiment with and deploy more than 1,700 foundation models from creators such as Microsoft, OpenAI, Hugging Face, Meta, and Cohere.
+Learn more
+Back to carousel navigation controls
+Resources
+Build your skills for free before you build in Azure</h2> "> Build your skills for free before you build in Azure
+Previous Slide
+Next Slide
+Fundamental AI Concepts</h3> ">
+Fundamental AI Concepts
+Understand what all the artificial intelligence buzz is about with a module that introduces you to the world of AI.
+Start learning
+Get started with Foundry Tools
+Learn how to provision, secure, monitor, and deploy Foundry Tools resources and use them to build intelligent solutions.
+Start learning
+Develop generative AI apps in Microsoft Foundry
+Understand how to select, deploy, and test various language models, and to improve performance.
+Start learning
+Host a web app with Azure App Service
+Learn how to build and host a web app. Use the programming language of your choice with no need to manage infrastructure.
+Start learning
+Azure Data Fundamentals: Explore&nbsp;relational&nbsp;data</h3> ">
+Azure Data Fundamentals: Explore relational data
+Learn how to manage relational databases, enabling you to build new applications or migrate existing ones to the cloud.
+Start learning
+Deploy cloud-native apps using Azure Container Apps</h3> ">
+Deploy cloud-native apps using Azure Container Apps
+Develop the skills necessary to configure a secure deployment solution for cloud-native apps. Learn how to build, deploy, scale, and manage containerized cloud-native apps.
+See module
+Back to carousel navigation controls
+FAQ
+Frequently asked questions
+Expand all
+Collapse all
+01/
+What happens once I use my $100 free credit?
+We'll send you an email so you can decide if you want to move to pay as you go. If you do, you'll keep getting free monthly amounts of popular services. If you don't, your subscription and products will be disabled.
+02/
+Can I apply my $100 credit toward Azure Marketplace offers?
+No, you can't use your credit for Azure Marketplace offers. However, many Azure Marketplace partners offer free trials of their solutions.
+03/
+How many Azure for Students accounts am I allowed to sign up for?
+There is a limit of one account per person.
+04/
+How do I get my free developer tools?
+After you create your Azure for Students account, download the tools from the Azure Education Hub.
+05/
+How do I activate and use my Azure student account?
+Through the Azure Dev Tools for Teaching program, students who have a current and active Azure for Students subscription can download certain software developer tools for free. Azure for Students provides access to all Azure products expressly for the support of education or teaching, non-commercial research, or efforts to design, develop, test, and demonstrate software applications for these purposes. Students download the tools from the Azure Education Hub.
+06/
+What does Azure for Students include?
+These Microsoft products are included: Agents for Visual Studio
+Azure DevOps Server
+R Client
+R Server
+Remote Tools for Visual Studio
+Skype for Business Server
+SQL Server Developer
+SQL Server Mobile Report Publisher
+SQL Server Standard
+System Center
+Visio Professional
+Visual Studio Code
+Visual Studio Community
+Visual Studio for Mac
+Windows Server
+07/
+How much is Azure for Students?
+Free (no credit card required) with a $100 credit, which can be used within 12 months on most Azure products.
+08/
+Can I learn Azure on my own?
+Take advantage of Microsoft Learn. Microsoft Learn training is a free online learning platform that helps you learn Azure technologies at your own pace. Learning paths contain modules that start with the basics and then move to advanced methods that address real-world challenges.
+Other account options
+Not a student?&nbsp;Choose the Azure account&nbsp;that’s&nbsp;right for you</h2> ">
+Not a student? Choose the Azure account that’s right for you
+Pay as you go or try Azure free for up to 30 days.
+Get started with Azure
+Explore Azure Portal
+What is Azure?
+Get started with Azure
+Global infrastructure
+Datacenter regions
+Trust your cloud
+Azure Essentials
+Customer stories
+Products
+Azure pricing
+Free Azure services
+Flexible purchase options
+FinOps on Azure
+Maximize ROI from AI
+Solutions
+Resources for accelerating growth
+Solution architectures
+Support
+Azure demo and live Q&A
+Software Development Companies
+Microsoft Marketplace
+Find a partner
+Documentation
+Blog
+Developer resources
+Students
+Events and Webinars
+Analyst reports, white papers, and e-books
+Videos
+What is cloud computing?
+What is cloud storage?
+What are databases?
+What is enterprise AI?
+What is IaaS?
+What are LLMs?
+What is serverless computing?
+What is SQL database?
+English (United States)
+Your Privacy Choices
+Consumer Health Privacy
+Sitemap
+Contact Microsoft
+Privacy
+Manage cookies
+Terms of use
+Trademarks
+Safety & eco
+Recycling
+About our ads

@@ -1,0 +1,204 @@
+Explore Free Azure Services | Microsoft Azure
+This is the Trace Id: 6fdfb9992abff5bcf99dd58fd53c76b6
+Skip to main content
+Azure
+Get to know Azure
+Microsoft as Customer Zero
+View all products (200+)
+Microsoft Foundry
+Azure Copilot
+GitHub Copilot
+Azure Kubernetes Service (AKS)
+Azure Cosmos DB
+Azure Database for PostgreSQL
+Azure Arc
+Microsoft Fabric
+Linux virtual machines in Azure
+Foundry Models
+Foundry Agent Service
+Foundry IQ
+Foundry Tools
+Foundry Safety
+Continuous improvement in Microsoft Foundry
+Azure OpenAI in Foundry Models
+Azure Speech in Foundry Tools
+Azure Machine Learning
+View all databases
+Azure Cosmos DB
+Azure DocumentDB
+Azure SQL
+Azure Database for PostgreSQL
+Azure Managed Redis
+Microsoft Fabric
+Azure Databricks
+Linux virtual machines in Azure
+Windows Server on Azure
+Azure Functions
+Azure Virtual Machine Scale Sets
+Azure API Management
+Azure Container Apps
+Azure Kubernetes Service (AKS)
+Azure Kubernetes Fleet Manager
+Azure Container Registry
+Azure Red Hat OpenShift
+Azure Container Instances
+Azure Container Storage
+Azure Arc
+Azure Local
+Microsoft Defender for Cloud
+Azure Monitor
+Microsoft Sentinel
+Azure Catalyst
+View all solutions (40+)
+Cloud solutions for small and medium businesses
+Cloud migration and modernization center
+Data analytics for AI
+Azure Databases
+AI apps and agents
+Microsoft Marketplace
+Microsoft Sovereign Cloud
+AI apps and agents
+Responsible AI with Azure
+AI Infrastructure
+Data analytics for AI
+Machine learning operations (MLOps)
+Low-code application development on Azure
+Integration Services
+Serverless computing
+DevOps
+Migration and modernization center
+.NET apps migration
+Databases on Azure
+Linux on Azure
+Oracle on Azure
+SAP on the Microsoft Cloud
+Adaptive cloud
+High-performance computing (HPC)
+Infrastructure as a service (IaaS)
+Resiliency
+Azure Essentials
+Frontier Accelerate for Azure
+FinOps on Azure
+Microsoft Marketplace
+Azure pricing overview
+Create an Azure account
+Free Azure services
+Flexible purchase options
+Pricing calculator
+FinOps on Azure
+Maximize ROI from AI
+Azure savings plans
+Azure reservations
+Azure Hybrid Benefit
+Virtual Machines
+Azure SQL
+Microsoft Foundry
+Microsoft Fabric
+Azure Kubernetes Service (AKS)
+Microsoft Defender for Cloud
+View more
+Software Development Companies
+Microsoft Marketplace
+Find a partner
+Resources for Azure partners
+Get started with Azure
+Customer stories
+Analyst reports, white papers, and e-books
+Videos
+Learn more about cloud computing
+Documentation
+Explore Azure portal
+Developer resources
+Quickstart templates
+Resources for startups
+Developer community
+Students
+Azure for partners
+Blog
+Events and Webinars
+Learn
+Support
+Contact Sales
+Get started with Azure
+Sign in
+Explore free Azure services</h1> "> Explore free Azure services
+Bring your vision to life with free services. These services are free up to the specified monthly amounts. Some are always free to all Azure customers, and some are free for 12 months to new customers only.
+Get started with Azure
+Free service types
+Take advantage of&nbsp;two&nbsp;types of&nbsp;free services</h2> "> Take advantage of two types of free services
+Free for your first 12 months
+Get free monthly amounts of these services for 12 months from the date you create your Azure account. [*]
+65+ always-free services with an Azure account
+Keep getting free monthly amounts of these services for as long as you have an Azure account.
+List of free services
+Find your free services</h2> "> Find your free services
+Discover free Azure services to start creating, deploying, and managing apps that will take your business to the next level.
+Beyond free services—explore&nbsp;ways to save&nbsp;on&nbsp;cloud costs with Azure</h2> "> Beyond free services—explore ways to save on cloud costs with Azure
+Next steps
+Choose the Azure account&nbsp;that’s&nbsp;right for you</h3> ">
+Choose the Azure account that’s right for you
+Try Azure free or pay as you go. There’s no upfront commitment—cancel anytime.
+Get started with Azure
+Azure pricing</h3> ">
+Azure pricing
+See pricing by product or scenario—and discover ways to save, cost management tools, and price match guarantees.
+Learn more
+Pricing&nbsp;calculator</h3> ">
+Pricing calculator
+Estimate your expected monthly costs for using any combination of Azure products.
+Learn more
+Azure for Students</h3> ">
+Azure for Students
+Get access to free developer tools and $100 credit. No credit card required—all you need is an academic email address.
+Learn more
+[*] *12 months free services is available only to new customers who have not previously had an Azure account or received 12 months of free services. It is not currently available to customers who sign up directly for pay as you go in China and India. Customers who try Azure free must move to pay as you go within 30 days to continue receiving 12 months free services.
+Explore Azure Portal
+What is Azure?
+Get started with Azure
+Global infrastructure
+Datacenter regions
+Trust your cloud
+Azure Essentials
+Customer stories
+Products
+Azure pricing
+Free Azure services
+Flexible purchase options
+FinOps on Azure
+Maximize ROI from AI
+Solutions
+Resources for accelerating growth
+Solution architectures
+Support
+Azure demo and live Q&A
+Software Development Companies
+Microsoft Marketplace
+Find a partner
+Documentation
+Blog
+Developer resources
+Students
+Events and Webinars
+Analyst reports, white papers, and e-books
+Videos
+What is cloud computing?
+What is cloud storage?
+What are databases?
+What is enterprise AI?
+What is IaaS?
+What are LLMs?
+What is serverless computing?
+What is SQL database?
+English (United States)
+Your Privacy Choices
+Consumer Health Privacy
+Sitemap
+Contact Microsoft
+Privacy
+Manage cookies
+Terms of use
+Trademarks
+Safety & eco
+Recycling
+About our ads
+#chatEngagement { color: #fff; background-color: #006abb; border: 1px solid #0078d4; border-radius: 4px; display: inline-block; font-size: 14px; font-weight: 600; padding: 10px 16px; } #chatEngagement:hover, #chatEngagement:active { text-decoration: underline; } #chatDisengagement { color: #0062ad; display: inline-block; font-size: 14px; font-weight: 600; padding-right: 1em; position: relative; text-decoration: none; border: none; background-color: transparent; } #chatEngagement:focus { outline: 1px solid #fff; outline-offset: -4px; text-decoration: underline; } #chatDisengagement:after { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 1L9 6L4 11' stroke='%230062ad'/%3E%3C/svg%3E"); content: ' '; height: 12px; width: 12px; display: inline-flex; vertical-align: middle; margin-left: .2em; transition: all .2s ease-in-out; position: absolute; bottom: -6px; background-color: transparent; } #chatDisengagement:focus { outline-offset: 10px; } #lp-iframe-container { border: 0; bottom: 0; box-shadow: 0 5px 15px 0 #00000033; height: 500px; left: auto !important; min-width: 300px; max-width: 350px; padding: 0; position: fixed; right: 0; top: auto !important; z-index: 1031; } #iFrame { height: 100%; width: 100%; border: 0; } #proactive-chat-dialog { position: fixed; z-index: 10400; bottom: -24px; right: 11px; } #proactive-chat-dialog .chatContainer { min-width: 272px; height: 277px; color: #000; line-height: 0; position: relative; border: 0 !important; background-repeat: no-repeat !important; background-color: #fff !important; margin: auto; padding: 12px; background-size: contain !important; box-shadow: 0 2.8px 2.2px rgba(0, 0, 0, 0.034), 0 6.7px 5.3px rgba(0, 0, 0, 0.048), 0 12.5px 10px rgba(0, 0, 0, 0.06), 0 22.3px 17.9px rgba(0, 0, 0, 0.072), 0 41.8px 33.4px rgba(0, 0, 0, 0.086), 0 100px 80px rgba(0, 0, 0, 0.12); } #proactive-chat-dialog .chatContainer .chat-cta { text-align: center; font-size: 24px; font-weight: 600; position: relative; top: 160px; } #proactive-chat-dialog .chatContainer .chat-buttons { position: relative; top: 185px; width: 100%; display: flex; gap: 1em; justify-content: center; flex-direction: column; } #proactive-chat-dialog .chatContainer .chat-buttons .arrow-link { width: auto; margin: auto; } #proactive-chat-dialog .chatContainer .chat-buttons .arrow-link:after { bottom: -6px; } @media only screen and (min-width: 33.75em) { #proactive-chat-dialog .chatContainer .chat-buttons { top: 200px; flex-direction: row; } } </style> <div id="proactive-chat-dialog" class="proactive-chat-hidden"> <div class="chatContainer" style="background: url('{{module.bg-img-src}}') no-repeat top left" > <div class="chat-cta">{{module.heading}}</div> <div class="chat-buttons"> <button type="button" id="chatEngagement" aria-label="{{chat-engagement.aria-label}}" class="button button--primary01 lp-chatnow" data-lp-event="click" data-bi-id="expand-chat" data-bi-an="chat" data-bi-chtid="azure chat 1" data-bi-chtnm="live person proactive chat" data-bi-bhvr="16" data-bi-tn="button button--primary01 lp-chatnow" > {{chat-engagement.btn-txt}} </button> <button type="button" id="chatDisengagement" aria-label="{{chat-disengagement.aria-label}}" class="arrow-link lp-nothanks" data-lp-event="close" data-bi-id="collapse-chat" data-bi-an="chat" data-bi-chtid="azure chat 1" data-bi-chtnm="live person proactive chat" data-bi-tn="arrow-link lp-nothanks" > {{chat-disengagement.btn-txt}} </button> </div> </div> </div> '/>
