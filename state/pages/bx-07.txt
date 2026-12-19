@@ -1,0 +1,9 @@
+$schema "https://raw.githubusercontent.com/Yan-Zero/dsh-std/3df054302468d2091859db4b3bd079042d33f100/packages/manifest/schema/dsh-plugin-0.15.schema.json"
+manifestVersion "0.15"
+id "dev.[حذف‌شده].[حذف‌شده]"
+name "[حذف‌شده]"
+version "3.1.5"
+facets {"host":{"apiVersion":"v1alpha1","entry":"index.js"}}
+license "MIT"
+source {"repository":"[حذف‌شده]","revision":"854bac683215f417332de6628c766637ac0185ab"}
+x-ecosystem-packaging {"adapterIsolation":"adapter/kernel.js is the only module that may import @deepseek-ai/*; enforced by scripts/catalog-test.mjs","integrityRecord":"catalog/integrity.json, generated with feed/manifest.json by scripts/build-manifest.mjs","managedInstallation":"set distribution=managed (bundle config or settings.json) to stand down the self-updater, the announcement feed and the hot reload","provenance":"catalog/provenance.json"}
