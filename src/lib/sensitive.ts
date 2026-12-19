@@ -9,6 +9,8 @@ export interface Sensitive {
   sources: SourceConfig[];
   avoid: RegExp[];
   names: string[];
+  /** س-۱۰۸: the patterns that may switch a source off (the secret's avoid list only, never the hunt's automatic avoids). */
+  sourceAvoid?: RegExp[];
 }
 export const EMPTY_SENSITIVE: Sensitive = { sources: [], avoid: [], names: [] };
 export const SCRUBBED_FA = "[حذف‌شده]";

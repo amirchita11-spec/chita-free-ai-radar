@@ -12,7 +12,7 @@ import { boxUrlAllowed, leaksSensitive, parseSensitive } from "../src/lib/sensit
 import { seal, unseal, vaultKey } from "../src/lib/vault.js";
 import { classify, credibility, huntUrlAllowed, type RepoFacts } from "../src/hunt/filter.js";
 import { REPO_LABEL_FA, repoNamesFromHtml, stripRepoRefs } from "../src/hunt/refs.js";
-import { appendHuntInbox, HUNT_INBOX_PATH, HUNT_STATE_PATH, huntAvoid, runHunt, weekPrivate, weekPublic, type HuntConfig, type HuntState } from "../src/hunt/index.js";
+import { appendHuntInbox, applyRestores, emptyHuntState, WARN_THIRD_FA, HUNT_INBOX_PATH, HUNT_STATE_PATH, huntAvoid, runHunt, weekPrivate, weekPublic, type HuntConfig, type HuntState } from "../src/hunt/index.js";
 import { collectAll } from "../src/collectors/index.js";
 
 const root = new URL("../../", import.meta.url);
@@ -37,7 +37,8 @@ test("step 4, rule 12: a repo with no code, a ready-made executable and a fork c
   assert.equal(c.verdict, "avoid");
   assert.ok(c.signals.some((s) => s.signal === "no_code") && c.signals.some((s) => s.signal === "fake_fork"));
   assert.equal(c.can_card, false);
-  assert.equal(c.reason_fa, null);
+  assert.ok(c.reason_fa && c.reason_fa.startsWith("پرهیز خودکار چون") && c.reason_fa.split(".").filter((x) => x.trim()).length === 1, "س-۱۰۸: one plain Persian sentence per avoid");
+  assert.ok(!c.reason_fa.includes("fakeowner") && !c.reason_fa.includes("fake-tool"));
 });
 
 test("step 4, rule 12: one sign only → «suspicious» with one plain Persian sentence (condition 3), no card", () => {
@@ -229,4 +230,89 @@ test("step 4: a check that cannot read the file list, releases, commits or the a
     async resolveFinal(x) { return x; },
   };
   await assert.rejects(gatherFacts(net, "o/r"));
+});
+
+// س-۱۰۸ (manager's approval 2026-12-20): restore with one line, account-level avoid never switches an existing source off, one-third warning.
+test("س-۱۰۸: one restore line takes an automatic avoid back to its earlier state; it leaves the avoid filter and is never avoided again", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "hunt-"));
+  const srcFile = { settings: {} as SourcesFile["settings"], sources: [] } as SourcesFile;
+  const first = await runHunt({ dataDir: dir, net: fakeGithub([]), cfg: HUNT_CFG, sources: srcFile, sens, secret: SECRET, now: NOW, sleep: async () => {} });
+  assert.equal(first.verdicts.avoid, 1);
+  let st = unseal<HuntState>(await readFile(join(dir, HUNT_STATE_PATH), "utf8"), SECRET);
+  assert.equal(st.auto_avoid[0]!.n, 1, "every avoid has a number");
+  const w0 = weekPrivate(st, NOW);
+  assert.equal(w0.auto_avoid[0]!.n, 1);
+  assert.ok(w0.auto_avoid[0]!.reason_fa.startsWith("پرهیز خودکار چون"), "private weekly report: the tool's name with one Persian sentence");
+  assert.ok((await huntAvoid(dir, SECRET)).avoid.some((re) => re.test("https://github.com/fakeowner/fake-gw")));
+  // The manager says «برگردان»: one number in config/overrides.json hunt_restore.
+  const later = new Date(NOW.getTime() + 86_400_000);
+  const second = await runHunt({ dataDir: dir, net: fakeGithub([]), cfg: HUNT_CFG, sources: srcFile, sens, secret: SECRET, now: later, sleep: async () => {}, restore: [1] });
+  assert.equal(second.restored_now, 1);
+  assert.equal(second.auto_avoid_total, 0);
+  assert.equal(second.checked, 0, "a restored tool is not checked again");
+  assert.equal(second.week.restored, 1);
+  assert.ok(!(await huntAvoid(dir, SECRET)).avoid.some((re) => re.test("https://github.com/fakeowner/fake-gw")), "out of the avoid filter");
+  st = unseal<HuntState>(await readFile(join(dir, HUNT_STATE_PATH), "utf8"), SECRET);
+  const r = st.repos["fakeowner/fake-gw"]!;
+  assert.ok(r.verdict === null && r.restored_at, "back to its earlier, unavoided state");
+  // Running the same line again changes nothing; a new avoid gets the next number, never a reused one.
+  const third = await runHunt({ dataDir: dir, net: fakeGithub([]), cfg: HUNT_CFG, sources: srcFile, sens, secret: SECRET, now: later, sleep: async () => {}, restore: [1] });
+  assert.equal(third.restored_now, 0);
+  const s2 = emptyHuntState();
+  s2.auto_avoid.push({ n: 0, pattern: "x", repo: "a/b", at: NOW.toISOString(), signals: ["no_code", "fake_fork"] });
+  assert.equal(applyRestores(s2, ["A/B"], NOW.toISOString()), 1, "a tool name works as well as a number");
+  // The public status and the overrides file carry numbers only.
+  assert.ok(!JSON.stringify(second).includes("fakeowner"));
+  const ov = JSON.parse(await readFile(new URL("config/overrides.json", root), "utf8")) as { hunt_restore: unknown[] };
+  assert.ok(Array.isArray(ov.hunt_restore) && ov.hunt_restore.every((x) => typeof x === "number"));
+});
+
+test("س-۱۰۸: an avoided account that also holds an existing source never switches that source off; it goes to the private report", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "hunt-"));
+  const tree = (paths: string[]) => JSON.stringify({ tree: paths.map((p) => ({ path: p, type: "blob" })), truncated: false });
+  const net: Net = {
+    async fetchText(url) {
+      const u = new URL(url);
+      if (u.pathname === "/search/repositories") return { status: 200, url, text: JSON.stringify({ items: [{ full_name: "cloneowner/new-gw" }] }) };
+      if (u.hostname === "github.com") return { status: 200, url, text: "" };
+      if (u.pathname === "/users/cloneowner/repos") return { status: 200, url, text: JSON.stringify([{ name: "Cursor-Windows-Version", description: "" }, { name: "Photoshop-for-Windows", description: "" }, { name: "known-list", description: "" }]) };
+      if (u.pathname === "/repos/cloneowner/new-gw") return { status: 200, url, text: JSON.stringify({ full_name: "cloneowner/new-gw", stargazers_count: 3, forks_count: 0, fork: false, created_at: "Sun 2026-11-01 3:30 AM (UTC+03:30)", pushed_at: "Tue 2026-12-15 3:30 AM (UTC+03:30)", default_branch: "main", description: "", owner: { login: "cloneowner" } }) };
+      if (u.pathname.endsWith("/git/trees/main")) return { status: 200, url, text: tree(["README.md"]) };
+      if (u.pathname.endsWith("/releases")) return { status: 200, url, text: JSON.stringify([{ assets: [{ name: "Gateway-Setup.exe" }] }]) };
+      if (u.pathname.endsWith("/commits")) return { status: 200, url, text: JSON.stringify([{}]) };
+      if (u.pathname.endsWith("/readme")) return { status: 200, url, text: "# gw" };
+      return { status: 200, url, text: "[]" };
+    },
+    async resolveFinal(x) { return x; },
+  };
+  const existing: SourceConfig = { id: "gh-known-list", group: "alef", type: "github_list", collector: "feed", url: "https://github.com/cloneowner/known-list/commits/main.atom", weight: 1, enabled: true, needs_bypass: false };
+  const srcFile = { settings: {} as SourcesFile["settings"], sources: [existing] } as SourcesFile;
+  const sum = await runHunt({ dataDir: dir, net, cfg: { ...HUNT_CFG, search: { ...HUNT_CFG.search, topics: ["free-llm"] }, pages: [] }, sources: srcFile, sens, secret: SECRET, now: NOW, sleep: async () => {} });
+  assert.equal(sum.verdicts.avoid, 1);
+  assert.equal(sum.week.owner_has_source, 1, "counted for the private report");
+  const st = unseal<HuntState>(await readFile(join(dir, HUNT_STATE_PATH), "utf8"), SECRET);
+  assert.equal(st.auto_avoid[0]!.owner_has_source, true);
+  assert.equal(weekPrivate(st, NOW).auto_avoid[0]!.owner_has_source, true);
+  const ha = await huntAvoid(dir, SECRET);
+  assert.ok(ha.avoid.some((re) => re.test("https://github.com/cloneowner/new-gw")), "the new repo itself is avoided");
+  assert.ok(!ha.avoid.some((re) => re.test(existing.url)), "the whole account is not avoided");
+  // Even an account-wide pattern in the post filter never switches an existing source off (radar passes sourceAvoid).
+  const real = JSON.parse(await readFile(new URL("config/sources.json", root), "utf8")) as SourcesFile;
+  const cfg: SourcesFile = { settings: { ...real.settings, min_domain_interval_ms: 0, bypass_available: false }, sources: [existing] };
+  const feed: Net = { async fetchText(url) { return { status: 200, url, text: "<feed></feed>" }; }, async resolveFinal(x) { return x; } };
+  const wide = { ...sens, avoid: [...sens.avoid, /github\.com\/cloneowner(\/|$)/i], sourceAvoid: sens.avoid };
+  const r = await collectAll(cfg, feed, { now: NOW, seen: {}, groups: {}, prevStates: {}, pages: {}, sensitive: wide });
+  assert.notEqual(r.states[existing.id]!.state, "disabled_manual");
+  assert.ok(!(r.states[existing.id]!.disabled_reason ?? "").startsWith("avoid"));
+});
+
+test("س-۱۰۸: a warning line tops the weekly report when suspicious and avoids together pass one third of the week's checks", () => {
+  const mk = (verdict: "avoid" | "suspicious" | "clean", i: number) => ({ repo: `o${i}/r`, first_seen: NOW.toISOString(), found_by: [], last_checked: NOW.toISOString(), failures: 0, verdict, signals: verdict === "clean" ? [] : [{ signal: "no_code" as const, detail: "" }, ...(verdict === "avoid" ? [{ signal: "fake_fork" as const, detail: "" }] : [])], reason_fa: null, credibility: 1, account_level: false });
+  const week = (v: ("avoid" | "suspicious" | "clean")[]) => { const st = emptyHuntState(); v.forEach((x, i) => { st.repos[`o${i}/r`] = mk(x, i); }); return weekPrivate(st, NOW); };
+  const exact = week(["suspicious", "clean", "clean"]); // exactly one third: no warning
+  assert.equal(exact.warn_third, false); assert.equal(exact.warn_fa, null);
+  const over = week(["suspicious", "avoid", "clean", "clean", "clean"]); // 2 of 5
+  assert.equal(over.warn_third, true); assert.equal(over.warn_fa, WARN_THIRD_FA);
+  assert.equal(weekPublic(over).warn_third, true, "the public status has the yes/no only");
+  assert.equal(week([]).warn_third, false, "no checks, no warning");
 });

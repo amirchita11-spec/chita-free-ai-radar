@@ -62,7 +62,8 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
     const secret = process.env.RADAR_SENSITIVE;
     const base = parseSensitive(secret);
     const ha = await huntAvoid(o.dataDir, secret);
-    const sensitive = { ...base, avoid: [...base.avoid, ...ha.avoid], names: [...base.names, ...ha.names] };
+    // س-۱۰۸: the hunt's automatic avoids filter posts only; they never switch an existing source off.
+    const sensitive = { ...base, avoid: [...base.avoid, ...ha.avoid], names: [...base.names, ...ha.names], sourceAvoid: base.avoid };
     const r = await collectAll(o.cfg, o.net, { now: start, seen, groups, prevStates: status.sources ?? {}, breakSource: o.breakSource ?? null, ladder: o.ladder, pages, sensitive });
     if (!dry) {
       // Step 4 (condition 1): repo names from the ح lead sources only go to the encrypted inbox.

@@ -1,1 +1,4 @@
-{}
+{
+  "_comment": "س-۱۰۸: one number per line in hunt_restore takes that automatic avoid of the tool hunt back to its earlier state. Numbers only; never a name.",
+  "hunt_restore": []
+}

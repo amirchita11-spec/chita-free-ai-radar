@@ -136,12 +136,27 @@ export function reasonFa(h: SignalHit, f: RepoFacts): string {
   }
 }
 
+/** Manager's order 2026-12-20: one plain Persian sentence for every automatic avoid (private weekly report only). */
+const SIGN_FA: Record<Signal, string> = {
+  no_code: "کد ندارد و فقط فایل اجرایی آماده می‌دهد",
+  fake_fork: "ادعای انشعاب دارد ولی تاریخچه‌ی پروژه‌ی اصلی را ندارد",
+  official_has_it: "چیزی که می‌گوید اضافه کرده در پروژه‌ی اصلی رسمی هست",
+  stars_mismatch: "ستاره و انشعابش با محتوایش جور نیست",
+  windows_clones: "حسابش چند نسخه‌ی ویندوزی از ابزارهای معروف دیگر دارد",
+  readme_dates: "تاریخ‌های معرفی‌نامه با تاریخ ساخت مخزن جور نیست",
+};
+export function avoidReasonFa(signals: Signal[]): string {
+  const parts = signals.map((s) => SIGN_FA[s]);
+  const joined = parts.length > 1 ? `${parts.slice(0, -1).join("، ")} و ${parts[parts.length - 1]}` : parts[0] ?? "";
+  return `پرهیز خودکار چون ${joined}.`;
+}
+
 export function classify(f: RepoFacts, now: Date): Classification {
   const signals = detectSignals(f, now);
   const verdict: Verdict = signals.length >= 2 ? "avoid" : signals.length === 1 ? "suspicious" : "clean";
   return {
     verdict, signals,
-    reason_fa: verdict === "suspicious" ? reasonFa(signals[0]!, f) : null,
+    reason_fa: verdict === "suspicious" ? reasonFa(signals[0]!, f) : verdict === "avoid" ? avoidReasonFa(signals.map((x) => x.signal)) : null,
     credibility: credibility(f, now),
     account_level: verdict === "avoid" && signals.some((s) => s.signal === "windows_clones"),
     can_card: false,

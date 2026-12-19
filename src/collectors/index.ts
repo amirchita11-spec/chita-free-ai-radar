@@ -235,7 +235,7 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
     if (!src.enabled) {
       st.state = "disabled_manual"; st.disabled_reason = src.disabled_reason ?? "disabled in config"; return;
     }
-    if (isAvoided(src.url, sens)) { st.state = "disabled_manual"; st.disabled_reason = "avoid list: never read (S-098)"; return; }
+    if ((sens.sourceAvoid ?? sens.avoid).some((re) => re.test(src.url))) { st.state = "disabled_manual"; st.disabled_reason = "avoid list: never read (S-098)"; return; }
     const wasWaiting = st.state === "needs_bypass";
     applyTransientRule(st, s);
     if (opts.probe) { /* S-097: the one-time test reads every source once */ }
