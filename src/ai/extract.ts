@@ -116,6 +116,7 @@ export function finishExtract(item: AiItem, s: ScreenOut, r: RawExtract, ctx: Ex
       what_you_get_fa: what, expires_at, conditions_fa: conds, activity_rule_fa: activity, needs_vpn, phone, phone_country: null, card_needed, steps_fa: st.steps,
       status: "unverified", warning_level: relay ? "unofficial" : "none", warning_text_fa: relay ? RELAY_WARNING_FA : null, section: relay ? "warning" : "main",
       screen_label: s.label === "trial" ? "trial" : "free", multi_account_converted: multi || st.removed_multi > 0,
+      ai_rules: { regional: s.regional === true, shared_key: s.shared_key ?? "none" },
       evidence: ev, sources: [item.source_id], first_seen: item.collected_at, last_verified: null, ai: { screen: "", extract: "" },
     },
   };

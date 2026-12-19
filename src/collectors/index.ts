@@ -333,7 +333,7 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
   const groups: GroupIndex = structuredClone(opts.groups);
   const items: RawItem[] = [];
   const byGroup: CollectSummary["by_group"] = {};
-  const ce = { total: 0, new_free: 0, needs_recheck: 0, unknown: 0, unknown_pct: 0 };
+  const ce = { total: 0, new_free: 0, needs_recheck: 0, unknown: 0, unknown_pct: 0, seen_before: 0, baseline: 0 };
   let rawTotal = 0, dup = 0, expansions = 0;
   const shortCache = new Map<string, string | null>();
   const touched = new Set<string>();
@@ -372,11 +372,14 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
     const g = (byGroup[src.group] ??= { raw: 0, new: 0 });
     // S-098 (manager, 2026-12-19): the first read of a new (trial) source is only a baseline. Its items are marked
     // seen but make no lead and never reach the AI queue, except items published in the last 48 hours.
-    const baseline = !!src.trial && !opts.prevStates[src.id]?.last_ok && !opts.probe;
+    // S-099 (manager): the first read of every official page or official change feed is only a baseline too, with no
+    // 48-hour exception (its entries are not new events).
+    const official = src.group === "vav" || src.collector === "official_page" || src.collector === "change_feed";
+    const baseline = (!!src.trial || official) && !opts.prevStates[src.id]?.last_ok && !opts.probe;
+    const strictBaseline = baseline && official;
     const recentCut = now.getTime() - (s.baseline_recent_hours ?? 48) * 3_600_000;
     for (const d of drafts) {
       rawTotal++; g.raw++;
-      if (d.event_kind) { ce.total++; ce[d.event_kind]++; }
       const url = cleanUrl(d.url, s.strip_params);
       if (!url) continue;
       const key = d.event_id ? `${url}#ev:${d.event_id}` : url;
@@ -384,15 +387,17 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
       const keyHash = sha(`u:${key}`);
       const norm = text.toLowerCase().replace(/https?:\/\/\S+/g, "").replace(/[\s\p{P}]+/gu, " ").trim();
       const textHash = !d.event_id && norm.length >= 40 ? sha(`t:${norm}`) : null;
-      if (seen[keyHash] || (textHash && seen[textHash])) { dup++; continue; }
+      if (seen[keyHash] || (textHash && seen[textHash])) { dup++; if (d.event_kind) ce.seen_before++; continue; }
       seen[keyHash] = day;
       if (textHash) seen[textHash] = day;
       // S-098: a lead that points to the avoid list is dropped and counted (never stored, never shown).
       if (sens.avoid.length && [d.url, d.official_url ?? "", ...d.links, ...(`${d.title}\n${d.text}`.match(/https?:\/\/[^\s"'<>)\]]+|(?:t\.me|github\.com)\/[^\s"'<>)\]]+/g) ?? [])].some((u) => u && isAvoided(u, sens))) { avoidDropped++; continue; }
       if (baseline) {
         const t = d.published_at ? Date.parse(d.published_at) : NaN;
-        if (!(Number.isFinite(t) && t >= recentCut)) { baselineHeld++; continue; }
+        if (strictBaseline || !(Number.isFinite(t) && t >= recentCut)) { baselineHeld++; if (d.event_kind) ce.baseline++; continue; }
       }
+      // S-099: a change event counts only when it is new (not seen before, not part of a first-read baseline).
+      if (d.event_kind) { ce.total++; ce[d.event_kind]++; }
       const ok = await officialKey(src, d);
       const provider = d.provider ?? (ok ? ok.split("/")[0]! : null);
       const group_key = ok && provider ? `${provider}|${ok}` : null;
@@ -428,7 +433,9 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
     not_read: Object.entries(states).filter(([, v]) => !(v.state === "ok" && v.last_attempt === iso))
       .map(([id, v]) => ({ id, state: v.last_attempt === iso ? v.state : (/^(daily|weekly) check|^waits for a new entry/.test(v.skip_reason ?? "") ? "skipped" : v.state), reason: (v.last_attempt === iso ? v.last_error : v.skip_reason ?? v.disabled_reason) ?? v.last_error ?? "skipped" }))
       .sort((a, b) => a.id.localeCompare(b.id)),
-    raw_total: rawTotal, raw_new: items.length, baseline_held: baselineHeld, avoid_dropped: avoidDropped, duplicates: dup, by_group: byGroup, change_events: ce,
+    raw_total: rawTotal, raw_new: items.length, baseline_held: baselineHeld, avoid_dropped: avoidDropped,
+    sensitive: { loaded: sens.sources.length > 0, avoid_filter: sens.avoid.length > 0 }, // S-099: yes/no only, never content
+    duplicates: dup, by_group: byGroup, change_events: ce,
     groups_touched: touched.size, short_links_expanded: expansions,
     bypass: { ...bypass, solver_started: opts.ladder?.solverStarted ?? false, ms: opts.ladder?.spentMs ?? 0 },
   };

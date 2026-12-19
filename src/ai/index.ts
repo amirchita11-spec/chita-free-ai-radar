@@ -12,6 +12,7 @@ export interface AiRunSummary {
   queue_before: number;
   queue_after: number;
   dropped_old: number;
+  archived_old?: number; // S-099: archived without AI (older than backlog_archive_days)
   screened: number;
   labels: { free: number; trial: number; irrelevant: number };
   dropped: { fake_card: number; gmail_2fa: number; forged_docs?: number };

@@ -31,6 +31,8 @@ export interface ChainCfg {
   call_timeout_ms: number;
   screen_batch_size: number;
   ai_enabled?: boolean;
+  /** S-099: queue items older than this many days are archived without AI when the AI step runs (manager: 7). */
+  backlog_archive_days?: number;
   screen: LinkCfg[];
   extract: LinkCfg[];
 }

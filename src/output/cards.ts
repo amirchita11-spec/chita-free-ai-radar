@@ -3,9 +3,9 @@
 // from the sensitive groups, no key, no referral parameter.
 import type { Candidate } from "../ai/types.js";
 import { RELAY_WARNING_FA } from "../ai/safety.js";
-import { mask } from "../lib/mask.js";
-import { leaksSensitive, type Sensitive } from "../lib/sensitive.js";
-import { AGENTROUTER_TEXT_FA, AGENTROUTER_URL, DONATED_LABEL_FA, DONATED_WARNING_FA, extraRules, LEAKED_KEY_TEMPLATE_FA, REGIONAL_LABEL_FA, REGIONAL_WARNING_FA, RELAY_LABEL_FA, SINGLE_ACCOUNT_LINE_FA } from "./rules.js";
+import type { Sensitive } from "../lib/sensitive.js";
+import { guardReason } from "./review.js";
+import { AGENTROUTER_TEXT_FA, AGENTROUTER_URL, DONATED_LABEL_FA, DONATED_WARNING_FA, extraRules, type ExtraRules, type KeyKind, LEAKED_KEY_TEMPLATE_FA, REGIONAL_LABEL_FA, REGIONAL_WARNING_FA, RELAY_LABEL_FA, SINGLE_ACCOUNT_LINE_FA } from "./rules.js";
 import type { AiItem } from "../ai/types.js";
 
 export interface CardView { section: "main" | "warning"; labels: string[]; title: string; body: string[]; link: string | null }
@@ -13,7 +13,7 @@ export type RuleOutcome = { card: CardView } | { card: null; reason: string };
 
 /** Applies rules 3, 4, 7 and 11 to an extracted candidate (code layer; the post text is already masked). */
 export function applyCardRules(c: Candidate, item: Pick<AiItem, "text" | "title" | "url">, fromSensitive: boolean): RuleOutcome {
-  const x = extraRules(`${item.title}\n${item.text}`);
+  const x = combineRules(extraRules(`${item.title}\n${item.text}`), c.ai_rules);
   if (x.forged_docs) return { card: null, reason: "forged documents (rule 7 border → rule 1): removed" };
   if (x.key === "suspicious") return { card: null, reason: "shared key, not sure whether leaked or donated (rule 11): no card" };
   if (x.key === "leaked") {
@@ -30,6 +30,17 @@ export function applyCardRules(c: Candidate, item: Pick<AiItem, "text" | "title"
   if (x.regional) { labels.push(REGIONAL_LABEL_FA); body.push(REGIONAL_WARNING_FA); section = "warning"; }
   if (c.multi_account_converted) body.push(SINGLE_ACCOUNT_LINE_FA);
   return { card: { section, labels, title: c.title_fa, body, link: c.official_url } };
+}
+
+/** S-099: code layer and AI layer together. Rule 7: either layer says regional → regional. Rule 11 ("only when
+ * sure"): a key card needs both layers to agree; any disagreement or "unsure" → suspicious (no card). */
+export function combineRules(code: ExtraRules, ai: Candidate["ai_rules"]): ExtraRules {
+  if (!ai) return code;
+  const regional = !code.forged_docs && (code.regional || ai.regional);
+  const a = ai.shared_key === "none" ? null : ai.shared_key === "unsure" ? "suspicious" : ai.shared_key;
+  let key: KeyKind = code.key;
+  if (code.key !== a) key = code.key === null && a === null ? null : "suspicious";
+  return { forged_docs: code.forged_docs, regional, key };
 }
 
 /** Rule 8: the fixed AgentRouter card; the credit is the one read from its own page, never from posts. */
@@ -49,10 +60,9 @@ export function telegramDraft(v: CardView, pageUrl: string): string | null {
 
 export class OutputLeak extends Error { constructor() { super("output holds a sensitive name, an avoid-list address, a key or a referral parameter"); this.name = "OutputLeak"; } }
 
-/** Guard every site or Telegram output must pass. */
+/** Guard check (throws). Publishing code uses guardOrReview (src/output/review.ts) so that a rejected text goes to
+ * the manager's private review list instead of being dropped or changed (S-099). */
 export function guardOutput(text: string, s: Sensitive): string {
-  if (leaksSensitive(text, s)) throw new OutputLeak();
-  if (mask(text) !== text) throw new OutputLeak();
-  if (/[?&](?:ref|aff|invite|inv|referral|start)\w*=/i.test(text)) throw new OutputLeak();
+  if (guardReason(text, s)) throw new OutputLeak();
   return text;
 }

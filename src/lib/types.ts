@@ -201,10 +201,13 @@ export interface CollectSummary {
   raw_total: number;
   raw_new: number;
   avoid_dropped?: number; // S-098: leads pointing to the avoid list, dropped and counted
+  /** S-099: whether the repo secret was read and the avoid filter is on (yes/no only). */
+  sensitive?: { loaded: boolean; avoid_filter: boolean };
   baseline_held?: number; // S-098: first-read items kept only as baseline (no lead, no AI queue)
   duplicates: number;
   by_group: Record<string, { raw: number; new: number }>;
-  change_events: { total: number; new_free: number; needs_recheck: number; unknown: number; unknown_pct: number };
+  /** S-099: total and the kinds count only new events; seen_before and baseline say what was not counted. */
+  change_events: { total: number; new_free: number; needs_recheck: number; unknown: number; unknown_pct: number; seen_before?: number; baseline?: number };
   groups_touched: number;
   short_links_expanded: number;
   bypass: { needed: number; read: number; by_rung: Record<string, number>; needs_proxy: string[]; solver_started: boolean; ms: number; excluded?: string[] };

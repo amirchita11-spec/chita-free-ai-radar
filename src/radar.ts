@@ -9,12 +9,13 @@ import type { Ladder } from "./bypass/index.js";
 import { collectAll, pruneGroups, pruneSeen, type GroupIndex, type SeenIndex } from "./collectors/index.js";
 import { emptyAiState, mergeCandidates, runAi } from "./ai/index.js";
 import type { ChainCfg, HttpPost } from "./ai/chain.js";
-import { toAiItem, updateQueue } from "./ai/queue.js";
+import { prepareBacklog, toAiItem, updateQueue } from "./ai/queue.js";
 import type { AiItem, Candidate } from "./ai/types.js";
 import { hostOf } from "./lib/url.js";
 
 export const AI_QUEUE_PATH = "state/ai-queue.json";
 export const OFFERS_PATH = "state/offers.json";
+export const AI_ARCHIVE_PATH = "state/ai-archive.json";
 
 export async function loadChain(path = new URL("../../config/ai-chain.json", import.meta.url)): Promise<ChainCfg> {
   return JSON.parse(await readFile(path, "utf8")) as ChainCfg;
@@ -74,10 +75,18 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
       const aiState = status.ai?.state ?? emptyAiState();
       let last = status.ai?.last ?? null;
       if (o.chain.ai_enabled) {
+        // S-099: newest first; items older than backlog_archive_days are archived without AI.
+        const b = prepareBacklog(queue, start, o.chain.backlog_archive_days ?? 7);
+        queue = b.queue;
+        if (b.archived.length) {
+          const arch = await readJson<{ items: unknown[] }>(o.dataDir, AI_ARCHIVE_PATH, { items: [] });
+          arch.items.push(...b.archived.map((i) => ({ id: i.id, source_id: i.source_id, source_kind: i.source_kind, published_at: i.published_at, collected_at: i.collected_at, archived_at: start.toISOString(), reason: "older than backlog_archive_days (S-099)" })));
+          await writeJsonSorted(o.dataDir, AI_ARCHIVE_PATH, arch as Record<string, unknown>);
+        }
         const officialHosts = [...new Set(o.cfg.sources.filter((x) => x.group === "vav").flatMap((x) => [x.provider ?? "", hostOf(x.url) ?? ""]).filter(Boolean))];
         const res = await runAi({ cfg: o.chain, env: o.env ?? process.env, queue, state: aiState, ctx: { stripParams: s.strip_params, officialHosts, now: start }, persianSources: new Set(), disabled: o.aiDisabled, post: o.aiPost, now });
         queue = res.queue;
-        last = { ...res.summary, dropped_old: q.dropped_old };
+        last = { ...res.summary, dropped_old: q.dropped_old, archived_old: b.archived.length };
         const prevOffers = await readJson<{ candidates: Candidate[] }>(o.dataDir, OFFERS_PATH, { candidates: [] });
         await writeJsonSorted(o.dataDir, OFFERS_PATH, { candidates: mergeCandidates(prevOffers.candidates, res.candidates) } as Record<string, unknown>);
       }

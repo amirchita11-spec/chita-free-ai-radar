@@ -91,10 +91,21 @@ test("ten events under one link become ten rows; prefix rule classifies them (D-
   assert.equal(drafts.filter((d) => d.event_kind === "needs_recheck").length, 7);
   assert.equal(drafts.filter((d) => d.event_kind === "unknown").length, 2);
   const cfg = await testCfg([src({ id: "chg", collector: "change_feed", url: "https://feed.example.com/changes.xml" })]);
-  const r = await collectAll(cfg, fakeNet({ "https://feed.example.com/changes.xml": xml }), { now: new Date("2026-12-16T12:00:00Z"), seen: {}, groups: {}, prevStates: {} });
+  const now = new Date("Wed 2026-12-16 3:30 PM (UTC+03:30)");
+  // S-099: the first read of an official change feed is only a baseline: nothing goes on and nothing counts as a change.
+  const r0 = await collectAll(cfg, fakeNet({ "https://feed.example.com/changes.xml": xml }), { now, seen: {}, groups: {}, prevStates: {} });
+  assert.equal(r0.items.length, 0);
+  assert.equal(r0.summary.change_events.total, 0);
+  assert.equal(r0.summary.change_events.baseline, 10);
+  const read = { chg: { last_ok: "2026-12-15T00:00:00.000Z" } } as unknown as Parameters<typeof collectAll>[2]["prevStates"];
+  const r = await collectAll(cfg, fakeNet({ "https://feed.example.com/changes.xml": xml }), { now, seen: {}, groups: {}, prevStates: read });
   assert.equal(r.items.length, 10);
   assert.equal(new Set(r.items.map((i) => i.key)).size, 10);
   assert.equal(r.summary.change_events.unknown_pct, 20);
+  // S-099: events already seen are not counted again in the next run
+  const r2 = await collectAll(cfg, fakeNet({ "https://feed.example.com/changes.xml": xml }), { now, seen: r.seen, groups: r.groups, prevStates: r.states });
+  assert.equal(r2.summary.change_events.total, 0);
+  assert.equal(r2.summary.change_events.seen_before, 10);
 });
 
 test("github list parser: rows with links, no badges, no self links, trims trailing backtick", async () => {
@@ -113,7 +124,8 @@ test("full collection: second run makes no duplicates; internal links never requ
   const cfg = await testCfg(sources);
   const net = fakeNet(routes, { "https://bit.ly/xyz": "https://example.ai/signup?ref=zzz" });
   const now = new Date("2026-12-16T12:00:00Z");
-  const r1 = await collectAll(cfg, net, { now, seen: {}, groups: {}, prevStates: {} });
+  const read = { chg: { last_ok: "2026-12-15T00:00:00.000Z" } } as unknown as Parameters<typeof collectAll>[2]["prevStates"]; // S-099: not a first read
+  const r1 = await collectAll(cfg, net, { now, seen: {}, groups: {}, prevStates: read });
   assert.ok(r1.items.length >= 20, `got ${r1.items.length}`);
   assert.equal(new Set(r1.items.map((i) => i.key)).size, r1.items.length);
   // invite link cleaned, offer kept, key masked
@@ -152,7 +164,8 @@ test("a deliberately broken source does not stop the others and is logged in the
   assert.equal(status.sources.broken.fail_count, 1);
   assert.match(status.sources.broken.last_error, /ENOTFOUND/);
   assert.equal(status.sources.tg.state, "ok");
-  assert.ok(status.collect.raw_new >= 20);
+  assert.ok(status.collect.raw_new >= 10); // S-099: the change feed's first read is a baseline (10 events held)
+  assert.equal(status.collect.change_events.baseline, 10);
   assert.ok((await readdir(join(dataDir, "raw"))).length === 1);
 });
 

@@ -44,3 +44,16 @@ export function updateQueue(queue: AiItem[], add: AiItem[], now: Date, maxAgeDay
   kept.sort((a, b) => KIND_ORDER.indexOf(a.source_kind) - KIND_ORDER.indexOf(b.source_kind) || a.collected_at.localeCompare(b.collected_at));
   return { queue: kept, dropped_old: dropped };
 }
+
+/** S-099 (manager, 2026-12-19): when the AI step runs (first of all on the day it is switched on), the backlog goes
+ * newest first, and every item older than archiveDays (published date, else the day it was collected) is archived
+ * without any AI call. Same Tehran day: the D-077 kind order breaks the tie. */
+export function prepareBacklog(queue: AiItem[], now: Date, archiveDays: number): { queue: AiItem[]; archived: AiItem[] } {
+  const cut = now.getTime() - archiveDays * DAY;
+  const when = (i: AiItem) => { const t = Date.parse(i.published_at ?? i.collected_at); return Number.isFinite(t) ? t : Date.parse(i.collected_at); };
+  const keep: AiItem[] = [], archived: AiItem[] = [];
+  for (const i of queue) (when(i) < cut ? archived : keep).push(i);
+  const dayOf = (t: number) => Math.floor((t + 3.5 * 3_600_000) / DAY);
+  keep.sort((a, b) => dayOf(when(b)) - dayOf(when(a)) || KIND_ORDER.indexOf(a.source_kind) - KIND_ORDER.indexOf(b.source_kind) || when(b) - when(a));
+  return { queue: keep, archived };
+}
