@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T16:53:00.211Z",
+  "updated_at": "2026-12-19T16:54:14.241Z",
   "last_run": {
     "radar": {
       "workflow": "radar",
@@ -12,10 +12,10 @@
     },
     "scout": {
       "workflow": "scout",
-      "started_at": "2026-12-19T01:44:05.661Z",
-      "finished_at": "2026-12-19T01:44:05.661Z",
-      "trigger": "schedule",
-      "run_id": "50427031514",
+      "started_at": "2026-12-19T16:54:14.231Z",
+      "finished_at": "2026-12-19T16:54:14.241Z",
+      "trigger": "workflow_dispatch",
+      "run_id": "50513461119",
       "result": "success"
     },
     "keepalive": {
@@ -29,6 +29,14 @@
   },
   "consecutive_failures": 0,
   "history": [
+    {
+      "workflow": "scout",
+      "started_at": "2026-12-19T16:54:14.231Z",
+      "finished_at": "2026-12-19T16:54:14.241Z",
+      "trigger": "workflow_dispatch",
+      "run_id": "50513461119",
+      "result": "success"
+    },
     {
       "workflow": "radar",
       "started_at": "2026-12-19T16:50:21.005Z",
@@ -9605,6 +9613,40 @@
       "last_used": {},
       "exhausted": {},
       "rejects": []
+    }
+  },
+  "hunt": {
+    "at": "2026-12-19T16:54:14.235Z",
+    "secret": true,
+    "secret_ready": false,
+    "state_readable": false,
+    "places": [],
+    "searches": 0,
+    "inbox_refs": 0,
+    "candidates_new": 0,
+    "known_skipped": 0,
+    "checked": 0,
+    "check_failed": 0,
+    "pending_left": 0,
+    "verdicts": {
+      "avoid": 0,
+      "suspicious": 0,
+      "clean": 0
+    },
+    "signals": {
+      "no_code": 0,
+      "fake_fork": 0,
+      "official_has_it": 0,
+      "stars_mismatch": 0,
+      "windows_clones": 0,
+      "readme_dates": 0
+    },
+    "auto_avoid_total": 0,
+    "can_card": 0,
+    "week": {
+      "auto_avoid": [],
+      "suspicious": 0,
+      "clean": 0
     }
   }
 }
