@@ -11,9 +11,9 @@ const chainCfg = async () => JSON.parse(await readFile(new URL("config/ai-chain.
 const ENV = { MAIN_API_KEY: "k-main-xxxxxxxxxxxxxxxx", GEMINI_API_KEY: "k-gem-xxxxxxxxxxxxxxxx", GROQ_API_KEY: "k-groq-xxxxxxxxxxxxxxx" };
 const okPost: HttpPost = async () => ({ status: 200, headers: new Headers(), text: async () => JSON.stringify({ choices: [{ message: { content: "[]" } }], usage: { total_tokens: 10 } }) });
 
-test("S-109: config — temperature fixed, batch 5 and dedupe on, 80% stop, 24 h review, AI switch untouched by this test", async () => {
+test("S-109: config — temperature fixed, batch and dedupe back off after the failed test, 80% stop, 24 h review, AI switch untouched by this test", async () => {
   const c = await chainCfg();
-  assert.equal(c.extract_batch_size, 5); assert.equal(c.dedupe_before_ai, true);
+  assert.equal(c.extract_batch_size, 1); assert.equal(c.dedupe_before_ai, false); assert.equal(c.ai_enabled, false); // test failed → off
   assert.equal(c.daily_stop_ratio, 0.8); assert.equal(c.review_only_hours, 24);
   const g = c.screen.find((l) => l.id === "gemini")!;
   assert.equal(stopAt(g, c.daily_stop_ratio), 360); // 80% of the lower cap (official limit not published → our 450)
