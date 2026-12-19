@@ -85,6 +85,7 @@ export interface SourceConfig {
   gate_source?: string; // data_diff: read only after this feed shows a new newest entry (big files)
   lead_only?: boolean; // lead only: the source name is never published
   low_trust?: boolean; // low trust (grey relay talk)
+  hunt?: boolean; // step 4: a ح lead source; GitHub repo references go only to the encrypted hunt inbox
   sensitive?: boolean; // S-098: from the repo secret only (groups lead / box); opaque id, never named anywhere
 }
 
@@ -138,6 +139,7 @@ export interface Draft {
   provider?: string;
   official_url?: string;
   flags?: string[];
+  hunt_refs?: string[]; // step 4: repo references of a ح data file (never stored readable)
 }
 
 /** A normalized raw item (D-017), stored in raw/YYYY-MM-DD.jsonl on branch data. */
@@ -201,6 +203,7 @@ export interface CollectSummary {
   raw_total: number;
   raw_new: number;
   avoid_dropped?: number; // S-098: leads pointing to the avoid list, dropped and counted
+  hunt_refs?: number; // step 4: repo references moved from ح lead posts to the encrypted hunt inbox
   /** S-099: whether the repo secret was read and the avoid filter is on (yes/no only). */
   sensitive?: { loaded: boolean; avoid_filter: boolean };
   baseline_held?: number; // S-098: first-read items kept only as baseline (no lead, no AI queue)
@@ -234,4 +237,6 @@ export interface Status {
   collect?: CollectSummary;
   /** Phase 4: last AI run, usage counters and recent rejections with reasons (D-074). */
   ai?: { last: import("../ai/index.js").AiRunSummary | null; state: import("../ai/index.js").AiState };
+  /** Step 4: daily tool hunt (SPEC §6 ح), counts only. */
+  hunt?: import("../hunt/index.js").HuntSummary;
 }

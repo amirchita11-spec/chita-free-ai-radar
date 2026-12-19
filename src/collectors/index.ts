@@ -1,6 +1,7 @@
 // Phase 2 pipeline: collect → normalize → dedupe (two levels). Each source runs on its own;
 // one failing source never stops the others (builder rule 7).
-import { createHash } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
+import { vaultKey } from "../lib/vault.js";
 import type { CollectSettings, CollectSummary, Draft, RawItem, SourceConfig, SourceState, SourcesFile } from "../lib/types.js";
 import { AntiBotError, BlockedUrlError, HttpError, type Net } from "../lib/net.js";
 import { cleanUrl, hostMatches, hostOf, isPublicUrl, normalizeKey } from "../lib/url.js";
@@ -15,6 +16,7 @@ import { isPageDue, normalizePageText, pageChangeDrafts, tehranParts } from "./o
 import { dataLines } from "./data.js";
 import { isAvoided, opaqueUrl, parseSensitive, scrub, type Sensitive } from "../lib/sensitive.js";
 import type { Schedule } from "../lib/types.js";
+import { repoRefs, stripRepoRefs } from "../hunt/refs.js";
 import { BypassBudgetError, NeedsProxyError, type Ladder, type Rung } from "../bypass/index.js";
 
 export const sha = (s: string, n = 20) => createHash("sha1").update(s).digest("hex").slice(0, n);
@@ -185,6 +187,8 @@ export interface CollectResult {
   groups: GroupIndex;
   /** Group و snapshots that are new or changed this run (id → cleaned text). */
   pages: Record<string, string>;
+  /** Step 4: repo references from the ح lead sources, only for the encrypted hunt inbox (never stored readable). */
+  huntRefs: { repo: string; source_id: string; at: string }[];
 }
 
 export interface CollectOptions {
@@ -221,6 +225,10 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
 
   const sens = opts.sensitive ?? parseSensitive(process.env.RADAR_SENSITIVE);
   let avoidDropped = 0;
+  const huntRefs: CollectResult["huntRefs"] = [];
+  // Step 4: keyed short code per repo (HMAC with the secret's key): unreadable without the secret.
+  const hsec = process.env.RADAR_SENSITIVE;
+  const huntTag = hsec?.trim() ? (r: string) => createHmac("sha256", vaultKey(hsec)).update(r.toLowerCase()).digest("hex").slice(0, 8) : undefined;
   const readOne = async (src: SourceConfig, gateNewest?: string | null) => {
     const st = freshState(src, opts.prevStates[src.id]);
     states[src.id] = st;
@@ -258,7 +266,7 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
         if (opts.pages?.[src.id] !== text) pages[src.id] = text;
         st.page_checked_on = tehranParts(now).date;
       } else if (src.collector === "data_diff") {
-        drafts = await withTimeout(readData(src, s, srcNet, opts.pages?.[src.id], pages, src.sensitive ? sens : undefined), limit);
+        drafts = await withTimeout(readData(src, s, srcNet, opts.pages?.[src.id], pages, src.sensitive ? sens : undefined, src.hunt ? huntTag ?? null : undefined), limit);
       } else {
         drafts = await withTimeout(runCollector(src, s, srcNet), limit);
       }
@@ -396,17 +404,30 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
         const t = d.published_at ? Date.parse(d.published_at) : NaN;
         if (strictBaseline || !(Number.isFinite(t) && t >= recentCut)) { baselineHeld++; if (d.event_kind) ce.baseline++; continue; }
       }
+      // Step 4 (manager's condition 1): in posts of the ح lead sources every GitHub repo reference is replaced by a
+      // fixed label; the names go only to the encrypted hunt inbox and the rule-12 filter.
+      let title0 = d.title, text0 = text, links0 = d.links;
+      let hunted = false;
+      if (src.hunt) {
+        const all = [...new Set([...(d.hunt_refs ?? []), ...repoRefs([d.url, ...d.links, title0, text0].join(" "))])];
+        const a = stripRepoRefs(title0, all, huntTag), b = stripRepoRefs(text0, all, huntTag);
+        const refs = all;
+        title0 = a.text; text0 = b.text; links0 = d.links.filter((l) => repoRefs(l).length === 0);
+        hunted = repoRefs(d.url).length > 0;
+        for (const r of refs) huntRefs.push({ repo: r, source_id: src.id, at: iso });
+      }
       // S-099: a change event counts only when it is new (not seen before, not part of a first-read baseline).
       if (d.event_kind) { ce.total++; ce[d.event_kind]++; }
       const ok = await officialKey(src, d);
       const provider = d.provider ?? (ok ? ok.split("/")[0]! : null);
       const group_key = ok && provider ? `${provider}|${ok}` : null;
       const id = sha(key, 16);
-      const links = [...new Set(d.links.map((l) => cleanUrl(l, s.strip_params)).filter((l): l is string => !!l && isPublicUrl(l) && scrub(l, sens) === l))].slice(0, 20);
+      const links = [...new Set(links0.map((l) => cleanUrl(l, s.strip_params)).filter((l): l is string => !!l && isPublicUrl(l) && scrub(l, sens) === l))].slice(0, 20);
       // S-098: posts of sensitive sources keep no address of their own; names are scrubbed from every stored text.
-      const shownUrl = src.sensitive ? opaqueUrl(url) : url;
+      const opaque = src.sensitive || hunted;
+      const shownUrl = opaque ? opaqueUrl(url) : url;
       items.push({
-        id, key: src.sensitive ? shownUrl : key, source_id: src.id, source_group: src.group, url: shownUrl, title: scrub(mask(d.title), sens), text: scrub(text, sens),
+        id, key: opaque ? shownUrl : key, source_id: src.id, source_group: src.group, url: shownUrl, title: scrub(mask(title0), sens), text: scrub(text0, sens),
         published_at: d.published_at, collected_at: iso, links, event_id: d.event_id ?? null, event_kind: d.event_kind ?? null,
         provider, official_key: ok, group_key,
         flags: [...new Set([...(src.relay_hub ? ["relay_hub"] : []), ...(d.flags ?? [])])],
@@ -433,13 +454,13 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
     not_read: Object.entries(states).filter(([, v]) => !(v.state === "ok" && v.last_attempt === iso))
       .map(([id, v]) => ({ id, state: v.last_attempt === iso ? v.state : (/^(daily|weekly) check|^waits for a new entry/.test(v.skip_reason ?? "") ? "skipped" : v.state), reason: (v.last_attempt === iso ? v.last_error : v.skip_reason ?? v.disabled_reason) ?? v.last_error ?? "skipped" }))
       .sort((a, b) => a.id.localeCompare(b.id)),
-    raw_total: rawTotal, raw_new: items.length, baseline_held: baselineHeld, avoid_dropped: avoidDropped,
+    raw_total: rawTotal, raw_new: items.length, baseline_held: baselineHeld, avoid_dropped: avoidDropped, hunt_refs: huntRefs.length,
     sensitive: { loaded: sens.sources.length > 0, avoid_filter: sens.avoid.length > 0 }, // S-099: yes/no only, never content
     duplicates: dup, by_group: byGroup, change_events: ce,
     groups_touched: touched.size, short_links_expanded: expansions,
     bypass: { ...bypass, solver_started: opts.ladder?.solverStarted ?? false, ms: opts.ladder?.spentMs ?? 0 },
   };
-  return { items, states, summary, seen, groups, pages };
+  return { items, states, summary, seen, groups, pages, huntRefs };
 }
 
 /** D-051 / SPEC §15 pruning. */
@@ -453,15 +474,24 @@ export function pruneGroups(groups: GroupIndex, now: Date, days: number): GroupI
 }
 
 /** S-097: a data file or a page without a feed, compared line by line with the previous run. */
-async function readData(src: SourceConfig, s: CollectSettings, net: Net, prev: string | undefined, pages: Record<string, string>, sens?: Sensitive): Promise<Draft[]> {
+async function readData(src: SourceConfig, s: CollectSettings, net: Net, prev: string | undefined, pages: Record<string, string>, sens?: Sensitive, huntTag?: ((r: string) => string) | null): Promise<Draft[]> {
+  const hunt = huntTag !== undefined;
   const r = await net.fetchText(src.url, { headers: { accept: src.data_format === "html" ? "text/html" : "*/*", ...githubHeaders(src.url) } });
   const fmt = src.data_format ?? (/^\s*[[{]/.test(r.text) ? "json" : /<html|<body|<div/i.test(r.text.slice(0, 2000)) ? "html" : "text");
-  const lines = dataLines(r.text, fmt, src.line_filter, src.max_chars ?? s.official_page_max_chars);
+  let lines = dataLines(r.text, fmt, src.line_filter, src.max_chars ?? s.official_page_max_chars);
+  // Step 4: a ح data file keeps no repo names in its public snapshot; refs of new lines go to the hunt inbox.
+  let refs: string[] = [];
+  if (hunt) {
+    const per = lines.split("\n").map((l) => stripRepoRefs(l, [], huntTag ?? undefined));
+    const before = new Set((prev ?? "").split("\n"));
+    refs = prev === undefined ? [] : [...new Set(per.filter((x) => !before.has(x.text)).flatMap((x) => x.refs))];
+    lines = [...new Set(per.map((x) => x.text))].join("\n");
+  }
   const text = sens ? scrub(lines, sens) : lines;
   if (r.text.trim().length < 2) throw new Error("empty response");
   if (prev !== text) pages[src.id] = text;
   return pageChangeDrafts(src.id, src.url, src.provider, prev, text).map((d) => {
     const links = [...new Set((d.text.match(/https?:\/\/[^\s"'<>)\]]+/g) ?? []))].slice(0, 20);
-    return { ...d, title: d.title.replace(/^Official page changed/, "Data changed"), official_url: undefined, links, flags: ["data_changed"] };
+    return { ...d, title: d.title.replace(/^Official page changed/, "Data changed"), official_url: undefined, links, flags: ["data_changed"], ...(hunt ? { hunt_refs: refs } : {}) };
   });
 }

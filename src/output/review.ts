@@ -2,7 +2,7 @@
 // itself. It goes to a private review list for the manager, with the reason (sensitive name, avoid address, key or
 // referral link) and a copy in which the name, address, key and referral part are already hidden. The list is
 // stored encrypted (the key comes from the repo secret RADAR_SENSITIVE), so the public data branch shows nothing.
-import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
+import { seal, unseal } from "../lib/vault.js";
 import { mask } from "../lib/mask.js";
 import { isAvoided, leaksSensitive, scrub, type Sensitive } from "../lib/sensitive.js";
 
@@ -42,25 +42,13 @@ export function guardOrReview(text: string, s: Sensitive, list: ReviewList, ctx:
   return null;
 }
 
-function keyFrom(secret: string): Buffer {
-  let canon = secret.trim();
-  try { canon = JSON.stringify(JSON.parse(canon)); } catch { /* not JSON: use as is */ }
-  return createHash("sha256").update("chita-guard-review-v1\n").update(canon).digest();
-}
-
-/** One encrypted line (AES-256-GCM) per run; nothing readable without the secret. */
+/** One encrypted line (AES-256-GCM) per run; nothing readable without the secret (key: src/lib/vault.ts). */
 export function sealReview(entries: ReviewEntry[], secret: string): string {
-  const iv = randomBytes(12);
-  const c = createCipheriv("aes-256-gcm", keyFrom(secret), iv);
-  const body = Buffer.concat([c.update(JSON.stringify(entries), "utf8"), c.final()]);
-  return Buffer.concat([iv, c.getAuthTag(), body]).toString("base64");
+  return seal(entries, secret);
 }
 
 export function openReview(line: string, secret: string): ReviewEntry[] {
-  const b = Buffer.from(line, "base64");
-  const d = createDecipheriv("aes-256-gcm", keyFrom(secret), b.subarray(0, 12));
-  d.setAuthTag(b.subarray(12, 28));
-  return JSON.parse(Buffer.concat([d.update(b.subarray(28)), d.final()]).toString("utf8")) as ReviewEntry[];
+  return unseal<ReviewEntry[]>(line, secret);
 }
 
 export const REVIEW_PATH = "state/review/guard-rejected.enc";

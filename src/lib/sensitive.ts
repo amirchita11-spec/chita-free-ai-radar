@@ -13,7 +13,7 @@ export interface Sensitive {
 export const EMPTY_SENSITIVE: Sensitive = { sources: [], avoid: [], names: [] };
 export const SCRUBBED_FA = "[حذف‌شده]";
 
-interface RawSensitive { sources?: SourceConfig[]; avoid?: string[]; names?: string[] }
+interface RawSensitive { sources?: SourceConfig[]; avoid?: string[]; names?: string[]; vault_key?: string }
 
 export function parseSensitive(json: string | undefined): Sensitive {
   if (!json || !json.trim()) return EMPTY_SENSITIVE;
@@ -29,7 +29,7 @@ export function parseSensitive(json: string | undefined): Sensitive {
 /** Rule 14: from resource-box tools only the README, data files, the file list and the commit feed — never code. */
 export function boxUrlAllowed(s: SourceConfig): boolean {
   if (s.collector === "github_list") return true;
-  if (s.collector === "feed") return /\/commits\/[^/]+\.atom$/i.test(s.url);
+  if (s.collector === "feed") return /\/commits(?:\/[^?#]+)?\.atom$/i.test(s.url) && !/\/(releases|archive|zipball|tarball)\//i.test(s.url);
   if (s.collector === "data_diff") return /\/git\/trees\/|\.(?:json|ya?ml|toml|md)$/i.test(new URL(s.url).pathname);
   return false;
 }

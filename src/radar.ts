@@ -12,6 +12,7 @@ import type { ChainCfg, HttpPost } from "./ai/chain.js";
 import { prepareBacklog, toAiItem, updateQueue } from "./ai/queue.js";
 import type { AiItem, Candidate } from "./ai/types.js";
 import { hostOf } from "./lib/url.js";
+import { appendHuntInbox, huntAvoid } from "./hunt/index.js";
 
 export const AI_QUEUE_PATH = "state/ai-queue.json";
 export const OFFERS_PATH = "state/offers.json";
@@ -57,8 +58,15 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
     const seen = await readJson<SeenIndex>(o.dataDir, SEEN_PATH, {});
     const groups = await readJson<GroupIndex>(o.dataDir, GROUPS_PATH, {});
     const pages = await readPages(o.dataDir);
-    const r = await collectAll(o.cfg, o.net, { now: start, seen, groups, prevStates: status.sources ?? {}, breakSource: o.breakSource ?? null, ladder: o.ladder, pages });
+    // Step 4: the automatic avoids of the tool hunt (encrypted file) join the avoid filter.
+    const secret = process.env.RADAR_SENSITIVE;
+    const base = parseSensitive(secret);
+    const ha = await huntAvoid(o.dataDir, secret);
+    const sensitive = { ...base, avoid: [...base.avoid, ...ha.avoid], names: [...base.names, ...ha.names] };
+    const r = await collectAll(o.cfg, o.net, { now: start, seen, groups, prevStates: status.sources ?? {}, breakSource: o.breakSource ?? null, ladder: o.ladder, pages, sensitive });
     if (!dry) {
+      // Step 4 (condition 1): repo names from the ح lead sources only go to the encrypted inbox.
+      await appendHuntInbox(o.dataDir, r.huntRefs, secret);
       await writePages(o.dataDir, r.pages);
       await appendRaw(o.dataDir, r.items);
       await pruneRaw(o.dataDir, start, s.raw_retention_days);

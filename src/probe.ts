@@ -15,7 +15,7 @@ const net = createNet(cfg.settings.min_domain_interval_ms);
 const ladder = cfg.settings.bypass_available ? createLadder(net, { browser: createBrowserRung(), solver: createSolverRung(dockerSolverDeps(net)) }, cfg.settings.bypass_budget_ms) : undefined;
 const t0 = Date.now();
 const r = await collectAll({ ...cfg, sources }, net, { now: new Date(), seen: {}, groups: {}, prevStates: {}, ladder, pages: {}, probe: true });
-const NAMES: Record<string, string> = { alef: "الف", be: "ب", jim: "ج", dal: "د", he: "ه", vav: "و", he2: "ح" };
+const NAMES: Record<string, string> = { alef: "الف", be: "ب", jim: "ج", dal: "د", he: "ه", vav: "و", he2: "ح", hah: "ح (شکار ابزار)" };
 const lines: string[] = [`probe: ${sources.length} sources, ${Math.round((Date.now() - t0) / 1000)} s`];
 const groups = [...new Set(sources.map((s) => s.group))];
 for (const g of groups) {

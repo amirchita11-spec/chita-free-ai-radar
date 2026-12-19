@@ -1,0 +1,13 @@
+{
+  "_note": "Step 4 (SPEC §6 ح, D-088; §10 rules 12-14). Daily in the scout workflow. Search with the repo token, at most 10 searches a minute; the topics pages only when the search fails. Nothing found here becomes a card; names are stored only encrypted.",
+  "search": { "topics": ["free-llm", "llm-gateway", "openai-proxy", "free-api"], "lookback_days": 7, "per_page": 30, "min_interval_ms": 6500, "max_per_minute": 10 },
+  "topic_page": "https://github.com/topics/{topic}",
+  "pages": [
+    { "id": "hunt-trendshift", "url": "https://trendshift.io/", "kind": "trendshift" },
+    { "id": "hunt-trendshift-ai-coding", "url": "https://trendshift.io/topics/ai-coding", "kind": "trendshift" },
+    { "id": "hunt-github-trending-zh", "url": "https://github.com/trending?spoken_language_code=zh", "kind": "github_trending" }
+  ],
+  "max_checks_per_run": 25,
+  "max_check_failures": 2,
+  "keep_days": 180
+}

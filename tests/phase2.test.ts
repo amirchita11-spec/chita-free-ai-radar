@@ -220,7 +220,7 @@ test("manually disabled sources are never requested (D-046)", async () => {
   assert.match(tg.disabled_reason ?? "", /no public preview/);
   assert.match(tg.waiting_label ?? "", /phase 5/);
   const groups = new Set(cfg.sources.map((x) => x.group));
-  assert.deepEqual([...groups].sort(), ["alef", "be", "dal", "he", "he2", "jim", "vav", "warn"]);
+  assert.deepEqual([...groups].sort(), ["alef", "be", "dal", "hah", "he", "he2", "jim", "vav", "warn"]);
   assert.ok(cfg.sources.filter((x) => x.group === "be" && x.collector === "web_list").every((x) => x.max_items === 100));
 });
 
