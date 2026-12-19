@@ -13,9 +13,15 @@ import { prepareBacklog, toAiItem, updateQueue } from "./ai/queue.js";
 import type { AiItem, Candidate } from "./ai/types.js";
 import { hostOf } from "./lib/url.js";
 import { appendHuntInbox, huntAvoid } from "./hunt/index.js";
+import { applyCardRules, cardText } from "./output/cards.js";
+import { guardReason, type GuardReason } from "./output/review.js";
+import { hasVaultKey, seal } from "./lib/vault.js";
 
 export const AI_QUEUE_PATH = "state/ai-queue.json";
 export const OFFERS_PATH = "state/offers.json";
+/** س-۱۰۹: cards of the first review_only_hours after switching the AI on, and every card the output guard rejects,
+ * go only here: one sealed (AES-256-GCM) line per run, key from the repo secret; nothing readable on the data branch. */
+export const AI_REVIEW_PATH = "state/review/ai-cards.enc";
 export const AI_ARCHIVE_PATH = "state/ai-archive.json";
 
 export async function loadChain(path = new URL("../../config/ai-chain.json", import.meta.url)): Promise<ChainCfg> {
@@ -97,12 +103,39 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
           await writeJsonSorted(o.dataDir, AI_ARCHIVE_PATH, arch as Record<string, unknown>);
         }
         const officialHosts = [...new Set(o.cfg.sources.filter((x) => x.group === "vav").flatMap((x) => [x.provider ?? "", hostOf(x.url) ?? ""]).filter(Boolean))];
+        const itemById = new Map(queue.map((i) => [i.id, i]));
         const res = await runAi({ cfg: o.chain, env: o.env ?? process.env, queue, state: aiState, ctx: { stripParams: s.strip_params, officialHosts, now: start }, persianSources: new Set(), disabled: o.aiDisabled, post: o.aiPost, now,
           onScreen: (item, sc) => countScreen(aiState, item, sc), onItem: (item, _s, out, reason) => countOutcome(aiState, item, out, reason) });
         queue = res.queue;
         last = { ...res.summary, dropped_old: q.dropped_old, archived_old: b.archived.length };
-        const prevOffers = await readJson<{ candidates: Candidate[] }>(o.dataDir, OFFERS_PATH, { candidates: [] });
-        await writeJsonSorted(o.dataDir, OFFERS_PATH, { candidates: mergeCandidates(prevOffers.candidates, res.candidates) } as Record<string, unknown>);
+        // س-۱۰۹ (manager, 2026-12-20): the first review_only_hours (24) after switching on, every card goes only to the
+        // private review list; afterwards a card the output guard rejects goes there too, never to the public data file.
+        const reviewOnly = start.getTime() - Date.parse(aiState.enabled_at) < (o.chain.review_only_hours ?? 24) * 3_600_000;
+        const guardBy: Record<GuardReason, number> = { sensitive_name: 0, avoid_address: 0, key: 0, referral: 0 };
+        const toReview: { candidate: Candidate; guard: GuardReason | null }[] = [];
+        const publicCards: Candidate[] = [];
+        for (const c of res.candidates) {
+          const it = itemById.get(c.item_id);
+          const rc = applyCardRules(c, it ?? { text: "", title: "", url: "" }, /^(lx|bx)-/.test(it?.source_id ?? ""));
+          const text = [rc.card ? cardText(rc.card) : "", c.title_fa, c.what_you_get_fa, ...c.conditions_fa, ...c.steps_fa, c.official_url ?? ""].join("\n");
+          const g = guardReason(text, sensitive);
+          if (g) guardBy[g]++;
+          if (reviewOnly || g) toReview.push({ candidate: c, guard: g }); else publicCards.push(c);
+        }
+        let stored = false;
+        if (toReview.length && hasVaultKey(secret)) {
+          const { appendFile, mkdir } = await import("node:fs/promises");
+          const { dirname, join } = await import("node:path");
+          const file = join(o.dataDir, AI_REVIEW_PATH);
+          await mkdir(dirname(file), { recursive: true });
+          await appendFile(file, seal({ at: start.toISOString(), review_only: reviewOnly, cards: toReview }, secret) + "\n", "utf8");
+          stored = true;
+        }
+        if (publicCards.length) {
+          const prevOffers = await readJson<{ candidates: Candidate[] }>(o.dataDir, OFFERS_PATH, { candidates: [] });
+          await writeJsonSorted(o.dataDir, OFFERS_PATH, { candidates: mergeCandidates(prevOffers.candidates, publicCards) } as Record<string, unknown>);
+        }
+        last = { ...last, review: { review_only: reviewOnly, to_review: toReview.length, stored, public: publicCards.length, guard_rejected: Object.values(guardBy).reduce((a, b) => a + b, 0), guard_by_reason: guardBy } };
       }
       await writeJsonSorted(o.dataDir, AI_QUEUE_PATH, { items: queue } as Record<string, unknown>);
       status = { ...status, ai: { last, state: aiState } };

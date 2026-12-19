@@ -37,6 +37,9 @@ jobs:
           RADAR_AI_BUDGET_MS: "1500000"
           RADAR_EVAL_PROGRESS: data-branch/eval/phase4-progress.json
           RADAR_AI_DISABLE: ${{ inputs.disable_service }}
+          RADAR_DATA_DIR: data-branch
+          RADAR_EVAL_RESULT: eval-result.json
+          RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}
           MAIN_API_KEY: ${{ secrets.MAIN_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}

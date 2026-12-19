@@ -172,7 +172,7 @@ test("evaluation end to end with a fake model: drops, multi conversion, relay wa
 });
 
 test("runAi stops cleanly on the call cap and keeps the rest in the queue", async () => {
-  const cfg = { ...(await chainCfg()), max_calls_per_run: 1, screen_batch_size: 2 };
+  const cfg = { ...(await chainCfg()), max_calls_per_run: 1, screen_batch_size: 2, dedupe_before_ai: false }; // S-109: four near-identical posts would fold into one with dedupe on
   const post = fakeAi({ "generativelanguage.googleapis.com": () => ok("[]") });
   const q = [1, 2, 3, 4].map((n) => item({ id: `q${n}`, text: `post ${n}` }));
   const st = emptyAiState(); st.last_used.main = new Date().toISOString();
@@ -283,7 +283,7 @@ test("S-095: extraction asks Gemini first; main only on a Gemini failure, with i
   assert.equal(to2["inference.dahl.global"], 20000);
   // Our own daily request cap: Gemini skipped once the cap is used.
   const st = emptyAiState(); st.usage.gemini = { [new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date())]: { tokens: 0, calls: 450 } };
-  const c3 = new Chain(cfg, { env: ENV, post: base, state: st, sleep: async () => {} });
+  const c3 = new Chain({ ...cfg, daily_stop_ratio: undefined }, { env: ENV, post: base, state: st, sleep: async () => {} }); // S-109: with the 80% stop the whole step stops earlier (tests/s109)
   assert.equal((await c3.chat("extract", [{ role: "user", content: "x" }], 10)).service, "main");
   void timeouts;
 });

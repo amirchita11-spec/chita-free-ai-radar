@@ -1,6 +1,6 @@
 // Phase 4 pipeline: queue → screen (batched) → extract → safety → candidates (all "unverified", D-076).
 import { hostOf } from "../lib/url.js";
-import { BudgetReached, CallCapReached, Chain, ChainExhausted, type AiStatusUsage, type CallAudit, type ChainCfg, type HttpPost } from "./chain.js";
+import { BudgetReached, CallCapReached, Chain, ChainExhausted, DailyStop, type AiStatusUsage, type CallAudit, type ChainCfg, type HttpPost } from "./chain.js";
 import { type EvidenceDetail, extractMany, extractOne, type ExtractCtx, type ExtractOutcome } from "./extract.js";
 import { clusterDuplicates } from "./dedupe.js";
 import { preDrop } from "./safety.js";
@@ -27,6 +27,12 @@ export interface AiRunSummary {
   stopped_by: string | null;
   services_log: string[];
   keepalive: string | null;
+  /** س-۱۰۹: the 80 % daily stop was reached in this run (the AI step stopped for the day). */
+  daily_stop?: string | null;
+  /** س-۱۰۹: requests sent today (provider's quota day) per service, after this run. */
+  requests_today?: Record<string, number>;
+  /** س-۱۰۹: where this run's cards went (private review list or public data file) and the output guard counts. */
+  review?: { review_only: boolean; to_review: number; stored: boolean; public: number; guard_rejected: number; guard_by_reason: Record<string, number> };
 }
 
 /** S-100: per-source counts since the AI step was switched on (share of free/trial and yield per source). */
@@ -162,12 +168,14 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
   } catch (err) {
     if (err instanceof CallCapReached) sum.stopped_by = "call cap reached (left in queue)";
     else if (err instanceof BudgetReached) sum.stopped_by = "time budget used up (left in queue)";
+    else if (err instanceof DailyStop) { sum.stopped_by = `daily 80% stop (left in queue): ${err.service} ${err.used}/${err.limit}`; sum.daily_stop = err.service; }
     else if (!(err instanceof Stop)) throw err;
   }
   for (const [rep, copies] of dupMembers) if (done.has(rep)) for (const c of copies) { done.add(c.id); o.onItem?.(c, null, null, `duplicate of ${rep} (S-100)`); }
   const rest = o.queue.filter((i) => !done.has(i.id));
   sum.queue_after = rest.length;
   sum.calls = chain.calls;
+  sum.requests_today = Object.fromEntries([...new Set([...o.cfg.screen, ...o.cfg.extract].map((l) => l.id))].map((id) => [id, chain.requestsToday(id)]));
   sum.ms = now().getTime() - t0;
   sum.services_log = chain.log.slice(-20);
   o.onAudit?.(chain.audit);

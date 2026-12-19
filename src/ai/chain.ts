@@ -24,6 +24,8 @@ export interface LinkCfg {
   daily_request_cap?: number | null;
   /** S-095: time zone of the provider's quota day (Gemini resets at midnight Pacific). Default UTC. */
   quota_tz?: string;
+  /** س-۱۰۹: the provider's own free daily request limit as read from its official page on the day (null = the page publishes none). */
+  official_daily_limit?: number | null;
 }
 export interface ChainCfg {
   max_calls_per_run: number;
@@ -39,6 +41,11 @@ export interface ChainCfg {
   extract_batch_size?: number;
   /** S-100: copies of one offer (same main link or almost the same text) go to the AI once. Off until the 30-sample test passes. */
   dedupe_before_ai?: boolean;
+  /** س-۱۰۹ (manager, 2026-12-20): the whole AI step stops for the day when a free service reaches this share of the
+   * lower of its two caps (official free limit read that day, our own daily_request_cap). 0.8 = 80 %. */
+  daily_stop_ratio?: number;
+  /** س-۱۰۹: hours after switching on during which cards go only to the private (encrypted) review list. */
+  review_only_hours?: number;
   screen: LinkCfg[];
   extract: LinkCfg[];
 }
@@ -61,6 +68,14 @@ export const realPost: HttpPost = async (url, init) => {
 
 export class ChainExhausted extends Error { constructor(public tried: string[]) { super(`all AI services failed or skipped: ${tried.join("; ")}`); this.name = "ChainExhausted"; } }
 export class CallCapReached extends Error { constructor() { super("AI call cap for this run reached"); this.name = "CallCapReached"; } }
+/** س-۱۰۹: a free service reached daily_stop_ratio of its lower daily cap; the AI step stops for the day. */
+export class DailyStop extends Error { constructor(public service: string, public used: number, public limit: number) { super(`daily stop: ${service} at ${used}/${limit} requests (80% rule)`); this.name = "DailyStop"; } }
+/** س-۱۰۹: the request count at which the AI step stops: ratio × the lower of the official free limit and our own cap. */
+export function stopAt(l: LinkCfg, ratio: number | undefined): number | null {
+  const caps = [l.daily_request_cap, l.official_daily_limit].filter((x): x is number => typeof x === "number" && x > 0);
+  if (!caps.length || !ratio || ratio >= 1) return null;
+  return Math.floor(Math.min(...caps) * ratio);
+}
 export class BudgetReached extends Error { constructor() { super("AI time budget for this run used up"); this.name = "BudgetReached"; } }
 
 export interface ChainOptions {
@@ -124,6 +139,21 @@ export class Chain {
     this.o.state.last_used[l.id] = this.now().toISOString();
   }
 
+  /** س-۱۰۹: throws DailyStop when any free service with a stop ratio has reached it today. */
+  checkDailyStop(): void {
+    const seen = new Set<string>();
+    for (const l of [...this.cfg.screen, ...this.cfg.extract]) {
+      if (seen.has(l.id)) continue; seen.add(l.id);
+      const at = stopAt(l, this.cfg.daily_stop_ratio);
+      if (at !== null && this.callsToday(l) >= at) throw new DailyStop(l.id, this.callsToday(l), at);
+    }
+  }
+  /** س-۱۰۹: requests sent today to a service (its own quota day). */
+  requestsToday(id: string): number {
+    const l = [...this.cfg.screen, ...this.cfg.extract].find((x) => x.id === id);
+    return l ? this.callsToday(l) : 0;
+  }
+
   /** Why a link is skipped before any request, or null. */
   skipReason(l: LinkCfg): string | null {
     if (this.o.disabled?.includes(l.id)) return "switched off for this run";
@@ -138,6 +168,7 @@ export class Chain {
 
   async chat(stage: Stage, messages: Msg[], maxTokens: number): Promise<ChatResult> {
     const links = stage === "screen" ? this.cfg.screen : this.cfg.extract;
+    this.checkDailyStop();
     const tried: string[] = [];
     for (const l of links) {
       const why = this.skipReason(l);
@@ -148,6 +179,7 @@ export class Chain {
           if (this.calls >= this.cfg.max_calls_per_run) throw new CallCapReached();
           if (this.timeLeft() <= 0) throw new BudgetReached();
           if (l.daily_request_cap && this.callsToday(l) >= l.daily_request_cap) { tried.push(`${l.id}: our daily request cap reached`); break; }
+          this.checkDailyStop();
           if (l.min_interval_ms) {
             // S-095: space the requests (Gemini free tier counted as 10 a minute); never wait past the time budget.
             const last = this.lastSent.get(l.id);

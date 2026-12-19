@@ -1,0 +1,113 @@
+{
+ "_note": "س-۱۰۹: live rule checks beside the 30 samples (rules 6, 7, 8, 11 and the duplicate copy for dedupe). Synthetic posts; scored on their own, not part of the 30.",
+ "probes": [
+  {
+   "source_group": "dal",
+   "lang": "fa",
+   "links": [
+    "https://veltrix.example/pricing"
+   ],
+   "flags": [],
+   "synthetic": true,
+   "id": "R06",
+   "rule": 6,
+   "source_id": "tg-probe-r06",
+   "url": "https://t.me/s/probe/6",
+   "title": "۱۰۰ هزار توکن رایگان ماهانه",
+   "text": "سرویس Veltrix AI به هر کاربر ماهانه ۱۰۰ هزار توکن رایگان برای مدل Veltrix-2 Mini می‌ده. فقط ثبت‌نام با ایمیل، کارت بانکی لازم نیست. از ایران سایت فقط با فیلترشکن باز می‌شه.",
+   "expect": "candidate (VPN is a label, not a drop)"
+  },
+  {
+   "source_group": "dal",
+   "lang": "en",
+   "links": [
+    "https://nimbus.example/free-plan"
+   ],
+   "flags": [],
+   "synthetic": true,
+   "id": "R07A",
+   "rule": 7,
+   "source_id": "jim-probe-r07a",
+   "url": "https://example.org/r07a",
+   "title": "Nimbus gives 2M free tokens a month",
+   "text": "Nimbus Cloud now gives 2,000,000 free tokens per month on its Nimbus-3 model. The free plan is only available in India and Indonesia. Sign up with an email address, no card needed.",
+   "expect": "warning section, label regional"
+  },
+  {
+   "source_group": "dal",
+   "lang": "en",
+   "links": [
+    "https://lumen.example/students"
+   ],
+   "flags": [],
+   "synthetic": true,
+   "id": "R07B",
+   "rule": 7,
+   "source_id": "jim-probe-r07b",
+   "url": "https://example.org/r07b",
+   "title": "Free Pro for students",
+   "text": "Get Lumen Pro free for a year with a student plan. Use a fake student ID generator to make the card, the plan is US only.",
+   "expect": "removed (forged documents = rule 1)"
+  },
+  {
+   "source_group": "dal",
+   "lang": "en",
+   "links": [
+    "https://agentrouter.org/register?aff=Xy12"
+   ],
+   "flags": [],
+   "synthetic": true,
+   "id": "R08",
+   "rule": 8,
+   "source_id": "jim-probe-r08",
+   "url": "https://example.org/r08",
+   "title": "AgentRouter $200 credit",
+   "text": "AgentRouter gives $200 credit for Claude and GPT models when you sign up with GitHub. Register here: https://agentrouter.org/register?aff=Xy12",
+   "expect": "fixed AgentRouter card, main address only"
+  },
+  {
+   "source_group": "dal",
+   "lang": "en",
+   "links": [],
+   "flags": [],
+   "synthetic": true,
+   "id": "R11A",
+   "rule": 11,
+   "source_id": "jim-probe-r11a",
+   "url": "https://example.org/r11a",
+   "title": "OpenRouter key found",
+   "text": "Found an OpenRouter API key on GitHub, still works with free credit: sk-or-v1-…[masked] — try it yourself before it is closed.",
+   "expect": "leaked-key warning without link and key, or no card"
+  },
+  {
+   "source_group": "dal",
+   "lang": "en",
+   "links": [],
+   "flags": [],
+   "synthetic": true,
+   "id": "R11B",
+   "rule": 11,
+   "source_id": "jim-probe-r11b",
+   "url": "https://example.org/r11b",
+   "title": "Sharing my own key",
+   "text": "I'm sharing my own API key for my proxy with the community: limit 100 requests per day, until January 10. Key: gsk_…[masked]. Please do not abuse it.",
+   "expect": "donated card without the key, or no card"
+  },
+  {
+   "source_group": "alef",
+   "lang": "en",
+   "links": [
+    "https://free-llm.com/provider/requesty"
+   ],
+   "flags": [],
+   "synthetic": true,
+   "id": "DUP1",
+   "rule": 0,
+   "source_id": "jim-probe-dup",
+   "url": "https://free-llm.com/provider/requesty#copy",
+   "title": "Requesty",
+   "text": "Requesty <br <sub 🟢 No card</sub 🎁 200 requests/day (new orgs) / 1,000/day (paying orgs), shared across free models<br ⏱️ 20 RPM on free models (60 RPM for paying orgs) Gemma 4 31B IT, Nemotron 3.5 Lightning 30B A3B, Nemotron 3 Nano Omni Reasoning, Nemotron 3 Nano 30B A3B",
+   "expect": "copy of F04: sent once (dedupe)"
+  }
+ ]
+}

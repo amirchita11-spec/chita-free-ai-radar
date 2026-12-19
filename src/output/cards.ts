@@ -23,6 +23,8 @@ export function applyCardRules(c: Candidate, item: Pick<AiItem, "text" | "title"
     // the owner's own announcement, never the key; a post from a sensitive source is never linked
     return { card: { section: "warning", labels: [DONATED_LABEL_FA], title: c.title_fa, body: [c.what_you_get_fa, DONATED_WARNING_FA], link: fromSensitive ? null : item.url } };
   }
+  // س-۱۰۹, rule 8: any candidate for AgentRouter becomes the fixed card (main address only, credit never from posts).
+  if (isAgentRouter(c.official_url) || /\bagentrouter\.org\b/i.test(`${item.title}\n${item.text}`)) return { card: agentRouterCard(null) };
   const labels: string[] = [];
   const body = [c.what_you_get_fa, ...c.conditions_fa];
   let section = c.section;
@@ -41,6 +43,11 @@ export function combineRules(code: ExtraRules, ai: Candidate["ai_rules"]): Extra
   let key: KeyKind = code.key;
   if (code.key !== a) key = code.key === null && a === null ? null : "suspicious";
   return { forged_docs: code.forged_docs, regional, key };
+}
+
+export function isAgentRouter(url: string | null | undefined): boolean {
+  if (!url) return false;
+  try { return /(^|\.)agentrouter\.org$/i.test(new URL(url).hostname); } catch { return false; }
 }
 
 /** Rule 8: the fixed AgentRouter card; the credit is the one read from its own page, never from posts. */
