@@ -45,7 +45,10 @@ const CODE_EXT = /\.(py|js|mjs|cjs|ts|tsx|jsx|go|rs|java|kt|kts|c|cc|cpp|h|hpp|c
 const BINARY_EXT = /\.(exe|msi|zip|7z|rar|dmg|pkg|apk|appimage|deb|rpm|bin|jar|scr|bat|cmd)$/i;
 const FORK_CLAIM = /\b(fork(?:ed)?\s+(?:of|from)|based\s+on|modified\s+version\s+of|enhanced\s+version\s+of)\b|分支|派生|魔改|基于/i;
 const ADDED = /\b(added|adds|new\s+feature|now\s+supports?|support\s+for|includes?)\b|新增|增加|添加|加入|支持/i;
-const WINDOWS_CLONE = /(windows|\bwin(?:dows)?[-_ ]?(?:version|edition|app|port|build|release)\b|for[-_ ]?windows|\bexe\b|installer|\bsetup\b|portable|desktop[-_ ]?(?:app|version)|crack|keygen|activator|free[-_ ]?download)/i;
+// A repo named as a Windows build of some tool ("X-Windows", "X-for-windows", "X-win-version", "X-setup", "X-exe"),
+// or a crack/keygen; or a description that says it is the Windows version/port of something.
+const WINDOWS_NAME = /(?:^|[-_.])(?:for[-_.]?)?windows(?:[-_.]?(?:version|edition|port|build|release|x64|app))?$|(?:^|[-_.])win(?:64|32|x64)?[-_.](?:version|edition|port|build|release)$|[-_.](?:exe|setup|installer|portable)$|crack|keygen|activator/i;
+const WINDOWS_DESC = /\bwindows\s+(?:version|port|build|edition)\s+of\b|\bfor\s+windows\s+(?:pc|free\s+download)|free\s+download\s+for\s+windows/i;
 const STOP = new Set(["with", "from", "that", "this", "your", "have", "will", "more", "than", "into", "also", "support", "supports", "added", "adds", "feature", "features", "version", "new", "now", "includes", "include", "free", "using", "and", "the", "for"]);
 const MONTHS: Record<string, number> = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
 const DAY = 86_400_000;
@@ -101,13 +104,15 @@ export function detectSignals(f: RepoFacts, now: Date): SignalHit[] {
   }
   // 4. Stars and forks out of proportion to the content.
   const small = known && (codeFiles === 0 || files.length <= 6);
-  if ((small && (f.stars >= 100 || f.forks >= 30)) || (f.forks >= 50 && f.forks > 2 * f.stars) || (f.stars >= 200 && f.commits <= 2)) {
+  // A readme-only repo younger than 30 days with ten or more stars: stars that fast come only from promotion.
+  const young = Date.parse(f.created_at) > now.getTime() - 30 * DAY;
+  if ((small && (f.stars >= 100 || f.forks >= 30)) || (known && codeFiles === 0 && files.length <= 3 && young && f.stars >= 10) || (f.forks >= 50 && f.forks > 2 * f.stars) || (f.stars >= 200 && f.commits <= 2)) {
     hits.push({ signal: "stars_mismatch", detail: `${f.stars} stars, ${f.forks} forks, ${files.length} files, ${f.commits} commits` });
   }
   // 5. The account holds several "Windows versions" of other well-known tools (or a generated name with one).
   const owner = f.repo.split("/")[0] ?? "";
   const self = f.repo.split("/")[1] ?? "";
-  const clones = f.owner_repos.filter((r) => r.name !== self && WINDOWS_CLONE.test(`${r.name} ${r.description}`)).length;
+  const clones = f.owner_repos.filter((r) => r.name !== self && (WINDOWS_NAME.test(r.name) || WINDOWS_DESC.test(r.description))).length;
   if (clones >= 2 || (clones >= 1 && meaninglessName(owner))) hits.push({ signal: "windows_clones", detail: `${clones} other repos look like Windows builds of other tools${meaninglessName(owner) ? ", generated-looking account name" : ""}` });
   // 6. Dates in the readme do not fit the repo's creation date.
   const created = Date.parse(f.created_at);

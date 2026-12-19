@@ -58,6 +58,9 @@ test("step 4, rule 12: each of the six signs is detected", () => {
   assert.ok(sig({ files: ["README.md", "a.txt"], stars: 900, forks: 400 }).includes("stars_mismatch"));
   assert.ok(sig({ repo: "QuietMarbleLantern/x", owner_repos: [{ name: "Cursor-Windows-Version", description: "" }, { name: "x", description: "" }] }).includes("windows_clones"));
   assert.ok(sig({ owner_repos: [{ name: "PhotoApp-for-Windows", description: "" }, { name: "Editor-Portable", description: "" }] }).includes("windows_clones"));
+  assert.ok(!sig({ owner_repos: [{ name: "Cataly_Desktop_App", description: "desktop app" }, { name: "age-verification-sample-windows-python", description: "" }, { name: "setup-tools-guide", description: "Windows setup notes" }] }).includes("windows_clones"), "ordinary repos that mention Windows are not clones");
+  assert.ok(sig({ files: ["README.md"], stars: 15, created_at: "2026-12-16T00:00:00Z" }).includes("stars_mismatch"), "readme-only repo with fast stars");
+  assert.ok(!sig({ files: ["README.md"], stars: 15, created_at: "2026-06-01T00:00:00Z" }).includes("stars_mismatch"), "an older readme-only list with some stars is fine");
   assert.ok(sig({ readme: "Release v2.1 — 2027-06-01" }).includes("readme_dates"));
 });
 
