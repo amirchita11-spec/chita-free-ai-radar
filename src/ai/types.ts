@@ -17,6 +17,8 @@ export interface AiItem {
   provider: string | null;
   published_at: string | null;
   collected_at: string;
+  /** S-100: the main link (host + path) found by the collector; used only to find copies of one offer. */
+  official_key?: string | null;
 }
 
 /** A candidate offer (SPEC §5 fields) — status is always "unverified" in phase 4 (D-076). */

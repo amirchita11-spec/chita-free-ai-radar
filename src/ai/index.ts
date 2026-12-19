@@ -1,7 +1,8 @@
 // Phase 4 pipeline: queue → screen (batched) → extract → safety → candidates (all "unverified", D-076).
 import { hostOf } from "../lib/url.js";
 import { BudgetReached, CallCapReached, Chain, ChainExhausted, type AiStatusUsage, type CallAudit, type ChainCfg, type HttpPost } from "./chain.js";
-import { type EvidenceDetail, extractOne, type ExtractCtx } from "./extract.js";
+import { type EvidenceDetail, extractMany, extractOne, type ExtractCtx, type ExtractOutcome } from "./extract.js";
+import { clusterDuplicates } from "./dedupe.js";
 import { preDrop } from "./safety.js";
 import { screenBatch, type ScreenOut } from "./screen.js";
 import type { AiItem, Candidate, Reject } from "./types.js";
@@ -12,6 +13,7 @@ export interface AiRunSummary {
   queue_before: number;
   queue_after: number;
   dropped_old: number;
+  deduped?: number; // S-100: copies of one offer not sent to the AI
   archived_old?: number; // S-099: archived without AI (older than backlog_archive_days)
   screened: number;
   labels: { free: number; trial: number; irrelevant: number };
@@ -27,7 +29,29 @@ export interface AiRunSummary {
   keepalive: string | null;
 }
 
-export interface AiState extends AiStatusUsage { rejects: Reject[] }
+/** S-100: per-source counts since the AI step was switched on (share of free/trial and yield per source). */
+export interface SourceYield { screened: number; free: number; trial: number; irrelevant: number; dropped: number; candidates: number; duplicates: number }
+export interface AiState extends AiStatusUsage {
+  rejects: Reject[];
+  /** S-100: first run with ai_enabled (the first 24 hours use backlog_archive_days_first_day). */
+  enabled_at?: string;
+  yield?: Record<string, SourceYield>;
+}
+
+const blankYield = (): SourceYield => ({ screened: 0, free: 0, trial: 0, irrelevant: 0, dropped: 0, candidates: 0, duplicates: 0 });
+/** S-100: per-source counts — the screening result of each item (onScreen). */
+export function countScreen(state: AiState, item: AiItem, s: ScreenOut): void {
+  const y = ((state.yield ??= {})[item.source_id] ??= blankYield());
+  y.screened++;
+  if (s.drop) y.dropped++; else y[s.label]++;
+}
+/** S-100: per-source counts — cards made and copies folded into another item (onItem). */
+export function countOutcome(state: AiState, item: AiItem, out: Candidate | null, reason: string): void {
+  const y = ((state.yield ??= {})[item.source_id] ??= blankYield());
+  if (out) y.candidates++;
+  else if (reason.startsWith("duplicate of ")) y.duplicates++;
+}
+
 export const emptyAiState = (): AiState => ({ usage: {}, last_used: {}, exhausted: {}, rejects: [] });
 
 export interface RunAiOptions {
@@ -66,6 +90,16 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
   };
   const candidates: Candidate[] = [];
   const done = new Set<string>();
+  // S-100: copies of one offer go to the AI once (dedupe_before_ai); the copies wait on the item that is sent.
+  const dupMembers = new Map<string, AiItem[]>();
+  let work = o.queue;
+  if (o.cfg.dedupe_before_ai) {
+    const d = clusterDuplicates(o.queue);
+    work = d.reps;
+    const byId = new Map(o.queue.map((i) => [i.id, i]));
+    for (const [id, rep] of d.dupOf) dupMembers.set(rep, [...(dupMembers.get(rep) ?? []), byId.get(id)!]);
+    sum.deduped = d.dupOf.size;
+  }
   const reject = (i: AiItem, reason: string) => {
     o.state.rejects = [{ item_id: i.id, source_id: i.source_id, at: sum.at, reason }, ...o.state.rejects].slice(0, REJECT_KEEP);
     sum.rejected++;
@@ -74,8 +108,8 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
     chain.tag = "keepalive";
     sum.keepalive = await chain.keepalive();
     const n = Math.max(1, o.cfg.screen_batch_size);
-    for (let k = 0; k < o.queue.length; k += n) {
-      const batch = o.queue.slice(k, k + n);
+    for (let k = 0; k < work.length; k += n) {
+      const batch = work.slice(k, k + n);
       const pre = o.prescreened ?? new Map<string, ScreenOut>();
       const need = batch.filter((i) => !pre.has(i.id));
       let fresh: ScreenOut[] = [];
@@ -86,6 +120,7 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
       need.forEach((i, x) => o.onScreen?.(i, fresh[x]!));
       const byId = new Map(need.map((i, x) => [i.id, fresh[x]!]));
       const screened = batch.map((i) => pre.get(i.id) ?? byId.get(i.id)!);
+      const toExtract: { item: AiItem; s: ScreenOut }[] = [];
       for (let j = 0; j < batch.length; j++) {
         const item = batch[j]!, s = screened[j]!;
         sum.screened++;
@@ -95,22 +130,33 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
         }
         sum.labels[s.label]++;
         if (s.label === "irrelevant") { reject(item, s.reason); done.add(item.id); o.onItem?.(item, s, null, s.reason); continue; }
-        let out;
-        chain.tag = item.id;
+        toExtract.push({ item, s });
+      }
+      // S-100: extract_batch_size posts per request (1 = one per request, as in run 5).
+      const per = Math.max(1, o.cfg.extract_batch_size ?? 1);
+      for (let x = 0; x < toExtract.length; x += per) {
+        const group = toExtract.slice(x, x + per).map(({ item, s }) => ({ item, s, ctx: { ...o.ctx, persianSource: o.persianSources.has(item.source_id) || /[پچژگ]/.test(item.text) } }));
+        let outs: ExtractOutcome[];
+        chain.tag = group.map((g) => g.item.id).join(",");
         try {
-          out = await extractOne(chain, item, s, { ...o.ctx, persianSource: o.persianSources.has(item.source_id) || /[پچژگ]/.test(item.text) });
+          outs = per === 1 ? [await extractOne(chain, group[0]!.item, group[0]!.s, group[0]!.ctx)] : await extractMany(chain, group);
         } catch (err) {
           if (err instanceof ChainExhausted) { sum.stopped_by = "no AI service answered for extraction"; throw new Stop(); }
           throw err;
         }
-        done.add(item.id);
-        if (!out.ok) { reject(item, out.reason); o.onItem?.(item, s, null, out.reason, out.detail); continue; }
-        out.candidate.ai.screen = "screen";
-        candidates.push(out.candidate);
-        sum.extracted++;
-        if (out.candidate.multi_account_converted) sum.multi_converted++;
-        if (out.candidate.warning_level === "unofficial") sum.relay_warned++;
-        o.onItem?.(item, s, out.candidate, "candidate");
+        group.forEach(({ item, s }, k) => {
+          const out = outs[k]!;
+          done.add(item.id);
+          if (!out.ok) { reject(item, out.reason); o.onItem?.(item, s, null, out.reason, out.detail); return; }
+          out.candidate.ai.screen = "screen";
+          const copies = dupMembers.get(item.id) ?? [];
+          if (copies.length) out.candidate.sources = [...new Set([...out.candidate.sources, ...copies.map((c) => c.source_id)])];
+          candidates.push(out.candidate);
+          sum.extracted++;
+          if (out.candidate.multi_account_converted) sum.multi_converted++;
+          if (out.candidate.warning_level === "unofficial") sum.relay_warned++;
+          o.onItem?.(item, s, out.candidate, "candidate");
+        });
       }
     }
   } catch (err) {
@@ -118,6 +164,7 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
     else if (err instanceof BudgetReached) sum.stopped_by = "time budget used up (left in queue)";
     else if (!(err instanceof Stop)) throw err;
   }
+  for (const [rep, copies] of dupMembers) if (done.has(rep)) for (const c of copies) { done.add(c.id); o.onItem?.(c, null, null, `duplicate of ${rep} (S-100)`); }
   const rest = o.queue.filter((i) => !done.has(i.id));
   sum.queue_after = rest.length;
   sum.calls = chain.calls;

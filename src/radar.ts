@@ -7,7 +7,7 @@ import { applyRun, readStatus, writeStatus } from "./lib/status.js";
 import { appendRaw, GROUPS_PATH, pruneRaw, readJson, readPages, SEEN_PATH, writeJsonSorted, writePages } from "./lib/store.js";
 import type { Ladder } from "./bypass/index.js";
 import { collectAll, pruneGroups, pruneSeen, type GroupIndex, type SeenIndex } from "./collectors/index.js";
-import { emptyAiState, mergeCandidates, runAi } from "./ai/index.js";
+import { countOutcome, countScreen, emptyAiState, mergeCandidates, runAi } from "./ai/index.js";
 import type { ChainCfg, HttpPost } from "./ai/chain.js";
 import { prepareBacklog, toAiItem, updateQueue } from "./ai/queue.js";
 import type { AiItem, Candidate } from "./ai/types.js";
@@ -76,7 +76,11 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
       let last = status.ai?.last ?? null;
       if (o.chain.ai_enabled) {
         // S-099: newest first; items older than backlog_archive_days are archived without AI.
-        const b = prepareBacklog(queue, start, o.chain.backlog_archive_days ?? 7);
+        // S-100: the first 24 hours after switching on use the shorter limit (manager: 1 day), then the normal one (3).
+        aiState.enabled_at ??= start.toISOString();
+        const firstDay = start.getTime() - Date.parse(aiState.enabled_at) < 86_400_000;
+        const days = firstDay ? (o.chain.backlog_archive_days_first_day ?? o.chain.backlog_archive_days ?? 3) : (o.chain.backlog_archive_days ?? 3);
+        const b = prepareBacklog(queue, start, days);
         queue = b.queue;
         if (b.archived.length) {
           const arch = await readJson<{ items: unknown[] }>(o.dataDir, AI_ARCHIVE_PATH, { items: [] });
@@ -84,7 +88,8 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
           await writeJsonSorted(o.dataDir, AI_ARCHIVE_PATH, arch as Record<string, unknown>);
         }
         const officialHosts = [...new Set(o.cfg.sources.filter((x) => x.group === "vav").flatMap((x) => [x.provider ?? "", hostOf(x.url) ?? ""]).filter(Boolean))];
-        const res = await runAi({ cfg: o.chain, env: o.env ?? process.env, queue, state: aiState, ctx: { stripParams: s.strip_params, officialHosts, now: start }, persianSources: new Set(), disabled: o.aiDisabled, post: o.aiPost, now });
+        const res = await runAi({ cfg: o.chain, env: o.env ?? process.env, queue, state: aiState, ctx: { stripParams: s.strip_params, officialHosts, now: start }, persianSources: new Set(), disabled: o.aiDisabled, post: o.aiPost, now,
+          onScreen: (item, sc) => countScreen(aiState, item, sc), onItem: (item, _s, out, reason) => countOutcome(aiState, item, out, reason) });
         queue = res.queue;
         last = { ...res.summary, dropped_old: q.dropped_old, archived_old: b.archived.length };
         const prevOffers = await readJson<{ candidates: Candidate[] }>(o.dataDir, OFFERS_PATH, { candidates: [] });

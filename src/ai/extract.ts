@@ -1,7 +1,7 @@
 // Extraction (SPEC §9 stage 2): fields of the data model with verbatim evidence; code checks every claim.
 import type { Category, Domain, PhoneRequirement, Tri } from "../lib/types.js";
 import { hostMatches, hostOf } from "../lib/url.js";
-import { type Chain, parseJsonAnswer } from "./chain.js";
+import { BudgetReached, CallCapReached, type Chain, ChainExhausted, parseJsonAnswer } from "./chain.js";
 import { cleanOutputLink, fencePost, hasMultiAccountHint, numbersBacked, quoteInSource, RELAY_WARNING_FA, safeSteps, sentenceWithNumber, unbackedNumbers, UNKNOWN_FA } from "./safety.js";
 import type { ScreenOut } from "./screen.js";
 import type { AiItem, Candidate } from "./types.js";
@@ -132,6 +132,50 @@ export function extractShapeError(j: unknown): string | null {
   for (const k of ["domains", "steps_fa", "conditions"]) if (k in r && r[k] !== null && !Array.isArray(r[k])) return `${k} is not a list`;
   if ("activity_rule" in r && r.activity_rule !== null && (typeof r.activity_rule !== "object" || Array.isArray(r.activity_rule))) return "activity_rule has the wrong type";
   return null;
+}
+
+/** S-100 (behind extract_batch_size, off by default): several posts in one request. The run-5 text is kept word for
+ * word; only the answer shape changes (one object per post, each with its post id). Every object then passes the
+ * same code checks as a single extraction; a post missing from the answer, or with a bad object, falls back to a
+ * single request, so batching never loses a post. */
+const ONE_OBJECT_LINE = "Answer with exactly ONE JSON object (never a list, never two objects, no text before or after it):";
+export const EXTRACT_BATCH_SYSTEM = EXTRACT_SYSTEM.replace(ONE_OBJECT_LINE,
+  `Several posts follow, each in its own <post id="..."> tag with its own SCREEN LABEL and LINKS. Treat every post on its own: never mix facts, quotes or links between posts; a quote must come from the same post.
+Answer with exactly ONE JSON array (no text before or after it) holding ONE object per post, in the same order, each with "id" set to the post id and the fields below:`)
+  .replace('{"provider":"...","title_fa"', '{"id":"...","provider":"...","title_fa"');
+
+function linksFor(item: AiItem, ctx: Omit<ExtractCtx, "persianSource">): string[] {
+  return [...new Set(item.links.map((l) => cleanOutputLink(l, ctx.stripParams)).filter((l): l is string => !!l))]
+    .filter((l) => !/^https?:\/\/(?:t\.me|telegram\.me)\//i.test(l));
+}
+
+export function extractBatchPrompt(list: { item: AiItem; s: ScreenOut; links: string[] }[]): string {
+  return list.map(({ item, s, links }) => `<post id="${item.id}" source="${item.source_kind}">\nSCREEN LABEL: ${s.label}${s.multi_account ? " (multi-account post: give the single-account offer only)" : ""}\nLINKS:\n${links.map((l) => `- ${l}`).join("\n") || "- (none)"}\n${fencePost(`${item.title}\n${item.text}`, 3500)}\n</post>`).join("\n");
+}
+
+export async function extractMany(chain: Chain, list: { item: AiItem; s: ScreenOut; ctx: ExtractCtx }[]): Promise<ExtractOutcome[]> {
+  if (list.length <= 1) return Promise.all(list.map((x) => extractOne(chain, x.item, x.s, x.ctx)));
+  const withLinks = list.map((x) => ({ ...x, links: linksFor(x.item, x.ctx) }));
+  const got = new Map<string, RawExtract>();
+  let service = "";
+  try {
+    const res = await chain.chat("extract", [{ role: "system", content: EXTRACT_BATCH_SYSTEM }, { role: "user", content: extractBatchPrompt(withLinks) }], 900 * list.length);
+    service = `${res.service}/${res.model}`;
+    const j = parseJsonAnswer(res.text);
+    if (Array.isArray(j)) for (const o of j) if (o && typeof o === "object" && typeof (o as { id?: unknown }).id === "string" && !extractShapeError(o)) got.set((o as { id: string }).id, o as RawExtract);
+  } catch (err) {
+    if (err instanceof ChainExhausted || err instanceof CallCapReached || err instanceof BudgetReached) throw err;
+    // an unreadable batch answer: every post falls back to its own request below
+  }
+  const out: ExtractOutcome[] = [];
+  for (const x of withLinks) {
+    const raw = got.get(x.item.id);
+    if (!raw) { out.push(await extractOne(chain, x.item, x.s, x.ctx)); continue; } // fallback: one post, one request
+    const r = finishExtract(x.item, x.s, raw, x.ctx, x.links);
+    if (r.ok) r.candidate.ai.extract = `${service} (batch ${list.length})`;
+    out.push(r);
+  }
+  return out;
 }
 
 export async function extractOne(chain: Chain, item: AiItem, s: ScreenOut, ctx: ExtractCtx): Promise<ExtractOutcome> {

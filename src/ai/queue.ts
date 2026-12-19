@@ -23,7 +23,7 @@ export function toAiItem(r: RawItem, srcById: Map<string, SourceConfig>): AiItem
   const src = srcById.get(r.source_id);
   return {
     id: r.id, source_id: r.source_id, source_group: r.source_group, source_kind: r.source_id.startsWith("search-") ? "web_search" : kindOf(src?.collector, r.source_group),
-    url: r.url, title: r.title, text: r.text, links: r.links, flags: r.flags ?? [], provider: r.provider, published_at: r.published_at, collected_at: r.collected_at,
+    url: r.url, title: r.title, text: r.text, links: r.links, flags: r.flags ?? [], provider: r.provider, published_at: r.published_at, collected_at: r.collected_at, official_key: r.official_key ?? null,
   };
 }
 

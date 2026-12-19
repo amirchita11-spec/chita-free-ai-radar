@@ -33,6 +33,12 @@ export interface ChainCfg {
   ai_enabled?: boolean;
   /** S-099: queue items older than this many days are archived without AI when the AI step runs (manager: 7). */
   backlog_archive_days?: number;
+  /** S-100: during the first 24 hours after the AI step is switched on, a shorter archive limit (manager: 1 day). */
+  backlog_archive_days_first_day?: number;
+  /** S-100: posts per extraction request; 1 (or missing) = one post per request, as in run 5. Off until the 30-sample test passes. */
+  extract_batch_size?: number;
+  /** S-100: copies of one offer (same main link or almost the same text) go to the AI once. Off until the 30-sample test passes. */
+  dedupe_before_ai?: boolean;
   screen: LinkCfg[];
   extract: LinkCfg[];
 }
