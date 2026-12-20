@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T01:07:12.769Z",
+  "updated_at": "2026-12-20T01:55:26.603Z",
   "last_run": {
     "radar": {
       "workflow": "radar",
@@ -12,10 +12,10 @@
     },
     "scout": {
       "workflow": "scout",
-      "started_at": "2026-12-19T17:36:11.173Z",
-      "finished_at": "2026-12-19T17:45:52.425Z",
-      "trigger": "workflow_dispatch",
-      "run_id": "50518080473",
+      "started_at": "2026-12-20T01:45:45.332Z",
+      "finished_at": "2026-12-20T01:55:26.603Z",
+      "trigger": "schedule",
+      "run_id": "50566530625",
       "result": "success"
     },
     "keepalive": {
@@ -29,6 +29,14 @@
   },
   "consecutive_failures": 0,
   "history": [
+    {
+      "workflow": "scout",
+      "started_at": "2026-12-20T01:45:45.332Z",
+      "finished_at": "2026-12-20T01:55:26.603Z",
+      "trigger": "schedule",
+      "run_id": "50566530625",
+      "result": "success"
+    },
     {
       "workflow": "radar",
       "started_at": "2026-12-20T01:05:06.630Z",
@@ -10334,7 +10342,7 @@
     }
   },
   "hunt": {
-    "at": "2026-12-19T17:36:11.176Z",
+    "at": "2026-12-20T01:45:45.335Z",
     "secret": true,
     "secret_ready": true,
     "state_readable": true,
@@ -10342,7 +10350,7 @@
       {
         "id": "hunt-search-free-llm",
         "ok": true,
-        "found": 9
+        "found": 7
       },
       {
         "id": "hunt-search-llm-gateway",
@@ -10352,12 +10360,12 @@
       {
         "id": "hunt-search-openai-proxy",
         "ok": true,
-        "found": 15
+        "found": 7
       },
       {
         "id": "hunt-search-free-api",
         "ok": true,
-        "found": 15
+        "found": 14
       },
       {
         "id": "hunt-trendshift",
@@ -10377,30 +10385,43 @@
     ],
     "searches": 4,
     "inbox_refs": 0,
-    "candidates_new": 1,
+    "candidates_new": 22,
     "known_skipped": 0,
     "checked": 24,
     "check_failed": 1,
-    "pending_left": 82,
+    "pending_left": 80,
     "verdicts": {
-      "avoid": 0,
-      "suspicious": 1,
-      "clean": 23
+      "avoid": 1,
+      "suspicious": 2,
+      "clean": 21
     },
     "signals": {
       "no_code": 0,
-      "fake_fork": 0,
+      "fake_fork": 1,
       "official_has_it": 0,
-      "stars_mismatch": 0,
+      "stars_mismatch": 1,
       "windows_clones": 0,
-      "readme_dates": 1
+      "readme_dates": 2
     },
-    "auto_avoid_total": 0,
+    "auto_avoid_total": 1,
     "can_card": 0,
     "week": {
-      "auto_avoid": [],
-      "suspicious": 8,
-      "clean": 41
-    }
+      "auto_avoid": [
+        {
+          "n": 1,
+          "signals": [
+            "fake_fork",
+            "stars_mismatch"
+          ]
+        }
+      ],
+      "suspicious": 10,
+      "clean": 62,
+      "checked": 73,
+      "restored": 0,
+      "owner_has_source": 0,
+      "warn_third": false
+    },
+    "restored_now": 0
   }
 }
