@@ -2,7 +2,7 @@
 import type { Category, Domain, PhoneRequirement, Tri } from "../lib/types.js";
 import { hostMatches, hostOf } from "../lib/url.js";
 import { BudgetReached, CallCapReached, type Chain, ChainExhausted, parseJsonAnswer } from "./chain.js";
-import { cleanOutputLink, fencePost, hasMultiAccountHint, numbersBacked, quoteInSource, RELAY_WARNING_FA, safeSteps, sentenceWithNumber, unbackedNumbers, UNKNOWN_FA } from "./safety.js";
+import { cleanOutputLink, fencePost, hasMultiAccountHint, numbersBacked, quoteInSource, RELAY_WARNING_FA, safeSteps, sentenceWithNumber, stripUnbacked, unbackedQuantities, UNKNOWN_FA } from "./safety.js";
 import type { ScreenOut } from "./screen.js";
 import type { AiItem, Candidate } from "./types.js";
 
@@ -31,7 +31,9 @@ const PHONE: PhoneRequirement[] = ["not_needed", "iran_ok", "virtual_needed", "u
 export interface ExtractCtx { stripParams: string[]; officialHosts: string[]; persianSource: boolean; now: Date }
 /** S-094: for a rejected evidence check, what the model wrote, its quote, and the post sentence that really holds each number. */
 export interface EvidenceDetail { field: string; value: string; quote: string | null; numbers: { n: string; in_post: string | null }[] }
-export type ExtractOutcome = { ok: true; candidate: Candidate } | { ok: false; reason: string; detail?: EvidenceDetail };
+/** س-۱۱۰: `retry` = the offer itself has its quote but some numbers do not; the caller extracts this one post once more on its own, then strips. */
+export type ExtractOutcome = { ok: true; candidate: Candidate } | { ok: false; reason: string; detail?: EvidenceDetail; retry?: boolean };
+export interface FinishOpts { strip?: boolean }
 
 interface RawExtract {
   provider?: unknown; title_fa?: unknown; official_url?: unknown; category?: unknown; domains?: unknown; what_you_get_fa?: unknown;
@@ -46,7 +48,7 @@ export function extractPrompt(item: AiItem, s: ScreenOut, links: string[]): stri
 }
 
 /** Code-side checks over the model's answer. Pure: unit-tested without any network. */
-export function finishExtract(item: AiItem, s: ScreenOut, r: RawExtract, ctx: ExtractCtx, links: string[]): ExtractOutcome {
+export function finishExtract(item: AiItem, s: ScreenOut, r: RawExtract, ctx: ExtractCtx, links: string[], opts: FinishOpts = {}): ExtractOutcome {
   const src = `${item.title}\n${item.text}`;
   const ev: Record<string, string> = {};
   const evd = (k: string) => { const q = str(r.evidence?.[k]); return q && quoteInSource(q, src) ? q : null; };
@@ -59,9 +61,21 @@ export function finishExtract(item: AiItem, s: ScreenOut, r: RawExtract, ctx: Ex
   let what = str(r.what_you_get_fa);
   // S-093: a quote that is not word for word in the original post (missing or translated) makes the field "نامعلوم" — never accepted, no card.
   const rawQ = str(r.evidence?.what_you_get_fa);
-  const detail = (quote: string | null): EvidenceDetail => ({ field: "what_you_get_fa", value: what ?? "", quote, numbers: unbackedNumbers(what ?? "", quote ?? "").map((n) => ({ n, in_post: sentenceWithNumber(src, n) })) });
+  const detail = (quote: string | null): EvidenceDetail => ({ field: "what_you_get_fa", value: what ?? "", quote, numbers: unbackedQuantities(what ?? "", quote ?? "", src).map((n) => ({ n, in_post: sentenceWithNumber(src, n) })) });
+  // The offer itself (what you get) must have a verbatim quote: without it the card is rejected (manager, س-۱۱۰).
   if (!what || !keep("what_you_get_fa", what)) return { ok: false, reason: "نامعلوم: what you get has no verbatim quote in the original post (missing or translated) — not accepted", detail: detail(rawQ) };
-  if (!numbersBacked(what, ev.what_you_get_fa!)) return { ok: false, reason: "نامعلوم: a number in what you get is not in its verbatim quote — not accepted", detail: detail(ev.what_you_get_fa!) };
+  // س-۱۱۰: version numbers inside a name written in the post need no quote; an unbacked quantity first asks for one
+  // more single extraction, then only that number is removed («مقدار را در منبع ببینید») and the card goes on.
+  const condsRaw = Array.isArray(r.conditions) ? (r.conditions as unknown[]).slice(0, 6) : [];
+  const ar = r.activity_rule as { text_fa?: unknown; evidence?: unknown } | null | undefined;
+  const arT = str(ar?.text_fa), arQ = str(ar?.evidence);
+  const unbackedAny = unbackedQuantities(what, ev.what_you_get_fa!, src).length > 0
+    || condsRaw.some((c) => { const o = c as { text_fa?: unknown; evidence?: unknown } | null; const t = str(o?.text_fa), q = str(o?.evidence); return !!t && !!q && quoteInSource(q, src) && unbackedQuantities(t, q, src).length > 0; })
+    || (!!arT && !!arQ && quoteInSource(arQ, src) && unbackedQuantities(arT, arQ, src).length > 0);
+  if (unbackedAny && !opts.strip) return { ok: false, retry: true, reason: "a number is not in its verbatim quote — one more single extraction (س-۱۱۰)", detail: detail(ev.what_you_get_fa!) };
+  let numbersRemoved = 0;
+  const fix = (t: string, q: string) => { const x = stripUnbacked(t, q, src); numbersRemoved += x.removed; return x.text; };
+  what = fix(what, ev.what_you_get_fa!);
   if (multi && hasMultiAccountHint(what)) return { ok: false, reason: "what you get still depends on several accounts (D-074)" };
 
   const provider = str(r.provider);
@@ -91,16 +105,14 @@ export function finishExtract(item: AiItem, s: ScreenOut, r: RawExtract, ctx: Ex
   // SPEC §5 v3.1: conditions and activity rule, each kept only with a verbatim quote whose numbers back the text.
   const conds: string[] = [];
   const condEv: string[] = [];
-  for (const c of Array.isArray(r.conditions) ? (r.conditions as unknown[]).slice(0, 6) : []) {
+  for (const c of condsRaw) {
     const o = c as { text_fa?: unknown; evidence?: unknown } | null;
     const t = str(o?.text_fa), q = str(o?.evidence);
-    if (t && q && quoteInSource(q, src) && numbersBacked(t, q) && !hasMultiAccountHint(t)) { conds.push(t); condEv.push(q); }
+    if (t && q && quoteInSource(q, src) && !hasMultiAccountHint(t)) { conds.push(fix(t, q)); condEv.push(q); }
   }
   if (condEv.length) ev.conditions = condEv.join(" || ");
-  const ar = r.activity_rule as { text_fa?: unknown; evidence?: unknown } | null | undefined;
-  const arT = str(ar?.text_fa), arQ = str(ar?.evidence);
   let activity = UNKNOWN_FA;
-  if (arT && arQ && quoteInSource(arQ, src) && numbersBacked(arT, arQ)) { activity = arT; ev.activity_rule = arQ; }
+  if (arT && arQ && quoteInSource(arQ, src)) { activity = fix(arT, arQ); ev.activity_rule = arQ; }
 
   const rawSteps = Array.isArray(r.steps_fa) ? (r.steps_fa as unknown[]).filter((x): x is string => typeof x === "string") : [];
   const st = safeSteps(rawSteps.slice(0, 8));
@@ -118,6 +130,7 @@ export function finishExtract(item: AiItem, s: ScreenOut, r: RawExtract, ctx: Ex
       screen_label: s.label === "trial" ? "trial" : "free", multi_account_converted: multi || st.removed_multi > 0,
       ai_rules: { regional: s.regional === true, shared_key: s.shared_key ?? "none" },
       evidence: ev, sources: [item.source_id], first_seen: item.collected_at, last_verified: null, ai: { screen: "", extract: "" },
+      ...(numbersRemoved ? { numbers_removed: numbersRemoved } : {}),
     },
   };
 }
@@ -172,18 +185,30 @@ export async function extractMany(chain: Chain, list: { item: AiItem; s: ScreenO
     const raw = got.get(x.item.id);
     if (!raw) { out.push(await extractOne(chain, x.item, x.s, x.ctx)); continue; } // fallback: one post, one request
     const r = finishExtract(x.item, x.s, raw, x.ctx, x.links);
+    // س-۱۱۰: an unbacked number in a batch answer → this post once on its own; if still unbacked there, the batch answer is kept with that number removed.
+    if (!r.ok && r.retry) { out.push(await extractOne(chain, x.item, x.s, x.ctx, { retried: true, fallback: raw })); continue; }
     if (r.ok) r.candidate.ai.extract = `${service} (batch ${list.length})`;
     out.push(r);
   }
   return out;
 }
 
-export async function extractOne(chain: Chain, item: AiItem, s: ScreenOut, ctx: ExtractCtx): Promise<ExtractOutcome> {
+export async function extractOne(chain: Chain, item: AiItem, s: ScreenOut, ctx: ExtractCtx, o: { retried?: boolean; fallback?: RawExtract } = {}): Promise<ExtractOutcome> {
   const links = [...new Set(item.links.map((l) => cleanOutputLink(l, ctx.stripParams)).filter((l): l is string => !!l))]
     .filter((l) => !/^https?:\/\/(?:t\.me|telegram\.me)\//i.test(l));
   let last = "invalid answer";
+  let retried = !!o.retried;
+  let fallback: RawExtract | undefined = o.fallback;
+  let fallbackService = o.fallback ? "batch" : "";
   for (let attempt = 0; attempt < 2; attempt++) {
-    const res = await chain.chat("extract", [{ role: "system", content: EXTRACT_SYSTEM }, { role: "user", content: extractPrompt(item, s, links) }], 900);
+    let res: Awaited<ReturnType<Chain["chat"]>>;
+    try {
+      res = await chain.chat("extract", [{ role: "system", content: EXTRACT_SYSTEM }, { role: "user", content: extractPrompt(item, s, links) }], 900);
+    } catch (err) {
+      // س-۱۱۰: the extra single request failed (cap, no service): keep the earlier answer with the unbacked number removed.
+      if (fallback) { const f = finishExtract(item, s, fallback, ctx, links, { strip: true }); if (f.ok) f.candidate.ai.extract = fallbackService; return f; }
+      throw err;
+    }
     let raw: RawExtract;
     try {
       const j = parseJsonAnswer(res.text);
@@ -191,9 +216,14 @@ export async function extractOne(chain: Chain, item: AiItem, s: ScreenOut, ctx: 
       if (bad) throw new Error(bad);
       raw = j as RawExtract;
     } catch (err) { last = `invalid JSON from ${res.service}: ${err instanceof Error ? err.message : err}`; continue; }
-    const out = finishExtract(item, s, raw, ctx, links);
+    let out = finishExtract(item, s, raw, ctx, links);
+    if (!out.ok && out.retry) {
+      if (!retried) { retried = true; fallback = raw; fallbackService = `${res.service}/${res.model}`; attempt--; continue; } // one more single extraction
+      out = finishExtract(item, s, raw, ctx, links, { strip: true });
+    }
     if (out.ok) out.candidate.ai.extract = `${res.service}/${res.model}`;
     return out;
   }
+  if (fallback) { const f = finishExtract(item, s, fallback, ctx, links, { strip: true }); if (f.ok) f.candidate.ai.extract = fallbackService; return f; }
   return { ok: false, reason: `extraction rejected after one retry: ${last}` };
 }

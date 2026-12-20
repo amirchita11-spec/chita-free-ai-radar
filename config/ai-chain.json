@@ -4,8 +4,8 @@
   "ai_enabled": false,
   "backlog_archive_days": 3,
   "backlog_archive_days_first_day": 1,
-  "extract_batch_size": 1,
-  "dedupe_before_ai": false,
+  "extract_batch_size": 5,
+  "dedupe_before_ai": true,
   "daily_stop_ratio": 0.8,
   "review_only_hours": 24,
   "ai_budget_ms": 600000,
@@ -95,5 +95,6 @@
     "gemini": "https://ai.google.dev/gemini-api/docs/rate-limits",
     "groq": "https://console.groq.com/docs/rate-limits"
   },
+  "_note_s110": "س-۱۱۰ (manager, 2026-12-20 12:56): evidence rule fixed — a version number inside a model or tool name written in the post needs no quote; an unbacked quantity asks for one more single extraction (counted in the daily cap), then only that number is replaced by «مقدار را در منبع ببینید» and the card goes on; a card is rejected only when the offer itself has no verbatim quote. Batch 5 and dedupe on for the new go-live test; ai_enabled stays false until it passes.",
   "_note_s109": "س-۱۰۹ (manager, 2026-12-20): temperature 0; extract_batch_size 5 and dedupe_before_ai on, both behind the go-live 30-sample test (ai_enabled stays false until it passes). daily_stop_ratio 0.8: the whole AI step stops for the day at 80% of the lower of the official free daily limit (read from the official page on the day; null = not published there) and our own cap (450). review_only_hours 24: cards only in the private encrypted review list. Go-live test run 50552750262 (2026-12-20) FAILED (rule 4: 1/2, rule 6: 0/1), so per the manager's order the AI stays off and batch and dedupe are back off."
 }

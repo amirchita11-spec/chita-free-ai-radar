@@ -131,6 +131,74 @@ export function unbackedNumbers(value: string, quote: string): string[] {
   return [...new Set(nums.filter((n) => !q.includes(n)))];
 }
 
+/** س-۱۱۰ (manager, 2026-12-20): a number that is part of a model or tool name (a version, e.g. "Veltrix-2", "Gemini 2.5
+ * Flash", "Llama 3.3 70B") needs no quote, only the full name written in the original post. Quantity numbers (credit,
+ * tokens, days, dollars, requests) still need their verbatim quote. Returns the character spans of such names in the value. */
+const NAME_WORD = /^[a-z][a-z0-9._+-]*$/i;
+const NAME_VER = /^(?:v?\d{1,2}(?:\.\d+)+[a-z]*|v?\d{1,2}|\d{1,3}b)$/i;
+const UNIT_WORD = /^(?:requests?|reqs?|rpd|rpm|tpm|tokens?|credits?|days?|hours?|months?|weeks?|years?|minutes?|usd|dollars?|calls?|messages?|images?|videos?|seconds?|per|free|a|an|the|for|and|or|with|on|of|to|in|at|is|are|gives?|get|daily|monthly|درخواست|توکن|اعتبار|روز|دلار|ساعت|ماه|هفته|سال|دقیقه|پیام|تصویر|بار|هزار|میلیون)$/i;
+export function nameSpans(value: string, source: string): [number, number][] {
+  const src = norm(source);
+  const out: [number, number][] = [];
+  const toks: { t: string; a: number; b: number }[] = [];
+  for (const m of value.matchAll(/[^\s،,;:!?()«»"'\[\]]+/g)) {
+    const t = m[0].replace(/[._+-]+$/, "");
+    if (t) toks.push({ t, a: m.index!, b: m.index! + t.length });
+  }
+  const isNum = (t: string) => /^\d+$/.test(t);
+  for (let i = 0; i < toks.length; i++) {
+    const first = toks[i]!.t;
+    if (!NAME_WORD.test(first) || UNIT_WORD.test(first)) continue;
+    let j = i;
+    while (j + 1 < toks.length) {
+      const nt = toks[j + 1]!.t;
+      if (UNIT_WORD.test(nt)) break;
+      if (!(NAME_WORD.test(nt) || NAME_VER.test(nt))) break;
+      j++;
+    }
+    // a bare whole number at the end is a quantity when a unit follows it, or when the name already has a version
+    while (j > i && isNum(toks[j]!.t)) {
+      const next = toks[j + 1]?.t ?? "";
+      const longName = j - i > 1;
+      if (UNIT_WORD.test(next) || longName || /^\d{3,}$/.test(toks[j]!.t)) j--; else break;
+    }
+    const span = value.slice(toks[i]!.a, toks[j]!.b);
+    if (/\d/.test(span) && span.length >= 2 && src.includes(norm(span))) out.push([toks[i]!.a, toks[j]!.b]);
+    i = j;
+  }
+  return out;
+}
+
+/** Number spans of the value (Latin, Persian or Arabic digits) with their normalised form, outside any name span. */
+export function quantitySpans(value: string, source: string): { a: number; b: number; n: string }[] {
+  const names = nameSpans(value, source);
+  const out: { a: number; b: number; n: string }[] = [];
+  for (const m of value.matchAll(/[0-9۰-۹٠-٩][0-9۰-۹٠-٩,.٬٫]*/g)) {
+    const raw = m[0].replace(/[,.٬٫]+$/, "");
+    const a = m.index!, b = a + raw.length;
+    if (names.some(([x, y]) => a >= x && b <= y)) continue;
+    const n = norm(raw).replace(/[,٬]/g, "").replace(/٫/g, ".");
+    if (n) out.push({ a, b, n });
+  }
+  return out;
+}
+
+/** س-۱۱۰: quantity numbers of the value that its verbatim quote does not hold (version numbers of names in the post excluded). */
+export function unbackedQuantities(value: string, quote: string, source: string): string[] {
+  const q = norm(quote).replace(/,/g, "");
+  return [...new Set(quantitySpans(value, source).map((x) => x.n).filter((n) => !q.includes(n)))];
+}
+
+export const SEE_SOURCE_FA = "(مقدار را در منبع ببینید)";
+/** س-۱۱۰: removes only the unbacked numbers from the text and puts «مقدار را در منبع ببینید» in their place. */
+export function stripUnbacked(value: string, quote: string, source: string): { text: string; removed: number } {
+  const bad = new Set(unbackedQuantities(value, quote, source));
+  if (!bad.size) return { text: value, removed: 0 };
+  let text = value, removed = 0;
+  for (const s of quantitySpans(value, source).reverse()) if (bad.has(s.n)) { text = text.slice(0, s.a) + SEE_SOURCE_FA + text.slice(s.b); removed++; }
+  return { text: text.replace(/\s{2,}/g, " ").trim(), removed };
+}
+
 /** S-094: the sentence of the post that really holds the number, or null (for the evaluation report only). */
 export function sentenceWithNumber(source: string, n: string): string | null {
   for (const part of source.split(/(?<=[.!?。！？؟\n•;；])\s*/)) if (norm(part).replace(/,/g, "").includes(n)) return part.trim().slice(0, 220);

@@ -192,7 +192,10 @@ test("S-091: conditions and activity rule need verbatim quotes; no quote → non
   assert.ok(a.ok);
   if (a.ok) { assert.deepEqual(a.candidate.conditions_fa, ["اطلاعات پرداخت از اول لازم است"]); assert.match(a.candidate.activity_rule_fa, /30/); assert.equal(a.candidate.section, "main"); }
   const b = finishExtract(item({ id: "i", text }), s, { ...base, activity_rule: { text_fa: "بعد از 7 روز پاک می‌شود", evidence: "deleted after 30 days without activity" } }, ctx, []);
-  assert.ok(b.ok && b.candidate.activity_rule_fa === "نامعلوم" && b.candidate.conditions_fa.length === 0, "number not in the quote → نامعلوم");
+  // س-۱۱۰ (manager): a number not in its quote no longer drops the field: one more single extraction, then only that number is removed.
+  assert.ok(!b.ok && b.retry, "number not in the quote → ask for one more single extraction");
+  const b2 = finishExtract(item({ id: "i", text }), s, { ...base, activity_rule: { text_fa: "بعد از 7 روز پاک می‌شود", evidence: "deleted after 30 days without activity" } }, ctx, [], { strip: true });
+  assert.ok(b2.ok && !/7/.test(b2.candidate.activity_rule_fa) && b2.candidate.activity_rule_fa.includes("مقدار را در منبع ببینید") && b2.candidate.conditions_fa.length === 0 && b2.candidate.numbers_removed === 1);
   const r = finishExtract(item({ id: "r", text: "PhanthyCode — 每月 3000 积分，每天签到领 300 积分", flags: ["relay_hub"] }), { ...s, evidence: "每月 3000 积分" }, { what_you_get_fa: "۳۰۰۰ امتیاز در ماه", category: "monthly_credit", evidence: { what_you_get_fa: "每月 3000 积分", category: "每月 3000 积分" } }, ctx, []);
   assert.ok(r.ok && r.candidate.section === "warning" && r.candidate.category === "temporary_or_conditional" && r.candidate.activity_rule_fa === "نامعلوم");
 });

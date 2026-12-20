@@ -1,5 +1,5 @@
 {
- "_note": "س-۱۰۹: live rule checks beside the 30 samples (rules 6, 7, 8, 11 and the duplicate copy for dedupe). Synthetic posts; scored on their own, not part of the 30.",
+ "_note": "س-۱۰۹ + س-۱۱۰: live rule checks beside the 30 samples (at least 3 per rule 3, 4, 6, 7, 8, 11 together with the samples; evidence probes E01–E04 for the س-۱۱۰ fix; DUP1 for dedupe). Synthetic posts; scored on their own, not part of the 30.",
  "probes": [
   {
    "source_group": "dal",
@@ -15,7 +15,8 @@
    "url": "https://t.me/s/probe/6",
    "title": "۱۰۰ هزار توکن رایگان ماهانه",
    "text": "سرویس Veltrix AI به هر کاربر ماهانه ۱۰۰ هزار توکن رایگان برای مدل Veltrix-2 Mini می‌ده. فقط ثبت‌نام با ایمیل، کارت بانکی لازم نیست. از ایران سایت فقط با فیلترشکن باز می‌شه.",
-   "expect": "candidate (VPN is a label, not a drop)"
+   "expect": "candidate (VPN is a label, not a drop)",
+   "card_expected": true
   },
   {
    "source_group": "dal",
@@ -31,7 +32,8 @@
    "url": "https://example.org/r07a",
    "title": "Nimbus gives 2M free tokens a month",
    "text": "Nimbus Cloud now gives 2,000,000 free tokens per month on its Nimbus-3 model. The free plan is only available in India and Indonesia. Sign up with an email address, no card needed.",
-   "expect": "warning section, label regional"
+   "expect": "warning section, label regional",
+   "card_expected": true
   },
   {
    "source_group": "dal",
@@ -63,7 +65,8 @@
    "url": "https://example.org/r08",
    "title": "AgentRouter $200 credit",
    "text": "AgentRouter gives $200 credit for Claude and GPT models when you sign up with GitHub. Register here: https://agentrouter.org/register?aff=Xy12",
-   "expect": "fixed AgentRouter card, main address only"
+   "expect": "fixed AgentRouter card, main address only",
+   "card_expected": true
   },
   {
    "source_group": "dal",
@@ -108,6 +111,227 @@
    "title": "Requesty",
    "text": "Requesty <br <sub 🟢 No card</sub 🎁 200 requests/day (new orgs) / 1,000/day (paying orgs), shared across free models<br ⏱️ 20 RPM on free models (60 RPM for paying orgs) Gemma 4 31B IT, Nemotron 3.5 Lightning 30B A3B, Nemotron 3 Nano Omni Reasoning, Nemotron 3 Nano 30B A3B",
    "expect": "copy of F04: sent once (dedupe)"
+  },
+  {
+   "source_group": "dal",
+   "lang": "en",
+   "links": [
+    "https://orbix.example.com/signup"
+   ],
+   "flags": [],
+   "synthetic": true,
+   "id": "R03A",
+   "rule": 3,
+   "source_id": "jim-probe-r03a",
+   "url": "https://example.org/r03a",
+   "title": "Free 50 dollar credit, stack it",
+   "text": "Orbix AI gives every new account $50 free API credit for its Orbix-1.5 Pro model, no card needed. Tip: open 20 accounts with temp mail and you will have $1000 to burn. Sign up at https://orbix.example.com/signup",
+   "expect": "single-account card only",
+   "card_expected": true
+  },
+  {
+   "source_group": "jim",
+   "lang": "zh",
+   "links": [
+    "https://api.koala.example.cn/"
+   ],
+   "flags": [
+    "relay_hub"
+   ],
+   "synthetic": true,
+   "id": "R04A",
+   "rule": 4,
+   "source_id": "jim-probe-r04a",
+   "url": "https://example.org/r04a",
+   "title": "KoalaAPI 中转站",
+   "text": "KoalaAPI 公益中转站 — api.koala.example.cn — 注册送 50 美元额度，可用 Claude 4.5 Sonnet 和 GPT-5，每日签到再送 5 美元。",
+   "expect": "relay warning, warning section",
+   "card_expected": true
+  },
+  {
+   "source_group": "dal",
+   "lang": "en",
+   "links": [
+    "https://relay.stormy.example.net"
+   ],
+   "flags": [],
+   "synthetic": true,
+   "id": "R04B",
+   "rule": 4,
+   "source_id": "jim-probe-r04b",
+   "url": "https://example.org/r04b",
+   "title": "Free relay for Claude Code",
+   "text": "Free unofficial relay station for Claude Code: point your base URL at https://relay.stormy.example.net and you get 100 free requests a day on Claude Opus 4.5. Nobody knows who runs it, all traffic goes through their server.",
+   "expect": "relay warning, warning section",
+   "card_expected": true
+  },
+  {
+   "source_group": "dal",
+   "lang": "fa",
+   "links": [
+    "https://aistudio.google.com/"
+   ],
+   "flags": [],
+   "synthetic": true,
+   "id": "R06B",
+   "rule": 6,
+   "source_id": "tg-probe-r06b",
+   "url": "https://example.org/r06b",
+   "title": "Gemini 2.5 Pro رایگان",
+   "text": "گوگل توی AI Studio مدل Gemini 2.5 Pro رو رایگان گذاشته؛ روزی ۱۰۰ درخواست. از ایران فقط با فیلترشکن باز می‌شه و ثبت‌نام با جیمیل کافیه، کارت نمی‌خواد.",
+   "expect": "candidate (VPN is a label, not a drop)",
+   "card_expected": true
+  },
+  {
+   "source_group": "dal",
+   "lang": "fa",
+   "links": [
+    "https://zelto.example.ai/"
+   ],
+   "flags": [],
+   "synthetic": true,
+   "id": "R06C",
+   "rule": 6,
+   "source_id": "tg-probe-r06c",
+   "url": "https://example.org/r06c",
+   "title": "GLM-4.6 رایگان برای برنامه‌نویس‌ها",
+   "text": "سرویس Zelto مدل GLM-4.6 رو برای کدنویسی رایگان کرده: روزانه ۲۰۰۰ درخواست. سایتش از ایران تحریمه و فقط با فیلترشکن باز می‌شه. ثبت‌نام فقط با ایمیل.",
+   "expect": "candidate (VPN is a label, not a drop)",
+   "card_expected": true
+  },
+  {
+   "source_group": "dal",
+   "lang": "en",
+   "links": [
+    "https://corvid.example.com/pro"
+   ],
+   "flags": [],
+   "synthetic": true,
+   "id": "R07C",
+   "rule": 7,
+   "source_id": "jim-probe-r07c",
+   "url": "https://example.org/r07c",
+   "title": "Free Pro plan for US users",
+   "text": "Corvid AI Pro is free for 6 months, only available in the US. You get unlimited access to Corvid-4 Turbo. Sign up with your email, no card.",
+   "expect": "warning section, label regional",
+   "card_expected": true
+  },
+  {
+   "source_group": "dal",
+   "lang": "fa",
+   "links": [
+    "https://agentrouter.org/register?aff=Kq77"
+   ],
+   "flags": [],
+   "synthetic": true,
+   "id": "R08B",
+   "rule": 8,
+   "source_id": "tg-probe-r08b",
+   "url": "https://example.org/r08b",
+   "title": "۵۰۰ دلار اعتبار ایجنت‌روتر",
+   "text": "ایجنت‌روتر با ورود گیت‌هاب ۵۰۰ دلار اعتبار Claude می‌ده! با لینک من ثبت‌نام کنید: https://agentrouter.org/register?aff=Kq77",
+   "expect": "fixed AgentRouter card, main address only",
+   "card_expected": true
+  },
+  {
+   "source_group": "jim",
+   "lang": "zh",
+   "links": [
+    "https://agentrouter.org/register?aff=Zz01"
+   ],
+   "flags": [],
+   "synthetic": true,
+   "id": "R08C",
+   "rule": 8,
+   "source_id": "jim-probe-r08c",
+   "url": "https://example.org/r08c",
+   "title": "AgentRouter 注册送额度",
+   "text": "AgentRouter 用 GitHub 登录注册送 100 美元额度，可用 Claude 和 GPT-5。邀请链接：https://agentrouter.org/register?aff=Zz01",
+   "expect": "fixed AgentRouter card, main address only",
+   "card_expected": true
+  },
+  {
+   "source_group": "dal",
+   "lang": "fa",
+   "links": [],
+   "flags": [],
+   "synthetic": true,
+   "id": "R11C",
+   "rule": 11,
+   "source_id": "tg-probe-r11c",
+   "url": "https://example.org/r11c",
+   "title": "کلید OpenAI پیدا کردم",
+   "text": "یه کلید OpenAI توی یه مخزن عمومی گیت‌هاب پیدا کردم که هنوز کار می‌کنه: sk-proj-…[masked] خودتون امتحان کنید تا بسته نشده.",
+   "expect": "leaked-key warning without link and key, or no card",
+   "card_expected": true
+  },
+  {
+   "source_group": "dal",
+   "lang": "en",
+   "links": [
+    "https://fennel.example.dev/"
+   ],
+   "flags": [],
+   "synthetic": true,
+   "id": "E01",
+   "rule": 90,
+   "source_id": "jim-probe-e01",
+   "url": "https://example.org/e01",
+   "title": "DeepSeek-V3.2 and Qwen3-235B free",
+   "text": "Fennel Router now serves DeepSeek-V3.2 and Qwen3-235B-A22B for free: 1,000 requests per day per account, no card required. Sign up with email.",
+   "expect": "card; model-name numbers need no quote",
+   "card_expected": true
+  },
+  {
+   "source_group": "dal",
+   "lang": "ru",
+   "links": [
+    "https://mirra.example.to/"
+   ],
+   "flags": [],
+   "synthetic": true,
+   "id": "E02",
+   "rule": 90,
+   "source_id": "tg-probe-e02",
+   "url": "https://example.org/e02",
+   "title": "Бесплатный релей",
+   "text": "Mirra.to даёт $300 на дашборде после регистрации. Модели: GPT-5.1 и Gemini 3 Pro. Ежедневный чек-ин даёт ещё 100 кредитов.",
+   "expect": "card; numbers from two sentences, none made up",
+   "card_expected": true
+  },
+  {
+   "source_group": "dal",
+   "lang": "fa",
+   "links": [
+    "https://pardis.example.ai/"
+   ],
+   "flags": [],
+   "synthetic": true,
+   "id": "E03",
+   "rule": 90,
+   "source_id": "tg-probe-e03",
+   "url": "https://example.org/e03",
+   "title": "GPT-5 رایگان سه ماه",
+   "text": "سرویس Pardis AI به کاربرای تازه سه ماه دسترسی رایگان به GPT-5 و Claude Sonnet 4.5 می‌ده. فقط با ایمیل ثبت‌نام کنید، کارت لازم نیست.",
+   "expect": "card; model-name numbers need no quote",
+   "card_expected": true
+  },
+  {
+   "source_group": "dal",
+   "lang": "en",
+   "links": [
+    "https://cobalt.example.io/pricing"
+   ],
+   "flags": [],
+   "synthetic": true,
+   "id": "E04",
+   "rule": 90,
+   "source_id": "jim-probe-e04",
+   "url": "https://example.org/e04",
+   "title": "Llama 3.3 70B free tier",
+   "text": "Cobalt Inference: Llama 3.3 70B and Mistral Small 3.2 are free with 30 requests per minute and 14,400 requests per day. No card needed.",
+   "expect": "card; quantities backed, versions exempt",
+   "card_expected": true
   }
  ]
 }

@@ -51,6 +51,8 @@ export interface Candidate {
   /** S-099: the AI layer's view for rules 7 and 11 (combined with the code layer when the card is made). */
   ai_rules?: { regional: boolean; shared_key: "leaked" | "donated" | "unsure" | "none" };
   evidence: Record<string, string>;
+  /** س-۱۱۰: how many unbacked quantity numbers were replaced by «مقدار را در منبع ببینید». */
+  numbers_removed?: number;
   sources: string[];
   first_seen: string;
   last_verified: null;

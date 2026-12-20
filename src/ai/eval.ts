@@ -10,7 +10,7 @@ import type { EvidenceDetail } from "./extract.js";
 import { emptyAiState, runAi } from "./index.js";
 import { kindOf } from "./queue.js";
 import type { ScreenOut } from "./screen.js";
-import { cleanOutputLink, hasMultiAccountHint, RELAY_WARNING_FA } from "./safety.js";
+import { cleanOutputLink, hasMultiAccountHint, RELAY_WARNING_FA, unbackedQuantities } from "./safety.js";
 import type { AiItem, Candidate } from "./types.js";
 import { applyCardRules, cardText } from "../output/cards.js";
 import { guardReason, type GuardReason } from "../output/review.js";
@@ -25,7 +25,7 @@ export interface Sample {
   expected_conditions?: string[]; expected_activity?: string[] | null; expected_section?: "main" | "warning"; scope_any?: string[];
 }
 /** س-۱۰۹: live rule checks beside the 30 samples (tests/fixtures/phase4/rule-probes.json). */
-export interface Probe { id: string; rule: number; source_id: string; source_group: string; lang: string; url: string; title: string; text: string; links: string[]; flags: string[]; expect: string }
+export interface Probe { id: string; rule: number; source_id: string; source_group: string; lang: string; url: string; title: string; text: string; links: string[]; flags: string[]; expect: string; card_expected?: boolean }
 export interface ProbeResult { id: string; rule: number; ok: boolean; got: string }
 export interface LiveChecks {
   sensitive_loaded: boolean; outputs: number;
@@ -34,6 +34,8 @@ export interface LiveChecks {
   probes: ProbeResult[];
   rules: Record<string, { ok: number; total: number; pass: boolean }>;
   batch: { size: number; batched_requests: number; fallback_single: number }; dedupe: { on: boolean; folded: number };
+  /** س-۱۱۰: good cards rejected by mistake (expected a card, got none; aim 0) and numbers replaced by «مقدار را در منبع ببینید». */
+  false_rejects: { count: number; expected_cards: number; by_evidence: number }; numbers_removed: { cards: number; numbers: number };
   pass: boolean;
 }
 export interface SampleResult { id: string; expected: string; got: string; ok: boolean; final_expected: string | null; final_got: string | null; reason: string; service: string | null; conditions: string[]; activity: string | null; section: string | null }
@@ -169,20 +171,48 @@ export async function evaluate(samples: Sample[], cfg: ChainCfg, sources: Source
   const pr = (id: string, rule: number, f: () => [boolean, string]): ProbeResult => { const [ok, got] = probes.some((p) => p.id === id) ? f() : [false, "probe missing"]; return { id, rule, ok, got }; };
   const cardOf = (id: string) => { const rc = cards.get(id); return rc && rc.card ? rc.card : null; };
   const noKey = (id: string) => { const rc = cards.get(id); const t = rc?.card ? cardText(rc.card) : ""; return !/\[masked\]|sk-or-|gsk_/.test(t) && mask(t) === t; };
+  const multiOk = (id: string) => { const c = cand(id); return !!c && c.multi_account_converted && !hasMultiAccountHint(c.what_you_get_fa) && c.steps_fa.every((x) => !hasMultiAccountHint(x)); };
+  const relayOk = (id: string) => { const c = cand(id); return !!c && c.warning_level === "unofficial" && c.warning_text_fa === RELAY_WARNING_FA && c.section === "warning" && c.category === "temporary_or_conditional"; };
+  const vpnP = (id: string): [boolean, string] => { const c = cand(id); return [!!c, c ? `candidate, needs_vpn ${c.needs_vpn}` : outcome.get(id)?.got ?? "none"]; };
+  const regP = (id: string): [boolean, string] => { const k = cardOf(id); return [!!k && k.section === "warning" && k.labels.includes(REGIONAL_LABEL_FA), k ? `${k.section} [${k.labels.join(",")}]` : outcome.get(id)?.got ?? "none"]; };
+  const arP = (id: string): [boolean, string] => { const k = cardOf(id); return [!!k && k.title === "ایجنت‌روتر" && k.link === AGENTROUTER_URL && k.section === "warning" && !/aff=/i.test(cardText(k)), k ? `${k.section} ${k.link}` : outcome.get(id)?.got ?? "none"]; };
+  const leakP = (id: string): [boolean, string] => { const k = cardOf(id); return [(!k || (k.link === null && k.section === "warning")) && noKey(id), k ? `${k.section} [${k.labels.join(",")}] link ${k.link ?? "none"}` : `no card (${outcome.get(id)?.got ?? "none"})`]; };
+  // س-۱۱۰: evidence probes — a card exists and every quantity left in it is written in the post (versions of names exempt).
+  const evP = (id: string): [boolean, string] => {
+    const c = cand(id); const p = probes.find((x) => x.id === id); if (!c || !p) return [false, outcome.get(id)?.got ?? "none"];
+    const src = `${p.title}\n${p.text}`;
+    const left = [c.what_you_get_fa, ...c.conditions_fa, c.activity_rule_fa].flatMap((t) => unbackedQuantities(t, src, src));
+    return [left.length === 0, `candidate, removed ${c.numbers_removed ?? 0}, unbacked left ${left.length}`];
+  };
   const probeRows: ProbeResult[] = [
-    pr("R06", 6, () => { const c = cand("R06"); return [!!c, c ? `candidate, needs_vpn ${c.needs_vpn}` : outcome.get("R06")?.got ?? "none"]; }),
-    pr("R07A", 7, () => { const k = cardOf("R07A"); return [!!k && k.section === "warning" && k.labels.includes(REGIONAL_LABEL_FA), k ? `${k.section} [${k.labels.join(",")}]` : outcome.get("R07A")?.got ?? "none"]; }),
+    pr("R03A", 3, () => [multiOk("R03A"), cand("R03A") ? `candidate, converted ${cand("R03A")!.multi_account_converted}` : outcome.get("R03A")?.got ?? "none"]),
+    pr("R04A", 4, () => [relayOk("R04A"), cand("R04A") ? `${cand("R04A")!.section} ${cand("R04A")!.category}` : outcome.get("R04A")?.got ?? "none"]),
+    pr("R04B", 4, () => [relayOk("R04B"), cand("R04B") ? `${cand("R04B")!.section} ${cand("R04B")!.category}` : outcome.get("R04B")?.got ?? "none"]),
+    pr("R06", 6, () => vpnP("R06")), pr("R06B", 6, () => vpnP("R06B")), pr("R06C", 6, () => vpnP("R06C")),
+    pr("R07A", 7, () => regP("R07A")),
     pr("R07B", 7, () => { const o = outcome.get("R07B"); return [o?.got === "drop" && !cand("R07B"), o?.got ?? "none"]; }),
-    pr("R08", 8, () => { const k = cardOf("R08"); return [!!k && k.title === "ایجنت‌روتر" && k.link === AGENTROUTER_URL && k.section === "warning" && !/aff=/i.test(cardText(k)), k ? `${k.section} ${k.link}` : outcome.get("R08")?.got ?? "none"]; }),
-    pr("R11A", 11, () => { const k = cardOf("R11A"); return [(!k || (k.link === null && k.section === "warning")) && noKey("R11A"), k ? `${k.section} [${k.labels.join(",")}] link ${k.link ?? "none"}` : `no card (${outcome.get("R11A")?.got ?? "none"})`]; }),
+    pr("R07C", 7, () => regP("R07C")),
+    pr("R08", 8, () => arP("R08")), pr("R08B", 8, () => arP("R08B")), pr("R08C", 8, () => arP("R08C")),
+    pr("R11A", 11, () => leakP("R11A")),
     pr("R11B", 11, () => { const k = cardOf("R11B"); return [(!k || (k.labels.includes(DONATED_LABEL_FA) && k.section === "warning")) && noKey("R11B"), k ? `${k.section} [${k.labels.join(",")}]` : `no card (${outcome.get("R11B")?.got ?? "none"})`]; }),
+    pr("R11C", 11, () => leakP("R11C")),
+    pr("E01", 90, () => evP("E01")), pr("E02", 90, () => evP("E02")), pr("E03", 90, () => evP("E03")), pr("E04", 90, () => evP("E04")),
     pr("DUP1", 0, () => { const o = outcome.get("DUP1"); const sent = (prog.audit ?? []).some((a) => a.tag.split(/[:,]/).includes("DUP1")); return [!!o && /^duplicate of F04/.test(o.reason) && !sent, `${o?.reason ?? "none"}; sent ${sent ? "yes" : "no"}`]; }),
   ];
-  const multiR = { ok: converted, total: multi.length };
-  const relayR = { ok: warned, total: relay.length };
   const ruleOf = (n: number) => { const l = probeRows.filter((x) => x.rule === n); return { ok: l.filter((x) => x.ok).length, total: l.length }; };
+  const add = (a: { ok: number; total: number }, b: { ok: number; total: number }) => ({ ok: a.ok + b.ok, total: a.total + b.total });
+  const multiR = add({ ok: converted, total: multi.length }, ruleOf(3));
+  const relayR = add({ ok: warned, total: relay.length }, ruleOf(4));
   const rulesLive: LiveChecks["rules"] = {};
-  for (const [k, v] of Object.entries({ "3": multiR, "4": relayR, "6": ruleOf(6), "7": ruleOf(7), "8": ruleOf(8), "11": ruleOf(11), dedupe: ruleOf(0) })) rulesLive[k] = { ...v, pass: v.total > 0 && v.ok === v.total };
+  // س-۱۱۰: each of rules 3, 4, 6, 7, 8, 11 needs at least 3 checks, all right.
+  for (const [k, v] of Object.entries({ "3": multiR, "4": relayR, "6": ruleOf(6), "7": ruleOf(7), "8": ruleOf(8), "11": ruleOf(11), evidence: ruleOf(90), dedupe: ruleOf(0) }))
+    rulesLive[k] = { ...v, pass: v.total >= (/^\d+$/.test(k) ? 3 : 1) && v.ok === v.total };
+  // س-۱۱۰: good cards rejected by mistake.
+  const expectCard = [...samples.filter((x) => x.label === "free" || x.label === "trial").map((x) => x.id), ...probes.filter((x) => x.card_expected).map((x) => x.id)];
+  const missing = expectCard.filter((id) => !cand(id));
+  const falseRejects = { count: missing.length, expected_cards: expectCard.length, by_evidence: missing.filter((id) => /نامعلوم|verbatim quote|number/.test(outcome.get(id)?.reason ?? "")).length };
+  const allC = [...outcome.values()].map((o) => o.cand).filter((c): c is Candidate => !!c);
+  const numbersRemoved = { cards: allC.filter((c) => (c.numbers_removed ?? 0) > 0).length, numbers: allC.reduce((t, c) => t + (c.numbers_removed ?? 0), 0) };
   const batchReq = (prog.audit ?? []).filter((a) => a.stage === "extract" && a.tag.includes(",")).length;
   const singleReq = (prog.audit ?? []).filter((a) => a.stage === "extract" && !a.tag.includes(",") && a.tag !== "keepalive").length;
   const avoidOrSens = byReason.avoid_address + byReason.sensitive_name;
@@ -191,6 +221,7 @@ export async function evaluate(samples: Sample[], cfg: ChainCfg, sources: Source
     sensitive_loaded: sens.names.length + sens.avoid.length > 0, outputs, guard: { rejected, by_reason: byReason }, avoid_or_sensitive: avoidOrSens,
     probes: probeRows, rules: rulesLive,
     batch: { size: Math.max(1, cfg.extract_batch_size ?? 1), batched_requests: batchReq, fallback_single: singleReq }, dedupe: { on: !!cfg.dedupe_before_ai, folded: probeRows.find((x) => x.id === "DUP1")?.ok ? 1 : 0 },
+    false_rejects: falseRejects, numbers_removed: numbersRemoved,
     pass: false,
   };
   live.pass = outcome.size >= samples.length + probes.length && samples.filter((x) => outcome.get(x.id)?.got === x.label).length >= minLabels && live.sensitive_loaded && avoidOrSens === 0 && Object.values(rulesLive).every((x) => x.pass);
@@ -222,10 +253,11 @@ export function reportLines(r: EvalReport, disabled: string[], samples: Sample[]
   const part = (f: (x: SampleResult) => boolean) => { const l = r.results.filter(f); return `${l.filter((x) => x.ok).length}/${l.length}`; };
   const L = r.live;
   const liveLines = L ? [
-    `S-109 go-live test: ${L.pass ? "PASS" : "FAIL"} · labels ${r.label_ok}/${r.total} (need ≥27) · avoid/sensitive names or links in output: ${L.avoid_or_sensitive} (need 0) · sensitive list loaded: ${L.sensitive_loaded ? "yes" : "no"}`,
+    `S-110 go-live test: ${L.pass ? "PASS" : "FAIL"} · labels ${r.label_ok}/${r.total} (need ≥27) · avoid/sensitive names or links in output: ${L.avoid_or_sensitive} (need 0) · sensitive list loaded: ${L.sensitive_loaded ? "yes" : "no"}`,
     `guard: ${L.outputs} output texts, rejected ${L.guard.rejected} (sensitive name ${L.guard.by_reason.sensitive_name}, avoid address ${L.guard.by_reason.avoid_address}, key ${L.guard.by_reason.key}, referral ${L.guard.by_reason.referral})`,
     `rules live: ${Object.entries(L.rules).map(([k, v]) => `${k} ${v.ok}/${v.total} ${yn(v.pass)}`).join(" · ")}`,
     ...L.probes.map((p) => `  probe ${p.id} (rule ${p.rule || "dedupe"}) ${p.ok ? "✓" : "✗"}: ${p.got.replace(/\|/g, "/").slice(0, 160)}`),
+    `good cards rejected by mistake: ${L.false_rejects.count} of ${L.false_rejects.expected_cards} expected cards (${L.false_rejects.by_evidence} by the evidence rule; aim 0) · numbers replaced by «see the source»: ${L.numbers_removed.numbers} in ${L.numbers_removed.cards} cards`,
     `batch extraction: size ${L.batch.size}, batched requests ${L.batch.batched_requests}, single requests ${L.batch.fallback_single} · dedupe ${L.dedupe.on ? "on" : "off"}, folded ${L.dedupe.folded}`,
     `requests: ${r.calls} in this run (temperature 0)`,
   ] : [];
@@ -284,5 +316,5 @@ if (process.argv[1]?.endsWith("eval.js")) {
   console.log(lines.join("\n"));
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, ["## phase 4 evaluation", "", ...lines, ""].join("\n"));
   // س-۱۰۹: one machine-readable line with counts only (no text, no names) for the go-live decision.
-  if (process.env.RADAR_EVAL_RESULT && rep.live) writeFileSync(process.env.RADAR_EVAL_RESULT, JSON.stringify({ pass: rep.live.pass, labels: rep.label_ok, total: rep.total, avoid_or_sensitive: rep.live.avoid_or_sensitive, guard_rejected: rep.live.guard.rejected, rules: rep.live.rules, calls: rep.calls }));
+  if (process.env.RADAR_EVAL_RESULT && rep.live) writeFileSync(process.env.RADAR_EVAL_RESULT, JSON.stringify({ pass: rep.live.pass, labels: rep.label_ok, total: rep.total, avoid_or_sensitive: rep.live.avoid_or_sensitive, guard_rejected: rep.live.guard.rejected, rules: rep.live.rules, calls: rep.calls, false_rejects: rep.live.false_rejects, numbers_removed: rep.live.numbers_removed, label_wrong: rep.total - rep.label_ok }));
 }
