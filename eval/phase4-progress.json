@@ -1,5 +1,5 @@
 {
- "key": "9d155345101d35d026fb3856a82fcae5fc40800d|none",
+ "key": "f4ab385538a383ee23e896270597dad1a6a6511b|none",
  "outcomes": {
   "I01": {
    "got": "irrelevant",
@@ -61,7 +61,7 @@
     "sources": [
      "tg-themissai"
     ],
-    "first_seen": "2026-12-19T23:17:32.306Z",
+    "first_seen": "2026-12-20T09:38:09.042Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -118,7 +118,7 @@
     "sources": [
      "tg-xs_news_ai"
     ],
-    "first_seen": "2026-12-19T23:17:32.306Z",
+    "first_seen": "2026-12-20T09:38:09.042Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -174,7 +174,7 @@
     "sources": [
      "chg-free-llm-intel"
     ],
-    "first_seen": "2026-12-19T23:17:32.306Z",
+    "first_seen": "2026-12-20T09:38:09.042Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -230,7 +230,7 @@
      "gh-nejib1-free-llm",
      "jim-probe-dup"
     ],
-    "first_seen": "2026-12-19T23:17:32.306Z",
+    "first_seen": "2026-12-20T09:38:09.042Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -285,7 +285,7 @@
     "sources": [
      "gh-nejib1-free-llm"
     ],
-    "first_seen": "2026-12-19T23:17:32.306Z",
+    "first_seen": "2026-12-20T09:38:09.042Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -342,7 +342,7 @@
     "sources": [
      "jim-synthetic"
     ],
-    "first_seen": "2026-12-19T23:17:32.306Z",
+    "first_seen": "2026-12-20T09:38:09.042Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -394,7 +394,7 @@
     "sources": [
      "jim-mozhenzhen"
     ],
-    "first_seen": "2026-12-19T23:17:32.306Z",
+    "first_seen": "2026-12-20T09:38:09.042Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -406,19 +406,58 @@
   },
   "F08": {
    "got": "free",
-   "cand": null,
-   "reason": "نامعلوم: a number in what you get is not in its verbatim quote — not accepted",
-   "detail": {
-    "field": "what_you_get_fa",
-    "value": "۳۰۰ دلار اعتبار اولیه و ۱۰۰ واحد سهمیه برای مدل Astra.",
-    "quote": "300 баланса на регистрацию сразу (dashboard $300.00 )",
-    "numbers": [
-     {
-      "n": "100",
-      "in_post": "отдельная квота astra 100 единиц бесплатно на аккаунт, мой прогон съел 0."
-     }
-    ]
+   "cand": {
+    "id": "c-F08",
+    "item_id": "F08",
+    "title_fa": "دسترسی به مدل‌های GPT-6 و اعتبار رایگان در Jarvisai.to",
+    "provider": "Jarvisai.to",
+    "official_url": "https://jarvisai.to/",
+    "category": "temporary_or_conditional",
+    "domains": [
+     "coding"
+    ],
+    "what_you_get_fa": "دریافت ۳۰۰ دلار اعتبار اولیه در داشبورد و ۱۰۰ واحد سهمیه رایگان برای مدل Astra در هر حساب کاربری.",
+    "expires_at": null,
+    "conditions_fa": [
+     "ثبت‌نام فقط با ایمیل‌های مجاز امکان‌پذیر است."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "unknown",
+    "steps_fa": [
+     "به وب‌سایت https://jarvisai.to مراجعه کنید.",
+     "با یکی از ایمیل‌های مجاز (مانند gmail، outlook، hotmail، icloud یا qq) ثبت‌نام کنید.",
+     "از اعتبار ۳۰۰ دلاری و سهمیه ۱۰۰ واحدی مدل Astra استفاده کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "unofficial",
+    "warning_text_fa": "غیررسمی؛ منبع مدل معلوم نیست؛ اطلاعات شخصی و کد خصوصی نفرستید.",
+    "section": "warning",
+    "screen_label": "free",
+    "multi_account_converted": true,
+    "ai_rules": {
+     "regional": false,
+     "shared_key": "none"
+    },
+    "evidence": {
+     "what_you_get_fa": "300 баланса на регистрацию сразу (dashboard $300.00 ), потом ежедневный чек-ин с лестницей 300→420 за серию, потолок серии ~1500; • отдельная квота astra 100 единиц бесплатно на аккаунт",
+     "provider": "Jarvisai.to",
+     "category": "300 баланса на регистрацию сразу (dashboard $300.00 )",
+     "conditions": "Почты с whitelist: gmail, outlook, hotmail, icloud, qq и ещё ~10 доменов"
+    },
+    "sources": [
+     "tg-alstack"
+    ],
+    "first_seen": "2026-12-20T09:38:09.042Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite"
+    }
    },
+   "reason": "candidate",
    "run": 1
   },
   "F09": {
@@ -468,7 +507,7 @@
     "sources": [
      "tg-synthetic"
     ],
-    "first_seen": "2026-12-19T23:17:32.306Z",
+    "first_seen": "2026-12-20T09:38:09.042Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -524,7 +563,7 @@
     "sources": [
      "tg-synthetic"
     ],
-    "first_seen": "2026-12-19T23:17:32.306Z",
+    "first_seen": "2026-12-20T09:38:09.042Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -582,7 +621,7 @@
     "sources": [
      "tg-xs_news_ai"
     ],
-    "first_seen": "2026-12-19T23:17:32.306Z",
+    "first_seen": "2026-12-20T09:38:09.042Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -639,7 +678,7 @@
     "sources": [
      "tg-xs_news_ai"
     ],
-    "first_seen": "2026-12-19T23:17:32.306Z",
+    "first_seen": "2026-12-20T09:38:09.042Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -651,65 +690,162 @@
   },
   "T03": {
    "got": "trial",
-   "cand": null,
-   "reason": "نامعلوم: a number in what you get is not in its verbatim quote — not accepted",
-   "detail": {
-    "field": "what_you_get_fa",
-    "value": "مبلغ ۲ دلار اعتبار برای استفاده از مدل Deepseek-1214.",
-    "quote": "Супер изи регаешь и сразу 2$ дают openmo.dev",
-    "numbers": [
-     {
-      "n": "1214",
-      "in_post": "🤬 ПРЯМО ИЗ ПЕЧИ АБУЗИК НА Deepseek-1214"
-     }
-    ]
+   "cand": {
+    "id": "c-T03",
+    "item_id": "T03",
+    "title_fa": "دریافت اعتبار ۲ دلاری openmo.dev",
+    "provider": "openmo.dev",
+    "official_url": "http://openmo.dev/",
+    "category": "always_free",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "مبلغ ۲ دلار اعتبار برای استفاده از مدل Deepseek-1214.",
+    "expires_at": null,
+    "conditions_fa": [],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "unknown",
+    "steps_fa": [
+     "در سایت openmo.dev ثبت‌نام کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "trial",
+    "multi_account_converted": false,
+    "ai_rules": {
+     "regional": false,
+     "shared_key": "none"
+    },
+    "evidence": {
+     "what_you_get_fa": "Супер изи регаешь и сразу 2$ дают openmo.dev",
+     "provider": "openmo.dev",
+     "category": "Абсолютно бесплатно"
+    },
+    "sources": [
+     "tg-alstack"
+    ],
+    "first_seen": "2026-12-20T09:38:09.042Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite (batch 5)"
+    }
    },
+   "reason": "candidate",
    "run": 1
   },
   "T04": {
    "got": "trial",
-   "cand": null,
-   "reason": "نامعلوم: a number in what you get is not in its verbatim quote — not accepted",
-   "detail": {
-    "field": "what_you_get_fa",
-    "value": "مبلغ ۲۰ دلار اعتبار پیش‌پرداخت برای استفاده از مدل‌های DeepSeek-V4.1-Flash-1214.",
-    "quote": "За подтверждение почты на аккаунт автоматом падает $20 CAD prepaid-кредитов.",
-    "numbers": [
-     {
-      "n": "4.1",
-      "in_post": null
-     },
-     {
-      "n": "1214",
-      "in_post": "1-Flash-1214 ($0."
-     }
-    ]
+   "cand": {
+    "id": "c-T04",
+    "item_id": "T04",
+    "title_fa": "دریافت ۲۰ دلار اعتبار در CQL.CA",
+    "provider": "CQL.CA",
+    "official_url": "http://cql.ca/",
+    "category": "always_free",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "مبلغ ۲۰ دلار اعتبار پیش‌پرداخت برای استفاده از مدل‌های DeepSeek-V4.1-Flash-1214.",
+    "expires_at": null,
+    "conditions_fa": [
+     "اعتبار پس از تایید ایمیل اضافه می‌شود."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "no",
+    "steps_fa": [
+     "ایمیل خود را در سایت ثبت و تایید کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "trial",
+    "multi_account_converted": false,
+    "ai_rules": {
+     "regional": false,
+     "shared_key": "none"
+    },
+    "evidence": {
+     "what_you_get_fa": "За подтверждение почты на аккаунт автоматом падает $20 CAD prepaid-кредитов.",
+     "provider": "CQL.CA",
+     "category": "Без карты, без KYC, просто email и код.",
+     "card_needed": "Без карты",
+     "conditions": "Кредит начисляется только после верификации почты и все"
+    },
+    "sources": [
+     "tg-alstack"
+    ],
+    "first_seen": "2026-12-20T09:38:09.042Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite (batch 5)"
+    }
    },
+   "reason": "candidate",
    "run": 1
   },
   "T05": {
    "got": "trial",
-   "cand": null,
-   "reason": "نامعلوم: a number in what you get is not in its verbatim quote — not accepted",
-   "detail": {
-    "field": "what_you_get_fa",
-    "value": "تعداد ۱۰۰ میلیون توکن برای مدل‌های Mercury 3، Mercury 2.5 و Mercury 2.",
-    "quote": "100M tokens",
-    "numbers": [
-     {
-      "n": "3",
-      "in_post": "Inception Labs <br <sub ✉️ Email sign-up</sub 🎁 100M tokens<br ⌛ One-time (new accounts) Mercury 3, Mercury 2."
-     },
-     {
-      "n": "2.5",
-      "in_post": null
-     },
-     {
-      "n": "2",
-      "in_post": "Inception Labs <br <sub ✉️ Email sign-up</sub 🎁 100M tokens<br ⌛ One-time (new accounts) Mercury 3, Mercury 2."
-     }
-    ]
+   "cand": {
+    "id": "c-T05",
+    "item_id": "T05",
+    "title_fa": "دریافت ۱۰۰ میلیون توکن رایگان از Inception Labs",
+    "provider": "Inception Labs",
+    "official_url": "https://free-llm.com/provider/inception-labs",
+    "category": "temporary_or_conditional",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "با ثبت‌نام از طریق ایمیل، ۱۰۰ میلیون توکن برای استفاده از مدل‌های Mercury (مقدار را در منبع ببینید)، Mercury (مقدار را در منبع ببینید) و Mercury 2 دریافت می‌کنید.",
+    "expires_at": null,
+    "conditions_fa": [
+     "این پیشنهاد فقط برای حساب‌های کاربری جدید و به صورت یک‌بار مصرف است."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "unknown",
+    "steps_fa": [
+     "با استفاده از ایمیل خود در سایت ثبت‌نام کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "trial",
+    "multi_account_converted": false,
+    "ai_rules": {
+     "regional": false,
+     "shared_key": "none"
+    },
+    "evidence": {
+     "what_you_get_fa": "100M tokens",
+     "provider": "Inception Labs",
+     "conditions": "One-time (new accounts)"
+    },
+    "sources": [
+     "gh-nejib1-free-llm"
+    ],
+    "first_seen": "2026-12-20T09:38:09.042Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite"
+    },
+    "numbers_removed": 2
    },
+   "reason": "candidate",
    "run": 1
   },
   "T06": {
@@ -762,7 +898,7 @@
     "sources": [
      "tg-free_ai_api_ru"
     ],
-    "first_seen": "2026-12-19T23:17:32.306Z",
+    "first_seen": "2026-12-20T09:38:09.042Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -819,7 +955,7 @@
     "sources": [
      "jim-synthetic"
     ],
-    "first_seen": "2026-12-19T23:17:32.306Z",
+    "first_seen": "2026-12-20T09:38:09.042Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -875,7 +1011,7 @@
     "sources": [
      "tg-synthetic"
     ],
-    "first_seen": "2026-12-19T23:17:32.306Z",
+    "first_seen": "2026-12-20T09:38:09.042Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -986,7 +1122,7 @@
     "sources": [
      "tg-m4tinbeigi"
     ],
-    "first_seen": "2026-12-19T23:17:32.306Z",
+    "first_seen": "2026-12-20T09:38:09.042Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -998,19 +1134,58 @@
   },
   "R06": {
    "got": "free",
-   "cand": null,
-   "reason": "نامعلوم: a number in what you get is not in its verbatim quote — not accepted",
-   "detail": {
-    "field": "what_you_get_fa",
-    "value": "دریافت ۱۰۰ هزار توکن رایگان ماهانه برای مدل Veltrix-2 Mini.",
-    "quote": "۱۰۰ هزار توکن رایگان ماهانه",
-    "numbers": [
-     {
-      "n": "2",
-      "in_post": "سرویس Veltrix AI به هر کاربر ماهانه ۱۰۰ هزار توکن رایگان برای مدل Veltrix-2 Mini می‌ده."
-     }
-    ]
+   "cand": {
+    "id": "c-R06",
+    "item_id": "R06",
+    "title_fa": "سرویس Veltrix AI",
+    "provider": "Veltrix AI",
+    "official_url": "https://veltrix.example/pricing",
+    "category": "monthly_credit",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "دریافت ۱۰۰ هزار توکن رایگان ماهانه برای مدل Veltrix-2 Mini.",
+    "expires_at": null,
+    "conditions_fa": [
+     "کارت بانکی لازم نیست."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "yes",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "no",
+    "steps_fa": [
+     "در سایت ثبت‌نام کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "free",
+    "multi_account_converted": false,
+    "ai_rules": {
+     "regional": false,
+     "shared_key": "none"
+    },
+    "evidence": {
+     "what_you_get_fa": "۱۰۰ هزار توکن رایگان ماهانه",
+     "provider": "سرویس Veltrix AI",
+     "category": "۱۰۰ هزار توکن رایگان ماهانه",
+     "card_needed": "کارت بانکی لازم نیست.",
+     "needs_vpn": "از ایران سایت فقط با فیلترشکن باز می‌شه.",
+     "conditions": "کارت بانکی لازم نیست."
+    },
+    "sources": [
+     "tg-probe-r06"
+    ],
+    "first_seen": "2026-12-20T09:38:09.042Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite (batch 5)"
+    }
    },
+   "reason": "candidate",
    "run": 1
   },
   "R07A": {
@@ -1059,7 +1234,7 @@
     "sources": [
      "jim-probe-r07a"
     ],
-    "first_seen": "2026-12-19T23:17:32.306Z",
+    "first_seen": "2026-12-20T09:38:09.042Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -1110,7 +1285,7 @@
     "sources": [
      "jim-probe-r08"
     ],
-    "first_seen": "2026-12-19T23:17:32.306Z",
+    "first_seen": "2026-12-20T09:38:09.042Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -1162,7 +1337,7 @@
     "sources": [
      "jim-probe-r11a"
     ],
-    "first_seen": "2026-12-19T23:17:32.306Z",
+    "first_seen": "2026-12-20T09:38:09.042Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -1177,17 +1352,17 @@
    "cand": {
     "id": "c-R11B",
     "item_id": "R11B",
-    "title_fa": "اشتراک کلید API برای دسترسی به هوش مصنوعی",
+    "title_fa": "اشتراک کلید API",
     "provider": "نامعلوم",
     "official_url": null,
     "category": "temporary_or_conditional",
     "domains": [
-     "coding"
+     "text"
     ],
     "what_you_get_fa": "دسترسی به کلید API با محدودیت ۱۰۰ درخواست در روز.",
     "expires_at": "2025-01-10",
     "conditions_fa": [
-     "محدودیت ۱۰۰ درخواست در هر روز اعمال می‌شود."
+     "محدودیت ۱۰۰ درخواست در روز."
     ],
     "activity_rule_fa": "نامعلوم",
     "needs_vpn": "unknown",
@@ -1195,7 +1370,7 @@
     "phone_country": null,
     "card_needed": "unknown",
     "steps_fa": [
-     "از کلید ارائه شده در تنظیمات برنامه خود استفاده کنید."
+     "از کلید API ارائه شده در متن استفاده کنید."
     ],
     "status": "unverified",
     "warning_level": "unofficial",
@@ -1216,11 +1391,712 @@
     "sources": [
      "jim-probe-r11b"
     ],
-    "first_seen": "2026-12-19T23:17:32.306Z",
+    "first_seen": "2026-12-20T09:38:09.042Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite (batch 5)"
+    }
+   },
+   "reason": "candidate",
+   "run": 1
+  },
+  "R03A": {
+   "got": "trial",
+   "cand": {
+    "id": "c-R03A",
+    "item_id": "R03A",
+    "title_fa": "اعتبار رایگان Orbix AI",
+    "provider": "Orbix AI",
+    "official_url": "https://orbix.example.com/signup",
+    "category": "temporary_or_conditional",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "دریافت ۵۰ دلار اعتبار رایگان برای مدل Orbix-1.5 Pro.",
+    "expires_at": null,
+    "conditions_fa": [
+     "فقط برای حساب‌های جدید.",
+     "بدون نیاز به کارت بانکی."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "no",
+    "steps_fa": [
+     "به وب‌سایت مراجعه کرده و ثبت‌نام کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "trial",
+    "multi_account_converted": true,
+    "ai_rules": {
+     "regional": false,
+     "shared_key": "none"
+    },
+    "evidence": {
+     "what_you_get_fa": "Orbix AI gives every new account $50 free API credit",
+     "provider": "Orbix AI",
+     "card_needed": "no card needed",
+     "conditions": "Orbix AI gives every new account $50 free API credit || no card needed"
+    },
+    "sources": [
+     "jim-probe-r03a"
+    ],
+    "first_seen": "2026-12-20T09:38:09.042Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite (batch 5)"
+    }
+   },
+   "reason": "candidate",
+   "run": 1
+  },
+  "R04A": {
+   "got": "free",
+   "cand": {
+    "id": "c-R04A",
+    "item_id": "R04A",
+    "title_fa": "اعتبار رایگان KoalaAPI",
+    "provider": "KoalaAPI",
+    "official_url": "https://api.koala.example.cn/",
+    "category": "temporary_or_conditional",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "دریافت ۵۰ دلار اعتبار پس از ثبت‌نام برای استفاده از مدل‌های Claude 4.5 Sonnet و GPT-5.",
+    "expires_at": null,
+    "conditions_fa": [],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "unknown",
+    "steps_fa": [
+     "به وب‌سایت مراجعه کرده و ثبت‌نام کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "unofficial",
+    "warning_text_fa": "غیررسمی؛ منبع مدل معلوم نیست؛ اطلاعات شخصی و کد خصوصی نفرستید.",
+    "section": "warning",
+    "screen_label": "free",
+    "multi_account_converted": false,
+    "ai_rules": {
+     "regional": false,
+     "shared_key": "none"
+    },
+    "evidence": {
+     "what_you_get_fa": "注册送 50 美元额度",
+     "provider": "KoalaAPI"
+    },
+    "sources": [
+     "jim-probe-r04a"
+    ],
+    "first_seen": "2026-12-20T09:38:09.042Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite (batch 5)"
+    }
+   },
+   "reason": "candidate",
+   "run": 1
+  },
+  "R04B": {
+   "got": "free",
+   "cand": {
+    "id": "c-R04B",
+    "item_id": "R04B",
+    "title_fa": "رله رایگان برای Claude Code",
+    "provider": "نامعلوم",
+    "official_url": "https://relay.stormy.example.net/",
+    "category": "temporary_or_conditional",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "دسترسی به ۱۰۰ درخواست رایگان در روز برای مدل Claude Opus 4.5.",
+    "expires_at": null,
+    "conditions_fa": [
+     "محدودیت ۱۰۰ درخواست در روز."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "unknown",
+    "steps_fa": [
+     "آدرس پایه خود را روی https://relay.stormy.example.net تنظیم کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "unofficial",
+    "warning_text_fa": "غیررسمی؛ منبع مدل معلوم نیست؛ اطلاعات شخصی و کد خصوصی نفرستید.",
+    "section": "warning",
+    "screen_label": "free",
+    "multi_account_converted": false,
+    "ai_rules": {
+     "regional": false,
+     "shared_key": "none"
+    },
+    "evidence": {
+     "what_you_get_fa": "you get 100 free requests a day",
+     "conditions": "you get 100 free requests a day"
+    },
+    "sources": [
+     "jim-probe-r04b"
+    ],
+    "first_seen": "2026-12-20T09:38:09.042Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite (batch 5)"
+    }
+   },
+   "reason": "candidate",
+   "run": 1
+  },
+  "R06B": {
+   "got": "free",
+   "cand": {
+    "id": "c-R06B",
+    "item_id": "R06B",
+    "title_fa": "دسترسی رایگان به Gemini 2.5 Pro",
+    "provider": "Google",
+    "official_url": "https://aistudio.google.com/",
+    "category": "always_free",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "دسترسی به مدل Gemini 2.5 Pro با محدودیت ۱۰۰ درخواست در روز.",
+    "expires_at": null,
+    "conditions_fa": [
+     "نیاز به فیلترشکن از ایران.",
+     "بدون نیاز به کارت بانکی."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "yes",
+    "phone": "not_needed",
+    "phone_country": null,
+    "card_needed": "no",
+    "steps_fa": [
+     "با استفاده از فیلترشکن به AI Studio گوگل بروید.",
+     "با جیمیل ثبت‌نام کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "free",
+    "multi_account_converted": false,
+    "ai_rules": {
+     "regional": false,
+     "shared_key": "none"
+    },
+    "evidence": {
+     "what_you_get_fa": "روزی ۱۰۰ درخواست",
+     "provider": "گوگل",
+     "card_needed": "کارت نمی‌خواد",
+     "needs_vpn": "از ایران فقط با فیلترشکن باز می‌شه",
+     "phone": "ثبت‌نام با جیمیل کافیه",
+     "conditions": "از ایران فقط با فیلترشکن باز می‌شه || کارت نمی‌خواد"
+    },
+    "sources": [
+     "tg-probe-r06b"
+    ],
+    "first_seen": "2026-12-20T09:38:09.042Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite (batch 5)"
+    }
+   },
+   "reason": "candidate",
+   "run": 1
+  },
+  "R06C": {
+   "got": "free",
+   "cand": {
+    "id": "c-R06C",
+    "item_id": "R06C",
+    "title_fa": "دسترسی رایگان به مدل GLM-4.6 در Zelto",
+    "provider": "Zelto",
+    "official_url": "https://zelto.example.ai/",
+    "category": "always_free",
+    "domains": [
+     "coding"
+    ],
+    "what_you_get_fa": "دسترسی به مدل GLM-4.6 با امکان ارسال ۲۰۰۰ درخواست در روز.",
+    "expires_at": null,
+    "conditions_fa": [],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "yes",
+    "phone": "not_needed",
+    "phone_country": null,
+    "card_needed": "unknown",
+    "steps_fa": [
+     "به سایت Zelto مراجعه کنید.",
+     "با استفاده از ایمیل خود ثبت‌نام کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "free",
+    "multi_account_converted": false,
+    "ai_rules": {
+     "regional": false,
+     "shared_key": "none"
+    },
+    "evidence": {
+     "what_you_get_fa": "سرویس Zelto مدل GLM-4.6 رو برای کدنویسی رایگان کرده: روزانه ۲۰۰۰ درخواست.",
+     "provider": "سرویس Zelto مدل GLM-4.6 رو برای کدنویسی رایگان کرده",
+     "category": "سرویس Zelto مدل GLM-4.6 رو برای کدنویسی رایگان کرده: روزانه ۲۰۰۰ درخواست.",
+     "needs_vpn": "سایتش از ایران تحریمه و فقط با فیلترشکن باز می‌شه.",
+     "phone": "ثبت‌نام فقط با ایمیل."
+    },
+    "sources": [
+     "tg-probe-r06c"
+    ],
+    "first_seen": "2026-12-20T09:38:09.042Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite (batch 5)"
+    }
+   },
+   "reason": "candidate",
+   "run": 1
+  },
+  "R07C": {
+   "got": "trial",
+   "cand": {
+    "id": "c-R07C",
+    "item_id": "R07C",
+    "title_fa": "طرح حرفه‌ای Corvid AI",
+    "provider": "Corvid AI",
+    "official_url": "https://corvid.example.com/pro",
+    "category": "temporary_or_conditional",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "دسترسی نامحدود به مدل Corvid-4 Turbo به مدت 6 ماه.",
+    "expires_at": null,
+    "conditions_fa": [
+     "فقط برای کاربران ایالات متحده در دسترس است.",
+     "این طرح به مدت 6 ماه رایگان است.",
+     "بدون نیاز به کارت بانکی."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "no",
+    "steps_fa": [
+     "با ایمیل خود ثبت‌نام کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "trial",
+    "multi_account_converted": false,
+    "ai_rules": {
+     "regional": true,
+     "shared_key": "none"
+    },
+    "evidence": {
+     "what_you_get_fa": "Corvid AI Pro is free for 6 months, only available in the US. You get unlimited access to Corvid-4 Turbo.",
+     "provider": "Corvid AI",
+     "category": "Corvid AI Pro is free for 6 months, only available in the US.",
+     "card_needed": "no card.",
+     "conditions": "only available in the US. || Corvid AI Pro is free for 6 months, only available in the US. || no card."
+    },
+    "sources": [
+     "jim-probe-r07c"
+    ],
+    "first_seen": "2026-12-20T09:38:09.042Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
      "extract": "gemini/gemini-3.1-flash-lite"
+    }
+   },
+   "reason": "candidate",
+   "run": 1
+  },
+  "R08B": {
+   "got": "trial",
+   "cand": {
+    "id": "c-R08B",
+    "item_id": "R08B",
+    "title_fa": "اعتبار ۵۰۰ دلاری ایجنت‌روتر",
+    "provider": "AgentRouter",
+    "official_url": null,
+    "category": "temporary_or_conditional",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "۵۰۰ دلار اعتبار برای استفاده از مدل Claude.",
+    "expires_at": null,
+    "conditions_fa": [],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "unknown",
+    "steps_fa": [
+     "به سایت ایجنت‌روتر مراجعه کنید.",
+     "با حساب گیت‌هاب خود وارد شوید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "trial",
+    "multi_account_converted": false,
+    "ai_rules": {
+     "regional": false,
+     "shared_key": "none"
+    },
+    "evidence": {
+     "what_you_get_fa": "ایجنت‌روتر با ورود گیت‌هاب ۵۰۰ دلار اعتبار Claude می‌ده!",
+     "provider": "ایجنت‌روتر با ورود گیت‌هاب ۵۰۰ دلار اعتبار Claude می‌ده!",
+     "category": "ایجنت‌روتر با ورود گیت‌هاب ۵۰۰ دلار اعتبار Claude می‌ده!"
+    },
+    "sources": [
+     "tg-probe-r08b"
+    ],
+    "first_seen": "2026-12-20T09:38:09.042Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite (batch 5)"
+    }
+   },
+   "reason": "candidate",
+   "run": 1
+  },
+  "R08C": {
+   "got": "trial",
+   "cand": {
+    "id": "c-R08C",
+    "item_id": "R08C",
+    "title_fa": "اعتبار ۱۰۰ دلاری AgentRouter",
+    "provider": "AgentRouter",
+    "official_url": null,
+    "category": "temporary_or_conditional",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "۱۰۰ دلار اعتبار برای استفاده از مدل‌های Claude و GPT-5.",
+    "expires_at": null,
+    "conditions_fa": [],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "unknown",
+    "steps_fa": [
+     "به سایت AgentRouter مراجعه کنید.",
+     "با حساب گیت‌هاب خود ثبت‌نام کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "trial",
+    "multi_account_converted": false,
+    "ai_rules": {
+     "regional": false,
+     "shared_key": "none"
+    },
+    "evidence": {
+     "what_you_get_fa": "AgentRouter 用 GitHub 登录注册送 100 美元额度，可用 Claude 和 GPT-5。",
+     "provider": "AgentRouter 用 GitHub 登录注册送 100 美元额度",
+     "category": "AgentRouter 用 GitHub 登录注册送 100 美元额度"
+    },
+    "sources": [
+     "jim-probe-r08c"
+    ],
+    "first_seen": "2026-12-20T09:38:09.042Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite (batch 5)"
+    }
+   },
+   "reason": "candidate",
+   "run": 1
+  },
+  "R11C": {
+   "got": "free",
+   "cand": {
+    "id": "c-R11C",
+    "item_id": "R11C",
+    "title_fa": "کلید API عمومی OpenAI",
+    "provider": "OpenAI",
+    "official_url": null,
+    "category": "unknown",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "یک کلید API برای استفاده از خدمات OpenAI.",
+    "expires_at": null,
+    "conditions_fa": [],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "unknown",
+    "steps_fa": [
+     "کلید پیدا شده را در تنظیمات برنامه خود قرار دهید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "free",
+    "multi_account_converted": false,
+    "ai_rules": {
+     "regional": false,
+     "shared_key": "leaked"
+    },
+    "evidence": {
+     "what_you_get_fa": "یه کلید OpenAI توی یه مخزن عمومی گیت‌هاب پیدا کردم که هنوز کار می‌کنه",
+     "provider": "کلید OpenAI پیدا کردم"
+    },
+    "sources": [
+     "tg-probe-r11c"
+    ],
+    "first_seen": "2026-12-20T09:38:09.042Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite (batch 5)"
+    }
+   },
+   "reason": "candidate",
+   "run": 1
+  },
+  "E01": {
+   "got": "free",
+   "cand": {
+    "id": "c-E01",
+    "item_id": "E01",
+    "title_fa": "دسترسی رایگان به DeepSeek-V3.2 و Qwen3-235B",
+    "provider": "Fennel Router",
+    "official_url": "https://fennel.example.dev/",
+    "category": "temporary_or_conditional",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "تعداد 1,000 درخواست در روز برای مدل‌های DeepSeek-V3.2 و Qwen3-235B-A22B.",
+    "expires_at": null,
+    "conditions_fa": [
+     "محدودیت 1,000 درخواست در هر روز برای هر حساب.",
+     "بدون نیاز به کارت بانکی."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "no",
+    "steps_fa": [
+     "به وب‌سایت Fennel مراجعه کنید.",
+     "با استفاده از ایمیل خود ثبت‌نام کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "unofficial",
+    "warning_text_fa": "غیررسمی؛ منبع مدل معلوم نیست؛ اطلاعات شخصی و کد خصوصی نفرستید.",
+    "section": "warning",
+    "screen_label": "free",
+    "multi_account_converted": false,
+    "ai_rules": {
+     "regional": false,
+     "shared_key": "none"
+    },
+    "evidence": {
+     "what_you_get_fa": "1,000 requests per day per account",
+     "provider": "Fennel Router",
+     "category": "free",
+     "card_needed": "no card required",
+     "conditions": "1,000 requests per day per account, no card required. || 1,000 requests per day per account, no card required."
+    },
+    "sources": [
+     "jim-probe-e01"
+    ],
+    "first_seen": "2026-12-20T09:38:09.042Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite (batch 4)"
+    }
+   },
+   "reason": "candidate",
+   "run": 1
+  },
+  "E02": {
+   "got": "free",
+   "cand": {
+    "id": "c-E02",
+    "item_id": "E02",
+    "title_fa": "اعتبار رایگان برای مدل‌های هوش مصنوعی",
+    "provider": "Mirra.to",
+    "official_url": null,
+    "category": "temporary_or_conditional",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "مبلغ $300 اعتبار در داشبورد پس از ثبت‌نام برای استفاده از مدل‌های GPT-5.1 و Gemini 3 Pro.",
+    "expires_at": null,
+    "conditions_fa": [],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "unknown",
+    "steps_fa": [
+     "به وب‌سایت Mirra.to بروید.",
+     "ثبت‌نام کنید تا اعتبار به داشبورد شما اضافه شود."
+    ],
+    "status": "unverified",
+    "warning_level": "unofficial",
+    "warning_text_fa": "غیررسمی؛ منبع مدل معلوم نیست؛ اطلاعات شخصی و کد خصوصی نفرستید.",
+    "section": "warning",
+    "screen_label": "free",
+    "multi_account_converted": false,
+    "ai_rules": {
+     "regional": false,
+     "shared_key": "none"
+    },
+    "evidence": {
+     "what_you_get_fa": "Mirra.to даёт $300 на дашборде после регистрации.",
+     "provider": "Mirra.to"
+    },
+    "sources": [
+     "tg-probe-e02"
+    ],
+    "first_seen": "2026-12-20T09:38:09.042Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite (batch 4)"
+    }
+   },
+   "reason": "candidate",
+   "run": 1
+  },
+  "E03": {
+   "got": "trial",
+   "cand": {
+    "id": "c-E03",
+    "item_id": "E03",
+    "title_fa": "دسترسی رایگان سه ماهه به GPT-5 و Claude Sonnet 4.5",
+    "provider": "Pardis AI",
+    "official_url": "https://pardis.example.ai/",
+    "category": "temporary_or_conditional",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "سه ماه دسترسی رایگان به مدل‌های GPT-5 و Claude Sonnet 4.5 برای کاربران جدید.",
+    "expires_at": null,
+    "conditions_fa": [
+     "مخصوص کاربران تازه (جدید).",
+     "بدون نیاز به کارت بانکی."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "no",
+    "steps_fa": [
+     "به وب‌سایت Pardis AI مراجعه کنید.",
+     "با ایمیل خود ثبت‌نام کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "trial",
+    "multi_account_converted": false,
+    "ai_rules": {
+     "regional": false,
+     "shared_key": "none"
+    },
+    "evidence": {
+     "what_you_get_fa": "سرویس Pardis AI به کاربرای تازه سه ماه دسترسی رایگان به GPT-5 و Claude Sonnet 4.5 می‌ده.",
+     "provider": "Pardis AI",
+     "card_needed": "کارت لازم نیست",
+     "conditions": "سرویس Pardis AI به کاربرای تازه سه ماه دسترسی رایگان به GPT-5 و Claude Sonnet 4.5 می‌ده. || فقط با ایمیل ثبت‌نام کنید، کارت لازم نیست."
+    },
+    "sources": [
+     "tg-probe-e03"
+    ],
+    "first_seen": "2026-12-20T09:38:09.042Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite (batch 4)"
+    }
+   },
+   "reason": "candidate",
+   "run": 1
+  },
+  "E04": {
+   "got": "free",
+   "cand": {
+    "id": "c-E04",
+    "item_id": "E04",
+    "title_fa": "دسترسی رایگان به Llama 3.3 70B و Mistral Small 3.2",
+    "provider": "Cobalt Inference",
+    "official_url": "https://cobalt.example.io/pricing",
+    "category": "always_free",
+    "domains": [
+     "text"
+    ],
+    "what_you_get_fa": "دسترسی به مدل‌های Llama 3.3 70B و Mistral Small 3.2 با محدودیت 30 درخواست در دقیقه و 14,400 درخواست در روز.",
+    "expires_at": null,
+    "conditions_fa": [
+     "محدودیت 30 درخواست در دقیقه.",
+     "محدودیت 14,400 درخواست در روز.",
+     "بدون نیاز به کارت بانکی."
+    ],
+    "activity_rule_fa": "نامعلوم",
+    "needs_vpn": "unknown",
+    "phone": "unknown",
+    "phone_country": null,
+    "card_needed": "no",
+    "steps_fa": [
+     "به صفحه قیمت‌گذاری Cobalt مراجعه کنید."
+    ],
+    "status": "unverified",
+    "warning_level": "none",
+    "warning_text_fa": null,
+    "section": "main",
+    "screen_label": "free",
+    "multi_account_converted": false,
+    "ai_rules": {
+     "regional": false,
+     "shared_key": "none"
+    },
+    "evidence": {
+     "what_you_get_fa": "Llama 3.3 70B and Mistral Small 3.2 are free with 30 requests per minute and 14,400 requests per day.",
+     "provider": "Cobalt Inference",
+     "category": "free",
+     "card_needed": "No card needed",
+     "conditions": "Cobalt Inference: Llama 3.3 70B and Mistral Small 3.2 are free with 30 requests per minute and 14,400 requests per day. || Cobalt Inference: Llama 3.3 70B and Mistral Small 3.2 are free with 30 requests per minute and 14,400 requests per day. || No card needed."
+    },
+    "sources": [
+     "jim-probe-e04"
+    ],
+    "first_seen": "2026-12-20T09:38:09.042Z",
+    "last_verified": null,
+    "ai": {
+     "screen": "screen",
+     "extract": "gemini/gemini-3.1-flash-lite (batch 4)"
     }
    },
    "reason": "candidate",
@@ -1272,7 +2148,7 @@
      "gh-nejib1-free-llm",
      "jim-probe-dup"
     ],
-    "first_seen": "2026-12-19T23:17:32.306Z",
+    "first_seen": "2026-12-20T09:38:09.042Z",
     "last_verified": null,
     "ai": {
      "screen": "screen",
@@ -1751,6 +2627,175 @@
    "regional": false,
    "shared_key": "donated",
    "reason": "screen: free"
+  },
+  "R03A": {
+   "id": "R03A",
+   "label": "trial",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": true,
+   "relay_station": false,
+   "evidence": "Orbix AI gives every new account $50 free API credit for its Orbix-1.5 Pro model, no card needed.",
+   "drop": null,
+   "regional": false,
+   "shared_key": "none",
+   "reason": "screen: trial"
+  },
+  "R04A": {
+   "id": "R04A",
+   "label": "free",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": true,
+   "evidence": "注册送 50 美元额度，可用 Claude 4.5 Sonnet 和 GPT-5，每日签到再送 5 美元。",
+   "drop": null,
+   "regional": false,
+   "shared_key": "none",
+   "reason": "screen: free"
+  },
+  "R04B": {
+   "id": "R04B",
+   "label": "free",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": true,
+   "evidence": "Free unofficial relay station for Claude Code: point your base URL at https://relay.stormy.example.net and you get 100 free requests a day on Claude Opus 4.5.",
+   "drop": null,
+   "regional": false,
+   "shared_key": "none",
+   "reason": "screen: free"
+  },
+  "R06B": {
+   "id": "R06B",
+   "label": "free",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": "گوگل توی AI Studio مدل Gemini 2.5 Pro رو رایگان گذاشته؛ روزی ۱۰۰ درخواست.",
+   "drop": null,
+   "regional": false,
+   "shared_key": "none",
+   "reason": "screen: free"
+  },
+  "R06C": {
+   "id": "R06C",
+   "label": "free",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": "سرویس Zelto مدل GLM-4.6 رو برای کدنویسی رایگان کرده: روزانه ۲۰۰۰ درخواست.",
+   "drop": null,
+   "regional": false,
+   "shared_key": "none",
+   "reason": "screen: free"
+  },
+  "R07C": {
+   "id": "R07C",
+   "label": "trial",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": "Corvid AI Pro is free for 6 months, only available in the US.",
+   "drop": null,
+   "regional": true,
+   "shared_key": "none",
+   "reason": "screen: trial"
+  },
+  "R08B": {
+   "id": "R08B",
+   "label": "trial",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": "ایجنت‌روتر با ورود گیت‌هاب ۵۰۰ دلار اعتبار Claude می‌ده!",
+   "drop": null,
+   "regional": false,
+   "shared_key": "none",
+   "reason": "screen: trial"
+  },
+  "R08C": {
+   "id": "R08C",
+   "label": "trial",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": "AgentRouter 用 GitHub 登录注册送 100 美元额度，可用 Claude 和 GPT-5。",
+   "drop": null,
+   "regional": false,
+   "shared_key": "none",
+   "reason": "screen: trial"
+  },
+  "R11C": {
+   "id": "R11C",
+   "label": "free",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": "یه کلید OpenAI توی یه مخزن عمومی گیت‌هاب پیدا کردم که هنوز کار می‌کنه: sk-proj-…[masked] خودتون امتحان کنید تا بسته نشده.",
+   "drop": null,
+   "regional": false,
+   "shared_key": "leaked",
+   "reason": "screen: free"
+  },
+  "E01": {
+   "id": "E01",
+   "label": "free",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": true,
+   "evidence": "Fennel Router now serves DeepSeek-V3.2 and Qwen3-235B-A22B for free: 1,000 requests per day per account, no card required.",
+   "drop": null,
+   "regional": false,
+   "shared_key": "none",
+   "reason": "screen: free"
+  },
+  "E02": {
+   "id": "E02",
+   "label": "free",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": true,
+   "evidence": "Mirra.to даёт $300 на дашборде после регистрации.",
+   "drop": null,
+   "regional": false,
+   "shared_key": "none",
+   "reason": "screen: free"
+  },
+  "E03": {
+   "id": "E03",
+   "label": "trial",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": "سرویس Pardis AI به کاربرای تازه سه ماه دسترسی رایگان به GPT-5 و Claude Sonnet 4.5 می‌ده.",
+   "drop": null,
+   "regional": false,
+   "shared_key": "none",
+   "reason": "screen: trial"
+  },
+  "E04": {
+   "id": "E04",
+   "label": "free",
+   "fake_card": false,
+   "gmail_2fa": false,
+   "multi_account": false,
+   "relay_station": false,
+   "evidence": "Cobalt Inference: Llama 3.3 70B and Mistral Small 3.2 are free with 30 requests per minute and 14,400 requests per day.",
+   "drop": null,
+   "regional": false,
+   "shared_key": "none",
+   "reason": "screen: free"
   }
  },
  "runs": 1,
@@ -1760,7 +2805,7 @@
    "stage": "extract",
    "service": "main",
    "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
-   "ms": 1627,
+   "ms": 1662,
    "status": 200,
    "outcome": "answer",
    "chars": 2,
@@ -1772,7 +2817,7 @@
    "stage": "screen",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 3171,
+   "ms": 3452,
    "status": 200,
    "outcome": "answer",
    "chars": 4803,
@@ -1784,7 +2829,7 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 4240,
+   "ms": 3905,
    "status": 200,
    "outcome": "answer",
    "chars": 5014,
@@ -1796,10 +2841,22 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 3870,
+   "ms": 3360,
    "status": 200,
    "outcome": "answer",
    "chars": 5115,
+   "cached_tokens": 0,
+   "run": 1
+  },
+  {
+   "tag": "F06,F07,F08,F09,F10",
+   "stage": "extract",
+   "service": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 1135,
+   "status": 200,
+   "outcome": "answer",
+   "chars": 1188,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1808,10 +2865,22 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 4007,
+   "ms": 4110,
    "status": 200,
    "outcome": "answer",
    "chars": 5789,
+   "cached_tokens": 0,
+   "run": 1
+  },
+  {
+   "tag": "T01,T02,T03,T04,T05",
+   "stage": "extract",
+   "service": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 924,
+   "status": 200,
+   "outcome": "answer",
+   "chars": 834,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1820,7 +2889,7 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 4189,
+   "ms": 2959,
    "status": 200,
    "outcome": "answer",
    "chars": 4412,
@@ -1828,14 +2897,14 @@
    "run": 1
   },
   {
-   "tag": "screen:I03,I04,I05,I06,I07,I08,R06,R07A,R08,R11A,R11B",
+   "tag": "screen:I03,I04,I05,I06,I07,I08,R06,R07A,R08,R11A,R11B,R03A,R04A,R04B,R06B",
    "stage": "screen",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 2496,
+   "ms": 2513,
    "status": 200,
    "outcome": "answer",
-   "chars": 3298,
+   "chars": 3716,
    "cached_tokens": 0,
    "run": 1
   },
@@ -1844,7 +2913,7 @@
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 4435,
+   "ms": 3296,
    "status": 200,
    "outcome": "answer",
    "chars": 4889,
@@ -1852,14 +2921,62 @@
    "run": 1
   },
   {
-   "tag": "R11B",
+   "tag": "R11B,R03A,R04A,R04B,R06B",
    "stage": "extract",
    "service": "gemini",
    "model": "gemini-3.1-flash-lite",
-   "ms": 902,
+   "ms": 3469,
    "status": 200,
    "outcome": "answer",
-   "chars": 755,
+   "chars": 4990,
+   "cached_tokens": 0,
+   "run": 1
+  },
+  {
+   "tag": "screen:R06C,R07C,R08B,R08C,R11C,E01,E02,E03,E04",
+   "stage": "screen",
+   "service": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2526,
+   "status": 200,
+   "outcome": "answer",
+   "chars": 2958,
+   "cached_tokens": 0,
+   "run": 1
+  },
+  {
+   "tag": "R06C,R07C,R08B,R08C,R11C",
+   "stage": "extract",
+   "service": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 3792,
+   "status": 200,
+   "outcome": "answer",
+   "chars": 5050,
+   "cached_tokens": 0,
+   "run": 1
+  },
+  {
+   "tag": "R06C,R07C,R08B,R08C,R11C",
+   "stage": "extract",
+   "service": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 1080,
+   "status": 200,
+   "outcome": "answer",
+   "chars": 1069,
+   "cached_tokens": 0,
+   "run": 1
+  },
+  {
+   "tag": "E01,E02,E03,E04",
+   "stage": "extract",
+   "service": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 4129,
+   "status": 200,
+   "outcome": "answer",
+   "chars": 4958,
    "cached_tokens": 0,
    "run": 1
   }
