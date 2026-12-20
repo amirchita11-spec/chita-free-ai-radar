@@ -1,7 +1,7 @@
 {
   "_note": "AI service chain (SPEC §9, D-009, D-027, D-070). Keys are read from GitHub Actions secrets by env name only; never put a key here. Base URLs are not secrets. ai_enabled stays false in the hourly run until the 30-sample evaluation passes (D-076). S-095 (manager answer to question 60): extraction asks Gemini first; the main service (an unverified outside relay, public post text only) only when Gemini fails or hits its cap, with a 20 s wait limit. Gemini free tier: 500 requests a day for the whole project, reset at midnight Pacific; we keep our own cap at 450 (the rest for evaluation and key checks) and space requests 6 s apart (10 a minute). A 429 means wait or fallback, never billing. Model name lives here; after phase 4 passes, a re-test moves it to gemini-3.5-flash-lite (3.1 shuts down 1406-02-17).",
   "max_calls_per_run": 200,
-  "ai_enabled": false,
+  "ai_enabled": true,
   "backlog_archive_days": 3,
   "backlog_archive_days_first_day": 1,
   "extract_batch_size": 5,
@@ -95,6 +95,6 @@
     "gemini": "https://ai.google.dev/gemini-api/docs/rate-limits",
     "groq": "https://console.groq.com/docs/rate-limits"
   },
-  "_note_s110": "س-۱۱۰ (manager, 2026-12-20 12:56): evidence rule fixed — a version number inside a model or tool name written in the post needs no quote; an unbacked quantity asks for one more single extraction (counted in the daily cap), then only that number is replaced by «مقدار را در منبع ببینید» and the card goes on; a card is rejected only when the offer itself has no verbatim quote. Batch 5 and dedupe on for the new go-live test; ai_enabled stays false until it passes.",
+  "_note_s110": "س-۱۱۰ (manager, 2026-12-20 12:56): evidence rule fixed — a version number inside a model or tool name written in the post needs no quote; an unbacked quantity asks for one more single extraction (counted in the daily cap), then only that number is replaced by «مقدار را در منبع ببینید» and the card goes on; a card is rejected only when the offer itself has no verbatim quote. Batch 5 and dedupe on for the new go-live test; ai_enabled stays false until it passes. Go-live test run 50608563614 PASSED (labels 29/30, 0 avoid/sensitive, rules 3 4/4, 4 4/4, 6 3/3, 7 3/3, 8 3/3, 11 3/3, evidence 4/4, dedupe 1/1, 0 good cards rejected) → ai_enabled on: first 24 h cards only in the private review list, stop at 360, archive 1 day then 3.",
   "_note_s109": "س-۱۰۹ (manager, 2026-12-20): temperature 0; extract_batch_size 5 and dedupe_before_ai on, both behind the go-live 30-sample test (ai_enabled stays false until it passes). daily_stop_ratio 0.8: the whole AI step stops for the day at 80% of the lower of the official free daily limit (read from the official page on the day; null = not published there) and our own cap (450). review_only_hours 24: cards only in the private encrypted review list. Go-live test run 50552750262 (2026-12-20) FAILED (rule 4: 1/2, rule 6: 0/1), so per the manager's order the AI stays off and batch and dedupe are back off."
 }
