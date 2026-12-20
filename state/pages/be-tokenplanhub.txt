@@ -2,45 +2,48 @@ Free AI Credits & Deals | TokenPlanHub
 TokenPlanHub AI Plans
 English 中文
 Collected daily · human reviewed 🔥 Free AI Credits & Deals
-This page tracks 90 live AI deals from 60 providers. 58 of them cost nothing to start — 34 free trials and 24 free-forever offers — and those are shown first by default. 32 limited-time discounts are one tap away, while 51 expired entries sit in a collapsed list at the bottom and are not recommendations.
-90
+This page tracks 95 live AI deals from 63 providers. 61 of them cost nothing to start — 35 free trials and 26 free-forever offers — and those are shown first by default. 34 limited-time discounts are one tap away, while 51 expired entries sit in a collapsed list at the bottom and are not recommendations.
+95
 Live deals
-58
+61
 Free to start
-60
+63
 Providers
 Ending soon
 ⏳ Ending soon
 Live deals ending within 10 days, soonest first.
-Discount 2 days left
+Discount 1 day left
 Xing4.1-Preview: 80% Off From Dec 16 to Dec 20
 SiliconFlow
-Discount 3 days left
+Discount 2 days left
 Qianfan Token Plan: Double 12 — 50% Off First Purchase (from ¥4.9) + Off-Peak 80% Off
 Baidu Cloud (Qianfan)
-Free Trial 4 days left
+Free Trial 3 days left
 Qoder International: Ultimate Tier Daily Free Quota + 60% Off, Dec 16-21
 Qoder (Alibaba)
-Discount 4 days left
+Discount 3 days left
 Ark Agent/Coding Plan: MiniMax M4 at 20% Off Until Dec 21
 Volcengine (ByteDance)
-Discount 6 days left
+Discount 5 days left
 GLM Coding Plan: GLM-5.3-Flash Burns Half the Credits Until Dec 24
 Zhipu AI (Z.ai)
 Deals by type
 Deal type Live entries Example providers Best for
-Free Trial 34 ScaleDown, Qoder (Alibaba), Vercel Test model quality and quota before paying
-Free Forever 24 Unisound (Token Hub), Huawei Cloud, CCode Light long-term use, usually no card required
-Discount 32 Tencent Cloud (TokenHub), SiliconFlow, Qoder (International) Provider already chosen, want a cheaper first year
+Free Trial 35 Zhipu AI (AutoClaw), ScaleDown, Qoder (Alibaba) Test model quality and quota before paying
+Free Forever 26 Alibaba QwenWork (千问办公), Unisound (Token Hub), Huawei Cloud Light long-term use, usually no card required
+Discount 34 National Supercomputing Internet, Alibaba QwenWork (千问办公), Tencent Cloud (TokenHub) Provider already chosen, want a cheaper first year
 Free ways to start
-Free 58 Free Trial 34 Free Forever 24 Discount 32 All deals 90
-Free Trial NEW ★ Editor’s pick
-Until 12/31
-Unlimited Free API Usage for December: 5 Task-Specific Models at $0
-ScaleDown's pricing page carries an 'Unlimited Free Usage for December' banner: through 2026-12-31 all five task-specific models - Extract, Summarize, Classify, Compress and Tool Calling - list $0.00 per million tokens for input and output with no rate limits, an offer the company announced on December 1 alongside its $5M pre-seed. Outside the promotion the same models bill $0.05 per million text input and $0.15 per million image input, with output always free, and new accounts get 50M free tokens with no credit card. These are constrained-decoding utility models for structured field extractio
-ScaleDown Claim it →
-Free Trial NEW
+Free 61 Free Trial 35 Free Forever 26 Discount 34 All deals 95
+Free Forever NEW ★ Editor’s pick
 Permanent
+QwenWork Free Edition: ¥0 With 300 Sign-Up Credits + 100 Credits Every Month
+Official QwenWork (千问办公) pricing page: the Personal Free edition costs ¥0/month and includes 300 credits gifted at first registration plus 100 credits every month, 10GB of artifact cloud storage (web), 5 publishable web pages and 10 queued parallel tasks; Standard mode is unlimited and free to use, with queuing at peak times. Credits drive QwenWork's built-in agent tasks across Qwen, DeepSeek, GLM, Kimi and Ling models; free users can buy credit top-up packs or upgrade to Basic (¥28/month, ¥22 on continuous monthly billing), Standard (¥98/month) or Premium (¥198/month). The pricing page also l
+Alibaba QwenWork (千问办公) Claim it →
+Free Forever NEW
+Sail Research Free Plan: $5 in Free Credits Every Month
+Sail Research's official pricing docs list a Free (Starter) plan: $0 to start on pay-as-you-go, with $5 per month in free credits once you attach a payment method, up to 4 seats and 200 reserved vCPUs across active Sailboxes. Inference is billed from prepaid credits at usage-based per-token rates, so once the monthly credit is used up the card on file is charged automatically; the docs do not state whether unused credit rolls over, so check the console. The catalogue focuses on open models such as Kimi K3.1 Pro, GLM-5.3, GLM-5.3-Flash and DeepSeek V4.1 Flash 1214, each offered at Default, Bala
+Sail Research Claim it →
+Free Trial NEW
 ModelBest Platform: MiniCPM-V 4.7 Vision & MiniCPM-OCR (4 Models) Free for a Limited Time
 ModelBest's official platform price list marks four models 'Free for a limited time' at zero credits per million tokens for both input and output: MiniCPM-V-4.7-1B and MiniCPM-V-4.7-35B-A3B (multimodal understanding - image Q&A, chart understanding and video understanding; text, image and video input; 256K context), plus MiniCPM-OCR-1.0 and MiniCPM-OCR-Jev (document parsing, key-information extraction and OCR candidate scoring). The docs page was last updated 2026-11-12 and states that model and pricing changes are announced one week in advance; no end date is published. Access is OpenAI-compa
 ModelBest Claim it →
@@ -64,6 +67,7 @@ Together AI Claim it →
 New User ¥15 Voucher
 New domestic users who complete real-name verification on Kimi Open Platform receive a ¥15 voucher. Cannot be used for Kimi K3; usable on supported models.
 Moonshot AI (Kimi) Claim it →
+Until 12/31
 Google AI Pro 1-Year Free for Eligible College Students
 Back-to-School 2026: eligible US college students get 12 months of Google AI Pro free (Gemini Spark, increased usage, 5TB storage); eligible students outside the US get 12 months of Google AI Plus free (Gemini Omni, 4x usage, 400GB storage) plus bundled discounts on AI Pro and YouTube Premium. Signup through 2026-12-31; auto-renews at listed price after 12 months (set a reminder at 11 months). Requires 18+, personal Google account, SheerID school verification. Mainland China cannot directly access Gemini services.
 Google Claim it →
@@ -198,6 +202,6 @@ Limited Offer · Massive Token Giveaway: 15-Day Free Trial Ended
 Free Trial · 7-Day Pro Free Trial Ended
 Frequently asked questions
 How often are AI deals on TokenPlanHub updated? Deal data is collected automatically once a day and reviewed by hand. Every entry carries the date it was added; when a promotion ends it moves into the collapsed "Expired" section instead of being deleted, so it stays auditable.
-What's the difference between a free trial and a free-forever offer? A free trial is capped by time or credits and requires a paid decision afterwards; free-forever means a standing free tier, usually without a payment method. Of the 90 live deals listed here, 34 are free trials and 24 are free forever.
+What's the difference between a free trial and a free-forever offer? A free trial is capped by time or credits and requires a paid decision afterwards; free-forever means a standing free tier, usually without a payment method. Of the 95 live deals listed here, 35 are free trials and 26 are free forever.
 Why do some deals show an end date and others do not? Entries with an end date are time-limited promotions that move to "Expired" once that date passes. Entries without one are standing free credits or new-user grants, shown as "Permanent".
 Where does this data come from, and does TokenPlanHub charge for it? Every entry comes from the provider's official site or announcement and keeps a link back to the source. TokenPlanHub only compares and organises the offers — it does not resell them and charges nothing for the listing.

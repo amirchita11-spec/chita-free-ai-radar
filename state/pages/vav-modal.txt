@@ -1,5 +1,7 @@
 Pricing: Pay per second for GPUs and CPUs | Modal
 Skip to content
+MiniMax M4 is now available on Model APIs: 3T-class frontier intelligence at a fraction of the cost. MiniMax M4 is now available on Model APIs: 3T-class frontier intelligence at a fraction of the cost.
+Learn more
 Product
 Inference Serve LLMs, image, video, and audio models, from real-time to batch Sandboxes Isolated environments for coding agents, RL rollouts, and untrusted code Training Fine-tune, run RL, and evaluate models on GPUs that spin up in seconds Model APIs Access the latest open weight models, optimized for production performance and security
 Featured models
@@ -46,6 +48,7 @@ DeepSeek V4.1 Flash 1017 Prompt: $0.25 Cached prompt: $0.005 Completion: $1.00 p
 DeepSeek V4.1 Flash 1017 EU Prompt: $0.375 Cached prompt: $0.0075 Completion: $1.50 per 1M tokens. Try model
 DeepSeek V4.1 Flash 1017 Fast Prompt: $0.50 Cached prompt: $0.01 Completion: $2.00 per 1M tokens. Try model
 DeepSeek V4.1 Flash 1214 Prompt: $0.25 Cached prompt: $0.005 Completion: $1.00 per 1M tokens. Try model
+DeepSeek V4.1 Flash 1214 EU Prompt: $0.375 Cached prompt: $0.0075 Completion: $1.50 per 1M tokens. Try model
 DeepSeek V4.1 Flash 1214 Fast Prompt: $0.50 Cached prompt: $0.01 Completion: $2.00 per 1M tokens. Try model
 GLM 5.3 Prompt: $1.40 Cached prompt: $0.26 Completion: $4.40 per 1M tokens. Try model
 GLM 5.3 Flash Prompt: $0.45 Cached prompt: $0.09 Completion: $1.50 per 1M tokens. Try model

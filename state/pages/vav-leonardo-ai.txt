@@ -1,13 +1,4 @@
 Leonardo.Ai Pricing: Individual, Team & API Plans | Leonardo.Ai
-Create
-Industry
-Business
-Learn
-Pricing
-Contact
-Log in
-Tutorial
-Tutorial Log in
 Solo Team API
 Create across image, video, design, and motion
 One subscription, all platforms
@@ -299,3 +290,12 @@ Is my content private, and is it used to train AI?
 Every user, including Free users, can make a generation private using the Private Mode toggle on the generation page. Other users can’t see your private content, and we won't use it to train AI models without your consent.
 Public content can be seen and used by other users, can appear in search engines, and may be used to improve our services, including training AI models.
 If you make public content private, or delete it, it stops being available from that point. Anything that already happened while it was public, including model training, can't be undone.
+Create
+Industry
+Business
+Learn
+Pricing
+Contact
+Log in
+Tutorial
+Tutorial Log in

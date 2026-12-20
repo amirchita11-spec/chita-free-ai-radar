@@ -4,12 +4,17 @@ Free LLM API Tokens
 What’s new
 This page lists providers added, changed or removed on the tracker, grouped by date. Later entries are computed from the git history of data.json . We never invent a date or an entry.
 Subscribe: RSS feed . Machine-readable copy: changes.json .
+Added Inferaft .
+Openference: official free list adds DeepSeek-V4.1-Flash-1214-Free through 31 Jan 2027 and lists DeepSeek-V4.1-Flash-1017-Free through 31 Dec 2026.
+NaraRouter: official pricing page no longer lists Muse Ember 1.1 Free on the Free plan; SubQ Savant 1.4 is still listed.
+OpenRouter: official models API on 19 Dec 2026 lists prime-intellect/intellect-4:free.
+OrcaRouter: official free-package endpoint still lists deepseek/deepseek-v4.1-flash-1214-free and z-ai/glm-5.3-flash-free.
+SubQ Savant: official pricing page still says free for a limited time; kept.
 Added Abliterator .
 Packet.ai Token Factory: official page states the free period ended on December 16; marked as ended.
 Vercel AI Gateway: official changelog update dated 16 Dec 2026 lists December 15, 2026 as the final free day for Meta Muse Ember 1.1; the promo note was removed.
 OpenRouter: official models API on 16 Dec 2026 lists scaledown/toolcall-fast:free and no longer lists meta/muse-ember-1.1:free.
 OrcaRouter: official free-package endpoint on 16 Dec 2026 lists deepseek/deepseek-v4.1-flash-1214-free and z-ai/glm-5.3-flash-free.
-SubQ Savant: official pricing page still says free for a limited time; kept.
 Openference: official free list unchanged, with free models through 31 Dec 2026 or later; kept.
 Added GrexLabs .
 Added NoRefuse .
@@ -49,6 +54,7 @@ Added HeyGen Voice Turbo .
 OpenRouter: official models API no longer lists baidu/ernie-5.5-flash-preview:free.
 Openference: official free list no longer includes GLM-5.3-Flash-Free (ended 4 Dec 2026). DeepSeek-V4.1-Flash-1017-Free is listed through 31 Jan 2027; Inkling-2-Mini-Uncensored-Free through 31 Dec 2026; Qwen4-35B-A3B-Uncensored-Free through 11 Dec 2026.
 Hetzner Inference API: official product pages now describe a generally available API billed per million tokens; the previous free experiment is described in the past tense.
+Earlier updates (27 days) 3 Dec 2026
 Added Openference .
 100milionseek: official homepage now states the standard 100 million tokens/day allowance; the 1T milestone bonus of 500 million tokens/day ended at 02:14 UTC on 3 Dec 2026.
 OpenRouter: official models API no longer lists inclusionai/ling-3.2-flash:free; baidu/ernie-5.5-flash-preview:free remains on the :free list.
@@ -59,7 +65,6 @@ Cerebras: official rate-limit table now lists gpt-oss-120b at 90K total TPM and 
 Gemini API: official pricing still lists a Free tier on Gemini 4 Hydrogen, Gemini 4 Live, Gemini Decision 1 (input) and Gemma 4; Carbon, Neon and Argon are not available on the Free tier.
 Added Openference: official page lists time-limited free models GLM-5.3-Flash-Free (through 4 Dec 2026 UTC, inclusive), DeepSeek-V4.1-Flash-1017-Free and Inkling-2-Mini-Uncensored-Free (through 31 Dec 2026). Accounts without a plan need at least $1 in credits on file, which free calls never spend.
 Vercel AI Gateway: official pricing now states the free tier includes $5/month in credits on Free Tier eligible models. Free credits start at the first AI Gateway request and stop applying if AI Gateway Credits are purchased.
-Earlier updates (26 days) 1 Dec 2026
 Added LLMsRelay .
 Added SilvR AI .
 Added BytePlus ModelArk .

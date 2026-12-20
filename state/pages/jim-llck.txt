@@ -11,21 +11,21 @@ AI写作与设计 25
 AI效率与自动化 24
 AI开发工具 24
 AI商业工具 23
-AI垂直应用 23
+AI垂直应用 24
 AI模型与算力 24
 云服务器推荐
-云服务器推荐 43
+云服务器推荐 44
 开发者
-开发工具 45
-代码管理 44
-API服务 44
-数据库 44
-容器与 CI/CD 44
-监控日志 44
-云服务 43
-技术社区 44
-在线工具 44
-网络安全 44
+开发工具 46
+代码管理 45
+API服务 45
+数据库 45
+容器与 CI/CD 45
+监控日志 45
+云服务 44
+技术社区 45
+在线工具 45
+网络安全 45
 设计创意
 UI设计工具 11
 图标资源 10
@@ -62,14 +62,14 @@ UI设计工具 11
 待核实 线索，尚未确认
 已过期 活动已结束
 AI 白嫖清单
-6 个平台 · 最后核实 2026-12-19
+6 个平台 · 最后核实 2026-12-20
 额度以官方为准，每日自动核对。每个数字都来自对应的官方页面，对不上会自动下架等人工复核。
 平台 注册送 每天 / 每月 有效期 / 条件 网络 核实
 七牛云 AI 大模型推理 站长推荐
 新用户 300 万 Tokens 资源包
 之前未用过推理服务的账号；产生计费后自动发放，约 1 小时延迟；用完转按量计费
 国内可用
-12-19
+12-20
 智谱开放平台 BigModel 站长推荐
 GLM-4.7-Flash 调用免费（输入/输出均免费）
 官方定价页标注免费；其他模型按量计费
@@ -98,7 +98,7 @@ OpenRouter 免费模型
 注册送 注册即送免费推理额度（官方未写具体数，以控制台为准） 条件 不同模型分别计算、主账号共享；可开安心体验模式避免扣费
 OpenRouter 免费模型 需海外网络
 每天 / 每月 :free 模型每天 50 次、每分钟 20 次 条件 累计购买满 10 credits 后每天 1000 次
-250 项有效 + 19 条待核实线索 · 17 项已过期
+249 项有效 + 20 条待核实线索 · 17 项已过期
 链接有效
 免费模型
 AMD Radeon Cloud Token Factory：免费模型 API（每日 pts 额度）
@@ -597,9 +597,6 @@ PLaMo
 Entrim：新用户一次性赠 10 美元额度（需绑卡，经 $1 预授权验证）
 Entrim
 官网 LLM Inference 页写明 $10 free credits，并多次写 $10 credits included；首页也写 Run your real workload through Entrim with $10 free credits。官方服务条款 Fees and Billing 写明：领取 complimentary card-setup credits 时，会对支付卡做 temporary $1 authorization hold 以验证卡片，随后释放，该预授权不是扣费；one-time card-setup complimentary credits 须在账号激活（邮箱验证）后 7 天内领取，逾期失效；2026 年 9 月 2 日 20:00 UTC 及之后发放的该额度，若未完成付费充值，将在发放后 14 天过期。文档写明在 Dashboard 的 API Keys 中创建密钥。领取：打开 https://dashboard.entrim.ai/ 注册并验证邮箱，在 7 天内绑定支付卡领取额度，再到 API Keys 创建密钥。无官方邀请双份。（官网 2026-11-26 核对；线索来源：FLAH https://freellmapihub.com/）
-TokenRouter：deepseek/deepseek-v4.1-flash-1017-free 输入输出均为 $0.0000 / 1M tokens
-TokenRouter
-官网模型页写明该模型标签为 Free Self-hosted Inference；Pricing 为 Billing type: Pay as you go，Input price: $0.0000 per 1M tokens，Output price: $0.0000 per 1M tokens；并写明 Free compute capacity is limited. Service stability and concurrency are not guaranteed. 领取：注册账号后，按 Feature Guide Personal Edition Quick Start，在 API Keys 创建密钥，使用模型标识 deepseek/deepseek-v4.1-flash-1017-free，经 OpenAI 兼容接口 POST /v1/chat/completions 调用；FAQ 写明 base URL 为 https://api.tokenrouter.com/v1。无官方邀请双份。（官网 2026-11-27 核对；线索来源：Telegram @SLIVERKISS_BLOG/1068）
 Langfuse：科研与教育可申请 2,000 美元 Cloud 额度，有效期 12 个月
 官网科研页写明：researchers can get US$2,000 in Langfuse Cloud credits for 12 months；以及 US$2,000 in credits towards any paid Cloud plan, valid for 12 months。同页条款写明：Credits expire 12 months after you redeem the coupon code。领取：用学术邮箱注册 Langfuse Cloud，填写官网科研页上的 Cloud credits 表单，符合资格会收到优惠码邮件，再到 Core 方案兑换。资格：需在认证高校或研究机构就读、任职或有正式隶属，或工作拟用于同行评审发表，且为非商业用途。无官方邀请双份。（官网 2026-11-27 核对；线索来源：Perq https://perq.sh/offers/langfuse-research-grant）
 Searlo：新账号注册即送 3,000 credits，无需信用卡
@@ -796,7 +793,7 @@ Botpress
 官网定价页写明 Free 方案价格 $0，含 100 conversations，并标注 No top-ups or overages。Includes：3 seats；3 AI agents；Help Center；Community support。对照表写明 Free 档 Included conversations 为 100；Seats 为 3；AI agents 为 3；Table rows 为 1K；Vector storage 为 100MB；File storage 为 100MB。FAQ 写明 Free is hard-capped with no add-ons；Credit grant auto-recharge isn't available on Free/Community plans。领取：打开 sso.botpress.cloud/registration 注册（定价页 Get started free）。未见官方邀请双份。（官网 2026-12-08 核对；线索来源：Perq https://perq.sh/）
 Suno Free：0 美元/月永久免费，每天 50 个 song credits
 Suno
-官网定价页写明 Free 方案面向 Turn any idea into a song. No cost, just creativity.，价格 $0 / month，标注 Free forever。包含：Access to [redacted]s；50 song credits per day；Standard features only；Upload up to 8 min of audio；Shared creation queue。不包含：No monthly song downloads；No commercial rights；No add-on song credit purchases；No stem separation。领取：打开定价页 Join Suno for free。未见官方邀请双份。（官网 2026-12-09 核对；线索来源：Perq https://perq.sh/）
+官网定价页写明 Free 方案面向 Turn any idea into a song. No cost, just creativity.，价格 $0 / month，标注 Free forever。包含：Access to our free models；50 song credits per day；Standard features only；Upload up to 8 min of audio；Shared creation queue。不包含：No monthly song downloads；No commercial rights；No add-on song credit purchases；No stem separation。领取：打开定价页 Join Suno for free。未见官方邀请双份。（官网 2026-12-09 核对；线索来源：Perq https://perq.sh/）
 CodeAnt Free：0 美元，最多 10 名开发者，每月 50 次 AI PR reviews，无需信用卡
 CodeAnt AI
 官网定价页写明 CodeAnt Free：Free for teams of up to 10 developers。Start free with GitHub，标注 No card。Also on GitLab, Bitbucket and Azure DevOps。包含：10 private repos, 250K lines，plus all public repos；10 CVE fix PRs a month；50 AI PR reviews a month for the whole company；1 cloud account checked once a month；30 days of history。领取：打开 app.codeant.ai（定价页 Start free with GitHub）。未见官方邀请双份。（官网 2026-12-09 核对；线索来源：Perq https://perq.sh/）
@@ -879,6 +876,9 @@ OpenAI 2026年11月16日公告写明：正在扩大 ChatGPT 学术研究人员�
 Telnyx：Pretrial 账号注册即送 25 美元 AI 额度，无需信用卡
 Telnyx
 官网帮助中心「Telnyx Pretrial Accounts」写明：A Pretrial account lets developers try Telnyx AI products — with no credit card, no payment setup, and no commitment. Sign up, get $25 in AI credits, and start building right away。同页写明另含 One US local phone number，额度在注册后自动到账，覆盖 Telnyx AI 产品用量。领取：打开 telnyx.com/sign-up，用邮箱注册，查收 magic link 登录即可。无官方邀请双份。（官网 2026-11-26 核对；线索来源：Perq https://perq.sh/offers/telnyx-pretrial-ai-credits）
+TokenRouter：deepseek/deepseek-v4.1-flash-1017-free 输入输出均为 $0.0000 / 1M tokens
+TokenRouter
+官网模型页写明该模型标签为 Free Self-hosted Inference；Pricing 为 Billing type: Pay as you go，Input price: $0.0000 per 1M tokens，Output price: $0.0000 per 1M tokens；并写明 Free compute capacity is limited. Service stability and concurrency are not guaranteed. 领取：注册账号后，按 Feature Guide Personal Edition Quick Start，在 API Keys 创建密钥，使用模型标识 deepseek/deepseek-v4.1-flash-1017-free，经 OpenAI 兼容接口 POST /v1/chat/completions 调用；FAQ 写明 base URL 为 https://api.tokenrouter.com/v1。无官方邀请双份。（官网 2026-11-27 核对；线索来源：Telegram @SLIVERKISS_BLOG/1068）
 Morph：Free 方案每月 200 次请求，含 250K credits
 Morph
 官网定价页写明：Free tier: 200 requests/month。订阅方案表 Free 方案为 $0，Credits 为 250K，Rate limits 为 Low；并写明 1 credit ≈ $0.00001，Credits apply to every product (Fast Apply, WarpGrep, Compact)。FAQ「What counts as a request?」写明：Each API call to Fast Apply, WarpGrep, or Compact counts as one request against the free-tier 200/mo cap；超出后按 per-token 或 plan-credit 计价。FAQ「Do credits roll over?」写明：No; credits reset monthly on the subscription date。领取：打开 morphllm.com/pricing 注册 Free 方案。无官方邀请双份。（官网 2026-11-27 核对；线索来源：FLAH https://freellmapihub.com/）

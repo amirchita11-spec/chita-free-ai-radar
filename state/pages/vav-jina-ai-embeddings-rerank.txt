@@ -1,6 +1,6 @@
 Embeddings API - Jina AI
 search reorder
-search Models API arrow_drop_down login
+search Models MCP API arrow_drop_down login
 Embeddings
 Top-performing multimodal multilingual long-context embeddings for search, RAG and agent applications.
 code API attach_money Pricing
@@ -14,6 +14,7 @@ chevron_left chevron_right
 home
 speed Rate limit
 bug_report Raise issue
+Elastic Inference
 cloud On CSP arrow_drop_down
 help_outline FAQ
 menu_book Docs arrow_drop_down
@@ -21,6 +22,21 @@ Status
 chevron_left chevron_right
 Select embeddings
 arrow_drop_down
+Downstream task
+task
+task_type
+Select a downstream task to apply task-specific optimization via LoRA adapters.
+retrieval.query
+arrow_drop_down
+Truncate at maximum length
+truncate
+truncation
+Automatically truncate inputs exceeding the model's maximum context length instead of returning an error.
+Output dimensions
+dimensions
+output_dimensionality
+output_dimension
+Smaller dimensions enable efficient storage and retrieval, with minimal impact thanks to Matryoshka representation.
 L2 normalization
 normalized
 Scale embeddings to unit length (L2 norm = 1). Required for cosine similarity via dot product.
@@ -32,22 +48,28 @@ embedding_types
 Choose output format: float (default), binary (compact storage), or base64 (efficient transmission).
 Default (as float)
 arrow_drop_down
+Compatible mode
+Use the same request format as text embedding models for easy switching. Image input is not supported in this mode.
 upload Request
 POST
 wrap_text content_copy Copy Bash
 arrow_drop_down
-curl "https://api.jina.ai/v1/embeddings" \ -H "Content-Type: application/json " \ -H "Authorization: Bearer $JINA_API_KEY " \ -d @- <<EOFEOF {
-"model" : null ,
+curl "https://api.jina.ai/v1/embeddings" \
+-H "Content-Type: application/json " \
+-H "Authorization: Bearer $JINA_API_KEY " \
+-d @- <<EOFEOF
+"model" : "jina-embeddings-v5-omni-small" ,
+"task" : "retrieval.query" ,
 "normalized" : true ,
-"embedding_type" : "float" ,
 "input" : [
-text_fields close "Organic skincare for sensitive skin with aloe vera and chamomile: Imagine the soothing embrace of na…ing, healthy complexion." ,
-text_fields close "Bio-Hautpflege für empfindliche Haut mit Aloe Vera und Kamille: Erleben Sie die wohltuende Wirkung u…einen strahlenden Teint." ,
-text_fields close "Cuidado de la piel orgánico para piel sensible con aloe vera y manzanilla: Descubre el poder de la n…el radiante y saludable." ,
-text_fields close "针对敏感肌专门设计的天然有机护肤产品：体验由芦荟和洋甘菊提取物带来的自然呵护。我们的护肤产品特别为敏感肌设计，温和滋润，保护您的肌肤不受刺激。让您的肌肤告别不适，迎来健康光彩。" ,
-text_fields close "新しいメイクのトレンドは鮮やかな色と革新的な技術に焦点を当てています: 今シーズンのメイクアップトレンドは、大胆な色彩と革新的な技術に注目しています。ネオンアイライナーからホログラフィックハイライターまで、クリエイティビティを解き放ち、毎回ユニークなルックを演出しましょう。"
-+ add input
-} EOFEOF
+{ "text": "A beautiful sunset over the beach" } ,
+{ "text": "Un beau coucher de soleil sur la plage" } ,
+{ "text": "海滩上美丽的日落" } ,
+{ "text": "浜辺に沈む美しい夕日" } ,
+{ "image": "https://images.unsplash.com/photo-1460627390041-532a28402358?w=640&q=80&fm=jpg&fit=crop" } ,
+{ "image": "https://images.unsplash.com/photo-1503803548695-c2a7b4a5b875?w=640&q=80&fm=jpg&fit=crop" } ,
+{ "image": "iVBORw0KGgoAAAANSUhEUgAAABwAAAA4CAIAAABhUg/jAAAAMklEQVR4nO3MQREAMAgAoLkoFreTiSzhy4MARGe9bX99lEqlUqlU…A2cPf0cAAAAASUVORK5CYII=" }
+EOFEOF
 send GET RESPONSE
 key
 API key
@@ -85,7 +107,7 @@ visibility_off
 verified_user
 Top up this API key with more tokens
 Depending on your location, you may be charged in USD, EUR, or other currencies. Taxes may apply.
-US
+Non-US (EUR)
 Billing region
 arrow_drop_down
 Please enter the correct API key to top up.
@@ -223,6 +245,9 @@ Jina Embeddings: A Novel Set of High-Performance Sentence Embedding Models
 24 publications in total.
 Learning about Embeddings
 Where to start with embeddings? We've got you covered. Learn about embeddings from the ground up with our comprehensive guide.
+December 19, 2026 • 9 min read
+jina-embeddings-v5.1-omni: Stronger Image, Audio and Video Embeddings at the Same Size
+A stronger v5-omni at the same size, with every training stage tuned by recursive self-improvement (RSI).
 October 11, 2026 • 3 min read
 EMNLP 2026 BoF on Embeddings, Rerankers and Small LMs for Better Search
 4th EMNLP BoF on embeddings, rerankers and small LMs. Sunday Oct 25, 11:00 to 12:30, Room G9-10 & G11, HUNGEXPO Budapest. Walk-ins welcome, register to give a talk.
@@ -237,9 +262,6 @@ Turn any multimodal LLM into a small audio embedding model that beats CLAP with 
 March 06, 2026 • 6 min read
 Identifying Embedding Models from Raw Numerical Values
 A tiny transformer that fingerprints embedding models by reading raw numerical digits. No feature engineering.
-February 19, 2026 • 7 min read
-jina-embeddings-v5-text: New SOTA Small Multilingual Embeddings
-Two sub-1B multilingual embeddings with best-in-class performance, available on Elastic Inference Service, Llama.cpp and MLX.
 circle circle circle circle circle circle circle circle
 Comparison of Reranker, Vector Search, and BM25
 The table below provides a comprehensive comparison of the Reranker, Vector/Embeddings Search, and BM25, highlighting their strengths and weaknesses across various categories.
@@ -449,5 +471,12 @@ open_in_new
 Download Elastic logo
 open_in_new
 API Status
+Developers
+MCP Server
+API Docs
+Models llms.txt
+llms.txt
+OpenAPI schema
+Free API key
 Elastic © 2026. Security Terms & Conditions Privacy Manage Cookies Do Not Sell or Share My Personal Information
 This website and all associated content, software, products, and services are intended for professional use only. No consumer use is intended or directed.

@@ -15,8 +15,8 @@ Future Tools The Twice-Weekly AI Briefing
 Join 250,000+ readers getting the most important AI news and tools every Wednesday and Friday. Free forever.
 Subscribe →
 Matt's picks Paywalled
-Dec 12 – 18, 2026
-Today — Friday, December 18, 2026
+Dec 13 – 19, 2026
+Yesterday — Friday, December 18, 2026
 News date Date added
 The Entire AI News Picture For This Week - Full Breakdown
 Matt Wolfe on YouTube
@@ -37,7 +37,7 @@ Fri, Dec 18, 2026 · blog.google
 Google has launched Gemini Helium, a faster and cheaper AI model designed for high-volume agentic workloads. Compared to its predecessor Gemini Hydrogen, Helium uses over 40% fewer output tokens at default thinking settings, lowers estimated coding costs by 20–30%, and completes coding turns up to twice as fast. It scores 52.0% on Zapier's AutomationBench v1.5 and leads its class on the Artificial Analysis Intelligence Index v5.1 with a score of 55. Pricing is $1.50 per million input tokens and $7.50 per million output tokens.
 Google's 2026 AI Review: Gemini Advances, Quantum Milestones & Agentic Era Breakthroughs
 Google's 2026 AI year-in-review highlights sweeping advances across models, infrastructure, and science. New Gemini models include Helium, Titanium for cybersecurity, and Robotics 2.5, while eighth-generation TPUs split into specialized training and inference chips. Quantum milestones include a 40x error reduction via magic state cultivation and MIT gaining on-premises quantum computer access. Scientific tools like AlphaGenome 2, AlphaFold Kinome, and Cogentic multi-agent math proofs accelerated discovery, and Project Suncatcher achieved the first TPU-generated AI response from space.
-Yesterday — Thursday, December 17, 2026
+Thursday, December 17, 2026
 Anthropic's FlashProve Update Hits 3,680 Tokens/sec With Architecture Hiding
 anthropic.com
 Thu, Dec 17, 2026 · anthropic.com
