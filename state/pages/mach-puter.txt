@@ -831,6 +831,7 @@
 "openrouter:scaledown/toolcall:free"
 "openrouter:stepfun/step-3.7-flash"
 "openrouter:stepfun/step-5"
+"openrouter:subquadratic/subq-savant-1.5"
 "openrouter:tencent/hy-mt2-1.8b"
 "openrouter:tencent/hy-mt2-30b-a3b"
 "openrouter:tencent/hy-mt2-7b"
