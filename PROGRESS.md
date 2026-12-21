@@ -787,3 +787,4 @@ Tech: SOLVER_IMAGE ghcr.io/flaresolverr/flaresolverr:v3.5.2@sha256:c80ae007ce2c�
 Tech: src/ai/offers.ts · routeCards/loadOfferIndex in src/radar.ts · state/review/ai-offers.enc · tests/s112.test.ts
 - ۲۰۲۶-۱۲-۲۱ (س-۱۱۳): سه نشانی رسمی جایگزین نشست (شروع تازه با پایه)، خوراک ROCm و خوراک سرنخ انجمن وی‌زیرو، دو منبع ردیت از آرکتیک‌شیفت (روزانه ۰۵:۰۰، ≤۲ درخواست، ≥۵ ثانیه، توقف با ۴۲۹، فقط سرنخ). پیوند ردیت فقط خصوصی. ۱۲۹ از ۱۲۹. گزارش سه‌روزه‌ی ردیت زمان‌بندی شد.
 Tech: src/collectors/arctic.ts · urlHash/replaced_url in src/collectors/index.ts · isLeadOnlyLink in src/radar.ts · ARCHIVE_LAG_FLAG in src/ai/queue.ts · tests/s113.test.ts
+- ۲۰۲۶-۱۲-۲۱ ۱۶:۴۰: به خواست مدیر، متن کامل ۱۰ کارت زنده (همان شکلی که کد کارت می‌سازد) در گفتگوی پروژه و گفتگوی اصلی فرستاده شد؛ نگهبان، پرهیز، منابع حساس و مخزن‌های شکار: صفر برخورد. هیچ تغییری در وضعیت یا انتشار.

@@ -46,6 +46,8 @@ export interface ChainCfg {
   daily_stop_ratio?: number;
   /** س-۱۰۹: hours after switching on during which cards go only to the private (encrypted) review list. */
   review_only_hours?: number;
+  /** س-۱۱۴: official terms/FAQ reads per run for new cards (each is one AI request in the daily cap) */
+  terms_reads_per_run?: number;
   screen: LinkCfg[];
   extract: LinkCfg[];
 }

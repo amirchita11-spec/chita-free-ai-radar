@@ -1,0 +1,59 @@
+// س-۱۱۴ (manager, 2026-12-21 17:20): the sample cards made again with the spec 3.2 fields, for the manager's review only.
+// Reads the given raw items from the data branch, runs the same AI pipeline as the hourly run (screen → extract →
+// terms read), renders each card in the 3.2 layout, runs the real guard, and appends ONE sealed line to
+// state/review/rework-sample.enc. Nothing public; the daily stop counts this run's requests on top of today's.
+import { readdir, readFile, appendFile, mkdir } from "node:fs/promises";
+import { join } from "node:path";
+import { createNet } from "./lib/net.js";
+import { loadChain, loadSources } from "./radar.js";
+import { runAi, emptyAiState, type AiState } from "./ai/index.js";
+import { toAiItem } from "./ai/queue.js";
+import { applyCardRules } from "./output/cards.js";
+import { renderCard32 } from "./output/card32.js";
+import { guardReason } from "./output/review.js";
+import { parseSensitive } from "./lib/sensitive.js";
+import { hasVaultKey, seal } from "./lib/vault.js";
+import { hostOf, isPublicUrl } from "./lib/url.js";
+import type { RawItem } from "./lib/types.js";
+
+const dataDir = process.env.RADAR_DATA_DIR ?? "data-branch";
+const ids = new Set((process.env.REWORK_IDS ?? "").split(",").map((x) => x.trim().replace(/^c-/, "")).filter(Boolean));
+const secret = process.env.RADAR_SENSITIVE;
+if (!ids.size || ids.size > 20) throw new Error("REWORK_IDS: 1 to 20 item ids");
+if (!hasVaultKey(secret)) throw new Error("vault key missing: nothing can be stored privately");
+
+const cfg = await loadSources();
+const chain = await loadChain();
+const raw: RawItem[] = [];
+for (const f of (await readdir(join(dataDir, "raw"))).filter((x) => x.endsWith(".jsonl")).sort()) {
+  for (const l of (await readFile(join(dataDir, "raw", f), "utf8")).split("\n")) {
+    if (!l.trim()) continue;
+    try { const r = JSON.parse(l) as RawItem; if (ids.has(r.id) && !raw.some((x) => x.id === r.id)) raw.push(r); } catch { /* skip */ }
+  }
+}
+const srcById = new Map(cfg.sources.map((s) => [s.id, s]));
+const items = raw.map((r) => toAiItem(r, srcById));
+const status = JSON.parse(await readFile(join(dataDir, "state/status.json"), "utf8")) as { ai?: { state?: AiState } };
+const state: AiState = JSON.parse(JSON.stringify(status.ai?.state ?? emptyAiState())); // today's counts, so the 360 stop holds
+const before = JSON.parse(JSON.stringify(state.usage)) as AiState["usage"];
+const net = createNet(cfg.settings.min_domain_interval_ms);
+const officialHosts = [...new Set(cfg.sources.filter((x) => x.group === "vav").flatMap((x) => [x.provider ?? "", hostOf(x.url) ?? ""]).filter(Boolean))];
+const res = await runAi({
+  cfg: { ...chain, dedupe_before_ai: false }, env: process.env, queue: items, state, ctx: { stripParams: cfg.settings.strip_params, officialHosts, now: new Date() }, persianSources: new Set(),
+  terms: { max: ids.size, fetch: async (u) => { if (!isPublicUrl(u)) return null; try { const r = await net.fetchText(u, { headers: { accept: "text/html" }, maxBytes: 1_000_000 }); return { html: r.text, url: r.url }; } catch { return null; } } },
+});
+const sens = parseSensitive(secret);
+const cards = res.candidates.map((c) => {
+  const it = items.find((i) => i.id === c.item_id)!;
+  const v = applyCardRules(c, it, false);
+  const text = v.card ? renderCard32(c, v.card) : null;
+  return { candidate: c, text, guard: text ? guardReason(`${text}\n${JSON.stringify(c)}`, sens) : null, rule: v.card ? null : (v as { reason: string }).reason };
+});
+const rejects = state.rejects.filter((r) => ids.has(r.item_id)).map((r) => ({ item_id: r.item_id, reason: r.reason }));
+const missing = [...ids].filter((id) => !raw.some((r) => r.id === id));
+const used: Record<string, number> = {};
+for (const [svc, days] of Object.entries(state.usage)) for (const [d, u] of Object.entries(days)) { const b = before[svc]?.[d]?.calls ?? 0; if (u.calls - b) used[`${svc} ${d}`] = u.calls - b; }
+await mkdir(join(dataDir, "state/review"), { recursive: true });
+await appendFile(join(dataDir, "state/review/rework-sample.enc"), seal({ at: new Date().toISOString(), cards, rejects, missing, summary: res.summary, used }, secret) + "\n", "utf8");
+// public log: counts only
+console.log(`rework: items ${items.length}/${ids.size}, cards ${cards.length}, rejected ${rejects.length}, missing ${missing.length}, guard hits ${cards.filter((c) => c.guard).length}, terms read ${res.summary.terms_read ?? 0}, requests ${JSON.stringify(used)}, stopped ${res.summary.stopped_by ?? "no"}`);

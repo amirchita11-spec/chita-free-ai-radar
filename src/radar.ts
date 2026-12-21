@@ -12,7 +12,7 @@ import { EXPIRED_LABEL_FA, isExpired, mergePublic, OfferIndex, type ReviewOffer 
 import type { ChainCfg, HttpPost } from "./ai/chain.js";
 import { prepareBacklog, toAiItem, updateQueue } from "./ai/queue.js";
 import type { AiItem, Candidate } from "./ai/types.js";
-import { hostOf } from "./lib/url.js";
+import { hostOf, isPublicUrl } from "./lib/url.js";
 import { appendHuntInbox, huntAvoid } from "./hunt/index.js";
 import { applyCardRules, cardText } from "./output/cards.js";
 import { guardReason, type GuardReason } from "./output/review.js";
@@ -160,7 +160,9 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
         const officialHosts = [...new Set(o.cfg.sources.filter((x) => x.group === "vav").flatMap((x) => [x.provider ?? "", hostOf(x.url) ?? ""]).filter(Boolean))];
         const itemById = new Map(queue.map((i) => [i.id, i]));
         const res = await runAi({ cfg: o.chain, env: o.env ?? process.env, queue, state: aiState, ctx: { stripParams: s.strip_params, officialHosts, now: start }, persianSources: new Set(), disabled: o.aiDisabled, post: o.aiPost, now,
-          onScreen: (item, sc) => countScreen(aiState, item, sc), onItem: (item, _s, out, reason) => countOutcome(aiState, item, out, reason) });
+          onScreen: (item, sc) => countScreen(aiState, item, sc), onItem: (item, _s, out, reason) => countOutcome(aiState, item, out, reason),
+          // س-۱۱۴: official terms/FAQ read for new cards, through the same polite net (per-domain pause, rule 7)
+          terms: { max: o.chain.terms_reads_per_run ?? 0, fetch: async (u) => { if (!isPublicUrl(u)) return null; try { const r = await o.net.fetchText(u, { headers: { accept: "text/html" }, maxBytes: 1_000_000 }); return { html: r.text, url: r.url }; } catch { return null; } } } });
         queue = res.queue;
         last = { ...res.summary, dropped_old: q.dropped_old, archived_old: b.archived.length };
         // س-۱۰۹ (manager, 2026-12-20): the first review_only_hours (24) after switching on, every card goes only to the

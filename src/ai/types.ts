@@ -53,10 +53,35 @@ export interface Candidate {
   evidence: Record<string, string>;
   /** س-۱۱۰: how many unbacked quantity numbers were replaced by «مقدار را در منبع ببینید». */
   numbers_removed?: number;
+  /** س-۱۱۴ (manager 2026-12-21, spec 3.2): what kind of offer, how it is used, key details, requirements, badge. */
+  kind?: OfferKind;
+  access?: Access[];
+  key_info?: KeyInfo | null;
+  requirements?: Requirements;
+  /** computed in code from requirements and needs_vpn: green only email, yellow VPN or unchecked, red card/docs/foreign phone */
+  badge?: Badge;
+  /** 3–5 steps only from the official page text (terms read); empty when not read */
+  guide_fa?: string[];
+  /** the official terms or FAQ page that was read, or null */
+  terms_url?: string | null;
+  /** label «شرایط خوانده شده» */
+  terms_read?: boolean;
+  /** label «آزموده شده»: only after our own manual test (never set by code) */
+  tested?: boolean;
+  /** س-۱۱۴: rewritten once because of more than two «مقدار را در منبع ببینید»; collapsed when still more after that */
+  rewritten?: boolean;
+  details_collapsed?: boolean;
   sources: string[];
   first_seen: string;
   last_verified: null;
   ai: { screen: string; extract: string };
 }
+
+export type OfferKind = "api_key" | "tool_app" | "cloud_credit" | "student" | "course" | "unknown";
+export type Access = "api" | "web" | "mobile" | "extension";
+export type Check = "yes" | "no" | "unchecked";
+export interface KeyInfo { where: string | null; base_url: string | null; model: string | null; openai_compatible: Check }
+export interface Requirements { intl_card: Check; foreign_phone: Check; edu_email: Check; docs_upload: Check; region_only: Check }
+export type Badge = "green" | "yellow" | "red";
 
 export interface Reject { item_id: string; source_id: string; at: string; reason: string }

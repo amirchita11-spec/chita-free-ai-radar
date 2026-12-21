@@ -1,0 +1,36 @@
+// س-۱۱۴ (spec 3.2): the card as a reader sees it — the shape phase 7 (site) renders and filters on, and the text used
+// in reports. Every field the code does not know says «بررسی نشده»; «آزموده شده» only after our own manual test.
+import type { Candidate } from "../ai/types.js";
+import { ACCESS_FA, BADGE_FA, CHECK_FA, KIND_FA, REQ_FA, REQ_KEYS, TERMS_READ_FA, TESTED_FA, UNCHECKED_REQ } from "../ai/details.js";
+import type { CardView } from "./cards.js";
+
+const LABEL_FA = { free: "رایگان", trial: "آزمایشی" } as const;
+const CAT_FA: Record<string, string> = { always_free: "همیشه رایگان", monthly_credit: "اعتبار ماهانه", temporary_or_conditional: "موقت یا مشروط", unknown: "نامعلوم" };
+const BADGE_DOT = { green: "🟢", yellow: "🟡", red: "🔴" } as const;
+
+export function faDate(iso: string): string {
+  const d = new Date(iso.length === 10 ? `${iso}T12:00:00+03:30` : iso);
+  const fa = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { timeZone: "Asia/Tehran", day: "numeric", month: "long", year: "numeric" }).format(d);
+  const en = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Tehran", day: "numeric", month: "long", year: "numeric" }).format(d);
+  return `${fa} (${en})`;
+}
+
+/** Plain text of one card in the 3.2 layout (no secrets, no avoid-list content: the caller runs the guard on it). */
+export function renderCard32(c: Candidate, v: CardView): string {
+  const req = c.requirements ?? UNCHECKED_REQ;
+  const badge = c.badge ?? "yellow";
+  const tags = [LABEL_FA[c.screen_label], ...v.labels, ...(c.terms_read ? [TERMS_READ_FA] : [])];
+  const L: string[] = [v.title, `نشان کاربر ایرانی: ${BADGE_DOT[badge]} ${BADGE_FA[badge]}`, `برچسب: ${tags.join("، ")}`, `بخش: ${v.section === "warning" ? "هشدار" : "اصلی"}`,
+    `دسته: ${KIND_FA[c.kind ?? "unknown"]}`, `روش استفاده: ${c.access?.length ? c.access.map((a) => ACCESS_FA[a]).join("، ") : "بررسی نشده"}`, `نوع: ${CAT_FA[c.category] ?? "نامعلوم"}`, "", ...v.body, ""];
+  if (c.kind === "api_key") {
+    const k = c.key_info;
+    L.push("برای کلید:", `• کلید از کجا: ${k?.where ?? "بررسی نشده"}`, `• نشانی اتصال: ${k?.base_url ?? "بررسی نشده"}`, `• اسم دقیق مدل: ${k?.model ?? "بررسی نشده"}`, `• سازگار با قالب اوپن‌ای‌آی: ${CHECK_FA[k?.openai_compatible ?? "unchecked"]}`, "");
+  }
+  L.push("شرایط دریافت:", ...REQ_KEYS.map((x) => `• ${REQ_FA[x]}: ${CHECK_FA[req[x]]}`), "");
+  if (c.guide_fa?.length) L.push("راهنما (از صفحه‌ی رسمی):", ...c.guide_fa.map((s, i) => `${(i + 1).toLocaleString("fa-IR")}. ${s}`), "");
+  else L.push("راهنما: بررسی نشده (صفحه‌ی رسمی هنوز خوانده نشده یا قدم‌ها را نگفته)", "");
+  L.push(`پیدا شده: ${faDate(c.first_seen)}`, `انقضا: ${c.expires_at ? faDate(c.expires_at) : "اعلام نشده"}`, `وضعیت: تأییدنشده`, `${TESTED_FA}: هنوز نه (فقط با آزمون دستی ما)`);
+  L.push("منبع رسمی:", v.link ?? "ندارد");
+  if (c.terms_url) L.push("صفحه‌ی شرایط که خوانده شد:", c.terms_url);
+  return L.join("\n");
+}

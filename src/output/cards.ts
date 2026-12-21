@@ -7,6 +7,7 @@ import type { Sensitive } from "../lib/sensitive.js";
 import { guardReason } from "./review.js";
 import { AGENTROUTER_TEXT_FA, AGENTROUTER_URL, DONATED_LABEL_FA, DONATED_WARNING_FA, extraRules, type ExtraRules, type KeyKind, LEAKED_KEY_TEMPLATE_FA, REGIONAL_LABEL_FA, REGIONAL_WARNING_FA, RELAY_LABEL_FA, SINGLE_ACCOUNT_LINE_FA } from "./rules.js";
 import type { AiItem } from "../ai/types.js";
+import { dedupeLines, intlCardWording } from "../ai/details.js";
 
 export interface CardView { section: "main" | "warning"; labels: string[]; title: string; body: string[]; link: string | null }
 export type RuleOutcome = { card: CardView } | { card: null; reason: string };
@@ -31,7 +32,8 @@ export function applyCardRules(c: Candidate, item: Pick<AiItem, "text" | "title"
   if (c.warning_level === "unofficial") { labels.push(RELAY_LABEL_FA); body.push(RELAY_WARNING_FA); section = "warning"; }
   if (x.regional) { labels.push(REGIONAL_LABEL_FA); body.push(REGIONAL_WARNING_FA); section = "warning"; }
   if (c.multi_account_converted) body.push(SINGLE_ACCOUNT_LINE_FA);
-  return { card: { section, labels, title: c.title_fa, body, link: c.official_url } };
+  // س-۱۱۴: no line that only repeats another; a card rule is always «کارت بین‌المللی».
+  return { card: { section, labels, title: c.title_fa, body: dedupeLines(body.map(intlCardWording)), link: c.official_url } };
 }
 
 /** S-099: code layer and AI layer together. Rule 7: either layer says regional → regional. Rule 11 ("only when

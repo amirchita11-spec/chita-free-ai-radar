@@ -16,7 +16,7 @@ const answer = (id: string, n: string) => ({ id, provider: "example.ai", title_f
   evidence: { provider: "example.ai", what_you_get_fa: `${n} requests per day` } });
 
 test("S-100: run-5 extraction prompt unchanged; the batch prompt only changes the answer shape", () => {
-  assert.equal(createHash("sha256").update(EXTRACT_SYSTEM).digest("hex"), "6819062f912f07d43f546a6da3d89c157fca4a0f9fe118b2a8fa11e28b9fa640");
+  assert.equal(createHash("sha256").update(EXTRACT_SYSTEM).digest("hex"), "850536aa21412fc83b3ea07f8c25b9b8e3f62595eced9424baf2c9918f14a9c0"); // س-۱۱۴: run-5 text + spec 3.2 details (manager 2026-12-21 17:20)
   assert.notEqual(EXTRACT_BATCH_SYSTEM, EXTRACT_SYSTEM);
   assert.match(EXTRACT_BATCH_SYSTEM, /ONE JSON array/);
   assert.match(EXTRACT_BATCH_SYSTEM, /never mix facts, quotes or links between posts/);

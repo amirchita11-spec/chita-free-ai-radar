@@ -1,8 +1,11 @@
 // Phase 4 pipeline: queue → screen (batched) → extract → safety → candidates (all "unverified", D-076).
 import { hostOf } from "../lib/url.js";
-import { BudgetReached, CallCapReached, Chain, ChainExhausted, DailyStop, type AiStatusUsage, type CallAudit, type ChainCfg, type HttpPost } from "./chain.js";
+import { BudgetReached, CallCapReached, Chain, ChainExhausted, DailyStop, parseJsonAnswer, type AiStatusUsage, type CallAudit, type ChainCfg, type HttpPost } from "./chain.js";
 import { type EvidenceDetail, extractMany, extractOne, type ExtractCtx, type ExtractOutcome } from "./extract.js";
 import { clusterDuplicates } from "./dedupe.js";
+import { applyTerms, findTermsLink, needsTermsRead, TERMS_SYSTEM } from "./details.js";
+import { htmlToText } from "../collectors/text.js";
+import { fencePost } from "./safety.js";
 import { preDrop } from "./safety.js";
 import { screenBatch, type ScreenOut } from "./screen.js";
 import type { AiItem, Candidate, Reject } from "./types.js";
@@ -29,6 +32,8 @@ export interface AiRunSummary {
   keepalive: string | null;
   /** س-۱۰۹: the 80 % daily stop was reached in this run (the AI step stopped for the day). */
   daily_stop?: string | null;
+  /** س-۱۱۴: official terms/FAQ pages read this run */
+  terms_read?: number;
   /** س-۱۰۹: requests sent today (provider's quota day) per service, after this run. */
   requests_today?: Record<string, number>;
   /** س-۱۰۹: where this run's cards went (private review list or public data file) and the output guard counts. */
@@ -77,6 +82,9 @@ export interface RunAiOptions {
   onScreen?: (item: AiItem, s: ScreenOut) => void;
   /** Called per item outcome; the evaluation uses it. */
   onItem?: (item: AiItem, s: ScreenOut | null, out: Candidate | null, reason: string, detail?: EvidenceDetail) => void;
+  /** س-۱۱۴: reads the official terms or FAQ page of new cards that need it (student, course, unchecked requirement);
+   * the caller's fetch keeps the per-domain pause and rule 7; each read is one request in the daily cap. */
+  terms?: { fetch: (url: string) => Promise<{ html: string; url: string } | null>; max: number };
   /** S-094: receives the chain's per-request audit at the end of the run. */
   onAudit?: (audit: CallAudit[]) => void;
 }
@@ -165,6 +173,7 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
         });
       }
     }
+    if (o.terms && o.terms.max > 0) await readTermsStep(chain, candidates, o.terms, sum);
   } catch (err) {
     if (err instanceof CallCapReached) sum.stopped_by = "call cap reached (left in queue)";
     else if (err instanceof BudgetReached) sum.stopped_by = "time budget used up (left in queue)";
@@ -183,6 +192,34 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
 }
 
 class Stop extends Error {}
+
+/** س-۱۱۴ (spec 3.2 item 2): one read of the official terms/FAQ page for each new card that needs it, up to max per run. */
+export async function readTermsStep(chain: Chain, cards: Candidate[], t: NonNullable<RunAiOptions["terms"]>, sum: AiRunSummary): Promise<void> {
+  let n = 0;
+  for (let i = 0; i < cards.length && n < t.max; i++) {
+    const c = cards[i]!;
+    if (!needsTermsRead(c)) continue;
+    n++;
+    let page: { html: string; url: string } | null = null;
+    try {
+      const first = await t.fetch(c.official_url!);
+      if (!first) continue;
+      const link = findTermsLink(first.html, first.url);
+      page = link ? (await t.fetch(link)) ?? first : first;
+    } catch { continue; }
+    const text = htmlToText(page.html).slice(0, 6000);
+    if (text.length < 80) continue;
+    chain.tag = `terms:${c.item_id}`;
+    try {
+      const res = await chain.chat("extract", [{ role: "system", content: TERMS_SYSTEM }, { role: "user", content: `<page url="${page.url}">\n${fencePost(text, 6000)}\n</page>` }], 700);
+      cards[i] = applyTerms(c, parseJsonAnswer(res.text), text, page.url);
+      sum.terms_read = (sum.terms_read ?? 0) + 1;
+    } catch (err) {
+      if (err instanceof ChainExhausted) break;
+      if (err instanceof CallCapReached || err instanceof BudgetReached || err instanceof DailyStop) throw err;
+    }
+  }
+}
 
 /** Merges new candidates into the candidates file by id (newest wins), and by provider + official URL. */
 export function mergeCandidates(prev: Candidate[], add: Candidate[]): Candidate[] {

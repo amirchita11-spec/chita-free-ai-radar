@@ -1,0 +1,38 @@
+name: rework-sample
+# س-۱۱۴: the manager's sample cards made again with the spec 3.2 fields. Manual only. Output only sealed
+# (state/review/rework-sample.enc on the data branch); the log shows counts only. Nothing public.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Comma-separated item ids (max 20)"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: radar-data
+  cancel-in-progress: false
+jobs:
+  rework:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: scripts/data-branch.sh checkout
+      - run: node dist/src/rework.js
+        env:
+          REWORK_IDS: ${{ inputs.ids }}
+          RADAR_AI_BUDGET_MS: "900000"
+          RADAR_DATA_DIR: data-branch
+          RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}
+          MAIN_API_KEY: ${{ secrets.MAIN_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      - if: always()
+        run: scripts/data-branch.sh commit "rework sample run ${{ github.run_id }}"
