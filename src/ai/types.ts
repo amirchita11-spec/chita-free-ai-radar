@@ -70,6 +70,12 @@ export interface Candidate {
   tested?: boolean;
   /** س-۱۱۴: rewritten once because of more than two «مقدار را در منبع ببینید»; collapsed when still more after that */
   rewritten?: boolean;
+  /** Q70: the post's own date (published, else collected), for a date written without a year */
+  posted_at?: string;
+  /** Q70: the year-less date landed more than 10 months after the post: expiry unknown, review list only */
+  expiry_unknown?: boolean;
+  /** Q71: an invite-code link was swapped for the clean home page of the same official site */
+  referral_replaced?: boolean;
   details_collapsed?: boolean;
   sources: string[];
   first_seen: string;

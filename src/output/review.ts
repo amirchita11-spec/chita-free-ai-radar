@@ -6,6 +6,7 @@ import { seal, unseal } from "../lib/vault.js";
 import { mask } from "../lib/mask.js";
 import { isAvoided, leaksSensitive, scrub, type Sensitive } from "../lib/sensitive.js";
 
+import { hasReferralPath } from "../ai/offers.js";
 export type GuardReason = "sensitive_name" | "avoid_address" | "key" | "referral";
 export const GUARD_REASON_FA: Record<GuardReason, string> = { sensitive_name: "اسم حساس", avoid_address: "نشانی فهرست پرهیز", key: "کلید", referral: "لینک دعوت" };
 const REFERRAL = /[?&](?:ref|aff|invite|inv|referral|start)\w*=[^\s&#]*/gi;
@@ -17,6 +18,8 @@ export function guardReason(text: string, s: Sensitive): GuardReason | null {
   if (leaksSensitive(text, s)) return "sensitive_name";
   if (mask(text) !== text) return "key";
   if (/[?&](?:ref|aff|invite|inv|referral|start)\w*=/i.test(text)) return "referral";
+  // Q71: an invite code in a link's path is a referral link too
+  for (const m of text.matchAll(/https?:\/\/[^\s"'<>)]+/gi)) { try { if (hasReferralPath(new URL(m[0]))) return "referral"; } catch { /* skip */ } }
   return null;
 }
 

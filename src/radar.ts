@@ -8,7 +8,7 @@ import { appendRaw, GROUPS_PATH, pruneRaw, readJson, readPages, SEEN_PATH, write
 import type { Ladder } from "./bypass/index.js";
 import { collectAll, pruneGroups, pruneSeen, type GroupIndex, type SeenIndex } from "./collectors/index.js";
 import { countOutcome, countScreen, emptyAiState, runAi } from "./ai/index.js";
-import { EXPIRED_LABEL_FA, isExpired, mergePublic, OfferIndex, type ReviewOffer } from "./ai/offers.js";
+import { EXPIRED_LABEL_FA, EXPIRY_UNKNOWN_FA, expiryUnknown, isExpired, mergePublic, OfferIndex, referralFix, type ReviewOffer } from "./ai/offers.js";
 import type { ChainCfg, HttpPost } from "./ai/chain.js";
 import { prepareBacklog, toAiItem, updateQueue } from "./ai/queue.js";
 import type { AiItem, Candidate } from "./ai/types.js";
@@ -41,10 +41,15 @@ export function routeCards(cards: Candidate[], index: OfferIndex, reviewOnly: bo
   const toReview: { candidate: Candidate; guard: GuardReason | null; label?: string }[] = [];
   const publicCards: Candidate[] = [];
   let folded = 0, expired = 0;
-  for (const c of cards) {
-    const g = guard(c);
+  for (const c0 of cards) {
+    // Q71: an invite code in the link → the clean home page of the same official site first; no clean page → private
+    const rf = referralFix(c0.official_url);
+    const c: Candidate = rf.changed ? { ...c0, official_url: rf.url, referral_replaced: !!rf.url } : c0;
+    const g = rf.changed && !rf.url ? "referral" : guard(c);
     const added = index.add(c, at, now, g);
-    const ex = isExpired(added.offer.card, now);
+    // Q70: an unknown expiry goes to the review list only, like an expired one
+    const unk = expiryUnknown(added.offer.card);
+    const ex = isExpired(added.offer.card, now) || unk;
     if (!added.isNew) {
       folded++;
       // a known offer first seen while review-only may go public once, later, as its one card
@@ -53,7 +58,7 @@ export function routeCards(cards: Candidate[], index: OfferIndex, reviewOnly: bo
     }
     if (ex) expired++;
     const leadLink = isLeadOnlyLink(c.official_url); // manager (Q67): a Reddit link stays private; public cards carry the official source only
-    if (reviewOnly || g || ex || leadLink) toReview.push({ candidate: c, guard: g, ...(ex ? { label: EXPIRED_LABEL_FA } : {}) });
+    if (reviewOnly || g || ex || leadLink) toReview.push({ candidate: c, guard: g, ...(ex ? { label: unk ? EXPIRY_UNKNOWN_FA : EXPIRED_LABEL_FA } : {}) });
     else { added.offer.published = true; publicCards.push(c); }
   }
   return { toReview, publicCards, folded, expired };

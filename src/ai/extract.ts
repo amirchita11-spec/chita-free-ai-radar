@@ -5,6 +5,7 @@ import { BudgetReached, CallCapReached, type Chain, ChainExhausted, parseJsonAns
 import { cleanOutputLink, fencePost, hasMultiAccountHint, numbersBacked, quoteInSource, RELAY_WARNING_FA, safeSteps, sentenceWithNumber, stripUnbacked, unbackedQuantities, UNKNOWN_FA } from "./safety.js";
 import type { ScreenOut } from "./screen.js";
 import type { AiItem, Candidate } from "./types.js";
+import { referralFix, resolveExpiry } from "./offers.js";
 import { collapseSeeSource, computeBadge, countSeeSource, DETAILS_PROMPT, fixOneTimeCategory, intlCardWording, isArticleLink, latinizeNameDigits, readAccess, readKeyInfo, readKind, readRequirements } from "./details.js";
 
 export const EXTRACT_SYSTEM = `You extract one FREE AI offer from a post for Persian-speaking users in Iran.
@@ -99,6 +100,9 @@ export function finishExtract(item: AiItem, s: ScreenOut, r0: RawExtract, ctx: E
   if (!official) official = links.find((l) => { const h = hostOf(l); return !!h && hostMatches(h, ctx.officialHosts); }) ?? null;
   // س-۱۱۴: the source link must be the offer's own page, never an article or newsletter issue about it.
   if (isArticleLink(official)) official = null;
+  // Q71: an invite code in the path → the clean home page of the same official site (or no link).
+  const ref = referralFix(official);
+  official = ref.url;
 
   const cat = CATS.includes(r.category as Category) ? (r.category as Category | "unknown") : "unknown";
   const category0 = cat !== "unknown" && keep("category", cat) ? cat : cat !== "unknown" && s.label === "trial" ? "temporary_or_conditional" : cat;
@@ -109,6 +113,9 @@ export function finishExtract(item: AiItem, s: ScreenOut, r0: RawExtract, ctx: E
   const exp = str(r.expires_at);
   const expires_at = exp && /^\d{4}-\d{2}-\d{2}$/.test(exp) && keep("expires_at", exp) && numbersBacked(String(Number(exp.slice(8))), ev.expires_at ?? "") ? exp : null;
   if (!expires_at) delete ev.expires_at;
+  // Q70: a date without a year → nearest same day on or after the post; more than 10 months later → unknown.
+  const posted_at = item.published_at ?? item.collected_at;
+  const exr = resolveExpiry(expires_at, ev.expires_at, posted_at);
 
   const tri = (k: "card_needed" | "needs_vpn"): Tri => { const v = TRI.includes(r[k] as Tri) ? (r[k] as Tri) : "unknown"; return v !== "unknown" && keep(k, v) ? v : "unknown"; };
   const card_needed = tri("card_needed");
@@ -146,7 +153,7 @@ export function finishExtract(item: AiItem, s: ScreenOut, r0: RawExtract, ctx: E
     ok: true,
     candidate: {
       id: `c-${item.id}`, item_id: item.id, title_fa: title, provider: prov, official_url: official, category: finalCategory, domains: domains.length ? domains : ["text"],
-      what_you_get_fa: intlCardWording(what), expires_at, conditions_fa: conds.map(intlCardWording), activity_rule_fa: activity, needs_vpn, phone, phone_country: null, card_needed, steps_fa: st.steps,
+      what_you_get_fa: intlCardWording(what), expires_at: exr.date, ...(exr.unknown ? { expiry_unknown: true } : {}), posted_at, ...(ref.changed && ref.url ? { referral_replaced: true } : {}), conditions_fa: conds.map(intlCardWording), activity_rule_fa: activity, needs_vpn, phone, phone_country: null, card_needed, steps_fa: st.steps,
       status: "unverified", warning_level: relay ? "unofficial" : "none", warning_text_fa: relay ? RELAY_WARNING_FA : null, section: relay ? "warning" : "main",
       screen_label: s.label === "trial" ? "trial" : "free", multi_account_converted: multi || st.removed_multi > 0,
       ai_rules: { regional: s.regional === true, shared_key: s.shared_key ?? "none" },

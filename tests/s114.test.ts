@@ -118,3 +118,44 @@ test("S-114: config — terms reads small and inside the daily cap; review-only 
   assert.ok((c.terms_reads_per_run ?? 0) >= 1 && (c.terms_reads_per_run ?? 0) <= 5);
   assert.ok((c.review_only_hours ?? 0) > 24);
 });
+
+test("Q70: a date without a year = nearest same day on or after the post; > 10 months later = unknown; a stated year stays", async () => {
+  const { resolveExpiry, isExpired, expiryUnknown, OfferIndex, EXPIRY_UNKNOWN_FA, EXPIRED_LABEL_FA } = await import("../src/ai/offers.js");
+  // the Pika case: «تا ۱ ژانویه» posted 20 Dec 2026, the model wrote 2025
+  assert.deepEqual(resolveExpiry("2025-01-01", "free access until January 1", "2026-12-20T09:00:00Z"), { date: "2027-01-01", unknown: false });
+  assert.deepEqual(resolveExpiry("2026-12-20", "until December 20", "2026-12-20T09:00:00Z"), { date: "2026-12-20", unknown: false }); // same day counts
+  assert.deepEqual(resolveExpiry("2026-01-01", "until January 1", "2027-01-05T09:00:00Z"), { date: null, unknown: true }); // manager's example
+  assert.deepEqual(resolveExpiry("2025-01-01", "until January 1, 2025", "2026-12-20T09:00:00Z"), { date: "2025-01-01", unknown: false }); // year written: as is
+  assert.deepEqual(resolveExpiry("2027-03-30", "до 30.03.27", "2026-12-20T09:00:00Z"), { date: "2027-03-30", unknown: false });
+  assert.deepEqual(resolveExpiry("2025-01-01", null, "2026-12-20T09:00:00Z"), { date: "2025-01-01", unknown: false }); // no quote kept: unchanged
+  const now = new Date("2026-12-21T10:00:00Z");
+  const pika = { expires_at: "2025-01-01", evidence: { expires_at: "free until January 1" }, first_seen: "2026-12-20T09:00:00Z" };
+  assert.equal(isExpired(pika, now), false);
+  const unk = { expires_at: "2026-01-01", evidence: { expires_at: "until January 1" }, first_seen: "2026-01-05T09:00:00Z" };
+  assert.equal(isExpired(unk, now), false); assert.equal(expiryUnknown(unk), true);
+  const idx = new OfferIndex();
+  const base = { provider: "Acme", title_fa: "x", what_you_get_fa: "Acme Orion 5 credits", official_url: "https://acme.example/", conditions_fa: [], sources: ["s"] };
+  const a = idx.add({ ...base, ...unk } as unknown as Candidate, "t", now);
+  assert.equal(a.offer.label, EXPIRY_UNKNOWN_FA); // review list, neither live nor expired
+  const b = idx.add({ ...base, provider: "Beta", what_you_get_fa: "Beta Nova 9 credits", expires_at: "2026-12-01", evidence: { expires_at: "until 1 December 2026" }, first_seen: "2026-11-20T00:00:00Z" } as unknown as Candidate, "t", now);
+  assert.equal(b.offer.label, EXPIRED_LABEL_FA);
+});
+
+test("Q71: an invite code in the path → the clean home page of the same official site; guard catches path codes", async () => {
+  const { referralFix, OfferIndex } = await import("../src/ai/offers.js");
+  const { guardReason } = await import("../src/output/review.js");
+  const { parseSensitive } = await import("../src/lib/sensitive.js");
+  assert.deepEqual(referralFix("https://pickle.com/i/K5SB4VXQZ6KW"), { url: "https://pickle.com/", changed: true });
+  assert.deepEqual(referralFix("https://app.example.ai/invite/abcd1234/"), { url: "https://app.example.ai/", changed: true });
+  assert.deepEqual(referralFix("https://www.krea.ai/pricing"), { url: "https://www.krea.ai/pricing", changed: false });
+  assert.equal(referralFix("https://www.reddit.com/r/LocalLLaMA/").changed, false);
+  assert.deepEqual(referralFix("http://10.0.0.1/ref/abcd"), { url: null, changed: true }); // no safe clean page → private
+  const s = parseSensitive(JSON.stringify({ names: [], avoid: [] }));
+  assert.equal(guardReason("link https://pickle.com/i/K5SB4VXQZ6KW", s), "referral");
+  assert.equal(guardReason("link https://pickle.com/", s), null);
+  const idx = new OfferIndex();
+  const r = idx.add({ provider: "Pickle", title_fa: "x", what_you_get_fa: "Pickle agent", official_url: "https://pickle.com/i/K5SB4VXQZ6KW", conditions_fa: [], sources: ["s"], expires_at: null } as unknown as Candidate, "t", new Date());
+  assert.equal(r.offer.card.official_url, "https://pickle.com/"); assert.equal(r.offer.card.referral_replaced, true); assert.ok(!r.offer.guard);
+  const f = finishExtract(item({ id: "p", text: "Pickle agent free trial", links: ["https://pickle.com/i/K5SB4VXQZ6KW"] }), S, { provider: "Pickle", what_you_get_fa: "Pickle agent", official_url: "https://pickle.com/i/K5SB4VXQZ6KW", kind: "tool_app", evidence: { what_you_get_fa: "Pickle agent free trial" } }, CTX, ["https://pickle.com/i/K5SB4VXQZ6KW"]);
+  assert.ok(f.ok); assert.equal(f.candidate.official_url, "https://pickle.com/"); assert.equal(f.candidate.referral_replaced, true);
+});

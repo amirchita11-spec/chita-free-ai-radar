@@ -788,3 +788,5 @@ Tech: src/ai/offers.ts · routeCards/loadOfferIndex in src/radar.ts · state/rev
 - ۲۰۲۶-۱۲-۲۱ (س-۱۱۳): سه نشانی رسمی جایگزین نشست (شروع تازه با پایه)، خوراک ROCm و خوراک سرنخ انجمن وی‌زیرو، دو منبع ردیت از آرکتیک‌شیفت (روزانه ۰۵:۰۰، ≤۲ درخواست، ≥۵ ثانیه، توقف با ۴۲۹، فقط سرنخ). پیوند ردیت فقط خصوصی. ۱۲۹ از ۱۲۹. گزارش سه‌روزه‌ی ردیت زمان‌بندی شد.
 Tech: src/collectors/arctic.ts · urlHash/replaced_url in src/collectors/index.ts · isLeadOnlyLink in src/radar.ts · ARCHIVE_LAG_FLAG in src/ai/queue.ts · tests/s113.test.ts
 - ۲۰۲۶-۱۲-۲۱ ۱۶:۴۰: به خواست مدیر، متن کامل ۱۰ کارت زنده (همان شکلی که کد کارت می‌سازد) در گفتگوی پروژه و گفتگوی اصلی فرستاده شد؛ نگهبان، پرهیز، منابع حساس و مخزن‌های شکار: صفر برخورد. هیچ تغییری در وضعیت یا انتشار.
+- ۲۰۲۶-۱۲-۲۱ (س-۱۱۴): افزوده‌ی سند ۳.۲ و ساختار تازه‌ی کارت (دسته، روش استفاده، کلید، پنج شرط، نشان سبز/زرد/قرمز، خواندن صفحه‌ی شرایط، راهنما از صفحه‌ی رسمی) و چهار اصلاح. ۱۳۸ از ۱۳۸. انتشار بسته.
+Tech: commit 4431f67 · src/ai/details.ts · src/output/card32.ts · src/rework.ts · .github/workflows/rework.yml · tests/s114.test.ts
