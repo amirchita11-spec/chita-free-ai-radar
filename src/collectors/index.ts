@@ -1,5 +1,6 @@
 // Phase 2 pipeline: collect → normalize → dedupe (two levels). Each source runs on its own;
 // one failing source never stops the others (builder rule 7).
+import { arcticStats, readArctic } from "./arctic.js";
 import { createHash, createHmac } from "node:crypto";
 import { vaultKey } from "../lib/vault.js";
 import type { CollectSettings, CollectSummary, Draft, RawItem, SourceConfig, SourceState, SourcesFile } from "../lib/types.js";
@@ -99,6 +100,8 @@ export async function runCollector(src: SourceConfig, s: CollectSettings, net: N
       const r = await net.fetchText(src.url, { headers: { accept: "text/html" } });
       return parseRelayCards(r.text, r.url, max);
     }
+    case "arctic_shift":
+      return readArctic(src, net);
     case "official_page":
     case "data_diff":
       throw new Error(`${src.collector} is read by collectAll (needs the stored snapshot)`);
@@ -112,9 +115,12 @@ function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
   return Promise.race([p, new Promise<T>((_, rej) => { t = setTimeout(() => rej(new Error(`source timeout after ${ms} ms`)), ms); })]).finally(() => clearTimeout(t));
 }
 
+/** S-113: short hash of a source address (the state shows that it changed, never the address). */
+export function urlHash(u: string): string { return createHash("sha256").update("chita-src-url\n").update(u).digest("hex").slice(0, 16); }
+
 function freshState(src: SourceConfig, prev?: SourceState): SourceState {
   return {
-    group: src.group, type: src.type, enabled: src.enabled,
+    group: src.group, type: src.type, enabled: src.enabled, ...(src.sensitive ? {} : { url_hash: urlHash(src.url) }), // a short hash, never an address on the public data branch
     state: prev?.state ?? "ok", disabled_reason: prev?.disabled_reason ?? null, waiting_label: src.waiting_label ?? null,
     needs_bypass: prev?.needs_bypass ?? src.needs_bypass, recent: prev?.recent ?? [],
     rung: prev?.rung ?? null, rung_checked_at: prev?.rung_checked_at ?? null, page_checked_on: prev?.page_checked_on ?? null, skip_reason: null,
@@ -218,6 +224,17 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
   const bypass: CollectSummary["bypass"] = { needed: 0, read: 0, by_rung: {}, needs_proxy: [], solver_started: false, ms: 0, excluded: [] };
   const useLadder = !!opts.ladder && s.bypass_available;
 
+  // S-113: a source whose address changed starts fresh at the new one (state and stored page), so its first read
+  // there is a baseline and an old failure label does not hold it back.
+  {
+    const prevStates = { ...opts.prevStates };
+    const prevPages = opts.pages ? { ...opts.pages } : opts.pages;
+    for (const src of cfg.sources) {
+      const p = prevStates[src.id];
+      if (p && !src.sensitive && (p.url_hash ?? urlHash(src.replaced_url ?? src.url)) !== urlHash(src.url)) { delete prevStates[src.id]; if (prevPages) delete prevPages[src.id]; }
+    }
+    opts = { ...opts, prevStates, pages: prevPages };
+  }
   const sources = cfg.sources.map((src) =>
     opts.breakSource && src.id === opts.breakSource ? { ...src, url: `https://broken-source-test.invalid/${src.id}`, repo: "broken-source-test/does-not-exist-404", enabled: true } : src,
   );
@@ -246,8 +263,9 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
     }
     const t0 = Date.now();
     st.last_attempt = iso;
-    const from = useLadder ? startRung(st, now, s) : 1;
-    const lad = useLadder ? opts.ladder!.forSource(from) : null;
+    const ladderOk = useLadder && src.collector !== "arctic_shift"; // an API with a 429 rule: never the browser
+    const from = ladderOk ? startRung(st, now, s) : 1;
+    const lad = ladderOk ? opts.ladder!.forSource(from) : null;
     const got: { etag?: string | null; lm?: string | null } = {};
     const conditional = !opts.probe && (src.collector === "feed" || (src.collector === "data_diff" && opts.pages?.[src.id] !== undefined));
     const srcNet = sourceNet(lad?.net ?? net, src, st, conditional, got);
@@ -274,6 +292,7 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
       if (scheduleOf(src) !== "hourly") st.page_checked_on = tehranParts(now).date;
       if (src.gate_source) st.gate_last = gateNewest ?? st.gate_last ?? null;
       if (got.etag !== undefined) { st.http_etag = got.etag; st.http_last_modified = got.lm ?? null; }
+      if (src.collector === "arctic_shift") { const a = arcticStats.get(src.id); st.last_requests = a?.requests ?? 0; st.last_429 = a?.rate_limited ?? 0; }
       perSource.push({ src, drafts });
       st.state = "ok"; st.last_ok = iso; st.fail_count = 0; st.retry_after = null; st.last_error = null;
       st.needs_bypass = false; st.disabled_reason = null; st.last_count = drafts.length;

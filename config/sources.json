@@ -3123,13 +3123,15 @@
       "group": "vav",
       "type": "official_page",
       "collector": "official_page",
-      "url": "https://platform.stepfun.com/docs/zh/pricing/details",
+      "url": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
       "weight": 3,
       "enabled": true,
       "needs_bypass": false,
-      "provider": "platform.stepfun.com",
+      "provider": "platform.stepfun.ai",
       "trial": true,
-      "trial_since": "2026-12-19"
+      "trial_since": "2026-12-19",
+      "replaced_url": "https://platform.stepfun.com/docs/zh/pricing/details",
+      "note_s113": "manager Q69 (2026-12-21): alternate official address; first read at the new address is a baseline"
     },
     {
       "id": "vav-vercel-ai-gateway",
@@ -3318,13 +3320,15 @@
       "group": "vav",
       "type": "official_page",
       "collector": "official_page",
-      "url": "https://v0.app/pricing",
+      "url": "https://v0.app/docs/pricing",
       "weight": 3,
       "enabled": true,
       "needs_bypass": false,
       "provider": "v0.app",
       "trial": true,
-      "trial_since": "2026-12-19"
+      "trial_since": "2026-12-19",
+      "replaced_url": "https://v0.app/pricing",
+      "note_s113": "manager Q69 (2026-12-21): alternate official address; first read at the new address is a baseline"
     },
     {
       "id": "vav-replit",
@@ -3721,13 +3725,15 @@
       "group": "vav",
       "type": "official_page",
       "collector": "official_page",
-      "url": "https://www.amd.com/en/developer/ai-dev-program.html",
+      "url": "https://developer.amd.com/ai-developer-program/",
       "weight": 3,
       "enabled": true,
       "needs_bypass": false,
       "provider": "amd.com",
       "trial": true,
-      "trial_since": "2026-12-19"
+      "trial_since": "2026-12-19",
+      "replaced_url": "https://www.amd.com/en/developer/ai-dev-program.html",
+      "note_s113": "manager Q69 (2026-12-21): alternate official address; first read at the new address is a baseline"
     },
     {
       "id": "warn-agentrouter",
@@ -3809,6 +3815,70 @@
       "trial_since": "2026-12-19",
       "lead_only": true,
       "hunt": true
+    },
+    {
+      "id": "vav-amd-rocm-blog",
+      "group": "vav",
+      "type": "feed",
+      "collector": "feed",
+      "url": "https://rocm.blogs.amd.com/blog/atom.xml",
+      "weight": 3,
+      "enabled": true,
+      "needs_bypass": false,
+      "provider": "amd.com",
+      "schedule": "daily",
+      "trial": true,
+      "trial_since": "2026-12-21",
+      "note_s113": "manager Q69: AMD ROCm blog feed beside the program page"
+    },
+    {
+      "id": "he-v0-community",
+      "group": "he",
+      "type": "feed",
+      "collector": "feed",
+      "url": "https://community.vercel.com/c/v0/59.rss",
+      "weight": 1,
+      "enabled": true,
+      "needs_bypass": false,
+      "schedule": "daily",
+      "lead_only": true,
+      "trial": true,
+      "trial_since": "2026-12-21",
+      "note_s113": "manager Q69: v0 community forum, lead only"
+    },
+    {
+      "id": "reddit-arctic-localllama",
+      "group": "he",
+      "type": "feed",
+      "collector": "arctic_shift",
+      "url": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=LocalLLaMA",
+      "weight": 1,
+      "enabled": true,
+      "needs_bypass": false,
+      "schedule": "daily",
+      "lead_only": true,
+      "trial": true,
+      "trial_since": "2026-12-21",
+      "pause_ms": 5000,
+      "max_requests": 2,
+      "note_s113": "manager 2026-12-21: Reddit via the public Arctic Shift archive (no key, no login); daily 05:00 Tehran, at most 2 requests, >=5 s apart, 429 stops; 7-day rule by post date; Reddit link private only"
+    },
+    {
+      "id": "reddit-arctic-singularity",
+      "group": "he",
+      "type": "feed",
+      "collector": "arctic_shift",
+      "url": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=singularity",
+      "weight": 1,
+      "enabled": true,
+      "needs_bypass": false,
+      "schedule": "daily",
+      "lead_only": true,
+      "trial": true,
+      "trial_since": "2026-12-21",
+      "pause_ms": 5000,
+      "max_requests": 2,
+      "note_s113": "manager 2026-12-21: Reddit via the public Arctic Shift archive (no key, no login); daily 05:00 Tehran, at most 2 requests, >=5 s apart, 429 stops; 7-day rule by post date; Reddit link private only"
     }
   ]
 }

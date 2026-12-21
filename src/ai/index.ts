@@ -36,7 +36,7 @@ export interface AiRunSummary {
 }
 
 /** S-100: per-source counts since the AI step was switched on (share of free/trial and yield per source). */
-export interface SourceYield { screened: number; free: number; trial: number; irrelevant: number; dropped: number; candidates: number; duplicates: number }
+export interface SourceYield { screened: number; free: number; trial: number; irrelevant: number; dropped: number; candidates: number; duplicates: number; /** S-113: dropped by the 7-day rule */ too_old?: number }
 export interface AiState extends AiStatusUsage {
   rejects: Reject[];
   /** S-100: first run with ai_enabled (the first 24 hours use backlog_archive_days_first_day). */

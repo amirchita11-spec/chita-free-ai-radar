@@ -49,7 +49,7 @@ export interface Source {
 }
 
 /** How a source is read in phase 2. */
-export type CollectorKind = "github_list" | "web_list" | "telegram" | "feed" | "change_feed" | "openrouter_models" | "models_dev" | "official_page" | "relay_cards" | "data_diff";
+export type CollectorKind = "github_list" | "web_list" | "telegram" | "feed" | "change_feed" | "openrouter_models" | "models_dev" | "official_page" | "relay_cards" | "data_diff" | "arctic_shift";
 
 /** S-097 (SPEC §6 load rule): how often a source is read. official_page is always daily. */
 export type Schedule = "hourly" | "daily" | "weekly";
@@ -87,6 +87,9 @@ export interface SourceConfig {
   low_trust?: boolean; // low trust (grey relay talk)
   hunt?: boolean; // step 4: a ح lead source; GitHub repo references go only to the encrypted hunt inbox
   sensitive?: boolean; // S-098: from the repo secret only (groups lead / box); opaque id, never named anywhere
+  replaced_url?: string; // S-113: the address this source used before; the first read at the new one starts fresh (baseline)
+  pause_ms?: number; // arctic_shift: least time between two requests to the archive (default 5000)
+  max_requests?: number; // arctic_shift: pages of 100 per read (default 2)
 }
 
 export interface EventPrefixes {
@@ -188,6 +191,9 @@ export interface SourceState {
   gate_last?: string | null; // S-097: newest entry of the gate feed when the big file was last read
   last_bytes?: number; // S-097: size of the last response (load rule check)
   not_modified?: boolean; // S-097: last attempt answered 304
+  url_hash?: string; // S-113: short hash of the address the stored state belongs to (never the address)
+  last_requests?: number; // arctic_shift: requests of the last read
+  last_429?: number; // arctic_shift: 429 answers of the last read (stops the read)
 }
 
 export interface CollectSummary {

@@ -28,6 +28,12 @@ export const AI_ARCHIVE_PATH = "state/ai-archive.json";
  * every run. Built once from AI_REVIEW_PATH when it is not there yet. */
 export const AI_OFFERS_PATH = "state/review/ai-offers.enc";
 
+/** Q67 (manager, 2026-12-21): Reddit (and its short links) is a lead, never the link of a public card. */
+export function isLeadOnlyLink(u: string | null | undefined): boolean {
+  if (!u) return false;
+  try { return /(^|\.)(reddit\.com|redd\.it|redditmedia\.com)$/i.test(new URL(u).hostname); } catch { return false; }
+}
+
 /** S-112: where each new card goes. A copy of an offer already listed only adds its sources to that card; an expired
  * card goes only to the private list with «تمام‌شده»; review-only or a guard hit → private list; else public. */
 export function routeCards(cards: Candidate[], index: OfferIndex, reviewOnly: boolean, now: Date, guard: (c: Candidate) => GuardReason | null) {
@@ -42,11 +48,12 @@ export function routeCards(cards: Candidate[], index: OfferIndex, reviewOnly: bo
     if (!added.isNew) {
       folded++;
       // a known offer first seen while review-only may go public once, later, as its one card
-      if (!reviewOnly && !g && !added.offer.guard && !ex && !added.offer.published) { added.offer.published = true; publicCards.push(added.offer.card); }
+      if (!reviewOnly && !g && !added.offer.guard && !ex && !isLeadOnlyLink(added.offer.card.official_url) && !added.offer.published) { added.offer.published = true; publicCards.push(added.offer.card); }
       continue;
     }
     if (ex) expired++;
-    if (reviewOnly || g || ex) toReview.push({ candidate: c, guard: g, ...(ex ? { label: EXPIRED_LABEL_FA } : {}) });
+    const leadLink = isLeadOnlyLink(c.official_url); // manager (Q67): a Reddit link stays private; public cards carry the official source only
+    if (reviewOnly || g || ex || leadLink) toReview.push({ candidate: c, guard: g, ...(ex ? { label: EXPIRED_LABEL_FA } : {}) });
     else { added.offer.published = true; publicCards.push(c); }
   }
   return { toReview, publicCards, folded, expired };
@@ -134,6 +141,8 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
       const q = updateQueue(prevQ.items, r.items.map((i) => toAiItem(i, srcById)), start);
       let queue = q.queue;
       const aiState = status.ai?.state ?? emptyAiState();
+      // S-113: per-source count of posts dropped by the 7-day rule (post date), for the source reports
+      for (const [id, n] of Object.entries(q.dropped_by_source ?? {})) { const y = ((aiState.yield ??= {})[id] ??= { screened: 0, free: 0, trial: 0, irrelevant: 0, dropped: 0, candidates: 0, duplicates: 0 }); y.too_old = (y.too_old ?? 0) + n; }
       let last = status.ai?.last ?? null;
       if (o.chain.ai_enabled) {
         // S-099: newest first; items older than backlog_archive_days are archived without AI.

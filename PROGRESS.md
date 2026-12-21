@@ -785,3 +785,5 @@ Tech: src/lib/url.ts expandIPv6, isPrivateIp (v6 embedded IPv4), trailing-dot ho
 Tech: SOLVER_IMAGE ghcr.io/flaresolverr/flaresolverr:v3.5.2@sha256:c80ae007ce2c… · createRouteGuard
 - ۲۰۲۶-۱۲-۲۱ (س-۱۱۲، دستور مدیر ۱۵:۵۴): انتشار تأیید نشد، حالت فقط‌بررسی ماند. یکی‌سازی بعد از هوش مصنوعی با ارائه‌دهنده + خود پیشنهاد، و برچسب «تمام‌شده» برای منقضی (هرگز در فایل عمومی). ۱۲۱ از ۱۲۱ آزمون. داده‌ی واقعی: ۳۹۳ کارت → ۳۰۴ پیشنهاد؛ پیشنهاد ۴۳باره یک کارت؛ ۱۴ پیشنهاد تمام‌شده.
 Tech: src/ai/offers.ts · routeCards/loadOfferIndex in src/radar.ts · state/review/ai-offers.enc · tests/s112.test.ts
+- ۲۰۲۶-۱۲-۲۱ (س-۱۱۳): سه نشانی رسمی جایگزین نشست (شروع تازه با پایه)، خوراک ROCm و خوراک سرنخ انجمن وی‌زیرو، دو منبع ردیت از آرکتیک‌شیفت (روزانه ۰۵:۰۰، ≤۲ درخواست، ≥۵ ثانیه، توقف با ۴۲۹، فقط سرنخ). پیوند ردیت فقط خصوصی. ۱۲۹ از ۱۲۹. گزارش سه‌روزه‌ی ردیت زمان‌بندی شد.
+Tech: src/collectors/arctic.ts · urlHash/replaced_url in src/collectors/index.ts · isLeadOnlyLink in src/radar.ts · ARCHIVE_LAG_FLAG in src/ai/queue.ts · tests/s113.test.ts
