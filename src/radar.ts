@@ -7,7 +7,7 @@ import { applyRun, readStatus, writeStatus } from "./lib/status.js";
 import { appendRaw, GROUPS_PATH, pruneRaw, readJson, readPages, SEEN_PATH, writeJsonSorted, writePages } from "./lib/store.js";
 import type { Ladder } from "./bypass/index.js";
 import { collectAll, pruneGroups, pruneSeen, type GroupIndex, type SeenIndex } from "./collectors/index.js";
-import { countOutcome, countScreen, emptyAiState, runAi } from "./ai/index.js";
+import { countOutcome, countScreen, emptyAiState, runAi, UNFINISHED_FA } from "./ai/index.js";
 import { EXPIRED_LABEL_FA, EXPIRY_UNKNOWN_FA, expiryUnknown, isExpired, mergePublic, OfferIndex, referralFix, type ReviewOffer } from "./ai/offers.js";
 import type { ChainCfg, HttpPost } from "./ai/chain.js";
 import { prepareBacklog, toAiItem, updateQueue } from "./ai/queue.js";
@@ -27,6 +27,8 @@ export const AI_ARCHIVE_PATH = "state/ai-archive.json";
 /** S-112: the private review list as one card per offer (copies counted, «تمام‌شده» label), one sealed line, rewritten
  * every run. Built once from AI_REVIEW_PATH when it is not there yet. */
 export const AI_OFFERS_PATH = "state/review/ai-offers.enc";
+/** Q73: items whose extraction failed only while the first AI service was busy, after two retries (sealed, private) */
+export const AI_UNFINISHED_PATH = "state/review/ai-unfinished.enc";
 
 /** Q67 (manager, 2026-12-21): Reddit (and its short links) is a lead, never the link of a public card. */
 export function isLeadOnlyLink(u: string | null | undefined): boolean {
@@ -197,6 +199,7 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
           const file = join(o.dataDir, AI_REVIEW_PATH);
           await mkdir(dirname(file), { recursive: true });
           if (toReview.length) { await appendFile(file, seal({ at, review_only: reviewOnly, cards: toReview }, secret) + "\n", "utf8"); stored = true; }
+          if (res.unfinished.length) await appendFile(join(o.dataDir, AI_UNFINISHED_PATH), seal({ at, label: UNFINISHED_FA, items: res.unfinished }, secret) + "\n", "utf8");
           index.relabelAll(start);
           await writeFile(join(o.dataDir, AI_OFFERS_PATH), seal({ at, offers: index.offers }, secret) + "\n", "utf8");
         }
@@ -205,7 +208,7 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
           await writeJsonSorted(o.dataDir, OFFERS_PATH, { candidates: mergePublic(prevOffers?.candidates ?? [], publicCards, start) } as Record<string, unknown>);
         }
         const ic = index.counts();
-        last = { ...last, review: { review_only: reviewOnly, to_review: toReview.length, stored, public: publicCards.length, guard_rejected: Object.values(guardBy).reduce((a, b) => a + b, 0), guard_by_reason: guardBy, duplicates_folded: folded, expired: expiredNow, offers_total: ic.offers, offers_expired: ic.expired } };
+        last = { ...last, review: { review_only: reviewOnly, to_review: toReview.length, stored, public: publicCards.length, guard_rejected: Object.values(guardBy).reduce((a, b) => a + b, 0), guard_by_reason: guardBy, duplicates_folded: folded, expired: expiredNow, offers_total: ic.offers, offers_expired: ic.expired, recheck: index.recheck } };
       }
       await writeJsonSorted(o.dataDir, AI_QUEUE_PATH, { items: queue } as Record<string, unknown>);
       status = { ...status, ai: { last, state: aiState } };

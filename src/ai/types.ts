@@ -19,6 +19,10 @@ export interface AiItem {
   collected_at: string;
   /** S-100: the main link (host + path) found by the collector; used only to find copies of one offer. */
   official_key?: string | null;
+  /** Q73: times this item was kept in the queue because the first AI service was busy (503/429) and the fallback's answer was rejected */
+  ai_retry?: number;
+  /** Q73: the screening answer kept for the retry, so the retry does not screen again */
+  retry_screen?: unknown;
 }
 
 /** A candidate offer (SPEC §5 fields) — status is always "unverified" in phase 4 (D-076). */
@@ -74,6 +78,8 @@ export interface Candidate {
   posted_at?: string;
   /** Q70: the year-less date landed more than 10 months after the post: expiry unknown, review list only */
   expiry_unknown?: boolean;
+  /** Q74: the quick-start or guide page the steps came from (key cards) */
+  guide_url?: string;
   /** Q71: an invite-code link was swapped for the clean home page of the same official site */
   referral_replaced?: boolean;
   details_collapsed?: boolean;

@@ -32,5 +32,6 @@ export function renderCard32(c: Candidate, v: CardView): string {
   L.push(`پیدا شده: ${faDate(c.first_seen)}`, `انقضا: ${c.expires_at ? faDate(c.expires_at) : "اعلام نشده"}`, `وضعیت: تأییدنشده`, `${TESTED_FA}: هنوز نه (فقط با آزمون دستی ما)`);
   L.push("منبع رسمی:", v.link ?? "ندارد");
   if (c.terms_url) L.push("صفحه‌ی شرایط که خوانده شد:", c.terms_url);
+  if (c.guide_url) L.push("صفحه‌ی راهنما که خوانده شد:", c.guide_url);
   return L.join("\n");
 }

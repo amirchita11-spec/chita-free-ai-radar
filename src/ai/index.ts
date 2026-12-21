@@ -3,7 +3,7 @@ import { hostOf } from "../lib/url.js";
 import { BudgetReached, CallCapReached, Chain, ChainExhausted, DailyStop, parseJsonAnswer, type AiStatusUsage, type CallAudit, type ChainCfg, type HttpPost } from "./chain.js";
 import { type EvidenceDetail, extractMany, extractOne, type ExtractCtx, type ExtractOutcome } from "./extract.js";
 import { clusterDuplicates } from "./dedupe.js";
-import { applyTerms, findTermsLink, needsTermsRead, TERMS_SYSTEM } from "./details.js";
+import { applyTerms, findDocsLink, findTermsLink, needsTermsRead, TERMS_SYSTEM } from "./details.js";
 import { htmlToText } from "../collectors/text.js";
 import { fencePost } from "./safety.js";
 import { preDrop } from "./safety.js";
@@ -32,12 +32,14 @@ export interface AiRunSummary {
   keepalive: string | null;
   /** س-۱۰۹: the 80 % daily stop was reached in this run (the AI step stopped for the day). */
   daily_stop?: string | null;
+  /** Q73: kept in the queue because the first service was busy / retried this run / sent to review as «ناتمام» */
+  retry?: { requeued: number; retried: number; unfinished: number };
   /** س-۱۱۴: official terms/FAQ pages read this run */
   terms_read?: number;
   /** س-۱۰۹: requests sent today (provider's quota day) per service, after this run. */
   requests_today?: Record<string, number>;
   /** س-۱۰۹: where this run's cards went (private review list or public data file) and the output guard counts. */
-  review?: { review_only: boolean; to_review: number; stored: boolean; public: number; guard_rejected: number; guard_by_reason: Record<string, number>; duplicates_folded?: number; expired?: number; offers_total?: number; offers_expired?: number };
+  review?: { review_only: boolean; to_review: number; stored: boolean; public: number; guard_rejected: number; guard_by_reason: Record<string, number>; duplicates_folded?: number; expired?: number; offers_total?: number; offers_expired?: number; recheck?: { kept: number; changed: number; kind: number; category: number; expiry: number } };
 }
 
 /** S-100: per-source counts since the AI step was switched on (share of free/trial and yield per source). */
@@ -89,7 +91,15 @@ export interface RunAiOptions {
   onAudit?: (audit: CallAudit[]) => void;
 }
 
-export interface RunAiResult { candidates: Candidate[]; queue: AiItem[]; summary: AiRunSummary }
+/** Q73: an item whose extraction failed only while the first service was busy, after its two retries: private review «ناتمام». */
+export interface Unfinished { item_id: string; source_id: string; url: string; title: string; reason: string; at: string }
+export interface RunAiResult { candidates: Candidate[]; queue: AiItem[]; summary: AiRunSummary; unfinished: Unfinished[] }
+export const UNFINISHED_FA = "ناتمام";
+export const RETRY_MAX = 2;
+/** Q73: did the first service of the extraction chain answer busy (503 or 429) for this item in this run? */
+export function busyFor(audit: CallAudit[], itemId: string, first: string): boolean {
+  return audit.some((a) => a.stage === "extract" && a.service === first && (a.status === 503 || a.status === 429 || a.status === "503" || a.status === "429") && a.tag.replace(/^terms:/, "").split(",").includes(itemId));
+}
 
 const REJECT_KEEP = 300;
 
@@ -103,12 +113,20 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
     calls: 0, ms: 0, stopped_by: null, services_log: [], keepalive: null,
   };
   const candidates: Candidate[] = [];
+  const unfinished: Unfinished[] = [];
   const done = new Set<string>();
+  // Q73: items kept for a retry enter at most retry_per_run per run (the rest wait); their screening answer is reused.
+  const retryCap = o.cfg.retry_per_run ?? 10;
+  const firstExtract = o.cfg.extract[0]?.id ?? "gemini";
+  const pre0 = new Map<string, ScreenOut>(o.prescreened ?? []);
+  let retryIn = 0;
+  const queueIn = o.queue.filter((i) => { if (!i.ai_retry) return true; if (retryIn >= retryCap) return false; retryIn++; if (i.retry_screen) pre0.set(i.id, i.retry_screen as ScreenOut); return true; });
+  sum.retry = { requeued: 0, retried: retryIn, unfinished: 0 };
   // S-100: copies of one offer go to the AI once (dedupe_before_ai); the copies wait on the item that is sent.
   const dupMembers = new Map<string, AiItem[]>();
-  let work = o.queue;
+  let work = queueIn;
   if (o.cfg.dedupe_before_ai) {
-    const d = clusterDuplicates(o.queue);
+    const d = clusterDuplicates(queueIn);
     work = d.reps;
     const byId = new Map(o.queue.map((i) => [i.id, i]));
     for (const [id, rep] of d.dupOf) dupMembers.set(rep, [...(dupMembers.get(rep) ?? []), byId.get(id)!]);
@@ -124,7 +142,7 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
     const n = Math.max(1, o.cfg.screen_batch_size);
     for (let k = 0; k < work.length; k += n) {
       const batch = work.slice(k, k + n);
-      const pre = o.prescreened ?? new Map<string, ScreenOut>();
+      const pre = pre0;
       const need = batch.filter((i) => !pre.has(i.id));
       let fresh: ScreenOut[] = [];
       // S-095: the audit tag names only items really sent to a model; keyword-layer drops never reach one.
@@ -161,7 +179,16 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
         group.forEach(({ item, s }, k) => {
           const out = outs[k]!;
           done.add(item.id);
-          if (!out.ok) { reject(item, out.reason); o.onItem?.(item, s, null, out.reason, out.detail); return; }
+          if (!out.ok) {
+            // Q73: rejected only after the first service was busy → back to the queue (twice at most), then private review «ناتمام»
+            if (busyFor(chain.audit, item.id, firstExtract)) {
+              const n = item.ai_retry ?? 0;
+              if (n < RETRY_MAX) { done.delete(item.id); item.ai_retry = n + 1; item.retry_screen = s; sum.retry!.requeued++; o.onItem?.(item, s, null, `kept in queue: first AI service busy (retry ${n + 1} of ${RETRY_MAX})`); return; }
+              unfinished.push({ item_id: item.id, source_id: item.source_id, url: item.url, title: item.title.slice(0, 200), reason: out.reason, at: sum.at });
+              sum.retry!.unfinished++; o.onItem?.(item, s, null, `${UNFINISHED_FA}: first AI service busy after ${RETRY_MAX} retries`); return;
+            }
+            reject(item, out.reason); o.onItem?.(item, s, null, out.reason, out.detail); return;
+          }
           out.candidate.ai.screen = "screen";
           const copies = dupMembers.get(item.id) ?? [];
           if (copies.length) out.candidate.sources = [...new Set([...out.candidate.sources, ...copies.map((c) => c.source_id)])];
@@ -188,7 +215,7 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
   sum.ms = now().getTime() - t0;
   sum.services_log = chain.log.slice(-20);
   o.onAudit?.(chain.audit);
-  return { candidates, queue: rest, summary: sum };
+  return { candidates, queue: rest, summary: sum, unfinished };
 }
 
 class Stop extends Error {}
@@ -201,8 +228,9 @@ export async function readTermsStep(chain: Chain, cards: Candidate[], t: NonNull
     if (!needsTermsRead(c)) continue;
     n++;
     let page: { html: string; url: string } | null = null;
+    let first: { html: string; url: string } | null = null;
     try {
-      const first = await t.fetch(c.official_url!);
+      first = await t.fetch(c.official_url!);
       if (!first) continue;
       const link = findTermsLink(first.html, first.url);
       page = link ? (await t.fetch(link)) ?? first : first;
@@ -214,6 +242,20 @@ export async function readTermsStep(chain: Chain, cards: Candidate[], t: NonNull
       const res = await chain.chat("extract", [{ role: "system", content: TERMS_SYSTEM }, { role: "user", content: `<page url="${page.url}">\n${fencePost(text, 6000)}\n</page>` }], 700);
       cards[i] = applyTerms(c, parseJsonAnswer(res.text), text, page.url);
       sum.terms_read = (sum.terms_read ?? 0) + 1;
+      // Q74: a key card whose terms page gave no steps reads the quick-start or official guide of the same domain, inside the same cap
+      if (cards[i]!.kind === "api_key" && !(cards[i]!.guide_fa ?? []).length && n < t.max) {
+        const docs = findDocsLink(page.html, page.url, [page.url]) ?? (first && first !== page ? findDocsLink(first.html, first.url, [page.url]) : null);
+        const dp = docs ? await t.fetch(docs).catch(() => null) : null;
+        const dt = dp ? htmlToText(dp.html).slice(0, 6000) : "";
+        if (dp && dt.length >= 80) {
+          n++;
+          chain.tag = `terms:${c.item_id}`;
+          const r2 = await chain.chat("extract", [{ role: "system", content: TERMS_SYSTEM }, { role: "user", content: `<page url="${dp.url}">\n${fencePost(dt, 6000)}\n</page>` }], 700);
+          const withGuide = applyTerms(cards[i]!, parseJsonAnswer(r2.text), dt, page.url);
+          if ((withGuide.guide_fa ?? []).length) cards[i] = { ...withGuide, guide_url: dp.url };
+          sum.terms_read = (sum.terms_read ?? 0) + 1;
+        }
+      }
     } catch (err) {
       if (err instanceof ChainExhausted) break;
       if (err instanceof CallCapReached || err instanceof BudgetReached || err instanceof DailyStop) throw err;

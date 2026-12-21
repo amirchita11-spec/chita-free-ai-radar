@@ -48,6 +48,8 @@ export interface ChainCfg {
   review_only_hours?: number;
   /** س-۱۱۴: official terms/FAQ reads per run for new cards (each is one AI request in the daily cap) */
   terms_reads_per_run?: number;
+  /** Q73: items kept for a retry (first service busy) that may enter one run */
+  retry_per_run?: number;
   screen: LinkCfg[];
   extract: LinkCfg[];
 }

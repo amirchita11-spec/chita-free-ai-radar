@@ -52,13 +52,15 @@ const cards = res.candidates.map((c) => {
   return { candidate: c, text, guard: text ? guardReason(`${text}\n${JSON.stringify(c)}`, sens) : null, rule: v.card ? null : (v as { reason: string }).reason };
 });
 const rejects = state.rejects.filter((r) => ids.has(r.item_id)).map((r) => ({ item_id: r.item_id, reason: r.reason }));
+// Q73: an item kept for a retry (first service busy) is not rejected here: it is shown as «ناتمام»
+const unfinished = [...res.queue.filter((i) => ids.has(i.id)).map((i) => ({ item_id: i.id, label: "ناتمام", reason: "first AI service busy" })), ...res.unfinished.map((u) => ({ item_id: u.item_id, label: "ناتمام", reason: u.reason }))];
 const missing = [...ids].filter((id) => !raw.some((r) => r.id === id));
 const used: Record<string, number> = {};
 for (const [svc, days] of Object.entries(state.usage)) for (const [d, u] of Object.entries(days)) { const b = before[svc]?.[d]?.calls ?? 0; if (u.calls - b) used[`${svc} ${d}`] = u.calls - b; }
 await mkdir(join(dataDir, "state/review"), { recursive: true });
-await appendFile(join(dataDir, "state/review/rework-sample.enc"), seal({ at: new Date().toISOString(), cards, rejects, missing, summary: res.summary, used, audit }, secret) + "\n", "utf8");
+await appendFile(join(dataDir, "state/review/rework-sample.enc"), seal({ at: new Date().toISOString(), cards, rejects, unfinished, missing, summary: res.summary, used, audit }, secret) + "\n", "utf8");
 // public log: counts only
 const by: Record<string, number> = {};
 for (const a of audit as { stage: string; service: string; outcome: string; status: unknown }[]) { const k = `${a.stage}/${a.service}/${a.outcome}/${a.status}`; by[k] = (by[k] ?? 0) + 1; }
 console.log(`rework audit: ${JSON.stringify(by)}`);
-console.log(`rework: items ${items.length}/${ids.size}, cards ${cards.length}, rejected ${rejects.length}, missing ${missing.length}, guard hits ${cards.filter((c) => c.guard).length}, terms read ${res.summary.terms_read ?? 0}, requests ${JSON.stringify(used)}, stopped ${res.summary.stopped_by ?? "no"}`);
+console.log(`rework: items ${items.length}/${ids.size}, cards ${cards.length}, rejected ${rejects.length}, unfinished ${unfinished.length}, missing ${missing.length}, guard hits ${cards.filter((c) => c.guard).length}, terms read ${res.summary.terms_read ?? 0}, requests ${JSON.stringify(used)}, stopped ${res.summary.stopped_by ?? "no"}`);

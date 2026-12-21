@@ -40,7 +40,7 @@ export function readRequirements(raw: unknown, text: string, prev: Requirements 
     const x = o[k];
     const v = typeof x === "string" ? x : x?.v;
     const q = typeof x === "object" && x ? s(x.evidence) : null;
-    if ((v === "yes" || v === "no") && q && quoteInSource(q, text)) { req[k] = v; evidence[`req_${k}`] = q; }
+    if ((v === "yes" || v === "no") && q && quoteInSource(q, text) && quoteSupports(k, v, q)) { req[k] = v; evidence[`req_${k}`] = q; }
   }
   return { req, evidence };
 }
@@ -144,7 +144,7 @@ Answer with exactly ONE JSON object:
 /** Needs a terms read: student or course offers, or any requirement still unchecked; only with an official link. */
 export function needsTermsRead(c: Candidate): boolean {
   if (!c.official_url || c.terms_read) return false;
-  if (c.kind === "student" || c.kind === "course") return true;
+  if (c.kind === "student" || c.kind === "course" || c.kind === "api_key") return true; // Q74: key cards need a guide
   return REQ_KEYS.some((k) => (c.requirements ?? UNCHECKED_REQ)[k] === "unchecked");
 }
 
@@ -163,6 +163,23 @@ export function findTermsLink(html: string, base: string): string | null {
   return null;
 }
 
+/** Q74: a quick-start or official guide link on the same site (for key cards whose terms page gave no steps), else null. */
+export function findDocsLink(html: string, base: string, not: string[] = []): string | null {
+  let host: string;
+  try { host = new URL(base).hostname.replace(/^www\./, ""); } catch { return null; }
+  const root = host.split(".").slice(-2).join(".");
+  for (const m of html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]{0,120}?)<\/a>/gi)) {
+    const href = m[1]!, label = m[2]!.replace(/<[^>]+>/g, " ");
+    if (!/(quick[\s-]?start|getting[\s-]?started|get[\s-]?started|docs?\b|documentation|guide|api[\s-]?reference|راهنما|شروع)/i.test(`${href} ${label}`)) continue;
+    try {
+      const u = new URL(href, base);
+      const h = u.hostname.replace(/^www\./, "");
+      if (u.protocol === "https:" && (h === host || h.endsWith(`.${root}`) || h === root) && u.href !== base && !not.includes(u.href.split("#")[0]!)) return u.href.split("#")[0]!;
+    } catch { /* skip */ }
+  }
+  return null;
+}
+
 /** Applies a terms-page answer: requirements only with quotes from the page, guide only when its quote is on the page. */
 export function applyTerms(c: Candidate, raw: unknown, pageText: string, termsUrl: string): Candidate {
   const o = (raw && typeof raw === "object" ? raw : {}) as { requirements?: unknown; guide_fa?: unknown; guide_evidence?: unknown };
@@ -171,4 +188,108 @@ export function applyTerms(c: Candidate, raw: unknown, pageText: string, termsUr
   const steps = Array.isArray(o.guide_fa) && gq && quoteInSource(gq, pageText) ? safeSteps((o.guide_fa as unknown[]).filter((x): x is string => typeof x === "string").slice(0, 5)).steps : [];
   const guide = steps.length >= 3 ? steps.map(intlCardWording) : [];
   return { ...c, requirements: req, badge: computeBadge(req, c.needs_vpn), guide_fa: guide, terms_url: termsUrl, terms_read: true, evidence: { ...c.evidence, ...evidence, ...(guide.length ? { guide: gq! } : {}) } };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Q74 (manager, 2026-12-21 23:54). A requirement's «بله» or «نه» stands only when its quote names that requirement
+// (card or payment, phone, university, country …) AND says which way; a negation word alone is not enough. Otherwise
+// «بررسی نشده». The quote may come from the official post or the terms page.
+const REQ_TOPIC: Record<(typeof REQ_KEYS)[number], RegExp> = {
+  intl_card: /credit[\s-]?card|debit[\s-]?card|\bcards?\b|payment|billing|pay\b|کارت|پرداخت|信用卡|银行卡|卡|支付|付款|карт|оплат/i,
+  foreign_phone: /phone|mobile number|sms|telephone|شماره|تلفن|موبایل|手机|电话|短信|телефон|номер/i,
+  edu_email: /\.edu\b|edu(?:cation(?:al)?)? email|school email|student email|university|college|academic|دانشگاه|ایمیل دانشگاهی|学校|大学|教育邮箱|университет/i,
+  docs_upload: /document|proof|verif(?:y|ication)|enrol(?:l)?ment|student id|\bid\b|upload|مدرک|تأیید|احراز|证明|认证|学生证|документ/i,
+  region_only: /countr(?:y|ies)|region|available in|only (?:in|for) (?:the )?(?:us|usa|uk|eu)|\b(?:us|uk|eu)[\s-]only|کشور|منطقه|国家|地区|стран|регион/i,
+};
+const SAYS_NO = /\b(?:no|not|without|never|free of)\b|n['’]t\b|no need|not required|unnecessary|بدون|نیازی?\s*(?:به\s*\S+\s*)?نیست|لازم نیست|نمی[\s‌]?خواد|نمی[\s‌]?خواهد|无需|不需要|不用|免绑卡|免卡|без|не нужн|не требу/i;
+const SAYS_YES = /\b(?:requir(?:e|es|ed|ement)|must|need(?:s|ed)?|only (?:for|in|available)|mandatory|have to|add (?:a )?(?:payment|card)|enter (?:a )?(?:payment|card)|verify|verification)\b|\b(?:sign up|register|apply|log in|verify) (?:with|using)\b|\b(?:with|using) (?:a |an |your )|لازم|نیاز|باید|الزامی|فقط|需要|必须|仅限|нуж[ен]|требует|обязательн|только/i;
+/** Which way the quote points for this requirement: "no", "yes", or null when it names the requirement but says neither. */
+export function quoteDirection(k: (typeof REQ_KEYS)[number], quote: string): Check | null {
+  if (!REQ_TOPIC[k].test(quote)) return null;
+  if (SAYS_NO.test(quote)) return "no";
+  if (SAYS_YES.test(quote)) return "yes";
+  return null;
+}
+export function quoteSupports(k: (typeof REQ_KEYS)[number], v: Check, quote: string | null | undefined): boolean {
+  return (v === "yes" || v === "no") && !!quote && quoteDirection(k, quote) === v;
+}
+/** Re-check of a stored card's «بله» and «نه» under the Q74 rule (no AI call): unsupported ones become «بررسی نشده». */
+export function recheckRequirements(c: Candidate): { card: Candidate; kept: number; changed: number } {
+  let kept = 0, changed = 0;
+  const req: Requirements = { ...UNCHECKED_REQ, ...(c.requirements ?? {}) };
+  const ev: Record<string, string> = { ...(c.evidence ?? {}) };
+  if (!c.requirements && (c.card_needed === "yes" || c.card_needed === "no")) { req.intl_card = c.card_needed; if (ev.card_needed) ev.req_intl_card = ev.card_needed; }
+  for (const k of REQ_KEYS) {
+    const v = req[k];
+    if (v !== "yes" && v !== "no") continue;
+    if (quoteSupports(k, v, ev[`req_${k}`])) { kept++; continue; }
+    req[k] = "unchecked"; delete ev[`req_${k}`]; changed++;
+  }
+  let card_needed = c.card_needed;
+  if ((card_needed === "yes" || card_needed === "no") && req.intl_card !== card_needed) card_needed = "unknown";
+  return { card: { ...c, requirements: req, card_needed, badge: computeBadge(req, c.needs_vpn), evidence: ev }, kept, changed };
+}
+
+/** Q74: a text about a token allowance, a key, a gateway or an endpoint makes the card «کلید ای‌پی‌آی» used by «ای‌پی‌آی». */
+const API_PLACE = /\bgateway\b|网关|دروازه|base[\s_-]?url|end[\s-]?points?|\/v1\b|openai[\s-]?compatible|سازگار با اوپن/i;
+const API_KEY = /api[\s_-]?keys?|access[\s_-]?keys?|کلید(?:‌|\s)*(?:های)?\s*(?:api|ای‌پی‌آی)|کلید\s*رایگان|密钥|令牌/gi;
+const TOKEN_QUOTA = /\d[\d.,]*\s*(?:[kmb]\b|million|billion|میلیون|میلیارد|هزار|万|亿)?\s*(?:free\s+)?(?:tokens?\b|توکن|токен)/gi;
+const NOT_QUOTA = /(?:context|کانتکست|پنجره|طول|window|ظرفیت|پشتیبانی|length|контекст|上下文)[^\n]{0,25}$/i;
+const NEGATED = /(?:بدون|without|\bno\b|不用|无需|не нужн)[^\n]{0,25}$/i;
+/** Q74 (manager 23:54): a token allowance, a key, a gateway or an endpoint → «کلید ای‌پی‌آی». A context-window size,
+ * a key that is not needed, or a game key is not one. */
+export function apiKindByText(text: string): boolean {
+  const t = latinDigits(text);
+  if (API_PLACE.test(t)) return true;
+  for (const m of t.matchAll(API_KEY)) { const before = t.slice(Math.max(0, m.index! - 30), m.index!); if (!NEGATED.test(before)) return true; }
+  for (const m of t.matchAll(TOKEN_QUOTA)) { const before = t.slice(Math.max(0, m.index! - 30), m.index!); if (!NOT_QUOTA.test(before) && !NOT_QUOTA.test(m[0])) return true; }
+  return false;
+}
+
+/** Q74: an offer «until <date>» is never «همیشه رایگان», and the date fills the expiry. Returns the date (ISO, year as
+ * written, else the year-less month-day with year 0000 for resolveExpiry) and the quote it came from. */
+const MONTHS: Record<string, number> = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12,
+  ژانویه: 1, فوریه: 2, مارس: 3, آوریل: 4, مه: 5, می: 5, ژوئن: 6, ژوئیه: 7, جولای: 7, اوت: 8, آگوست: 8, سپتامبر: 9, اکتبر: 10, نوامبر: 11, دسامبر: 12 };
+const mon = (w: string) => MONTHS[w.toLowerCase().replace(/\.$/, "").slice(0, w.toLowerCase().startsWith("sept") ? 4 : /^[a-z]/i.test(w) ? 3 : 20)] ?? null;
+const iso = (y: number, m: number, d: number) => (m >= 1 && m <= 12 && d >= 1 && d <= 31 ? `${String(y).padStart(4, "0")}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}` : null);
+export function untilDate(text: string): { date: string; quote: string } | null {
+  const t = latinDigits(text);
+  const pats: [RegExp, (m: RegExpMatchArray) => string | null][] = [
+    [/\b(?:until|till|through|thru|ends?|ending|expires?|valid (?:until|through)|before)\s+(?:on\s+)?(\d{4})-(\d{2})-(\d{2})/i, (m) => iso(+m[1]!, +m[2]!, +m[3]!)],
+    [/\b(?:until|till|through|thru|ends?|ending|expires?|valid (?:until|through)|before)\s+(?:on\s+)?([A-Za-z]{3,9}\.?)\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?/i, (m) => { const mo = mon(m[1]!); return mo ? iso(m[3] ? +m[3] : 0, mo, +m[2]!) : null; }],
+    [/\b(?:until|till|through|thru|ends?|ending|expires?|valid (?:until|through)|before)\s+(?:on\s+)?(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9}\.?)(?:,?\s+(\d{4}))?/i, (m) => { const mo = mon(m[2]!); return mo ? iso(m[3] ? +m[3] : 0, mo, +m[1]!) : null; }],
+    [/تا\s+(\d{1,2})\s+(ژانویه|فوریه|مارس|آوریل|مه|می|ژوئن|ژوئیه|جولای|اوت|آگوست|سپتامبر|اکتبر|نوامبر|دسامبر)(?:\s+(\d{4}))?/, (m) => iso(m[3] ? +m[3] : 0, MONTHS[m[2]!]!, +m[1]!)],
+    [/(?:截至|截止(?:到|至)?|至)\s*(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日|(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日\s*(?:前|之前|截止)/, (m) => m[1] ? iso(+m[1], +m[2]!, +m[3]!) : iso(+m[4]!, +m[5]!, +m[6]!)],
+  ];
+  for (const [re, f] of pats) {
+    const m = t.match(re);
+    if (!m) continue;
+    const d = f(m);
+    if (!d) continue;
+    // the quote is cut from the original text at the same place (digits may be Persian there)
+    const at = m.index ?? 0;
+    return { date: d, quote: text.slice(at, at + m[0].length) };
+  }
+  return null;
+}
+
+/** Q74 re-check of a stored card, no AI call: «بله»/«نه» quotes, the key-card text rule, and «until <date>». */
+export function recheckStoredCard(c: Candidate, resolve: (d: string, q: string, post: string | null | undefined) => { date: string | null; unknown: boolean }): { card: Candidate; kept: number; changed: number; kindChanged: boolean; categoryChanged: boolean; expiryFilled: boolean } {
+  const r = recheckRequirements(c);
+  let card = r.card;
+  let kindChanged = false, categoryChanged = false, expiryFilled = false;
+  const ev = (card.evidence ?? {}) as Record<string, string>;
+  if (card.kind !== "api_key" && apiKindByText(`${card.title_fa ?? ""}\n${card.provider ?? ""}\n${card.what_you_get_fa ?? ""}\n${ev.what_you_get_fa ?? ""}\n${ev.provider ?? ""}`)) {
+    card = { ...card, kind: "api_key", access: ["api"] }; kindChanged = true;
+  }
+  const u = untilDate(`${ev.category ?? ""}\n${ev.what_you_get_fa ?? ""}\n${ev.expires_at ?? ""}`);
+  if (u) {
+    if (card.category === "always_free") { card = { ...card, category: "temporary_or_conditional" }; categoryChanged = true; }
+    if (!card.expires_at && !card.expiry_unknown) {
+      const x = resolve(u.date, u.quote, card.posted_at ?? card.first_seen);
+      if (x.date && !x.date.startsWith("0000")) { card = { ...card, expires_at: x.date, evidence: { ...card.evidence, expires_at: u.quote } }; expiryFilled = true; }
+      else if (x.unknown) { card = { ...card, expiry_unknown: true }; expiryFilled = true; }
+    }
+  }
+  return { card, kept: r.kept, changed: r.changed, kindChanged, categoryChanged, expiryFilled };
 }

@@ -3,6 +3,7 @@
 // same — the same distinctive names and numbers — however the wording changed between runs. Expired cards never go to
 // the public file and carry the label «تمام‌شده» in the private review list. Pure functions, no network.
 import { isPublicUrl } from "../lib/url.js";
+import { recheckStoredCard } from "./details.js";
 import type { Candidate } from "./types.js";
 
 export const EXPIRED_LABEL_FA = "تمام‌شده";
@@ -160,13 +161,19 @@ export class OfferIndex {
     this.offers.push(o);
     return { offer: o, isNew: true };
   }
+  /** Q74 counts of the last relabelAll (stored cards re-checked without AI) */
+  recheck = { kept: 0, changed: 0, kind: 0, category: 0, expiry: 0 };
   relabel(o: ReviewOffer, now: Date): void {
+    const rs = recheckStoredCard(o.card, resolveExpiry);
+    o.card = rs.card;
+    this.recheck.kept += rs.kept; this.recheck.changed += rs.changed;
+    if (rs.kindChanged) this.recheck.kind++; if (rs.categoryChanged) this.recheck.category++; if (rs.expiryFilled) this.recheck.expiry++;
     // Q71: a referral path in the link is swapped for the clean page of the same official site, or the card stays private
     const ref = referralFix(o.card.official_url);
     if (ref.changed) { o.card = { ...o.card, official_url: ref.url, referral_replaced: !!ref.url }; if (!ref.url) o.guard = "referral"; }
     if (isExpired(o.card, now)) o.label = EXPIRED_LABEL_FA; else if (expiryUnknown(o.card)) o.label = EXPIRY_UNKNOWN_FA; else delete o.label;
   }
-  relabelAll(now: Date): void { for (const o of this.offers) this.relabel(o, now); }
+  relabelAll(now: Date): void { this.recheck = { kept: 0, changed: 0, kind: 0, category: 0, expiry: 0 }; for (const o of this.offers) this.relabel(o, now); }
   counts(): { offers: number; copies_folded: number; expired: number; live: number } {
     const expired = this.offers.filter((o) => o.label === EXPIRED_LABEL_FA || o.label === EXPIRY_UNKNOWN_FA).length;
     return { offers: this.offers.length, copies_folded: this.offers.reduce((a, o) => a + o.copies, 0), expired, live: this.offers.length - expired };
