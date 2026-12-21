@@ -15,8 +15,8 @@ Future Tools The Twice-Weekly AI Briefing
 Join 250,000+ readers getting the most important AI news and tools every Wednesday and Friday. Free forever.
 Subscribe →
 Matt's picks Paywalled
-Dec 13 – 19, 2026
-Yesterday — Friday, December 18, 2026
+Dec 14 – 20, 2026
+Friday, December 18, 2026
 News date Date added
 The Entire AI News Picture For This Week - Full Breakdown
 Matt Wolfe on YouTube
@@ -205,11 +205,6 @@ Mon, Dec 14, 2026 · blog.google
 Google has launched a new Gemini agent with proactive AI capabilities, rolling out today in the U.S., Canada, Australia, and South Korea across Android, iOS, web, macOS, and Windows at no cost. The agent maintains one continuous conversation thread, offers morning briefings from Gmail and Calendar, and can make phone calls, monitor deals via Google Pay, and complete background web tasks in hardware-isolated virtual machines. New agentic capabilities in Gemini Live are also launching globally across 70+ languages.
 Google Upgrades Gemini Live Into Proactive AI Agent With Multitasking and Background Tasks
 Google has upgraded Gemini Live into a proactive AI agent, rolling out globally on Android and iOS in 70+ languages. The updated assistant can now multitask while you speak, take action on what you show via camera or screen sharing, and continue working after you hang up — notifying you when tasks are complete. It integrates with Gmail, Calendar, Drive, Docs, and Sheets. Daily users have doubled in six months, and voice responses are now over 30 percent faster.
-Sunday, December 13, 2026
-Apple's Siri AI Gains Complex Task Support & 4 New Languages in iOS 27.3 Update
-apple.com
-Sun, Dec 13, 2026 · apple.com
-Apple's iOS 27.3 update expands Siri AI with support for complex tasks across apps like Calendar, Messages, Mail, Photos, and Health, plus four new languages — Chinese (Traditional), Norwegian, Turkish, and Vietnamese. Siri can now handle natural-language requests like organizing trip photos or sorting emails into folders. The update also redesigns the Health app with a new Insights tab and Health Age metric, adds Vertical Tabs to Safari, brings Siri AI to HomePod mini 2, and introduces Fitness+ Gym Strength workout plans.
 Free subscriber bonus
 Get the AI Income Database , free when you join
 38 + real ways people are making side-hustle money with AI right now. Each one comes with the playbook and the exact tools to pull it off. No fluff and no course to buy. It's the bonus every new subscriber gets on day one.

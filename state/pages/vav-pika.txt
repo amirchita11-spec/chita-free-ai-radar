@@ -87,10 +87,8 @@ $10 /mo
 Billed monthly
 60 credits / $1
 Subscribe to Starter
-Free
-Fish Audio S3 Pro until Jan 1
-HappyWan Up to 720p. No queue. 1 free until Dec 20
-Kling Image 4.0 until Dec 20
+Free until Jan 1
+Fish Audio S3 Pro
 Included: All models
 Included: 2 video · 8 image + audio in parallel
 Included: No watermark
@@ -107,10 +105,8 @@ $43 $35 /mo
 Billed monthly
 74 credits / $1 19% off vs Starter
 Subscribe to Creator
-Free
-Fish Audio S3 Pro until Jan 1
-HappyWan Up to 720p. No queue. 5 free until Dec 20
-Kling Image 4.0 until Dec 20
+Free until Jan 1
+Fish Audio S3 Pro
 Included: All models
 Included: 8 video · 32 image + audio in parallel
 Included: No watermark
@@ -128,10 +124,8 @@ $143 $95 /mo
 Billed monthly
 90 credits / $1 33% off vs Starter
 Subscribe to Fancy
-Free
-Fish Audio S3 Pro until Jan 1
-HappyWan Up to 720p. No queue. 10 free daily until Dec 20
-Kling Image 4.0 until Dec 20
+Free until Jan 1
+Fish Audio S3 Pro
 Included: All models
 Included: Unlimited parallel generations
 Included: No watermark
@@ -139,7 +133,6 @@ Included: Commercial license
 Included: Priority queue
 Included: Early access to new models (from $440/mo)
 Learn more about Fancy
-Limited time Free HappyWan videos.
 For enterprise
 Need more credits?
 Talk to our team to create a custom solution at scale with dedicated support.
@@ -233,8 +226,6 @@ FAQ
 How much does Pika cost? Pika has a Free plan. Starter is $8/month billed annually or $10/month billed monthly; Creator is $28/month billed annually or $35/month billed monthly; Fancy is from $76/month billed annually or from $95/month billed monthly. Enterprise pricing is custom. Every plan includes all models.
 Does Pika’s Free plan have a watermark? No. Free plan exports have no watermark.
 What is the Fish Audio S3 Pro offer? Fish Audio is free until Dec 31. It ends Jan 1 .
-What is the HappyWan offer? Free HappyWan videos. It ends Dec 20 .
-What is the Kling Image 4.0 offer? Kling Image 4.0 is free until Dec 20. It ends Dec 21 .
 How much does a Seedance 2.5 video cost on Pika? Seedance 2.5 is included on every paid Pika plan from $10/month. A 5-second 720p clip costs about 116 credits, around $1.93 on Starter.
 Which Pika plans include commercial use? Starter, Creator, Fancy include a commercial license.
 How do I cancel? Cancel any time from the Subscription page. Your plan stays active until the end of the current billing period, then you move to the Free plan. Payments are non-refundable, so there is no refund for the rest of the period.
@@ -248,6 +239,4 @@ Pika plans at a glance
 Free: $0; credit packs available; no watermark. Starter: $10/month billed monthly or $8/month billed annually ($96/year); 600 credits per month; no watermark; commercial license included. Creator: $35/month billed monthly or $28/month billed annually ($336/year); 2,600 credits per month; no watermark; commercial license included. Fancy: from $95/month billed monthly or from $76/month billed annually (from $912/year); 8,550+ credits per month; no watermark; commercial license included. Enterprise pricing is custom.
 All individual plans include access to all models. Generations use credits; annual plans are paid upfront and credits refresh monthly.
 Limited time: Fish Audio is free until Dec 31.
-Limited time: Free HappyWan videos.
-Limited time: Kling Image 4.0 is free until Dec 20.
 Basic, Standard, Pro and Unlimited are legacy individual plan names. Current individual plans are Free, Starter, Creator and Fancy; Enterprise has custom pricing. For an existing legacy subscription, check your account’s Subscription page for its terms.

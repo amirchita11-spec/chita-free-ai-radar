@@ -1,6 +1,6 @@
 Embeddings API - Jina AI
 search reorder
-search Models MCP API arrow_drop_down login
+search Models API arrow_drop_down MCP login
 Embeddings
 Top-performing multimodal multilingual long-context embeddings for search, RAG and agent applications.
 code API attach_money Pricing
@@ -263,17 +263,25 @@ March 06, 2026 • 6 min read
 Identifying Embedding Models from Raw Numerical Values
 A tiny transformer that fingerprints embedding models by reading raw numerical digits. No feature engineering.
 circle circle circle circle circle circle circle circle
-Comparison of Reranker, Vector Search, and BM25
-The table below provides a comprehensive comparison of the Reranker, Vector/Embeddings Search, and BM25, highlighting their strengths and weaknesses across various categories.
-Reranker Vector Search BM25
-Best For Enhanced search precision and relevance Initial, rapid filtering General text retrieval across wide-ranging queries
-Granularity Detailed: Sub-document and query segment Broad: Entire documents Intermediate: Various text segments
-Query Time Complexity High Medium Low
-Indexing Time Complexity Not required High Low, utilizes pre-built index
-Training Time Complexity High High Not required
-Search Quality Superior for nuanced queries Balanced between efficiency and accuracy Consistent and reliable for a broad set of queries
-Strengths Highly accurate with deep contextual understanding Quick and efficient, with moderate accuracy Highly scalable, with established efficacy
-Try reranker API for free Try embedding API for free
+Decision Model, Reranker, Vector Search, and BM25
+Four complementary tools across retrieval and control flow, from first-stage recall to calibrated decisions.
+Decision Model
+jina-decision-v1
+Reranker
+jina-reranker-v3.5
+Vector Search
+jina-embeddings-v5.1
+BM25
+BM25 / Lexical
+Core Question Which label, score, or yes/no outcome fits this state? Which candidate documents best match this query? Which items in a corpus are semantically closest? Which documents contain these exact terms?
+Input & Output State + closed question(s) → Calibrated probabilities (choice, noul, score) Query + candidate list → Relevance scores & ranked order Query text or media → Dense vector + ANN top-K Query tokens → Inverted-index match + lexical score
+Best For Routing, guardrails, policy checks, negation & multi-criteria filtering High-precision search & RAG reranking over 10–100+ candidates First-stage semantic & multimodal retrieval across millions of items Exact keywords, IDs, code symbols, and rare-term retrieval at scale
+Typical Scale 1 state (up to 128 questions) or top 5–20 candidates 10–100+ candidate documents in one listwise pass Millions to billions of indexed vectors Millions to billions of indexed documents
+Model & Context 25.2B MoE (3.8B active), 32K context 0.6B listwise hybrid attention, 131K context 0.2B–0.6B dense encoder, 32K context Non-neural, CPU-only
+Indexing None — options defined per request None — scores raw candidates on the fly Required — pre-computed vectors & ANN index Required — inverted token index
+Strengths Follows rules, negations, and rubrics with calibrated probabilities and no text parsing Listwise cross-document attention; fast, low cost, top accuracy on standard search Sub-50 ms recall at huge scale; bridges synonyms, languages, and modalities Sub-10 ms on CPU; unbeatable on exact codes, names, and identifiers
+Watch Out For Heavier per document than a reranker; avoid running across 50–100 raw hits Built for query–document relevance; struggles with explicit negations or policy rules Encodes query and document separately; misses fine interaction and negations Misses paraphrases, synonyms, and cross-lingual meaning
+rule Try decision API Try reranker API for free Try embedding API for free Pair with hybrid search
 The Evolution of Embeddings Poster
 Discover the ideal poster for your space, featuring captivating infographics or breathtaking visuals tracing the evolution of text embedding models since 1950.
 Learn how we made it shopping_cart Buy a hard copy

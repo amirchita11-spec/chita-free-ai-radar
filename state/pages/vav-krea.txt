@@ -131,13 +131,13 @@ Expanded concurrency and queueing
 svg]:pointer-events-none h-4.5 px-[7px] text-[11px] leading-4 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 rounded-full [a&]:hover:bg-primary/80 mt-4 max-w-full min-w-0 gap-1 border-transparent bg-blue-600 text-white cursor-pointer transition-colors hover:bg-blue-700 invisible"> Promo placeholder
 Max
 svg]:pointer-events-none h-4.5 gap-1 px-[7px] has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 rounded-full [a&]:hover:bg-primary/80 saving-badge text-[12px] leading-none bg-blue-600 text-white"> 70% off
-80,000 units / month
-~3,214 Nano Banana 2.1 generations
-~262 Seedance 2.5 videos
+60,000 units / month
+~2,410 Nano Banana 2.1 generations
+~196 Seedance 2.5 videos
 40k 60k 80k 100k
-$180
-$54 /month
-svg]:px-8 font-book h-10 w-full justify-center rounded-full text-sm active:scale-[0.99] bg-action text-white dark:bg-white dark:text-black" type="button"> Get Max Save $972 compared to monthly
+$140
+$42 /month
+svg]:px-8 font-book h-10 w-full justify-center rounded-full text-sm active:scale-[0.99] bg-action text-white dark:bg-white dark:text-black" type="button"> Get Max Save $756 compared to monthly
 Unlimited 7 days Nano Banana 3
 Kling Image 4.0
 offer terms Free Generations Kling 4.5 Preview 10 free Seedance 2.6 10 free
@@ -294,13 +294,13 @@ Expanded concurrency and queueing
 svg]:pointer-events-none h-4.5 px-[7px] text-[11px] leading-4 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 rounded-full [a&]:hover:bg-primary/80 mt-4 max-w-full min-w-0 gap-1 border-transparent bg-blue-600 text-white cursor-pointer transition-colors hover:bg-blue-700 invisible"> Promo placeholder
 Max
 svg]:pointer-events-none h-4.5 gap-1 px-[7px] has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 rounded-full [a&]:hover:bg-primary/80 saving-badge text-[12px] leading-none bg-blue-600 text-white"> 70% off
-80,000 units / month
-~3,214 Nano Banana 2.1 generations
-~262 Seedance 2.5 videos
+60,000 units / month
+~2,410 Nano Banana 2.1 generations
+~196 Seedance 2.5 videos
 40k 60k 80k 100k
-$180
-$54 /month
-svg]:px-8 font-book h-10 w-full justify-center rounded-full text-sm active:scale-[0.99] bg-action text-white dark:bg-white dark:text-black" type="button"> Get Max Save $972 compared to monthly
+$140
+$42 /month
+svg]:px-8 font-book h-10 w-full justify-center rounded-full text-sm active:scale-[0.99] bg-action text-white dark:bg-white dark:text-black" type="button"> Get Max Save $756 compared to monthly
 Unlimited 7 days Nano Banana 3
 Kling Image 4.0
 offer terms Free Generations Kling 4.5 Preview 10 free Seedance 2.6 10 free
@@ -431,7 +431,7 @@ $5.25 /mo
 Pro
 $21 /mo
 Max
-$54 /mo
+$42 /mo
 svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action text-primary-900 min-h-0 items-center gap-4 rounded-md py-0 text-base leading-6 font-medium shadow-none transition-opacity hover:no-underline focus-visible:ring-[3px] dark:text-white [&[data-state=open]_.comparison-mobile-accordion-chevron]:rotate-180" id="bits-s405" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> Video Generation
 Generation counts. Settings are shown when relevant.
 Video concurrency
@@ -549,7 +549,7 @@ Pro
 $21 /month
 Upgrade
 Max
-$54 /month
+$42 /month
 Upgrade
 Business
 $96 /month

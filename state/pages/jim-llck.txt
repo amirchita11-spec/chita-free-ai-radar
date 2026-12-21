@@ -4,28 +4,28 @@ AI 免费额度 / 白嫖专区 - 蓝蓝仓库
 搜索 AI 工具、网站… Ctrl K
 AI工具
 AI对话助手 24
-AI绘画与图像 24
+AI绘画与图像 25
 AI视频与数字人 30
-AI音乐与语音 24
+AI音乐与语音 25
 AI写作与设计 25
 AI效率与自动化 24
 AI开发工具 24
-AI商业工具 23
+AI商业工具 24
 AI垂直应用 24
-AI模型与算力 24
+AI模型与算力 25
 云服务器推荐
-云服务器推荐 44
+云服务器推荐 45
 开发者
 开发工具 46
-代码管理 45
-API服务 45
+代码管理 46
+API服务 46
 数据库 45
 容器与 CI/CD 45
-监控日志 45
-云服务 44
-技术社区 45
-在线工具 45
-网络安全 45
+监控日志 46
+云服务 45
+技术社区 46
+在线工具 46
+网络安全 46
 设计创意
 UI设计工具 11
 图标资源 10
@@ -62,14 +62,14 @@ UI设计工具 11
 待核实 线索，尚未确认
 已过期 活动已结束
 AI 白嫖清单
-6 个平台 · 最后核实 2026-12-20
+6 个平台 · 最后核实 2026-12-21
 额度以官方为准，每日自动核对。每个数字都来自对应的官方页面，对不上会自动下架等人工复核。
 平台 注册送 每天 / 每月 有效期 / 条件 网络 核实
 七牛云 AI 大模型推理 站长推荐
 新用户 300 万 Tokens 资源包
 之前未用过推理服务的账号；产生计费后自动发放，约 1 小时延迟；用完转按量计费
 国内可用
-12-20
+12-21
 智谱开放平台 BigModel 站长推荐
 GLM-4.7-Flash 调用免费（输入/输出均免费）
 官方定价页标注免费；其他模型按量计费
@@ -98,7 +98,7 @@ OpenRouter 免费模型
 注册送 注册即送免费推理额度（官方未写具体数，以控制台为准） 条件 不同模型分别计算、主账号共享；可开安心体验模式避免扣费
 OpenRouter 免费模型 需海外网络
 每天 / 每月 :free 模型每天 50 次、每分钟 20 次 条件 累计购买满 10 credits 后每天 1000 次
-249 项有效 + 20 条待核实线索 · 17 项已过期
+248 项有效 + 20 条待核实线索 · 18 项已过期
 链接有效
 免费模型
 AMD Radeon Cloud Token Factory：免费模型 API（每日 pts 额度）
@@ -697,9 +697,6 @@ Context.dev
 Webz.io Free 方案：0 美元/月，每月赠 5 美元额度，无需信用卡
 Webz.io
 官网定价页写明：Free 方案为 0 美元/月，每月包含 5 美元免费额度（$5 free monthly usage credits），无需信用卡；可用于 Search 与 Open Web APIs，历史数据访问有限，支持为自助服务。领取：打开 webz.io/pricing 注册。无官方邀请双份。（官网 2026-12-02 核对；线索来源：Perq https://perq.sh/）
-Merry Shipmas 黑客松：每位参赛者获 100 美元 OpenAI API 额度（2026-12-12 至 19 日）
-NERDCONF (Merry Shipmas)
-官方活动页写明：Merry Shipmas 黑客松线上场次为 2026 年 12 月 12 日（周六）至 19 日（周六）23:59 PT，可从任何地方在线参加；也可在旧金山、班加罗尔、纽约、伦敦现场参加。每位加入的 builder 可获得 100 美元 OpenAI API credits。另有名次奖：第 1 名 1,000 美元、第 2 名 500 美元 Nebius Token Factory credits。领取：打开 luma.com/26pn0mh3 注册。无官方邀请双份。（官网 2026-12-02 核对；线索来源：Perq https://perq.sh/）
 Brainpercent Free 方案：起步赠 5 credits，之后每月 3 credits，无需绑卡
 Brainpercent
 官网定价页写明：Free 方案可先免费体验，起步赠 5 个免费 credits，无需绑卡，之后每月再赠 3 个免费 credits；Free 方案含 1 个品牌，不含已连接渠道。官网还写明 1 个 credit 代表 1 美元用量余额。领取：打开 brainpercent.app/pricing 点击 Start free 注册。无官方邀请双份。（官网 2026-12-02 核对；线索来源：Perq https://perq.sh/）
@@ -936,6 +933,9 @@ WorkBuddy 国际版：DeepSeek V4.1 Flash 限时免费（12 月 1 日–14 日�
 Apart Research Agent Attribution Sprint：每名参赛者获 500 美元 Adaption 平台额度（2026-12-11 至 13 日）
 Apart Research
 官网活动页写明：Agent Attribution Hackathon 于 2026 年 12 月 11 日（周五）至 13 日（周日）在线举行，提交截止为 12 月 13 日 23:59 AoE。所有参赛者可获得 500 美元 Adaption Platform credits；获胜团队每名成员可获得 1,000 美元 Adaption credits。领取：在 apartresearch.com 报名 Sprint，再用同一邮箱到 adaptionlabs.ai/app 注册，活动开始前会收到开通邮件。活动页另有官方推荐：好友经专属邀请链接报名并获奖，推荐人可获同等金额奖励（不是注册双方各得一份额度）。（官网 2026-12-02 核对；线索来源：Perq https://perq.sh/）
+Merry Shipmas 黑客松：每位参赛者获 100 美元 OpenAI API 额度（2026-12-12 至 19 日）
+NERDCONF (Merry Shipmas)
+官方活动页写明：Merry Shipmas 黑客松线上场次为 2026 年 12 月 12 日（周六）至 19 日（周六）23:59 PT，可从任何地方在线参加；也可在旧金山、班加罗尔、纽约、伦敦现场参加。每位加入的 builder 可获得 100 美元 OpenAI API credits。另有名次奖：第 1 名 1,000 美元、第 2 名 500 美元 Nebius Token Factory credits。领取：打开 luma.com/26pn0mh3 注册。无官方邀请双份。（官网 2026-12-02 核对；线索来源：Perq https://perq.sh/）
 Build54 Model Citizens：注册并与 Adaption 共享资料即赠 800 美元 API 额度（报名至 2026-12-10）
 Build54
 官网活动页写明：面向尼日利亚、肯尼亚和卢旺达的学生与开发者，可单人或最多 4 人组队。报名时间为 2026 年 11 月 30 日至 12 月 10 日；线上黑客松为 12 月 11 日 18:00 至 13 日 18:00 WAT（48 小时）。凡注册并与 Adaption 共享资料的参赛者，均可获得 800 美元 Adaption API credits。领取：在 build54.com 报名，开启与 Adaption AI 的资料共享，并用同一邮箱注册 Adaption 账号，额度会加到该邮箱对应账户。无官方邀请双份。（官网 2026-12-02 核对；线索来源：Perq https://perq.sh/）

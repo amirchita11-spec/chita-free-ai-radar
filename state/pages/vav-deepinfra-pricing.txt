@@ -495,6 +495,6 @@ DeepGPT
 Latest Models
 meta-models / Muse-Glimmer-1.5-30B PrunaAI / p-image-2 Wan-AI / HappyWan nvidia / NVIDIA-Nemotron-3.5-Decision-8B-NVFP4 deepseek-ai / DeepSeek-V4.1-Flash-1214
 Featured Models
-deepseek-ai / DeepSeek-V4.1-Flash-1017 Qwen / Qwen4-35B-A3B deepseek-ai / DeepSeek-V4.1-Flash-1214 tencent / Hy4 zai-org / GLM-5.2
+deepseek-ai / DeepSeek-V4.1-Flash-1017 nvidia / NVIDIA-Nemotron-3-Ultra-550B-A55B google / gemma-4-31B-it-turbo deepseek-ai / DeepSeek-V4.1-Flash-1214 deepseek-ai / DeepSeek-V4-Pro-0813
 © 2026 DeepInfra. All rights reserved.
 Privacy Policy Terms of Service
