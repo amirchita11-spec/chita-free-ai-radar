@@ -7,7 +7,8 @@ import { applyRun, readStatus, writeStatus } from "./lib/status.js";
 import { appendRaw, GROUPS_PATH, pruneRaw, readJson, readPages, SEEN_PATH, writeJsonSorted, writePages } from "./lib/store.js";
 import type { Ladder } from "./bypass/index.js";
 import { collectAll, pruneGroups, pruneSeen, type GroupIndex, type SeenIndex } from "./collectors/index.js";
-import { countOutcome, countScreen, emptyAiState, mergeCandidates, runAi } from "./ai/index.js";
+import { countOutcome, countScreen, emptyAiState, runAi } from "./ai/index.js";
+import { EXPIRED_LABEL_FA, isExpired, mergePublic, OfferIndex, type ReviewOffer } from "./ai/offers.js";
 import type { ChainCfg, HttpPost } from "./ai/chain.js";
 import { prepareBacklog, toAiItem, updateQueue } from "./ai/queue.js";
 import type { AiItem, Candidate } from "./ai/types.js";
@@ -15,7 +16,7 @@ import { hostOf } from "./lib/url.js";
 import { appendHuntInbox, huntAvoid } from "./hunt/index.js";
 import { applyCardRules, cardText } from "./output/cards.js";
 import { guardReason, type GuardReason } from "./output/review.js";
-import { hasVaultKey, seal } from "./lib/vault.js";
+import { hasVaultKey, seal, unseal } from "./lib/vault.js";
 
 export const AI_QUEUE_PATH = "state/ai-queue.json";
 export const OFFERS_PATH = "state/offers.json";
@@ -23,6 +24,51 @@ export const OFFERS_PATH = "state/offers.json";
  * go only here: one sealed (AES-256-GCM) line per run, key from the repo secret; nothing readable on the data branch. */
 export const AI_REVIEW_PATH = "state/review/ai-cards.enc";
 export const AI_ARCHIVE_PATH = "state/ai-archive.json";
+/** S-112: the private review list as one card per offer (copies counted, «تمام‌شده» label), one sealed line, rewritten
+ * every run. Built once from AI_REVIEW_PATH when it is not there yet. */
+export const AI_OFFERS_PATH = "state/review/ai-offers.enc";
+
+/** S-112: where each new card goes. A copy of an offer already listed only adds its sources to that card; an expired
+ * card goes only to the private list with «تمام‌شده»; review-only or a guard hit → private list; else public. */
+export function routeCards(cards: Candidate[], index: OfferIndex, reviewOnly: boolean, now: Date, guard: (c: Candidate) => GuardReason | null) {
+  const at = now.toISOString();
+  const toReview: { candidate: Candidate; guard: GuardReason | null; label?: string }[] = [];
+  const publicCards: Candidate[] = [];
+  let folded = 0, expired = 0;
+  for (const c of cards) {
+    const g = guard(c);
+    const added = index.add(c, at, now, g);
+    const ex = isExpired(added.offer.card, now);
+    if (!added.isNew) {
+      folded++;
+      // a known offer first seen while review-only may go public once, later, as its one card
+      if (!reviewOnly && !g && !added.offer.guard && !ex && !added.offer.published) { added.offer.published = true; publicCards.push(added.offer.card); }
+      continue;
+    }
+    if (ex) expired++;
+    if (reviewOnly || g || ex) toReview.push({ candidate: c, guard: g, ...(ex ? { label: EXPIRED_LABEL_FA } : {}) });
+    else { added.offer.published = true; publicCards.push(c); }
+  }
+  return { toReview, publicCards, folded, expired };
+}
+
+export async function loadOfferIndex(dataDir: string, secret: string, now: Date): Promise<OfferIndex> {
+  const { readFile } = await import("node:fs/promises");
+  const { join } = await import("node:path");
+  try {
+    const line = (await readFile(join(dataDir, AI_OFFERS_PATH), "utf8")).trim();
+    if (line) { const ix = new OfferIndex(unseal<{ offers: ReviewOffer[] }>(line, secret).offers); ix.relabelAll(now); return ix; }
+  } catch { /* not there yet: rebuild below */ }
+  const ix = new OfferIndex();
+  let lines: string[] = [];
+  try { lines = (await readFile(join(dataDir, AI_REVIEW_PATH), "utf8")).split("\n").filter(Boolean); } catch { return ix; }
+  for (const l of lines) {
+    let run: { at: string; cards: { candidate: Candidate; guard: string | null }[] };
+    try { run = unseal(l, secret); } catch { continue; }
+    for (const x of run.cards) ix.add(x.candidate, run.at, now, x.guard);
+  }
+  return ix;
+}
 
 export async function loadChain(path = new URL("../../config/ai-chain.json", import.meta.url)): Promise<ChainCfg> {
   return JSON.parse(await readFile(path, "utf8")) as ChainCfg;
@@ -112,30 +158,38 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
         // private review list; afterwards a card the output guard rejects goes there too, never to the public data file.
         const reviewOnly = start.getTime() - Date.parse(aiState.enabled_at) < (o.chain.review_only_hours ?? 24) * 3_600_000;
         const guardBy: Record<GuardReason, number> = { sensitive_name: 0, avoid_address: 0, key: 0, referral: 0 };
-        const toReview: { candidate: Candidate; guard: GuardReason | null }[] = [];
+        // S-112 (manager, 2026-12-21): after the AI, one offer is one card (provider + the offer itself, not the text),
+        // and an expired card never reaches the public file; in the private review list it carries «تمام‌شده».
+        const index = hasVaultKey(secret) ? await loadOfferIndex(o.dataDir, secret, start) : new OfferIndex();
+        const at = start.toISOString();
+        const toReview: { candidate: Candidate; guard: GuardReason | null; label?: string }[] = [];
         const publicCards: Candidate[] = [];
-        for (const c of res.candidates) {
+        const routed = routeCards(res.candidates, index, reviewOnly, start, (c) => {
           const it = itemById.get(c.item_id);
           const rc = applyCardRules(c, it ?? { text: "", title: "", url: "" }, /^(lx|bx)-/.test(it?.source_id ?? ""));
           const text = [rc.card ? cardText(rc.card) : "", c.title_fa, c.what_you_get_fa, ...c.conditions_fa, ...c.steps_fa, c.official_url ?? ""].join("\n");
           const g = guardReason(text, sensitive);
           if (g) guardBy[g]++;
-          if (reviewOnly || g) toReview.push({ candidate: c, guard: g }); else publicCards.push(c);
-        }
+          return g;
+        });
+        toReview.push(...routed.toReview); publicCards.push(...routed.publicCards);
+        const folded = routed.folded, expiredNow = routed.expired;
         let stored = false;
-        if (toReview.length && hasVaultKey(secret)) {
-          const { appendFile, mkdir } = await import("node:fs/promises");
+        if (hasVaultKey(secret)) {
+          const { appendFile, mkdir, writeFile } = await import("node:fs/promises");
           const { dirname, join } = await import("node:path");
           const file = join(o.dataDir, AI_REVIEW_PATH);
           await mkdir(dirname(file), { recursive: true });
-          await appendFile(file, seal({ at: start.toISOString(), review_only: reviewOnly, cards: toReview }, secret) + "\n", "utf8");
-          stored = true;
+          if (toReview.length) { await appendFile(file, seal({ at, review_only: reviewOnly, cards: toReview }, secret) + "\n", "utf8"); stored = true; }
+          index.relabelAll(start);
+          await writeFile(join(o.dataDir, AI_OFFERS_PATH), seal({ at, offers: index.offers }, secret) + "\n", "utf8");
         }
-        if (publicCards.length) {
-          const prevOffers = await readJson<{ candidates: Candidate[] }>(o.dataDir, OFFERS_PATH, { candidates: [] });
-          await writeJsonSorted(o.dataDir, OFFERS_PATH, { candidates: mergeCandidates(prevOffers.candidates, publicCards) } as Record<string, unknown>);
+        const prevOffers = await readJson<{ candidates: Candidate[] } | null>(o.dataDir, OFFERS_PATH, null);
+        if (publicCards.length || prevOffers) {
+          await writeJsonSorted(o.dataDir, OFFERS_PATH, { candidates: mergePublic(prevOffers?.candidates ?? [], publicCards, start) } as Record<string, unknown>);
         }
-        last = { ...last, review: { review_only: reviewOnly, to_review: toReview.length, stored, public: publicCards.length, guard_rejected: Object.values(guardBy).reduce((a, b) => a + b, 0), guard_by_reason: guardBy } };
+        const ic = index.counts();
+        last = { ...last, review: { review_only: reviewOnly, to_review: toReview.length, stored, public: publicCards.length, guard_rejected: Object.values(guardBy).reduce((a, b) => a + b, 0), guard_by_reason: guardBy, duplicates_folded: folded, expired: expiredNow, offers_total: ic.offers, offers_expired: ic.expired } };
       }
       await writeJsonSorted(o.dataDir, AI_QUEUE_PATH, { items: queue } as Record<string, unknown>);
       status = { ...status, ai: { last, state: aiState } };

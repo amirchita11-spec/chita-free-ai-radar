@@ -32,7 +32,7 @@ export interface AiRunSummary {
   /** س-۱۰۹: requests sent today (provider's quota day) per service, after this run. */
   requests_today?: Record<string, number>;
   /** س-۱۰۹: where this run's cards went (private review list or public data file) and the output guard counts. */
-  review?: { review_only: boolean; to_review: number; stored: boolean; public: number; guard_rejected: number; guard_by_reason: Record<string, number> };
+  review?: { review_only: boolean; to_review: number; stored: boolean; public: number; guard_rejected: number; guard_by_reason: Record<string, number>; duplicates_folded?: number; expired?: number; offers_total?: number; offers_expired?: number };
 }
 
 /** S-100: per-source counts since the AI step was switched on (share of free/trial and yield per source). */
