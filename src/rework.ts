@@ -38,7 +38,9 @@ const state: AiState = JSON.parse(JSON.stringify(status.ai?.state ?? emptyAiStat
 const before = JSON.parse(JSON.stringify(state.usage)) as AiState["usage"];
 const net = createNet(cfg.settings.min_domain_interval_ms);
 const officialHosts = [...new Set(cfg.sources.filter((x) => x.group === "vav").flatMap((x) => [x.provider ?? "", hostOf(x.url) ?? ""]).filter(Boolean))];
+let audit: unknown[] = [];
 const res = await runAi({
+  onAudit: (a) => { audit = a.map((x) => ({ tag: x.tag, stage: x.stage, service: x.service, status: x.status, outcome: x.outcome, chars: x.chars })); },
   cfg: { ...chain, dedupe_before_ai: false }, env: process.env, queue: items, state, ctx: { stripParams: cfg.settings.strip_params, officialHosts, now: new Date() }, persianSources: new Set(),
   terms: { max: ids.size, fetch: async (u) => { if (!isPublicUrl(u)) return null; try { const r = await net.fetchText(u, { headers: { accept: "text/html" }, maxBytes: 1_000_000 }); return { html: r.text, url: r.url }; } catch { return null; } } },
 });
@@ -54,6 +56,9 @@ const missing = [...ids].filter((id) => !raw.some((r) => r.id === id));
 const used: Record<string, number> = {};
 for (const [svc, days] of Object.entries(state.usage)) for (const [d, u] of Object.entries(days)) { const b = before[svc]?.[d]?.calls ?? 0; if (u.calls - b) used[`${svc} ${d}`] = u.calls - b; }
 await mkdir(join(dataDir, "state/review"), { recursive: true });
-await appendFile(join(dataDir, "state/review/rework-sample.enc"), seal({ at: new Date().toISOString(), cards, rejects, missing, summary: res.summary, used }, secret) + "\n", "utf8");
+await appendFile(join(dataDir, "state/review/rework-sample.enc"), seal({ at: new Date().toISOString(), cards, rejects, missing, summary: res.summary, used, audit }, secret) + "\n", "utf8");
 // public log: counts only
+const by: Record<string, number> = {};
+for (const a of audit as { stage: string; service: string; outcome: string; status: unknown }[]) { const k = `${a.stage}/${a.service}/${a.outcome}/${a.status}`; by[k] = (by[k] ?? 0) + 1; }
+console.log(`rework audit: ${JSON.stringify(by)}`);
 console.log(`rework: items ${items.length}/${ids.size}, cards ${cards.length}, rejected ${rejects.length}, missing ${missing.length}, guard hits ${cards.filter((c) => c.guard).length}, terms read ${res.summary.terms_read ?? 0}, requests ${JSON.stringify(used)}, stopped ${res.summary.stopped_by ?? "no"}`);

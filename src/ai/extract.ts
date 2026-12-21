@@ -201,7 +201,7 @@ export async function extractMany(chain: Chain, list: { item: AiItem; s: ScreenO
   const got = new Map<string, RawExtract>();
   let service = "";
   try {
-    const res = await chain.chat("extract", [{ role: "system", content: EXTRACT_BATCH_SYSTEM }, { role: "user", content: extractBatchPrompt(withLinks) }], 900 * list.length);
+    const res = await chain.chat("extract", [{ role: "system", content: EXTRACT_BATCH_SYSTEM }, { role: "user", content: extractBatchPrompt(withLinks) }], 1400 * list.length);
     service = `${res.service}/${res.model}`;
     const j = parseJsonAnswer(res.text);
     if (Array.isArray(j)) for (const o of j) if (o && typeof o === "object" && typeof (o as { id?: unknown }).id === "string" && !extractShapeError(o)) got.set((o as { id: string }).id, o as RawExtract);
@@ -252,7 +252,7 @@ async function extractOneRaw(chain: Chain, item: AiItem, s: ScreenOut, ctx: Extr
   for (let attempt = 0; attempt < 2; attempt++) {
     let res: Awaited<ReturnType<Chain["chat"]>>;
     try {
-      res = await chain.chat("extract", [{ role: "system", content: EXTRACT_SYSTEM }, { role: "user", content: extractPrompt(item, s, links) }], 900);
+      res = await chain.chat("extract", [{ role: "system", content: EXTRACT_SYSTEM }, { role: "user", content: extractPrompt(item, s, links) }], 1400);
     } catch (err) {
       // س-۱۱۰: the extra single request failed (cap, no service): keep the earlier answer with the unbacked number removed.
       if (fallback) { const f = finishExtract(item, s, fallback, ctx, links, { strip: true }); if (f.ok) f.candidate.ai.extract = fallbackService; return f; }
