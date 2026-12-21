@@ -67,6 +67,7 @@ export function isPublicUrl(raw: string): boolean {
   if (u.protocol !== "http:" && u.protocol !== "https:") return false;
   if (u.username || u.password) return false;
   if (u.port && u.port !== "80" && u.port !== "443") return false;
+  if (u.hostname.startsWith("[")) return false; // no IPv6 literal host at all: real sites use names (Q66, review 2026-12-21)
   const host = u.hostname.toLowerCase().replace(/^\[|\]$/g, "").replace(/\.+$/, ""); // a trailing dot is the same name (Q66)
   if (!host || host === "localhost" || !host.includes(".") && isIP(host) === 0) return false;
   if (LOCAL_SUFFIXES.some((s) => host.endsWith(s))) return false;

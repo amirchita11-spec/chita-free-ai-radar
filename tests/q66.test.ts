@@ -21,12 +21,16 @@ const LOCAL_URLS = [
   // names
   "http://localhost/", "http://LOCALHOST./", "http://printer.local/", "http://solver.internal/", "http://box.lan/",
 ];
-const PUBLIC_URLS = [
-  "https://example.com/", "http://8.8.8.8/", "http://134744072/", "http://[::ffff:8.8.8.8]/", "http://[::ffff:808:808]/", "http://[2606:4700:4700::1111]/", "http://[2002:808:808::1]/", "http://[64:ff9b::808:808]/",
-];
+const PUBLIC_URLS = ["https://example.com/", "https://example.com./", "http://8.8.8.8/", "http://134744072/", "http://0x8080808/"];
+// Review 2026-12-21: any IPv6 literal host is refused, public or not.
+const IPV6_LITERALS = ["http://[::127.0.0.1]/", "http://[64:ff9b::7f00:1]/", "http://[2002:7f00:1::]/", "http://[::ffff:8.8.8.8]/", "http://[2606:4700:4700::1111]/", "http://[2002:808:808::1]/", "http://[64:ff9b::808:808]/", "https://[2001:4860:4860::8888]:443/"];
 
 test("Q66: hidden local and private spellings are refused (rule 7)", () => {
   for (const u of LOCAL_URLS) assert.equal(isPublicUrl(u), false, u);
+});
+
+test("review: every IPv6 literal host is refused, including the three reported addresses", () => {
+  for (const u of IPV6_LITERALS) assert.equal(isPublicUrl(u), false, u);
 });
 
 test("Q66: public addresses in the same spellings stay public", () => {
@@ -35,8 +39,24 @@ test("Q66: public addresses in the same spellings stay public", () => {
 
 test("Q66: DNS answers in any IPv6 spelling are checked by their embedded IPv4 address", () => {
   for (const a of ["::ffff:127.0.0.1", "::ffff:7f00:1", "::ffff:10.0.0.1", "::127.0.0.1", "64:ff9b::7f00:1", "::", "::1", "fe80::1%eth0"]) assert.equal(isPrivateIp(a), true, a);
-  for (const a of ["::ffff:8.8.8.8", "2606:4700:4700::1111", "93.184.216.34"]) assert.equal(isPrivateIp(a), false, a);
+  for (const a of ["::ffff:8.8.8.8", "2606:4700:4700::1111", "93.184.216.34"]) assert.equal(isPrivateIp(a), false, a); // DNS answers stay judged by address
   assert.deepEqual(expandIPv6("::ffff:127.0.0.1"), [0, 0, 0, 0, 0, 0xffff, 0x7f00, 1]);
   assert.deepEqual(expandIPv6("1:2:3:4:5:6:7:8"), [1, 2, 3, 4, 5, 6, 7, 8]);
   assert.equal(expandIPv6("1::2::3"), null);
+});
+
+test("review: browser subrequests pass the shape check and the DNS check, one lookup per host", async () => {
+  const { createRouteGuard, SOLVER_IMAGE } = await import("../src/bypass/index.js");
+  const looked: string[] = [];
+  const guard = createRouteGuard(async (url) => {
+    const h = new URL(url).hostname; looked.push(h);
+    if (h === "rebind.example.com") throw new Error("resolves to 127.0.0.1");
+  });
+  assert.equal(await guard("https://cdn.example.com/a.js"), true);
+  assert.equal(await guard("https://cdn.example.com/b.css"), true);
+  assert.equal(await guard("https://rebind.example.com/x"), false);
+  for (const u of ["http://127.0.0.1/", "http://[::127.0.0.1]/", "data:text/plain,x", "http://localhost./"]) assert.equal(await guard(u), false, u);
+  assert.deepEqual(looked, ["cdn.example.com", "rebind.example.com"]);
+  // the solver image is pinned to a release and digest, never latest
+  assert.match(SOLVER_IMAGE, /:v\d+\.\d+\.\d+@sha256:[0-9a-f]{64}$/);
 });

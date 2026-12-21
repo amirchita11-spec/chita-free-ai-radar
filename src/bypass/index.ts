@@ -12,7 +12,8 @@ const run = promisify(execFile);
 export const SOLVER_ENDPOINT = "http://127.0.0.1:8191/v1";
 const SOLVER_HEALTH = "http://127.0.0.1:8191/";
 const SOLVER_CONTAINER = "radar-solver";
-const SOLVER_IMAGE = "ghcr.io/flaresolverr/flaresolverr:latest";
+/** Pinned release (tag + digest), never :latest. Free public image. */
+export const SOLVER_IMAGE = "ghcr.io/flaresolverr/flaresolverr:v3.5.2@sha256:c80ae007ce2ccdcd217a12426e4f039ef763ff90738c808d38810c3e59323767";
 
 export type Rung = 1 | 2 | 3;
 
@@ -65,6 +66,18 @@ function mutex() {
   };
 }
 
+/** Rule 7 for a page's own subrequests: URL shape first, then the host's DNS answers, cached per host. */
+export function createRouteGuard(check: (url: string) => Promise<void> = assertPublicTarget): (url: string) => Promise<boolean> {
+  const cache = new Map<string, Promise<boolean>>();
+  return async (url) => {
+    if (!isPublicUrl(url)) return false;
+    const host = new URL(url).hostname.toLowerCase();
+    let ok = cache.get(host);
+    if (!ok) { ok = check(url).then(() => true, () => false); cache.set(host, ok); }
+    return ok;
+  };
+}
+
 // ---------- rung 2: headless browser (system Chrome through playwright-core) ----------
 
 export function createBrowserRung(opts: { executablePath?: string; navTimeoutMs?: number } = {}): RungFetcher {
@@ -90,7 +103,10 @@ export function createBrowserRung(opts: { executablePath?: string; navTimeoutMs?
       try {
         // Every request the page makes (redirects, scripts, frames) must be public too (rule 7).
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        await ctx.route("**/*", (route: any) => (isPublicUrl(route.request().url()) ? route.continue() : route.abort()));
+        // Shape check and DNS check (rule 7), one lookup per host per page.
+        const guard = createRouteGuard();
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        await ctx.route("**/*", async (route: any) => ((await guard(route.request().url())) ? route.continue() : route.abort()));
         const page = await ctx.newPage();
         const t = opts.navTimeoutMs ?? 45000;
         await page.goto(url, { waitUntil: "domcontentloaded", timeout: t });
