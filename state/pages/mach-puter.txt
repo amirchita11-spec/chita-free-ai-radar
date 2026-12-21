@@ -750,6 +750,7 @@
 "openrouter:openai/gpt-6.1-terra-pro"
 "openrouter:openai/gpt-6.2-astra"
 "openrouter:openai/gpt-6.2-astra-pro"
+"openrouter:openai/gpt-6.2-cyber"
 "openrouter:openai/gpt-6.2-sol"
 "openrouter:openai/gpt-6.2-sol-pro"
 "openrouter:openai/gpt-6.3-astra"
