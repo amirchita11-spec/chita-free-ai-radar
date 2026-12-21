@@ -159,3 +159,13 @@ test("Q71: an invite code in the path → the clean home page of the same offici
   const f = finishExtract(item({ id: "p", text: "Pickle agent free trial", links: ["https://pickle.com/i/K5SB4VXQZ6KW"] }), S, { provider: "Pickle", what_you_get_fa: "Pickle agent", official_url: "https://pickle.com/i/K5SB4VXQZ6KW", kind: "tool_app", evidence: { what_you_get_fa: "Pickle agent free trial" } }, CTX, ["https://pickle.com/i/K5SB4VXQZ6KW"]);
   assert.ok(f.ok); assert.equal(f.candidate.official_url, "https://pickle.com/"); assert.equal(f.candidate.referral_replaced, true);
 });
+
+test("S-114: collapsing keeps no broken fragment (brackets split by commas)", () => {
+  const X = SEE_SOURCE_FA;
+  const t = `دسترسی به اشتراک Plus به مدت یک هفته شامل مدل‌هایی مانند GPT-${X} Astra، Claude Opus ${X}، Gemini ${X} Neon و ابزارهای تولید تصویر و ویدیو (از جمله Kling 4.5) و یک ایجنت ابری.`;
+  const r = collapseSeeSource(t);
+  assert.equal(r.collapsed, true);
+  assert.ok(!/^\s*[\d)]/.test(r.text), r.text);
+  assert.ok(r.text.endsWith(DETAILS_IN_SOURCE_FA));
+  assert.equal(countSeeSource(r.text), 0);
+});

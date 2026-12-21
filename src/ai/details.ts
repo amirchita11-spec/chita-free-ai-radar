@@ -120,7 +120,10 @@ export function countSeeSource(t: string): number { return t.split(SEE_SOURCE_FA
  * the details are in the source. */
 export function collapseSeeSource(what: string): { text: string; collapsed: boolean } {
   if (countSeeSource(what) <= 2) return { text: what, collapsed: false };
-  const parts = what.split(/(?<=[.،,;؛])\s*/).filter((p) => !p.includes(SEE_SOURCE_FA)).map((p) => p.trim()).filter(Boolean);
+  // a part is kept only when it holds no placeholder, its brackets are balanced and it starts with a letter
+  const balanced = (p: string) => (p.match(/\(/g) ?? []).length === (p.match(/\)/g) ?? []).length;
+  const parts = what.replace(/\([^()]*\)/g, (m) => (m === SEE_SOURCE_FA ? m : m.includes(SEE_SOURCE_FA) ? SEE_SOURCE_FA : m)).split(/(?<=[.،,;؛])\s*/)
+    .filter((p) => !p.includes(SEE_SOURCE_FA) && balanced(p) && /^\s*\p{L}/u.test(p)).map((p) => p.trim()).filter(Boolean);
   const kept = parts.join(" ").replace(/[،,;؛]\s*$/, ".").trim();
   return { text: [kept, DETAILS_IN_SOURCE_FA].filter(Boolean).join(" "), collapsed: true };
 }
