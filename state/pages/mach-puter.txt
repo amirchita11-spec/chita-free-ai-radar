@@ -141,7 +141,6 @@
 "infron:apodex/apodex-1.1-mini"
 "infron:audn/omen-2.0-cybersecurity"
 "infron:audn/omen-cybersecurity"
-"infron:baidu/ernie-5.5-flash-preview"
 "infron:baidu/ernie-light-dt-1.0"
 "infron:bsc-lt/alia-40b-instruct-2601"
 "infron:bytedance/sc-250615"

@@ -1,0 +1,208 @@
+AMD AI Developer Program
+Home
+Learn AI Academy
+ROCm Certified
+Build Quickstart
+AMD Instinct Developer Cloud
+Token Lab
+One-Click Notebooks
+AI Playbooks
+Additional Resources
+Run Models
+Solution Blueprints
+Containers
+Member Perks Member Perks
+Cloud Credits
+AMD Vault
+Engage Community
+Events
+Discord (ADP Members)
+Discord
+Discourse
+AMD AI Developer Program
+Everything you need to build AI on AMD - complimentary cloud credits, premium AI training, expert support, and exclusive developer resources. The program is free to join and helps you build, optimize, and scale AI on AMD hardware.
+AMD AI Developer Program
+Everything you need to build AI on AMD - complimentary cloud credits, premium AI training, expert support, and exclusive developer resources. The program is free to join and helps you build, optimize, and scale AI on AMD hardware.
+Welcome back, Member
+Your AI developer home base. Pick up a course, continue your ROCm certification, and track the points you earn as you build on AMD.
+50%
+Complete your Profile
+Welcome to the AMD AI Developer Program! Complete your user profile to unlock exclusive benefits, earn rewards & points, and get personalized recommendations tailored for your development needs.
+Personalized Content
+Exclusive Resources
+Complete Your Profile and Earn 100 Points
+Join the AMD AI Developer Program
+Create your account to unlock cloud credits, premium training, exclusive perks, and rewards.
+Join the Program Log In
+Need help creating an account?
+Current Level
+0 POINTS
+Next Level Level
+Member Perks →
+Hello!
+You're signed into your AMD account, but you are not yet a member of the AI Developer Program. Join to unlock cloud credits, premium training, exclusive perks, and rewards.
+Join the AI Developer Program
+Need help creating an account?
+Why Join
+Build skills. Earn points. Get rewarded.
+Every step you take in the AMD AI Developer Program can move you forward. Learn new skills, contribute to the community, and take part in AMD experiences to earn points, advance through program levels, and unlock rewards at the AMD Vault.
+01 Member benefits Cloud credits, training, events, and community. ☁️
+Free Credits & APIs
+Complimentary compute credits from AMD Developer Cloud or instant API access through Token Lab.
+🎟️
+Early Event Registration
+Access exclusive webinars and AMD events before others.
+🎰
+Win Big Monthly
+Enter a monthly sweepstakes for an AMD Radeon™ GPU or Ryzen™ AI PC.
+🎓
+Free DeepLearning.AI Courses
+1 month complimentary DeepLearning.AI membership.
+💬
+Connect & Collaborate
+Access a private Discord channel with AMD engineers and technical peers.
+📬
+Insider Newsletter
+Receive curated AI insights and AMD product roadmaps.
+02 Earn points Complete eligible activities to grow your points balance. Select activities to preview a sample points total and your next milestone.
+ROCm Certification + 500 pts Attend AMD AI DevDay or Advancing AI Event + 500 pts Participate in AMD Hackathon + 300 pts AI Academy 20 Course Completion Bonus + 250 pts Win Featured Member + 250 pts Complete AI Academy Course + 200 pts Use GPU Hours on AMD Developer Cloud + 200 pts Try AMD 1-Click HuggingFace Notebooks + 200 pts Win AMD Hackathon + 200 pts Complete User Profile + 100 pts AI Academy 5 Course Completion Bonus + 100 pts AI Academy 10 Course Completion Bonus + 100 pts Discourse Answer Accepted + 20 pts Post in Discourse + 5 pts Received Discourse "like" + 2 pts
+0 sample points 1 point to Level 1 · Explorer
+03 Advance through levels Progress through 10 levels and reach key reward milestones. 10 levels to climb . Pick a level to see what it takes.
+0 1 2 3 4 5 6 7 8 9 10
+Level 0
+Member
+Where every member starts
+Level 1
+Explorer
+1 point
+Level 2
+Engaged
+200 points
+Level 3
+Builder
+500 points
+Level 4
+Advanced Builder
+1,000 points
+Level 5
+Contributor
+2,000 points
+Level 6
+Advanced Contributor
+3,500 points
+Level 7
+Champion
+5,500 points
+Level 8
+Pro
+8,000 points
+Level 9
+Expert
+11,000 points
+Level 10
+Ambassador
+15,000 points
+Level 1
+Explorer
+1 point
+Unlocked perks
+✓ Free Credits & APIs Complimentary compute credits from AMD Developer Cloud or instant API access through Token Lab.
+Claim Credit
+✓ Early Event Registration Access exclusive webinars and AMD events before others.
+View Events
+✓ Win Big Monthly Enter a monthly sweepstakes for an AMD Radeon™ GPU or Ryzen™ AI PC.
+✓ Free DeepLearning.AI Courses 1 month complimentary DeepLearning.AI membership.
+Claim
+✓ Connect & Collaborate Access a private Discord channel with AMD engineers and technical peers.
+Join Discord
+✓ Insider Newsletter Receive curated AI insights and AMD product roadmaps.
+Included
+✓ AMD Vault Tier 1 Level 4 · 1,000 points
+On its way
+✓ AMD Vault Tier 2 Level 6 · 3,500 points
+On its way
+✓ AMD Vault Tier 3 Level 8 · 8,000 points
+On its way
+Locked perks
+4 AMD Vault Tier 1 Level 4 · 1,000 points
+View Rewards
+6 AMD Vault Tier 2 Level 6 · 3,500 points
+View Rewards
+8 AMD Vault Tier 3 Level 8 · 8,000 points
+View Rewards
+Earn Points ROCm Certification + 500 pts
+Attend AMD AI DevDay or Advancing AI Event + 500 pts
+Participate in AMD Hackathon + 300 pts
+AI Academy 20 Course Completion Bonus + 250 pts
+Win Featured Member + 250 pts
+Complete AI Academy Course + 200 pts
+Use GPU Hours on AMD Developer Cloud + 200 pts
+Try AMD 1-Click HuggingFace Notebooks + 200 pts
+Win AMD Hackathon + 200 pts
+Complete User Profile + 100 pts
+AI Academy 5 Course Completion Bonus + 100 pts
+AI Academy 10 Course Completion Bonus + 100 pts
+Discourse Answer Accepted + 20 pts
+Post in Discourse + 5 pts
+Received Discourse "like" + 2 pts
+Member Perks →
+📢 News / Announcements
+Announcement December 11, 2026
+Looking for an Overview of the AMD AI Developer Program? Watch this 2 minute overview video of the AMD AI Developer Program and learn about your member perks
+Watch Walkthrough Video
+Event December 10, 2026
+AI DevDay Registration is Open AI DevDay is a free in person AI developer event with hands-on workshops, technical talks, and ROCm certification.
+Register for Free
+New Model Support November 4, 2026
+Day 0 Support for Kimi K3.1 Pro on AMD Instinct GPUs Kimi K3.1 Pro launches with Day-0 support and optimized inference on AMD Instinct™ GPUs through ATOM and vLLM.
+Read more
+New Model Support October 21, 2026
+Day 0 Support for MiniMax-M3.1 on AMD Instinct GPUs MiniMax-M3.1 has Day-0 support on AMD Instinct™ MI350 Series GPUs through vLLM and ATOM on ROCm™, with AITER kernels and an AMD Quark–produced MXFP4 checkpoint.
+Read more
+Announcement October 9, 2026
+ROCm 10.1: Accelerating Data Movement and AI Development Accelerate AI and HPC with enhanced GPU performance, faster data movement, and new optimization tools in ROCm 10.1.
+Learn More
+New Course August 18, 2026
+AMD ROCm Certification Now Available Online You’ll learn how to develop, optimize, and deploy AI and HPC applications on AMD Instinct™ GPUs using ROCm™ and HIP, with practical labs and real-world exercises.
+Start Certification
+Demo August 4, 2026
+Run Hugging Face Models on AMD GPUs with One Click Learn how to launch supported Hugging Face models directly from the model page using the Hugging Face One-Click Notebook experience powered by AMD Developer Cloud.
+Learn How
+Announcement June 8, 2026
+Start building with AMD AI Playbooks Step-by-step technical guides that walk you through running AI workloads, creative applications, and developer tools on AMD hardware.
+Explore AMD AI Playbooks
+❓ Need Help?
+Have a question or need guidance? Connect with the AMD Developer Community.
+Visit Community Forums Join Discord Server
+💬 Latest Developer Community Discussions
+AMD Developer Community Forums
+Cached at
+AMD Developer Discord
+Cached at
+Earn Points, Level Up, Unlock AMD Merch
+Participate in the AMD AI Developer Program to earn points and reach new levels. Use your reward code found on your member perk page to unlock exclusive AMD developer gear.
+View AMD Rewards
+📅 Upcoming Events
+Nov 9
+AMD Global Physical AI Behavioral Safety Challenge
+https://zindi.world/competitions/amd-global-physical-ai-safety-challenge
+Jan 20
+AI DevDay - London
+London, UK
+Jan 25
+AI DevDay - Munich
+Munich, Germany
+Jan 30
+AI DevDay - Zurich
+Zürich, Switzerland
+View all events →
+⭐ Featured Member
+Mriganka Sarkar
+&ldquo;I
+joined the AMD AI Developer Program to gain hands-on experience building with open
+source
+models on GPUs. I learnt best by building, and the program gave me the platform
+to turn that learning into real projects. Next, I’m excited to build a ‘second
+brain’ for pricing software using open source models on AMD, while working towards
+ROCm certification and building my own local AI environment&rdquo;
+Submit a project to be featured →
