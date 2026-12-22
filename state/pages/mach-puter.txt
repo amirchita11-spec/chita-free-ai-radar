@@ -684,8 +684,6 @@
 "openrouter:morph/morph-v3-large"
 "openrouter:motif-technologies/motif-3"
 "openrouter:nex-agi/nex-ic"
-"openrouter:nousresearch/hermes-4-405b"
-"openrouter:nvidia/nemotron-3-nano-30b-a3b"
 "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
 "openrouter:nvidia/nemotron-3-super-120b-a12b"
 "openrouter:nvidia/nemotron-3-ultra-550b-a55b"
