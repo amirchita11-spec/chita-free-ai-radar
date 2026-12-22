@@ -9,6 +9,8 @@ import { fencePost } from "./safety.js";
 import { preDrop } from "./safety.js";
 import { screenBatch, type ScreenOut } from "./screen.js";
 import type { AiItem, Candidate, Reject } from "./types.js";
+import { deepenCard, emptyDepth, withGate, withReview, type DepthSummary, type PageReader } from "./depth.js";
+import type { OfficialSearch } from "./search.js";
 
 export interface AiRunSummary {
   at: string;
@@ -39,6 +41,9 @@ export interface AiRunSummary {
   no_evidence_review?: number;
   /** س-۱۱۴: official terms/FAQ pages read this run */
   terms_read?: number;
+  /** س-۱۱۸: deep reads and targeted searches */
+  depth?: DepthSummary;
+  search?: { keys: { tinyfish: string; tavily: string }; used_today: number; log: string[] };
   /** س-۱۰۹: requests sent today (provider's quota day) per service, after this run. */
   requests_today?: Record<string, number>;
   /** س-۱۰۹: where this run's cards went (private review list or public data file) and the output guard counts. */
@@ -52,6 +57,8 @@ export interface AiState extends AiStatusUsage {
   /** S-100: first run with ai_enabled (the first 24 hours use backlog_archive_days_first_day). */
   enabled_at?: string;
   yield?: Record<string, SourceYield>;
+  /** س-۱۱۸: targeted searches per Tehran day (fixed cap 25 for the whole radar) */
+  search_usage?: Record<string, number>;
 }
 
 const blankYield = (): SourceYield => ({ screened: 0, free: 0, trial: 0, irrelevant: 0, dropped: 0, candidates: 0, duplicates: 0 });
@@ -90,6 +97,8 @@ export interface RunAiOptions {
   /** س-۱۱۴: reads the official terms or FAQ page of new cards that need it (student, course, unchecked requirement);
    * the caller's fetch keeps the per-domain pause and rule 7; each read is one request in the daily cap. */
   terms?: { fetch: (url: string) => Promise<{ html: string; url: string } | null>; max: number };
+  /** س-۱۱۸: deep reads (up to 3 official pages, browser for thin pages) + targeted in-domain searches; replaces terms */
+  depth?: { reader: PageReader; search?: OfficialSearch | null; max: number; perCard: number; maxPages?: number };
   /** S-094: receives the chain's per-request audit at the end of the run. */
   onAudit?: (audit: CallAudit[]) => void;
 }
@@ -213,7 +222,20 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
         });
       }
     }
-    if (o.terms && o.terms.max > 0) await readTermsStep(chain, candidates, o.terms, sum);
+    if (o.depth && o.depth.max > 0) {
+      const ds = (sum.depth ??= emptyDepth());
+      let n = 0;
+      for (let i = 0; i < candidates.length && n < o.depth.max; i++) {
+        if (!candidates[i]!.official_url) continue;
+        n++;
+        try { candidates[i] = await deepenCard(candidates[i]!, { chain, reader: o.depth.reader, search: o.depth.search, searchPerCard: o.depth.perCard, maxPages: o.depth.maxPages }, ds); }
+        catch (err) { if (err instanceof ChainExhausted) { ds.stopped = "no AI service answered"; break; } throw err; }
+        sum.terms_read = (sum.terms_read ?? 0) + (candidates[i]!.terms_read ? 1 : 0);
+      }
+      if (o.depth.search) sum.search = { keys: o.depth.search.keys, used_today: o.depth.search.used(), log: o.depth.search.log.slice(-10) };
+    } else if (o.terms && o.terms.max > 0) await readTermsStep(chain, candidates, o.terms, sum);
+    // س-۱۱۸: code consistency reviewer («ناتمام» + warning lines) and the completeness gate («تکمیل»), every card
+    for (let i = 0; i < candidates.length; i++) candidates[i] = withGate(withReview(candidates[i]!));
     // س-۱۱۷ fix 5: a student or regional card whose requirement is still «بررسی نشده» is «ناتمام» (private review only)
     for (let i = 0; i < candidates.length; i++) { const m = missingMust(candidates[i]!); if (m.length) candidates[i] = { ...candidates[i]!, missing_required: m }; }
   } catch (err) {

@@ -9,11 +9,13 @@ import { seal } from "../src/lib/vault.js";
 import type { Candidate } from "../src/ai/types.js";
 
 const NOW = new Date("2026-12-21T10:00:00Z"); // 13:30 Tehran
+// س-۱۱۸: a card that passes the completeness gate (what you get, official card answer, three official steps)
+const COMPLETE = { requirements: { intl_card: "no", foreign_phone: "unchecked", edu_email: "unchecked", docs_upload: "unchecked", region_only: "unchecked" }, guide_fa: ["a", "b", "c"], key_info: { where: "Console", base_url: "https://api.example/v1", model: "m-1", openai_compatible: "unchecked" }, evidence: { what_you_get_fa: "x", req_intl_card: "No credit card required", req_src_intl_card: "terms", guide: "g" } } as Partial<Candidate>;
 const card = (p: Partial<Candidate>): Candidate => ({
   id: `c-${Math.random().toString(16).slice(2)}`, item_id: "i", title_fa: "", provider: "", official_url: null, category: "always_free", domains: [],
   what_you_get_fa: "", expires_at: null, conditions_fa: [], activity_rule_fa: "نامعلوم", needs_vpn: "unknown", phone: "unknown", phone_country: null,
   card_needed: "unknown", steps_fa: [], status: "unverified", warning_level: "none", warning_text_fa: null, section: "main", screen_label: "free",
-  multi_account_converted: false, evidence: {}, sources: ["src-a"], first_seen: NOW.toISOString(), last_verified: null, ai: { screen: "", extract: "" }, ...p,
+  multi_account_converted: false, evidence: {}, sources: ["src-a"], first_seen: NOW.toISOString(), last_verified: null, ai: { screen: "", extract: "" }, ...COMPLETE, ...p,
 } as Candidate);
 
 // The 43-copy offer of the 24 h review, in the shapes it really took run after run.

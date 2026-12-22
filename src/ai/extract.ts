@@ -149,6 +149,12 @@ export function finishExtract(item: AiItem, s: ScreenOut, r0: RawExtract, ctx: E
   const rq = own ? readRequirements(r.requirements, src) : { req: { intl_card: "unchecked", foreign_phone: "unchecked", edu_email: "unchecked", docs_upload: "unchecked", region_only: "unchecked" } as import("./types.js").Requirements, evidence: {} as Record<string, string> };
   if (own && rq.req.intl_card === "unchecked" && card_needed !== "unknown" && ev.card_needed && quoteSupports("intl_card", card_needed, ev.card_needed)) { rq.req.intl_card = card_needed; rq.evidence.req_intl_card = ev.card_needed; rq.evidence.req_src_intl_card = "post"; }
   Object.assign(ev, rq.evidence);
+  // س-۱۱۸ (Q76): someone else's post that says a card is needed → a warning line, never «بله»; it also starts a search
+  if (!own) {
+    const cq = typeof (r.requirements as Record<string, { v?: unknown; evidence?: unknown }> | undefined)?.intl_card?.evidence === "string" ? String((r.requirements as Record<string, { evidence?: unknown }>).intl_card!.evidence) : (card_needed === "yes" ? ev.card_needed : undefined);
+    const cv = (r.requirements as Record<string, { v?: unknown }> | undefined)?.intl_card?.v ?? card_needed;
+    if (cv === "yes" && cq && quoteInSource(cq, src) && quoteSupports("intl_card", "yes", cq)) ev.channel_card = cq;
+  }
   // Q74: a token allowance, key, gateway or endpoint in the offer's text → «کلید ای‌پی‌آی», used by «ای‌پی‌آی» (code rule, no quote)
   const apiByText = apiKindByText(`${title}\n${prov}\n${what}\n${ev.what_you_get_fa ?? ""}\n${ev.provider ?? ""}`);
   // س-۱۱۷ fix 6: a student plan is always «دانشجویی»; fix 1: a «کلید ای‌پی‌آی» card is always used by «ای‌پی‌آی»

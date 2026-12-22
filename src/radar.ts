@@ -8,6 +8,9 @@ import { appendRaw, GROUPS_PATH, pruneRaw, readJson, readPages, SEEN_PATH, write
 import type { Ladder } from "./bypass/index.js";
 import { collectAll, pruneGroups, pruneSeen, type GroupIndex, type SeenIndex } from "./collectors/index.js";
 import { countOutcome, countScreen, emptyAiState, runAi, UNFINISHED_FA } from "./ai/index.js";
+import { gateMissing, INCOMPLETE_FA, type PageReader } from "./ai/depth.js";
+import { createOfficialSearch } from "./ai/search.js";
+import { tehranDay } from "./ai/offers.js";
 import { EXPIRED_LABEL_FA, EXPIRY_UNKNOWN_FA, expiryUnknown, isExpired, mergePublic, OfferIndex, referralFix, type ReviewOffer } from "./ai/offers.js";
 import type { ChainCfg, HttpPost } from "./ai/chain.js";
 import { prepareBacklog, toAiItem, updateQueue } from "./ai/queue.js";
@@ -56,16 +59,17 @@ export function routeCards(cards: Candidate[], index: OfferIndex, reviewOnly: bo
     // Q70: an unknown expiry goes to the review list only, like an expired one
     const unk = expiryUnknown(added.offer.card);
     const ex = isExpired(added.offer.card, now) || unk;
-    const unfinishedReq = !!c.missing_required?.length; // س-۱۱۷ fix 5: «ناتمام» → private review only
+    const unfinishedReq = !!c.missing_required?.length || !!c.consistency_issues?.length; // س-۱۱۷ fix 5, س-۱۱۸ reviewer: «ناتمام» → private only
+    const incomplete = !!c.gate_missing?.length || gateMissing(c).length > 0; // س-۱۱۸ completeness gate: private list «تکمیل», never public
     if (!added.isNew) {
       folded++;
       // a known offer first seen while review-only may go public once, later, as its one card
-      if (!reviewOnly && !g && !added.offer.guard && !ex && !unfinishedReq && !added.offer.card.missing_required?.length && !isLeadOnlyLink(added.offer.card.official_url) && !added.offer.published) { added.offer.published = true; publicCards.push(added.offer.card); }
+      if (!reviewOnly && !g && !added.offer.guard && !ex && !unfinishedReq && !incomplete && !added.offer.card.missing_required?.length && !added.offer.card.consistency_issues?.length && !added.offer.card.gate_missing?.length && !isLeadOnlyLink(added.offer.card.official_url) && !added.offer.published) { added.offer.published = true; publicCards.push(added.offer.card); }
       continue;
     }
     if (ex) expired++;
     const leadLink = isLeadOnlyLink(c.official_url); // manager (Q67): a Reddit link stays private; public cards carry the official source only
-    if (reviewOnly || g || ex || leadLink || unfinishedReq) toReview.push({ candidate: c, guard: g, ...(ex ? { label: unk ? EXPIRY_UNKNOWN_FA : EXPIRED_LABEL_FA } : unfinishedReq ? { label: UNFINISHED_FA } : {}) });
+    if (reviewOnly || g || ex || leadLink || unfinishedReq || incomplete) toReview.push({ candidate: c, guard: g, ...(ex ? { label: unk ? EXPIRY_UNKNOWN_FA : EXPIRED_LABEL_FA } : unfinishedReq ? { label: UNFINISHED_FA } : incomplete ? { label: INCOMPLETE_FA } : {}) });
     else { added.offer.published = true; publicCards.push(c); }
   }
   return { toReview, publicCards, folded, expired };
@@ -101,6 +105,14 @@ export async function loadSources(path = new URL("../../config/sources.json", im
   const cfg = JSON.parse(await readFile(path, "utf8")) as SourcesFile;
   // S-098: the sensitive groups come only from the repo secret, never from this public file.
   return { ...cfg, sources: [...cfg.sources, ...parseSensitive(process.env.RADAR_SENSITIVE).sources] };
+}
+
+/** س-۱۱۸: official pages through the polite net (rule 7, per-domain pause); thin pages through the ladder's browser rung. */
+export function officialReader(net: Net, ladder?: Ladder): PageReader {
+  return {
+    fetch: async (u) => { if (!isPublicUrl(u)) return null; try { const r = await net.fetchText(u, { headers: { accept: "text/html" }, maxBytes: 1_000_000 }); return { html: r.text, url: r.url }; } catch { return null; } },
+    ...(ladder ? { render: async (u: string) => { if (!isPublicUrl(u)) return null; try { const r = await ladder.render(u); return r ? { html: r.text, url: r.url } : null; } catch { return null; } } } : {}),
+  };
 }
 
 export interface RadarOptions {
@@ -178,7 +190,10 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
         const res = await runAi({ cfg: o.chain, env: o.env ?? process.env, queue, state: aiState, ctx: { stripParams: s.strip_params, officialHosts, now: start }, persianSources: new Set(), disabled: o.aiDisabled, post: o.aiPost, now,
           onScreen: (item, sc) => countScreen(aiState, item, sc), onItem: (item, _s, out, reason) => countOutcome(aiState, item, out, reason),
           // س-۱۱۴: official terms/FAQ read for new cards, through the same polite net (per-domain pause, rule 7)
-          terms: { max: o.chain.terms_reads_per_run ?? 0, fetch: async (u) => { if (!isPublicUrl(u)) return null; try { const r = await o.net.fetchText(u, { headers: { accept: "text/html" }, maxBytes: 1_000_000 }); return { html: r.text, url: r.url }; } catch { return null; } } } });
+          terms: { max: o.chain.terms_reads_per_run ?? 0, fetch: async (u) => { if (!isPublicUrl(u)) return null; try { const r = await o.net.fetchText(u, { headers: { accept: "text/html" }, maxBytes: 1_000_000 }); return { html: r.text, url: r.url }; } catch { return null; } } },
+          // س-۱۱۸: deep official reads (browser rung of the ladder for thin pages) and targeted in-domain searches (25/day)
+          ...((o.chain.depth_cards_per_run ?? 0) > 0 ? { depth: { reader: officialReader(o.net, o.ladder), max: o.chain.depth_cards_per_run!, perCard: o.chain.search_per_card ?? 3, maxPages: o.chain.depth_pages ?? 3,
+            search: createOfficialSearch(o.env ?? process.env, (aiState.search_usage ??= {}), tehranDay(start)) } } : {}) });
         queue = res.queue;
         last = { ...res.summary, dropped_old: q.dropped_old, archived_old: b.archived.length };
         // س-۱۰۹ (manager, 2026-12-20): the first review_only_hours (24) after switching on, every card goes only to the

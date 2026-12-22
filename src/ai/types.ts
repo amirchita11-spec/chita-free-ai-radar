@@ -85,6 +85,15 @@ export interface Candidate {
   details_collapsed?: boolean;
   /** س-۱۱۷ fix 5: student/regional requirements still «بررسی نشده» after the official text: «ناتمام», private review only */
   missing_required?: string[];
+  /** س-۱۱۸: student plans — only participating/partner universities (quote in evidence.req_partner_schools) */
+  extra_req?: { partner_schools?: Check };
+  /** س-۱۱۸: the guide's 3–5 steps came from an official page quote */
+  guide_official?: boolean;
+  /** س-۱۱۸ code consistency reviewer: issues make the card «ناتمام» (private only); warnings are lines on the card */
+  consistency_issues?: string[];
+  review_warnings?: string[];
+  /** س-۱۱۸ completeness gate: what the card still misses for the (future) public list; private list «تکمیل» */
+  gate_missing?: string[];
   sources: string[];
   first_seen: string;
   last_verified: null;

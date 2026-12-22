@@ -52,6 +52,8 @@ export class BypassBudgetError extends Error {
 /** One rung above plain fetch. Throws AntiBotError when it is still walled. */
 export interface RungFetcher {
   fetch(url: string, opts?: FetchOpts): Promise<FetchResult>;
+  /** س-۱۱۸: the page as the browser builds it (for script-built official pages); browser rung only */
+  render?(url: string): Promise<FetchResult>;
   close(): Promise<void>;
   readonly started: boolean;
 }
@@ -126,6 +128,30 @@ export function createBrowserRung(opts: { executablePath?: string; navTimeoutMs?
           return { status: 200, url: page.url(), text: html };
         }
         return { status: res.status(), url: finalUrl, text };
+      } finally {
+        await ctx.close().catch(() => undefined);
+      }
+    }),
+    // س-۱۱۸: the DOM after the page's own scripts ran (official pricing/FAQ/docs pages that build their text late).
+    // The same rule 7 route guard covers every subrequest; the final address must be public too.
+    render: (url) => lock(async () => {
+      await assertPublicTarget(url);
+      const b = await ensure();
+      const ctx = await b.newContext({ locale: "en-US" });
+      try {
+        const guard = createRouteGuard();
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        await ctx.route("**/*", async (route: any) => ((await guard(route.request().url())) ? route.continue() : route.abort()));
+        const page = await ctx.newPage();
+        const t = opts.navTimeoutMs ?? 45000;
+        const res = await page.goto(url, { waitUntil: "domcontentloaded", timeout: t });
+        await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => undefined);
+        await page.waitForFunction(() => !/just a moment|attention required|checking your browser|verify you are human/i.test(document.title), null, { timeout: 20000 }).catch(() => undefined);
+        const finalUrl: string = page.url();
+        if (!isPublicUrl(finalUrl)) throw new BlockedUrlError("blocked non-public redirect");
+        const html: string = await page.content();
+        if (looksLikeAntiBot(res?.status() ?? 200, html, new Headers())) throw new AntiBotError("anti-bot wall in browser render", res?.status() ?? 0);
+        return { status: res?.status() ?? 200, url: finalUrl, text: html };
       } finally {
         await ctx.close().catch(() => undefined);
       }
@@ -207,6 +233,9 @@ export function dockerSolverDeps(base: Net): SolverDeps {
 export interface SourceLadder { net: Net; usedRung(): Rung | null; walledAtPlain(): boolean }
 export interface Ladder {
   forSource(start: Rung): SourceLadder;
+  /** س-۱۱۸: browser-built page inside the ladder's time budget (rule 7 first); null when no browser rung renders */
+  render(url: string): Promise<FetchResult | null>;
+  readonly rendered: number;
   close(): Promise<void>;
   readonly solverStarted: boolean;
   readonly spentMs: number;
@@ -222,9 +251,18 @@ export function createLadder(base: Net, rungs: { browser: RungFetcher; solver: R
       try { return await fn(); } finally { spent += Date.now() - t0; }
     });
   }
+  let rendered = 0;
   return {
     get solverStarted() { return rungs.solver.started; },
     get spentMs() { return spent; },
+    get rendered() { return rendered; },
+    async render(url) {
+      if (!isPublicUrl(url)) throw new BlockedUrlError("blocked non-public URL");
+      if (!rungs.browser.render) return null;
+      const r = await timed(() => rungs.browser.render!(url));
+      rendered++;
+      return r;
+    },
     forSource(start) {
       let used: Rung | null = null;
       let walled = false;

@@ -234,6 +234,8 @@ export function recheckRequirements(c: Candidate): { card: Candidate; kept: numb
     // or its official page. A stored quote with no record of where it came from counts as the post's.
     const fromOfficial = ev[`req_src_${k}`] === "terms" || own;
     if (fromOfficial && quoteSupports(k, v, ev[`req_${k}`])) { kept++; continue; }
+    // س-۱۱۸ (Q76): a channel's «card needed» stays as a warning line; the line itself is «بررسی نشده»
+    if (!fromOfficial && k === "intl_card" && v === "yes" && quoteSupports(k, v, ev[`req_${k}`])) ev.channel_card = ev[`req_${k}`]!;
     req[k] = "unchecked"; delete ev[`req_${k}`]; delete ev[`req_src_${k}`]; changed++;
   }
   let card_needed = c.card_needed;
@@ -326,13 +328,18 @@ const NON_AI: [string, RegExp][] = [
   ["music", /spotify|apple\s*music|youtube\s*music|deezer|(?<!\p{L})tidal(?!\p{L})|soundcloud|\bmusic\b|موسیقی|موزیک|音乐|музык/iu],
   ["subscription", /netflix|disney\+|(?<!\p{L})hbo(?!\p{L})|prime\s*video|youtube\s*premium|vpn(?!\p{L})|فیلترشکن|antivirus|آنتی[\s‌]?ویروس|bitdefender|kaspersky|norton|(?<!\p{L})esim(?!\p{L})|بسته\s*اینترنت|lensprint|(?<!\p{L})چاپ(?!\p{L})|photo\s*prints?|mastercard|مسترکارت|\bcrypto(?:currency)?\b|کریپتو|etherfi|\bdiary\b/iu],
 ];
+/** س-۱۱۸ (Q75): proxies and internet traffic are not AI offers; hosting and cloud credit stay. Checked before the broad
+ * AI sign, against a narrow one (a proxy offer often says «API»; an AI relay names a model or an AI company). */
+const PROXY = /(?<!\p{L})(?:proxy|proxies|پروکسی|پراکسی|پروکسی‌ها|代理|прокси)(?!\p{L})|residential\s*ip|(?:ترافیک|traffic|bandwidth|پهنای باند)\s*(?:اینترنت|internet|data|رایگان|free)|\d+\s*(?:gb|گیگ(?:ابایت)?)\s*(?:of\s*)?(?:free\s*)?(?:traffic|ترافیک|data\b)/iu;
+const STRONG_AI = /\bai\b|a\.i\.|\bllms?\b|\bgpt|chatgpt|openai|gemini|claude|anthropic|deepseek|qwen|llama|mistral|grok|kimi|\bglm|minimax|copilot|cursor|inference|machine learning|neural|diffusion|midjourney|sora|kling|\bveo\b|runway|elevenlabs|هوش\s*مصنوعی|مدل(?:‌|\s)*(?:زبانی|هوش)|人工智能|大模型/i;
 export function nonAiReason(text: string): string | null {
   const t = latinDigits(text);
+  if (PROXY.test(t) && !STRONG_AI.test(t)) return "proxy";
   if (AI_SIGN.test(t)) return null;
   for (const [k, re] of NON_AI) if (re.test(t)) return k;
   return null;
 }
-export const NON_AI_FA: Record<string, string> = { game_key: "کلید بازی", game: "بازی", music: "موسیقی", subscription: "اشتراک عمومی" };
+export const NON_AI_FA: Record<string, string> = { game_key: "کلید بازی", game: "بازی", music: "موسیقی", subscription: "اشتراک عمومی", proxy: "پروکسی یا ترافیک اینترنت" };
 export const FILTERED_FA = "فیلترشده (هوش مصنوعی نیست)";
 /** The text a stored card is judged on (its own words and quotes). */
 export function cardTextForFilter(c: Pick<Candidate, "provider" | "title_fa" | "what_you_get_fa" | "conditions_fa" | "evidence">): string {

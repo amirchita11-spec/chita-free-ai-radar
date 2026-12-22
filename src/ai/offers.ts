@@ -4,6 +4,7 @@
 // the public file and carry the label «تمام‌شده» in the private review list. Pure functions, no network.
 import { isPublicUrl } from "../lib/url.js";
 import { cardTextForFilter, missingMust, nonAiReason, recheckStoredCard } from "./details.js";
+import { withGate, withReview } from "./depth.js";
 import type { Candidate } from "./types.js";
 
 export const EXPIRED_LABEL_FA = "تمام‌شده";
@@ -189,6 +190,8 @@ export class OfferIndex {
     // س-۱۱۷ fix 5: a stored student or regional card whose line is still «بررسی نشده» is marked «ناتمام» (private only)
     const mm = missingMust(o.card);
     if (mm.length) o.card = { ...o.card, missing_required: mm }; else if (o.card.missing_required) { const { missing_required: _x, ...rest } = o.card; o.card = rest as Candidate; }
+    // س-۱۱۸: the code consistency reviewer and the completeness gate, on stored cards too (no AI call)
+    o.card = withGate(withReview(o.card));
     if (isExpired(o.card, now)) o.label = EXPIRED_LABEL_FA; else if (expiryUnknown(o.card)) o.label = EXPIRY_UNKNOWN_FA; else delete o.label;
   }
   relabelAll(now: Date): void { this.recheck = { kept: 0, changed: 0, kind: 0, category: 0, expiry: 0 }; for (const o of this.offers) this.relabel(o, now); }

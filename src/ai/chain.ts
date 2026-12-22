@@ -28,6 +28,10 @@ export interface LinkCfg {
   official_daily_limit?: number | null;
 }
 export interface ChainCfg {
+  /** س-۱۱۸: cards deepened per run (official pages + searches), pages per card, searches per card */
+  depth_cards_per_run?: number;
+  depth_pages?: number;
+  search_per_card?: number;
   max_calls_per_run: number;
   ai_budget_ms: number;
   call_timeout_ms: number;

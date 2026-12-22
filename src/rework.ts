@@ -2,10 +2,14 @@
 // Reads the given raw items from the data branch, runs the same AI pipeline as the hourly run (screen → extract →
 // terms read), renders each card in the 3.2 layout, runs the real guard, and appends ONE sealed line to
 // state/review/rework-sample.enc. Nothing public; the daily stop counts this run's requests on top of today's.
-import { readdir, readFile, appendFile, mkdir } from "node:fs/promises";
+import { readdir, readFile, appendFile, mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { createNet } from "./lib/net.js";
-import { loadChain, loadSources } from "./radar.js";
+import { loadChain, loadSources, officialReader } from "./radar.js";
+import { createBrowserRung, createLadder, createSolverRung, dockerSolverDeps } from "./bypass/index.js";
+import { createOfficialSearch } from "./ai/search.js";
+import { fillRate } from "./ai/depth.js";
+import { tehranDay } from "./ai/offers.js";
 import { runAi, emptyAiState, type AiState } from "./ai/index.js";
 import { toAiItem } from "./ai/queue.js";
 import { applyCardRules } from "./output/cards.js";
@@ -37,13 +41,19 @@ const status = JSON.parse(await readFile(join(dataDir, "state/status.json"), "ut
 const state: AiState = JSON.parse(JSON.stringify(status.ai?.state ?? emptyAiState())); // today's counts, so the 360 stop holds
 const before = JSON.parse(JSON.stringify(state.usage)) as AiState["usage"];
 const net = createNet(cfg.settings.min_domain_interval_ms);
+const ladder = createLadder(net, { browser: createBrowserRung(), solver: createSolverRung(dockerSolverDeps(net)) }, cfg.settings.bypass_budget_ms);
+const search = createOfficialSearch(process.env, (state.search_usage ??= {}), tehranDay(new Date()));
+console.log(`search keys: tinyfish ${search.keys.tinyfish}, tavily ${search.keys.tavily}`);
 const officialHosts = [...new Set(cfg.sources.filter((x) => x.group === "vav").flatMap((x) => [x.provider ?? "", hostOf(x.url) ?? ""]).filter(Boolean))];
 let audit: unknown[] = [];
 const res = await runAi({
   onAudit: (a) => { audit = a.map((x) => ({ tag: x.tag, stage: x.stage, service: x.service, status: x.status, outcome: x.outcome, chars: x.chars })); },
   cfg: { ...chain, dedupe_before_ai: false }, env: process.env, queue: items, state, ctx: { stripParams: cfg.settings.strip_params, officialHosts, now: new Date() }, persianSources: new Set(),
   terms: { max: ids.size, fetch: async (u) => { if (!isPublicUrl(u)) return null; try { const r = await net.fetchText(u, { headers: { accept: "text/html" }, maxBytes: 1_000_000 }); return { html: r.text, url: r.url }; } catch { return null; } } },
+  // س-۱۱۸: the same deep reads and targeted searches as the hourly run (search usage counted in the shared daily cap)
+  depth: { reader: officialReader(net, ladder), max: ids.size, perCard: chain.search_per_card ?? 3, maxPages: chain.depth_pages ?? 3, search },
 });
+await ladder.close();
 const sens = parseSensitive(secret);
 const cards = res.candidates.map((c) => {
   const it = items.find((i) => i.id === c.item_id)!;
@@ -61,9 +71,15 @@ const review = res.review.filter((x) => ids.has(x.item_id));
 const used: Record<string, number> = {};
 for (const [svc, days] of Object.entries(state.usage)) for (const [d, u] of Object.entries(days)) { const b = before[svc]?.[d]?.calls ?? 0; if (u.calls - b) used[`${svc} ${d}`] = u.calls - b; }
 await mkdir(join(dataDir, "state/review"), { recursive: true });
-await appendFile(join(dataDir, "state/review/rework-sample.enc"), seal({ at: new Date().toISOString(), cards, rejects, unfinished, filtered, review, missing, summary: res.summary, used, audit }, secret) + "\n", "utf8");
+await appendFile(join(dataDir, "state/review/rework-sample.enc"), seal({ at: new Date().toISOString(), cards, rejects, unfinished, filtered, review, missing, summary: res.summary, used, audit, rendered: ladder.rendered }, secret) + "\n", "utf8");
+// س-۱۱۸: this run's AI and search use is written back to the shared state, so the daily caps hold across runs
+try {
+  const st = JSON.parse(await readFile(join(dataDir, "state/status.json"), "utf8")) as { ai?: { state?: AiState } };
+  if (st.ai?.state) { st.ai.state.usage = state.usage; st.ai.state.search_usage = state.search_usage; await writeFile(join(dataDir, "state/status.json"), JSON.stringify(st, null, 2) + "\n", "utf8"); }
+} catch { /* status missing: nothing to write */ }
+const fr = fillRate(res.candidates);
 // public log: counts only
 const by: Record<string, number> = {};
 for (const a of audit as { stage: string; service: string; outcome: string; status: unknown }[]) { const k = `${a.stage}/${a.service}/${a.outcome}/${a.status}`; by[k] = (by[k] ?? 0) + 1; }
 console.log(`rework audit: ${JSON.stringify(by)}`);
-console.log(`rework: items ${items.length}/${ids.size}, cards ${cards.length}, rejected ${rejects.length}, unfinished ${unfinished.length}, filtered ${filtered.length}, review ${review.length}, missing ${missing.length}, guard hits ${cards.filter((c) => c.guard).length}, terms read ${res.summary.terms_read ?? 0}, requests ${JSON.stringify(used)}, stopped ${res.summary.stopped_by ?? "no"}`);
+console.log(`rework: items ${items.length}/${ids.size}, cards ${cards.length}, rejected ${rejects.length}, unfinished ${unfinished.length}, filtered ${filtered.length}, review ${review.length}, missing ${missing.length}, guard hits ${cards.filter((c) => c.guard).length}, terms read ${res.summary.terms_read ?? 0}, depth ${JSON.stringify(res.summary.depth ?? {})}, browser-rendered ${ladder.rendered}, fill ${fr.filled}/${fr.fields} (${fr.pct}%), search used today ${search.used()} [${search.log.join(" ")}], requests ${JSON.stringify(used)}, stopped ${res.summary.stopped_by ?? "no"}`);
