@@ -3,7 +3,7 @@
 // same — the same distinctive names and numbers — however the wording changed between runs. Expired cards never go to
 // the public file and carry the label «تمام‌شده» in the private review list. Pure functions, no network.
 import { isPublicUrl } from "../lib/url.js";
-import { recheckStoredCard } from "./details.js";
+import { cardTextForFilter, missingMust, nonAiReason, recheckStoredCard } from "./details.js";
 import type { Candidate } from "./types.js";
 
 export const EXPIRED_LABEL_FA = "تمام‌شده";
@@ -137,7 +137,22 @@ export interface ReviewOffer {
 
 export class OfferIndex {
   offers: ReviewOffer[];
-  constructor(offers: ReviewOffer[] = []) { this.offers = offers; }
+  /** س-۱۱۷ fix 2: stored offers that are not AI, moved here (private «filtered» list); never deleted without the manager's yes */
+  filtered: (ReviewOffer & { filtered_as: string; filtered_at: string })[];
+  constructor(offers: ReviewOffer[] = [], filtered: (ReviewOffer & { filtered_as: string; filtered_at: string })[] = []) { this.offers = offers; this.filtered = filtered; }
+  /** Moves every stored offer that is not AI to the filtered list; returns how many moved, by kind. */
+  moveNonAi(at: string): Record<string, number> {
+    const moved: Record<string, number> = {};
+    const keep: ReviewOffer[] = [];
+    for (const o of this.offers) {
+      const k = nonAiReason(cardTextForFilter(o.card));
+      if (!k) { keep.push(o); continue; }
+      this.filtered.push({ ...o, filtered_as: k, filtered_at: at });
+      moved[k] = (moved[k] ?? 0) + 1;
+    }
+    this.offers = keep;
+    return moved;
+  }
   find(k: OfferKey): ReviewOffer | null {
     for (const o of this.offers) if (sameOffer(k, o.key)) return o;
     return null;
@@ -171,6 +186,9 @@ export class OfferIndex {
     // Q71: a referral path in the link is swapped for the clean page of the same official site, or the card stays private
     const ref = referralFix(o.card.official_url);
     if (ref.changed) { o.card = { ...o.card, official_url: ref.url, referral_replaced: !!ref.url }; if (!ref.url) o.guard = "referral"; }
+    // س-۱۱۷ fix 5: a stored student or regional card whose line is still «بررسی نشده» is marked «ناتمام» (private only)
+    const mm = missingMust(o.card);
+    if (mm.length) o.card = { ...o.card, missing_required: mm }; else if (o.card.missing_required) { const { missing_required: _x, ...rest } = o.card; o.card = rest as Candidate; }
     if (isExpired(o.card, now)) o.label = EXPIRED_LABEL_FA; else if (expiryUnknown(o.card)) o.label = EXPIRY_UNKNOWN_FA; else delete o.label;
   }
   relabelAll(now: Date): void { this.recheck = { kept: 0, changed: 0, kind: 0, category: 0, expiry: 0 }; for (const o of this.offers) this.relabel(o, now); }

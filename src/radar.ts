@@ -29,6 +29,10 @@ export const AI_ARCHIVE_PATH = "state/ai-archive.json";
 export const AI_OFFERS_PATH = "state/review/ai-offers.enc";
 /** Q73: items whose extraction failed only while the first AI service was busy, after two retries (sealed, private) */
 export const AI_UNFINISHED_PATH = "state/review/ai-unfinished.enc";
+/** س-۱۱۷ fix 2: offers that are not AI (stored ones moved, new ones never made into cards); sealed, rewritten every run */
+export const AI_FILTERED_PATH = "state/review/ai-filtered.enc";
+/** س-۱۱۷ fix 3: the AI answered but gave no quote for what you get, even after one more ask; sealed, one line per run */
+export const AI_NO_EVIDENCE_PATH = "state/review/ai-no-evidence.enc";
 
 /** Q67 (manager, 2026-12-21): Reddit (and its short links) is a lead, never the link of a public card. */
 export function isLeadOnlyLink(u: string | null | undefined): boolean {
@@ -52,15 +56,16 @@ export function routeCards(cards: Candidate[], index: OfferIndex, reviewOnly: bo
     // Q70: an unknown expiry goes to the review list only, like an expired one
     const unk = expiryUnknown(added.offer.card);
     const ex = isExpired(added.offer.card, now) || unk;
+    const unfinishedReq = !!c.missing_required?.length; // س-۱۱۷ fix 5: «ناتمام» → private review only
     if (!added.isNew) {
       folded++;
       // a known offer first seen while review-only may go public once, later, as its one card
-      if (!reviewOnly && !g && !added.offer.guard && !ex && !isLeadOnlyLink(added.offer.card.official_url) && !added.offer.published) { added.offer.published = true; publicCards.push(added.offer.card); }
+      if (!reviewOnly && !g && !added.offer.guard && !ex && !unfinishedReq && !added.offer.card.missing_required?.length && !isLeadOnlyLink(added.offer.card.official_url) && !added.offer.published) { added.offer.published = true; publicCards.push(added.offer.card); }
       continue;
     }
     if (ex) expired++;
     const leadLink = isLeadOnlyLink(c.official_url); // manager (Q67): a Reddit link stays private; public cards carry the official source only
-    if (reviewOnly || g || ex || leadLink) toReview.push({ candidate: c, guard: g, ...(ex ? { label: unk ? EXPIRY_UNKNOWN_FA : EXPIRED_LABEL_FA } : {}) });
+    if (reviewOnly || g || ex || leadLink || unfinishedReq) toReview.push({ candidate: c, guard: g, ...(ex ? { label: unk ? EXPIRY_UNKNOWN_FA : EXPIRED_LABEL_FA } : unfinishedReq ? { label: UNFINISHED_FA } : {}) });
     else { added.offer.published = true; publicCards.push(c); }
   }
   return { toReview, publicCards, folded, expired };
@@ -71,7 +76,11 @@ export async function loadOfferIndex(dataDir: string, secret: string, now: Date)
   const { join } = await import("node:path");
   try {
     const line = (await readFile(join(dataDir, AI_OFFERS_PATH), "utf8")).trim();
-    if (line) { const ix = new OfferIndex(unseal<{ offers: ReviewOffer[] }>(line, secret).offers); ix.relabelAll(now); return ix; }
+    if (line) {
+      let filtered: ConstructorParameters<typeof OfferIndex>[1] = [];
+      try { const fl = (await readFile(join(dataDir, AI_FILTERED_PATH), "utf8")).trim(); if (fl) filtered = unseal<{ offers: NonNullable<typeof filtered> }>(fl, secret).offers; } catch { /* none yet */ }
+      const ix = new OfferIndex(unseal<{ offers: ReviewOffer[] }>(line, secret).offers, filtered); ix.relabelAll(now); return ix;
+    }
   } catch { /* not there yet: rebuild below */ }
   const ix = new OfferIndex();
   let lines: string[] = [];
@@ -193,6 +202,7 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
         toReview.push(...routed.toReview); publicCards.push(...routed.publicCards);
         const folded = routed.folded, expiredNow = routed.expired;
         let stored = false;
+        let movedNonAi: Record<string, number> = {};
         if (hasVaultKey(secret)) {
           const { appendFile, mkdir, writeFile } = await import("node:fs/promises");
           const { dirname, join } = await import("node:path");
@@ -200,15 +210,20 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
           await mkdir(dirname(file), { recursive: true });
           if (toReview.length) { await appendFile(file, seal({ at, review_only: reviewOnly, cards: toReview }, secret) + "\n", "utf8"); stored = true; }
           if (res.unfinished.length) await appendFile(join(o.dataDir, AI_UNFINISHED_PATH), seal({ at, label: UNFINISHED_FA, items: res.unfinished }, secret) + "\n", "utf8");
+          if (res.review.length) await appendFile(join(o.dataDir, AI_NO_EVIDENCE_PATH), seal({ at, label: "بررسی", items: res.review }, secret) + "\n", "utf8");
           index.relabelAll(start);
+          // س-۱۱۷ fix 2: stored offers that are not AI move to the private «filtered» list (never deleted); new ones join it
+          movedNonAi = index.moveNonAi(at);
+          for (const f of res.filtered) index.filtered.push({ key: { pk: "", names: [], nums: [], page: null }, card: { item_id: f.item_id, title_fa: f.title, sources: [f.source_id] } as unknown as Candidate, copies: 0, sources: [f.source_id], first_seen: at, last_seen: at, filtered_as: f.kind ?? "", filtered_at: at });
           await writeFile(join(o.dataDir, AI_OFFERS_PATH), seal({ at, offers: index.offers }, secret) + "\n", "utf8");
+          await writeFile(join(o.dataDir, AI_FILTERED_PATH), seal({ at, offers: index.filtered }, secret) + "\n", "utf8");
         }
         const prevOffers = await readJson<{ candidates: Candidate[] } | null>(o.dataDir, OFFERS_PATH, null);
         if (publicCards.length || prevOffers) {
           await writeJsonSorted(o.dataDir, OFFERS_PATH, { candidates: mergePublic(prevOffers?.candidates ?? [], publicCards, start) } as Record<string, unknown>);
         }
         const ic = index.counts();
-        last = { ...last, review: { review_only: reviewOnly, to_review: toReview.length, stored, public: publicCards.length, guard_rejected: Object.values(guardBy).reduce((a, b) => a + b, 0), guard_by_reason: guardBy, duplicates_folded: folded, expired: expiredNow, offers_total: ic.offers, offers_expired: ic.expired, recheck: index.recheck } };
+        last = { ...last, review: { review_only: reviewOnly, to_review: toReview.length, stored, public: publicCards.length, guard_rejected: Object.values(guardBy).reduce((a, b) => a + b, 0), guard_by_reason: guardBy, duplicates_folded: folded, expired: expiredNow, offers_total: ic.offers, offers_expired: ic.expired, recheck: index.recheck, filtered_total: index.filtered.length, filtered_moved: movedNonAi } };
       }
       await writeJsonSorted(o.dataDir, AI_QUEUE_PATH, { items: queue } as Record<string, unknown>);
       status = { ...status, ai: { last, state: aiState } };

@@ -42,9 +42,11 @@ test("Q74: card 6 — the terms page's payment sentence never replaces the post'
   const stored = { ...c, evidence: { req_intl_card: PADDLE } } as unknown as Candidate;
   const rc = recheckRequirements(stored);
   assert.equal(rc.card.requirements!.intl_card, "unchecked"); assert.equal(rc.changed, 1); assert.equal(rc.kept, 0);
-  assert.equal(recheckRequirements(c).kept, 1);
+  // س-۱۱۷ fix 4: the post's quote counts only when the post is the company's own (official source)
+  assert.equal(recheckRequirements({ ...c, sources: ["vav-inferaft"] } as Candidate).kept, 1);
+  assert.equal(recheckRequirements({ ...c, sources: ["ghd-token-fbi-data"] } as Candidate).kept, 0);
   // an older card with only card_needed and its quote is checked the same way
-  const old = { id: "o", item_id: "o", card_needed: "no", needs_vpn: "unknown", evidence: { card_needed: "No credit card required." } } as unknown as Candidate;
+  const old = { id: "o", item_id: "o", sources: ["vav-x"], card_needed: "no", needs_vpn: "unknown", evidence: { card_needed: "No credit card required." } } as unknown as Candidate;
   const ro = recheckRequirements(old); assert.equal(ro.kept, 1); assert.equal(ro.card.requirements!.intl_card, "no");
   const old2 = { ...old, evidence: { card_needed: "Credits valid for 30 days." } } as unknown as Candidate;
   const r2 = recheckRequirements(old2); assert.equal(r2.changed, 1); assert.equal(r2.card.card_needed, "unknown");
@@ -69,7 +71,8 @@ test("Q74: token allowance, key, gateway or endpoint → «کلید ای‌پی�
   assert.equal(r.candidate.kind, "api_key"); assert.deepEqual(r.candidate.access, ["api"]);
   assert.equal(r.candidate.category, "temporary_or_conditional");
   assert.equal(r.candidate.expires_at, "2027-03-30");
-  assert.equal(r.candidate.requirements!.intl_card, "no");
+  // س-۱۱۷ fix 4: this text came from a list, not the company's own post → «بررسی نشده»
+  assert.equal(r.candidate.requirements!.intl_card, "unchecked");
 });
 
 test("Q73: rejected only while the first service was busy → kept in the queue, at most twice, then «ناتمام» in private review", async () => {

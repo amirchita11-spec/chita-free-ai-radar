@@ -1,7 +1,7 @@
 // س-۱۱۴ (spec 3.2): the card as a reader sees it — the shape phase 7 (site) renders and filters on, and the text used
 // in reports. Every field the code does not know says «بررسی نشده»; «آزموده شده» only after our own manual test.
 import type { Candidate } from "../ai/types.js";
-import { ACCESS_FA, BADGE_FA, CHECK_FA, KIND_FA, REQ_FA, REQ_KEYS, TERMS_READ_FA, TESTED_FA, UNCHECKED_REQ } from "../ai/details.js";
+import { apiAccessFor, ACCESS_FA, BADGE_FA, CHECK_FA, KIND_FA, REQ_FA, REQ_KEYS, TERMS_READ_FA, TESTED_FA, UNCHECKED_REQ } from "../ai/details.js";
 import type { CardView } from "./cards.js";
 
 const LABEL_FA = { free: "رایگان", trial: "آزمایشی" } as const;
@@ -19,14 +19,18 @@ export function faDate(iso: string): string {
 export function renderCard32(c: Candidate, v: CardView): string {
   const req = c.requirements ?? UNCHECKED_REQ;
   const badge = c.badge ?? "yellow";
-  const tags = [LABEL_FA[c.screen_label], ...v.labels, ...(c.terms_read ? [TERMS_READ_FA] : [])];
+  const tags = [LABEL_FA[c.screen_label], ...v.labels, ...(c.terms_read ? [TERMS_READ_FA] : []), ...(c.missing_required?.length ? ["ناتمام"] : [])];
   const L: string[] = [v.title, `نشان کاربر ایرانی: ${BADGE_DOT[badge]} ${BADGE_FA[badge]}`, `برچسب: ${tags.join("، ")}`, `بخش: ${v.section === "warning" ? "هشدار" : "اصلی"}`,
-    `دسته: ${KIND_FA[c.kind ?? "unknown"]}`, `روش استفاده: ${c.access?.length ? c.access.map((a) => ACCESS_FA[a]).join("، ") : "بررسی نشده"}`, `نوع: ${CAT_FA[c.category] ?? "نامعلوم"}`, "", ...v.body, ""];
+    `دسته: ${KIND_FA[c.kind ?? "unknown"]}`, `روش استفاده: ${(c.kind === "api_key" ? apiAccessFor("api_key", c.access) : c.access ?? []).length ? (c.kind === "api_key" ? apiAccessFor("api_key", c.access) : c.access!).map((a) => ACCESS_FA[a]).join("، ") : "بررسی نشده"}`, `نوع: ${CAT_FA[c.category] ?? "نامعلوم"}`, "", ...v.body, ""];
   if (c.kind === "api_key") {
     const k = c.key_info;
     L.push("برای کلید:", `• کلید از کجا: ${k?.where ?? "بررسی نشده"}`, `• نشانی اتصال: ${k?.base_url ?? "بررسی نشده"}`, `• اسم دقیق مدل: ${k?.model ?? "بررسی نشده"}`, `• سازگار با قالب اوپن‌ای‌آی: ${CHECK_FA[k?.openai_compatible ?? "unchecked"]}`, "");
   }
-  L.push("شرایط دریافت:", ...REQ_KEYS.map((x) => `• ${REQ_FA[x]}: ${CHECK_FA[req[x]]}`), "");
+  L.push("شرایط دریافت:", ...REQ_KEYS.map((x) => `• ${REQ_FA[x]}: ${CHECK_FA[req[x]]}`));
+  // س-۱۱۷ fix 5: a student plan says how student status is checked
+  if (c.kind === "student") L.push(`• راه تأیید دانشجو: ${req.edu_email === "yes" && req.docs_upload === "yes" ? "ایمیل دانشگاهی و آپلود مدرک" : req.edu_email === "yes" ? "ایمیل دانشگاهی" : req.docs_upload === "yes" ? "آپلود مدرک یا تأیید دانشگاه" : "بررسی نشده"}`);
+  if (c.missing_required?.length) L.push(`ناتمام: ${c.missing_required.map((x) => REQ_FA[x as keyof typeof REQ_FA] ?? x).join("، ")} در متن رسمی پیدا نشد؛ فقط فهرست خصوصی بررسی.`);
+  L.push("");
   if (c.guide_fa?.length) L.push("راهنما (از صفحه‌ی رسمی):", ...c.guide_fa.map((s, i) => `${(i + 1).toLocaleString("fa-IR")}. ${s}`), "");
   else L.push("راهنما: بررسی نشده (صفحه‌ی رسمی هنوز خوانده نشده یا قدم‌ها را نگفته)", "");
   L.push(`پیدا شده: ${faDate(c.first_seen)}`, `انقضا: ${c.expires_at ? faDate(c.expires_at) : "اعلام نشده"}`, `وضعیت: تأییدنشده`, `${TESTED_FA}: هنوز نه (فقط با آزمون دستی ما)`);

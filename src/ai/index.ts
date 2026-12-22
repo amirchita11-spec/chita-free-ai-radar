@@ -3,7 +3,7 @@ import { hostOf } from "../lib/url.js";
 import { BudgetReached, CallCapReached, Chain, ChainExhausted, DailyStop, parseJsonAnswer, type AiStatusUsage, type CallAudit, type ChainCfg, type HttpPost } from "./chain.js";
 import { type EvidenceDetail, extractMany, extractOne, type ExtractCtx, type ExtractOutcome } from "./extract.js";
 import { clusterDuplicates } from "./dedupe.js";
-import { applyTerms, findDocsLink, findTermsLink, needsTermsRead, TERMS_SYSTEM } from "./details.js";
+import { applyTerms, COMMON_TERMS_PATHS, findDocsLink, findTermsLink, isFrontPage, isTermsUrl, missingMust, needsTermsRead, parentPage, TERMS_SYSTEM } from "./details.js";
 import { htmlToText } from "../collectors/text.js";
 import { fencePost } from "./safety.js";
 import { preDrop } from "./safety.js";
@@ -34,12 +34,15 @@ export interface AiRunSummary {
   daily_stop?: string | null;
   /** Q73: kept in the queue because the first service was busy / retried this run / sent to review as «ناتمام» */
   retry?: { requeued: number; retried: number; unfinished: number };
+  /** س-۱۱۷: not-AI offers moved to the private «filtered» list; no-quote answers moved to private review */
+  filtered?: number;
+  no_evidence_review?: number;
   /** س-۱۱۴: official terms/FAQ pages read this run */
   terms_read?: number;
   /** س-۱۰۹: requests sent today (provider's quota day) per service, after this run. */
   requests_today?: Record<string, number>;
   /** س-۱۰۹: where this run's cards went (private review list or public data file) and the output guard counts. */
-  review?: { review_only: boolean; to_review: number; stored: boolean; public: number; guard_rejected: number; guard_by_reason: Record<string, number>; duplicates_folded?: number; expired?: number; offers_total?: number; offers_expired?: number; recheck?: { kept: number; changed: number; kind: number; category: number; expiry: number } };
+  review?: { review_only: boolean; to_review: number; stored: boolean; public: number; guard_rejected: number; guard_by_reason: Record<string, number>; duplicates_folded?: number; expired?: number; offers_total?: number; offers_expired?: number; recheck?: { kept: number; changed: number; kind: number; category: number; expiry: number }; filtered_total?: number; filtered_moved?: Record<string, number> };
 }
 
 /** S-100: per-source counts since the AI step was switched on (share of free/trial and yield per source). */
@@ -93,7 +96,10 @@ export interface RunAiOptions {
 
 /** Q73: an item whose extraction failed only while the first service was busy, after its two retries: private review «ناتمام». */
 export interface Unfinished { item_id: string; source_id: string; url: string; title: string; reason: string; at: string }
-export interface RunAiResult { candidates: Candidate[]; queue: AiItem[]; summary: AiRunSummary; unfinished: Unfinished[] }
+/** س-۱۱۷: private lists — «filtered» (not an AI offer; never deleted without the manager's yes) and «review» (the AI
+ * answered but gave no quote for what you get, even after one more ask). */
+export interface PrivateItem { item_id: string; source_id: string; url: string; title: string; reason: string; at: string; kind?: string }
+export interface RunAiResult { candidates: Candidate[]; queue: AiItem[]; summary: AiRunSummary; unfinished: Unfinished[]; filtered: PrivateItem[]; review: PrivateItem[] }
 export const UNFINISHED_FA = "ناتمام";
 export const RETRY_MAX = 2;
 /** Q73: did the first service of the extraction chain answer busy (503 or 429) for this item in this run? */
@@ -114,6 +120,9 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
   };
   const candidates: Candidate[] = [];
   const unfinished: Unfinished[] = [];
+  const filtered: PrivateItem[] = [];
+  const review: PrivateItem[] = [];
+  const priv = (i: AiItem, reason: string, kind?: string): PrivateItem => ({ item_id: i.id, source_id: i.source_id, url: i.url, title: i.title.slice(0, 200), reason, at: sum.at, ...(kind ? { kind } : {}) });
   const done = new Set<string>();
   // Q73: items kept for a retry enter at most retry_per_run per run (the rest wait); their screening answer is reused.
   const retryCap = o.cfg.retry_per_run ?? 10;
@@ -161,6 +170,7 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
           continue; // rule 1 / rule 2: removed completely, nothing published, no warning
         }
         sum.labels[s.label]++;
+        if (s.label === "irrelevant" && s.review_no_evidence) { review.push(priv(item, s.reason)); sum.no_evidence_review = (sum.no_evidence_review ?? 0) + 1; done.add(item.id); o.onItem?.(item, s, null, s.reason); continue; }
         if (s.label === "irrelevant") { reject(item, s.reason); done.add(item.id); o.onItem?.(item, s, null, s.reason); continue; }
         toExtract.push({ item, s });
       }
@@ -187,6 +197,9 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
               unfinished.push({ item_id: item.id, source_id: item.source_id, url: item.url, title: item.title.slice(0, 200), reason: out.reason, at: sum.at });
               sum.retry!.unfinished++; o.onItem?.(item, s, null, `${UNFINISHED_FA}: first AI service busy after ${RETRY_MAX} retries`); return;
             }
+            // س-۱۱۷: not AI → private «filtered» list; no quote for what you get after one more ask → private review
+            if (out.nonAi) { filtered.push(priv(item, out.reason, out.nonAi)); sum.filtered = (sum.filtered ?? 0) + 1; o.onItem?.(item, s, null, out.reason); return; }
+            if (out.noEvidence) { review.push(priv(item, out.reason)); sum.no_evidence_review = (sum.no_evidence_review ?? 0) + 1; o.onItem?.(item, s, null, out.reason); return; }
             reject(item, out.reason); o.onItem?.(item, s, null, out.reason, out.detail); return;
           }
           out.candidate.ai.screen = "screen";
@@ -201,6 +214,8 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
       }
     }
     if (o.terms && o.terms.max > 0) await readTermsStep(chain, candidates, o.terms, sum);
+    // س-۱۱۷ fix 5: a student or regional card whose requirement is still «بررسی نشده» is «ناتمام» (private review only)
+    for (let i = 0; i < candidates.length; i++) { const m = missingMust(candidates[i]!); if (m.length) candidates[i] = { ...candidates[i]!, missing_required: m }; }
   } catch (err) {
     if (err instanceof CallCapReached) sum.stopped_by = "call cap reached (left in queue)";
     else if (err instanceof BudgetReached) sum.stopped_by = "time budget used up (left in queue)";
@@ -215,7 +230,7 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
   sum.ms = now().getTime() - t0;
   sum.services_log = chain.log.slice(-20);
   o.onAudit?.(chain.audit);
-  return { candidates, queue: rest, summary: sum, unfinished };
+  return { candidates, queue: rest, summary: sum, unfinished, filtered, review };
 }
 
 class Stop extends Error {}
@@ -230,17 +245,35 @@ export async function readTermsStep(chain: Chain, cards: Candidate[], t: NonNull
     let page: { html: string; url: string } | null = null;
     let first: { html: string; url: string } | null = null;
     try {
-      first = await t.fetch(c.official_url!);
-      if (!first) continue;
-      const link = findTermsLink(first.html, first.url);
-      page = link ? (await t.fetch(link)) ?? first : first;
+      const off = c.official_url!;
+      const strictTerms = isTermsUrl(off) && !/pricing|plans?(?:[-_/.]|$)/i.test(new URL(off).pathname);
+      if (strictTerms) {
+        // س-۱۱۷ fix 7 (card 7): the link the post gave is the terms page itself → it is the terms page, and the source
+        // becomes the offer page above it on the same site (never the front page), when that page answers
+        page = await t.fetch(off);
+        if (!page) continue;
+        const up = parentPage(off);
+        if (up && !isFrontPage(up)) { const pp = await t.fetch(up).catch(() => null); if (pp) cards[i] = c.official_url === up ? c : { ...c, official_url: up }; }
+        first = page;
+      } else {
+        first = await t.fetch(off);
+        if (!first) continue;
+        const link = findTermsLink(first.html, first.url);
+        if (link) page = (await t.fetch(link)) ?? null;
+        // س-۱۱۷ fix 7 (card 1): no terms link on the page → the usual pricing, FAQ or terms address of the same site
+        if (!page && !isTermsUrl(first.url)) for (const p of COMMON_TERMS_PATHS) { const u = new URL(p, first.url).href; const g = await t.fetch(u).catch(() => null); if (g && isTermsUrl(g.url) && !isFrontPage(g.url)) { page = g; break; } }
+        if (!page && isTermsUrl(first.url) && !isFrontPage(first.url)) page = first;
+        // the front page is never read as «صفحه‌ی شرایط»
+        if (!page) continue;
+      }
     } catch { continue; }
+    const cc = cards[i]!;
     const text = htmlToText(page.html).slice(0, 6000);
     if (text.length < 80) continue;
     chain.tag = `terms:${c.item_id}`;
     try {
       const res = await chain.chat("extract", [{ role: "system", content: TERMS_SYSTEM }, { role: "user", content: `<page url="${page.url}">\n${fencePost(text, 6000)}\n</page>` }], 700);
-      cards[i] = applyTerms(c, parseJsonAnswer(res.text), text, page.url);
+      cards[i] = applyTerms(cc, parseJsonAnswer(res.text), text, page.url);
       sum.terms_read = (sum.terms_read ?? 0) + 1;
       // Q74: a key card whose terms page gave no steps reads the quick-start or official guide of the same domain, inside the same cap
       if (cards[i]!.kind === "api_key" && !(cards[i]!.guide_fa ?? []).length && n < t.max) {

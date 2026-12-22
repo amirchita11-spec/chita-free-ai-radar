@@ -30,8 +30,9 @@ test("S-114 / Q72: version numbers inside model names stay as the post writes th
   assert.ok(r.ok);
   assert.equal(countSeeSource(r.candidate.what_you_get_fa), 0);
   assert.match(r.candidate.what_you_get_fa, /GPT-6\.3 Astra/);
-  assert.equal(r.candidate.requirements!.intl_card, "yes"); // the stated card rule fills the international-card line
-  assert.equal(r.candidate.badge, "red");
+  // س-۱۱۷ fix 4: a channel post never decides «بله»/«نه»; the company's own post does (below)
+  assert.equal(r.candidate.requirements!.intl_card, "unchecked");
+  assert.equal(r.candidate.badge, "yellow");
 });
 
 test("S-114: more than two «مقدار را در منبع ببینید» → one rewrite; still more → details leave the text with one line", async () => {

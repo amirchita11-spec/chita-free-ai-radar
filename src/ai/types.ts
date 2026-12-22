@@ -83,6 +83,8 @@ export interface Candidate {
   /** Q71: an invite-code link was swapped for the clean home page of the same official site */
   referral_replaced?: boolean;
   details_collapsed?: boolean;
+  /** س-۱۱۷ fix 5: student/regional requirements still «بررسی نشده» after the official text: «ناتمام», private review only */
+  missing_required?: string[];
   sources: string[];
   first_seen: string;
   last_verified: null;
