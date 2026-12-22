@@ -7,7 +7,7 @@ Inference Serve LLMs, image, video, and audio models, from real-time to batch Sa
 Featured models
 MiniMax M4 Kimi K3.1 Pro GLM 5.4 DeepSeek v4.1 Flash 1017 See all models
 Tools
-GPU Glossary A fast guide to GPU concepts LLM Engine Advisor Pick the right model
+GPU Glossary A fast guide to GPU concepts Modal-Bench Agents ranked on real Modal tasks LLM Engine Advisor Find the right setup to serve your LLM
 Resources
 Blog Changelog Startup Credits Partners Slack Community
 Company
@@ -211,7 +211,7 @@ The starter plan allows up to three users in a workspace. Upgrading to the team 
 What kinds of applications can I deploy using Modal?
 You can deploy any application that can be containerized, using Python. Modal is especially well-suited for compute-intensive workloads that benefit from horizontal scaling. This includes ML inference at scale, model training & fine-tuning, data pipelines, numerical & scientific computing, compute-heavy job queues, and much more.
 Can I use my AWS, GCP, or Azure credits on Modal?
-At the moment, credits from AWS, GCP, or Azure cannot be applied towards your Modal usage. However, we have a special partnership with AWS that allows eligible startups to unlock additional Modal credits if they are part of AWS Activate. To find out if your company is eligible, please apply to our startup credits program.
+At the moment, credits from AWS, GCP, or Azure cannot be applied towards your Modal usage.
 What does my included usage cover?
 Included usage applies to compute: Functions and Sandboxes, billed by the second for CPU, memory, and GPU time. Volumes include up to 1 TiB free.
 It does not apply to Model APIs, which are billed per token rather than per second. Token usage is always billed, starting from your first request. To cap out-of-pocket charges, see spend limits .

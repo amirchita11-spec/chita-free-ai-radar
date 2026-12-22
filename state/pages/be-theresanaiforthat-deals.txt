@@ -3,10 +3,11 @@ Join our community! -->
 Sign in to start saving AIs (it's free)! -->
 Submit your AI! -->
 2024 State Of AI Tools report -->
-Go to section
-214,084 searches today
-⌘ + K
-Search ⌘ + K
+Sponsor
+MyCo - The AI assistant for small businesses. Already knows your business. Right in iMessage. Try it free
+89,497 searches today
+Ctrl + K
+Search Ctrl + K
 The front page of AI. Used by 90M+ humans.
 🗳️ VOTE NOW!: The Best AI Tool of 2024
 -->
@@ -25,6 +26,7 @@ Summaries
 Chatbots
 Music
 Funny
+Go to section
 Search
 Cancel
 Free mode
@@ -37,6 +39,7 @@ Back
 Prompts
 Deals
 Recently viewed Clear
+No pages visited yet
 Notifications Mark all read
 Loading notifications...
 No notifications yet
@@ -44,6 +47,14 @@ View all notifications
 Install
 Log in
 Sign up
+Choose Your Free Mode Filter
+🎯
+100% Free
+Shows only AI tools that are completely free to use, with no hidden costs or premium features.
+Displays AI tools with both free basic features and optional premium upgrades.
+🕒
+Lists AI tools offering time-limited free trials of their full feature set.
+Apply Filter
 Generate image
 Generate video
 Generate text
@@ -120,16 +131,16 @@ Most saved -->
 Timeline -->
 Find a Job -->
 Job impact -->
-MCP
 Influencers -->
-Launch / Advertise
 Forum -->
-Merchandise
-Contact us
 Follow us -->
 Join Discord -->
 Contact us -->
 Inactive AIs -->
+MCP
+Launch / Advertise
+Merchandise
+Contact us
 Edit
 Add
 Remove
@@ -145,9 +156,9 @@ Join the newsletter
 💡 Check out Requests -->
 We are currently onboarding people on a rolling basis. Thank you for your patience.
 Help
-⌘ + D bookmark this site for future reference
-⌘ + ↑/↓ go to top/bottom
-⌘ + ←/→ sort chronologically/alphabetically
+Ctrl + D bookmark this site for future reference
+Ctrl + ↑/↓ go to top/bottom
+Ctrl + ←/→ sort chronologically/alphabetically
 ↑↓←→ navigation
 Enter open selected entry in new tab
 ⇧ + Enter open selected entry in new tab
@@ -203,3 +214,5 @@ Free tool Free
 Tools that are either completely free or open source.
 Paid tool $20
 Paid or freemium tools, or tools that are part of a larger paid suite.
+Save tool
+Choose the collections where this tool belongs. You can also add a quick note for each selected collection.

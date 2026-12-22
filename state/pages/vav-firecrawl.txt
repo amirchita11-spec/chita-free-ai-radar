@@ -1,12 +1,12 @@
 Pricing | Firecrawl
-222.4K Sign up
+222.8K Sign up
 Flexible pricing
 Start for free, then scale as you grow. Are you an AI agent? See pricing
 100,000
 credits/month
 1k
 Free
-5k
+15k
 Hobby
 100k
 Standard
@@ -28,12 +28,12 @@ Get started
 Low rate limits
 Hobby
 Great for side projects and small tools. Fast, simple, no overkill.
-5,000 credits / month
+15,000 credits / month
 $ 16 /month
 Billed yearly
 Save $38
 Subscribe
-2,500 searches or 5,000 pages scraped
+7,500 searches or 15,000 pages scraped
 5 concurrent requests
 Basic support
 1,000 extra credits per $5
@@ -89,15 +89,15 @@ Enable pay-as-you-go
 Pricing at a glance
 Credit unit 1 credit = 1 page on a basic scrape or crawl, and 1 credit per Map call. Search costs 2 credits per 10 results. Interact bills per browser minute with a one-minute minimum: 2 Firecrawl credits a minute for code-only sessions and 7 when the session uses a prompt. On Scrape and Crawl, the JSON, Question, and Highlight formats add 4 credits per page; Monitor's deterministic-extraction engine bills a flat 7 credits per page per check instead. Credits are shared across all endpoints: search results and pages scraped draw on one balance.
 Free tier 1,000 credits every month, refreshed monthly, no credit card required.
-Entry plan Hobby: $19/month billed monthly, or $16/month billed annually, for 5,000 credits per month (2,500 searches or 5,000 pages scraped).
-Paid plans Hobby: $19/month billed monthly ($16/month billed annually), 5,000 credits/month
+Entry plan Hobby: $19/month billed monthly, or $16/month billed annually, for 15,000 credits per month (7,500 searches or 15,000 pages scraped).
+Paid plans Hobby: $19/month billed monthly ($16/month billed annually), 15,000 credits/month
 Standard: $99/month billed monthly ($83/month billed annually), 100,000 credits/month
 Growth: $399/month billed monthly ($333/month billed annually), 500,000 credits/month
 Scale: $749/month billed monthly ($599/month billed annually), 1,000,000 credits/month
 Enterprise: custom pricing, credits and concurrency.
 Firecrawl Alexandria Finding a data tool is free. Running one costs that tool's listed price in credits, shown before you call it. Needs a team with Alexandria turned on.
 Failed requests A scrape that returns no result is not charged. A page the target site answers with a 401, 403 or 429 status is not charged either. A page that responds with another error status, such as 404 or 500, is still returned to you and costs 1 credit.
-Effective September 4, 2026 . Prices in USD.
+Effective December 21, 2026 . Prices in USD.
 API Credits
 Credits are consumed for each API request, varying by endpoint and feature. These rates are the same on every plan.
 Features

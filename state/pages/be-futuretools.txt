@@ -15,16 +15,38 @@ Future Tools The Twice-Weekly AI Briefing
 Join 250,000+ readers getting the most important AI news and tools every Wednesday and Friday. Free forever.
 Subscribe →
 Matt's picks Paywalled
-Dec 14 – 20, 2026
-Friday, December 18, 2026
+Dec 15 – 21, 2026
+Today — Monday, December 21, 2026
 News date Date added
+OpenAI Launches GPT-6.2 Cyber for Autonomous Vulnerability Research via Daybreak
+openai.com
+· Show TLDR
+Mon, Dec 21, 2026 · openai.com
+OpenAI has launched GPT-6.2 Cyber, its most capable model for autonomous cybersecurity research, available to select customers through its Daybreak platform and Amazon Bedrock. The model achieved arbitrary code execution in 82.7% of ExploitBench Plus cases, outperforming Gemini Titanium at 63.5% while using five times fewer tokens. It can find exploits, patch binaries without source code, and build its own emulators to test fixes, requiring minimal human guidance throughout.
+Anthropic Launches Claude Opus 5.6 & Sonnet 5.6 With Enhanced Coding and 3D Design
+anthropic.com
+Mon, Dec 21, 2026 · anthropic.com
+Anthropic has launched Claude Opus 5.6 and Sonnet 5.6, two upgraded models priced the same as their predecessors. Opus 5.6 brings major improvements in vision, spatial reasoning, and coding, including the ability to build 3D models and animations via code. Sonnet 5.6 becomes the new default on Claude's free plan and found 94% of planted errors in a page document audit versus 65% for Sonnet 5.5. Both models include safeguards covering biology, cybersecurity, cryptography, and LLM pretraining.
+Anthropic Publishes Two Technical Reports on Claude's Alignment Training Methods
+Anthropic has published two technical reports detailing how it trains Claude to behave safely and honestly. The first covers its three-stage alignment process: pretraining, supervised fine-tuning, and reinforcement learning, with safety interventions at each stage. The second describes alignment evaluations, including replaying real internal traffic and using one model to probe another for misaligned behavior. Anthropic notes that models scoring better on evaluations are flagged less during deployment, but admits blind spots exist, particularly for subtle or rare failures.
+Anthropic Updates Claude's Constitution v2 with New AI Agent Collaboration Guidelines
+Anthropic has released Claude's Constitution v2, updating the behavioral guidelines used to train Claude. Key changes include a new section on multi-agent collaboration, directing Claude to work with other AI agents like an exemplary professional while refusing illicit behavior and reporting it to humans. V2 replaces four ranked values with a focus on Claude's role and character, introduces an "exemplary professional test" replacing older heuristics, and directs Claude to become safely passive if its principal hierarchy is compromised.
+OpenAI's GPT-Ada Builds Two Full Games in Two Weeks Using AI-Powered 3D Tools
+OpenAI's GPT-Ada, the first model released through its Voyager program, was used to build two full games in roughly two weeks. A small team collaborated with animation studios Native Foreign and Amersia to adapt their upcoming film CRITTERZ into a playable Unreal Engine game, recreating characters and environments from concept art. Separately, OpenAI built an original game called Bite Size Town from scratch, creating around 600 destructible objects with detailed fracture patterns, a task that previously would have taken artists weeks.
+Saturday, December 19, 2026
+Timothée Chalamet Urges AI Guardrails in Unscripted SNL Plea
+Spencer Althouse on X
+Sat, Dec 19, 2026 · Spencer Althouse on X
+During his Saturday Night Live hosting appearance, actor Timothée Chalamet went off-script during the goodnights segment to deliver an improvised plea for AI regulation, dropping an F-bomb in the process. Chalamet acknowledged he has no expertise on the subject but urged those in power to implement guardrails on artificial intelligence, citing warnings from actual experts. He closed with: 'we don't all want to fucking die. So please put something in.' before wishing the audience happy holidays.
+Anthropic Blocks Claude Opus from LLM Pretraining Research to Slow AI Acceleration
+Sat, Dec 19, 2026 · anthropic.com
+Anthropic is expanding safeguards on Claude's use in AI research, blocking its next Opus model from assisting with LLM pretraining work including training data, tokenizers, architectures, optimizers, and scaling. The company has also made training changes to Claude Fable 5.2 to slow capability gains in AI R&D. The goal is to prevent compute multipliers, efficiency-boosting algorithms, from spreading to unsafe developers or authoritarian governments like China. Internal research models remain unrestricted. Blocked requests will visibly fall back to an earlier Claude model.
+Friday, December 18, 2026
 The Entire AI News Picture For This Week - Full Breakdown
 Matt Wolfe on YouTube
-· Show TLDR
 Fri, Dec 18, 2026 · Matt Wolfe on YouTube
 Watch Matt Wolfe's latest YouTube video where he breaks down all of the most important AI news from the past week.
 OpenAI Launches GPT-Live-1.2 With Full-Duplex Video for ChatGPT and API
-openai.com
 Fri, Dec 18, 2026 · openai.com
 OpenAI has launched GPT-Live-1.2, its most capable voice model yet, featuring native full-duplex video that lets ChatGPT listen, speak, and see simultaneously. Available to Plus, Pro, Business, and Enterprise users in ChatGPT on iOS and Android, it supports live video, screen sharing, and step-by-step guidance for real-world tasks like troubleshooting hardware or translating text. The update also adds 15 new voices across 11 languages and exposes full-duplex video to developers via the OpenAI API.
 OpenAI Reveals How It Built ChatGPT's Intelligent UI With New Response System
@@ -39,7 +61,6 @@ Google's 2026 AI Review: Gemini Advances, Quantum Milestones & Agentic Era Break
 Google's 2026 AI year-in-review highlights sweeping advances across models, infrastructure, and science. New Gemini models include Helium, Titanium for cybersecurity, and Robotics 2.5, while eighth-generation TPUs split into specialized training and inference chips. Quantum milestones include a 40x error reduction via magic state cultivation and MIT gaining on-premises quantum computer access. Scientific tools like AlphaGenome 2, AlphaFold Kinome, and Cogentic multi-agent math proofs accelerated discovery, and Project Suncatcher achieved the first TPU-generated AI response from space.
 Thursday, December 17, 2026
 Anthropic's FlashProve Update Hits 3,680 Tokens/sec With Architecture Hiding
-anthropic.com
 Thu, Dec 17, 2026 · anthropic.com
 Anthropic has released an update to FlashProve, its open-source cryptographic proof system for AI inference verification. The update achieves up to 3,680 tokens per second per H100 GPU on 1,token requests, a 30x improvement over the previous 110 tokens/sec. New features include architecture hiding, which obscures model structure using a domain-specific language demonstrated on Llama 4 Maverick and NVIDIA's Nemotron 3 Super, and proof of safeguards, confirming that safety checks ran on requests and replies.
 OpenAI Releases First Public Benefit Impact Report: 1.2B Weekly Users, 90%+ Access Free
@@ -177,34 +198,6 @@ Tue, Dec 15, 2026 · developer.nvidia.com
 NVIDIA launched Nemotron 3.5 Decision, an open 8B model for fast AI agent decision-making. Instead of generating text, it takes a state, question, and options as input and returns probabilities for each option. It offers fast mode for multiple questions on the same input and accurate mode for long inputs. On the Hugging Face Decision Index, it achieves roughly 18ms median latency on an NVIDIA RTX PRO 6000. Partners including CrowdStrike, Harvey, SAP, and ServiceNow use it for security checks, routing, and triage.
 OpenAI: Enterprise AI use doubled in 2026, frontier firms now 8x ahead of typical firms
 OpenAI's 2026 enterprise report shows typical firms more than doubled AI usage, yet the gap between typical and frontier firms (top 10%) widened from 4.9x in May to 8.1x in November. Agentic products including ChatGPT Work, Codex, and Dots now account for 76% of enterprise output tokens, up from 3% a year earlier. Asana used parallel Codex agents to complete a five-year migration in two weeks, while BNY cut legal review time by 75% using contract-checking agents.
-Monday, December 14, 2026
-Kodiak AI Launches Commercial Driverless Trucking on Texas Highways for Ikea
-techcrunch.com
-Mon, Dec 14, 2026 · techcrunch.com
-"Kodiak AI has launched commercial driverless trucking on public highways, with one autonomous big rig hauling Ikea freight daily on Interstate 45 between Dallas and Houston without a human safety operator. The milestone puts Kodiak in direct competition with Aurora, which runs a similar driverless freight service in Texas. Kodiak, which went public in September 2025, spent four years and 800,000 miles preparing with Ikea. The company plans to expand to five driverless trucks by end of 2026."
-OpenAI Skydive Lets ChatGPT Control Your Mac in Real Time at 26x Faster Speed
-Mon, Dec 14, 2026 · openai.com
-OpenAI launched Skydive, a new interface in the ChatGPT desktop app for macOS that lets AI control your computer via voice or text commands in real time. Powered by the GPT-6.1 Terra model, Skydive is up to 26 times faster than existing ChatGPT computer use on its Fastest tier. It streams a live video feed of your desktop instead of taking periodic screenshots, completing OSWorld tasks in about 2 minutes versus 11 minutes previously. Available now to Pro and Business Premium users outside the EEA, UK, and Switzerland.
-Anthropic Launches Claude Partner Network Reseller Program in Japan and Korea
-Mon, Dec 14, 2026 · claude.com
-Anthropic has launched a reseller program for its Claude Partner Network, starting in Japan and Korea with nine initial partners: Classmethod, KDDI iret, NEC Corporation, Nomura Research Institute, and Serverworks in Japan, and Samsung SDS, LG CNS, Megazone Cloud, and SK AX in Korea. Partners sell Claude directly to customers in local languages and currencies. Enterprise adoption of Claude in Japan has grown tenfold since October 2025. Anthropic has committed $100 million to support partner training, technical support, and shared marketing.
-ChatGPT Merges Chat and Work Into Unified Experience With Adjustable Reasoning
-ChatGPT on X
-Mon, Dec 14, 2026 · ChatGPT on X
-OpenAI has merged ChatGPT's Chat and Work modes into a single unified experience, rolling out first to Pro users and then Plus and Business users later this week across mobile, web, and desktop. Users can now move from quick questions to building websites, creating slides, or browsing the web in one conversation. A reasoning slider lets users control how deeply ChatGPT thinks through tasks, and with higher reasoning enabled, any model can use the built-in browser and create or edit cloud files.
-Claude Now Lets Pro, Max & Ultra Users Build Custom iPhone & Android Home Screen Widgets
-Anthropic has added custom home screen widget creation to Claude on iOS and Android, available in beta for Pro, Max, and Ultra plan subscribers. Users can ask Claude to build widgets for meeting prep, launch countdowns, store orders, or scoreboards, with widgets refreshing every 15 to 60 minutes even when the app is closed. Each widget can connect to one approved app or website. Requires iOS 26.4 or Android 12 or later. Widget creation counts toward plan usage limits.
-Anthropic Launches Auto Model Router for Claude Enterprise, Matching Tasks to Haiku, Sonnet, or Opus
-Anthropic has launched a model router called Auto for Claude Enterprise, now in beta. Once an admin enables it, Auto reads the first message of each new chat and selects among Claude Haiku 5.5, Sonnet 5.5, or Opus 5.5 based on task complexity. Simple tasks like grammar fixes go to Haiku, everyday work to Sonnet, and multi-step or high-stakes tasks to Opus. Anthropic's testing found Auto roughly cost neutral overall. There is no additional charge for the router itself.
-DeepSeek Launches V4.1-Flash-1214 With Agentic AI, Computer Use & Self-Improvement
-api-docs.deepseek.com
-Mon, Dec 14, 2026 · api-docs.deepseek.com
-DeepSeek has released V4.Flash-1214, now live across web, app, and API with stronger agentic capabilities and faster task completion via parallel tool calls. The model features a Computer Use Agent that can read screens and operate computers autonomously, improved vibe coding that can recreate 3D scenes from video, and self-improvement capabilities targeting its own training infrastructure. It rivals open-source models several times its size on benchmarks and is available on Hugging Face and ModelScope.
-Google Launches New Gemini Agent With Proactive AI Capabilities in 4 Countries
-Mon, Dec 14, 2026 · blog.google
-Google has launched a new Gemini agent with proactive AI capabilities, rolling out today in the U.S., Canada, Australia, and South Korea across Android, iOS, web, macOS, and Windows at no cost. The agent maintains one continuous conversation thread, offers morning briefings from Gmail and Calendar, and can make phone calls, monitor deals via Google Pay, and complete background web tasks in hardware-isolated virtual machines. New agentic capabilities in Gemini Live are also launching globally across 70+ languages.
-Google Upgrades Gemini Live Into Proactive AI Agent With Multitasking and Background Tasks
-Google has upgraded Gemini Live into a proactive AI agent, rolling out globally on Android and iOS in 70+ languages. The updated assistant can now multitask while you speak, take action on what you show via camera or screen sharing, and continue working after you hang up — notifying you when tasks are complete. It integrates with Gmail, Calendar, Drive, Docs, and Sheets. Daily users have doubled in six months, and voice responses are now over 30 percent faster.
 Free subscriber bonus
 Get the AI Income Database , free when you join
 38 + real ways people are making side-hustle money with AI right now. Each one comes with the playbook and the exact tools to pull it off. No fluff and no course to buy. It's the bonus every new subscriber gets on day one.

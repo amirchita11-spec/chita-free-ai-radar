@@ -312,6 +312,16 @@ Tags
 Learn
 Get help at
 DataCamp support
+JetBrains
+About JetBrains
+Professional desktop IDEs: IntelliJ IDEA, PyCharm, and more.
+Offers
+Offer
+A free subscription for students, to be renewed annually.
+Tags
+Developer tools
+Get help at
+JetBrains support
 1Password
 About 1Password
 Whether you’re coding, cramming for an exam, or collaborating with classmates, 1Password keeps all of your important information safe and at your fingertips. Get started with the password manager that is designed to simplify and secure the software development process.
@@ -323,16 +333,6 @@ Developer tools
 Security & analytics
 Get help at
 1Password support
-JetBrains
-About JetBrains
-Professional desktop IDEs: IntelliJ IDEA, PyCharm, and more.
-Offers
-Offer
-A free subscription for students, to be renewed annually.
-Tags
-Developer tools
-Get help at
-JetBrains support
 Boot.dev
 About Boot.dev
 The game-like learning platform for backend developers and devops engineers
@@ -363,6 +363,16 @@ Developer tools
 Mobile
 Get help at
 Termius support
+Datadog
+About Datadog
+Cloud-based infrastructure monitoring.
+Offers
+Offer
+Pro Account, including 10 servers. Free for 2 years.
+Tags
+Security & analytics
+Get help at
+Datadog support
 Educative
 About Educative
 Discover the best learning environment to learn and retain concepts effortlessly. Experience instant coding with browser-based Playgrounds, engage with interactive hands-on labs, and follow guided tutorials for seamless mastery.
@@ -384,16 +394,6 @@ Developer tools
 Cloud
 Get help at
 Microsoft Azure (for ages 13-17) support
-Datadog
-About Datadog
-Cloud-based infrastructure monitoring.
-Offers
-Offer
-Pro Account, including 10 servers. Free for 2 years.
-Tags
-Security & analytics
-Get help at
-Datadog support
 Testmail
 About Testmail
 Get unlimited email addresses and mailboxes for automating email tests with our powerful APIs.
@@ -435,6 +435,16 @@ Tags
 Infrastructure & APIs
 Get help at
 Stripe support
+GitHub Pages
+About GitHub Pages
+Websites for you and your projects. Hosted directly from your GitHub repository. Just edit, push, and your changes are live.
+Offers
+Offer
+Get one site per GitHub account and organization, and unlimited project sites.
+Tags
+Developer tools
+Get help at
+GitHub Pages support
 Sentry
 About Sentry
 Track errors in every language, framework, and library.
@@ -446,16 +456,6 @@ Infrastructure & APIs
 Developer tools
 Get help at
 Sentry support
-GitHub Pages
-About GitHub Pages
-Websites for you and your projects. Hosted directly from your GitHub repository. Just edit, push, and your changes are live.
-Offers
-Offer
-Get one site per GitHub account and organization, and unlimited project sites.
-Tags
-Developer tools
-Get help at
-GitHub Pages support
 Clerk
 About Clerk
 Clerk provides authentication, user management, billing, and much more. Flexible APIs and prebuilt components allow you to launch SaaS billing apps and B2B auth quickly and securely.
@@ -509,16 +509,6 @@ Tags
 Developer tools
 Get help at
 BrowserStack support
-Visual Studio Code
-About Visual Studio Code
-Microsoft's goal is to empower all students with the best resources and tools as they learn to code.
-Offers
-Offer
-These coding packs help you download everything you need to start coding in Java, Python, or .NET.
-Tags
-Developer tools
-Get help at
-Visual Studio Code support
 Github Campus Experts
 About Github Campus Experts
 GitHub Campus Experts are students who build technical communities on campus, with training and support from GitHub.
@@ -529,6 +519,16 @@ Tags
 Learn
 Get help at
 Github Campus Experts support
+Visual Studio Code
+About Visual Studio Code
+Microsoft's goal is to empower all students with the best resources and tools as they learn to code.
+Offers
+Offer
+These coding packs help you download everything you need to start coding in Java, Python, or .NET.
+Tags
+Developer tools
+Get help at
+Visual Studio Code support
 Appwrite
 About Appwrite
 Appwrite is an open-source, developer infrastructure platform for building web, mobile, and AI apps. It includes both a backend server and a fully integrated hosting solution for deploying static and server-side rendered frontends.
@@ -576,17 +576,6 @@ Developer tools
 Infrastructure & APIs
 Get help at
 LocalStack support
-Deepnote
-About Deepnote
-Deepnote is a new kind of data notebook built for collaboration - Jupyter compatible, works magically in the cloud, and sharing is as easy as sending a link.
-Offers
-Offer
-Our offer includes free use of the Deepnote Team plan while you are a student. The Deepnote Team Plan includes: Unlimited team members & projects, 30-day version history, unlimited basic machines with up to 5GB RAM and 2vCPU, premium integrations (Snowflake, SQL Server, BigQuery, Redshift, and more), and 30-day revision history.
-Tags
-Developer tools
-Machine Learning & AI
-Get help at
-Deepnote support
 Bootstrap Studio
 About Bootstrap Studio
 Bootstrap Studio is a powerful desktop app for creating responsive websites using the Bootstrap framework.
@@ -608,16 +597,17 @@ Tags
 Developer tools
 Get help at
 Zyte support
-Icons8
-About Icons8
-Icons8 provides design resources: icons, UI illustrations, photos and software to class up your projects.
+Deepnote
+About Deepnote
+Deepnote is a new kind of data notebook built for collaboration - Jupyter compatible, works magically in the cloud, and sharing is as easy as sending a link.
 Offers
 Offer
-Free 3-month subscription that includes: icons, photos, illustrations, and music.
+Our offer includes free use of the Deepnote Team plan while you are a student. The Deepnote Team Plan includes: Unlimited team members & projects, 30-day version history, unlimited basic machines with up to 5GB RAM and 2vCPU, premium integrations (Snowflake, SQL Server, BigQuery, Redshift, and more), and 30-day revision history.
 Tags
-Design
+Developer tools
+Machine Learning & AI
 Get help at
-Icons8 support
+Deepnote support
 Arduino
 About Arduino
 Empower scientists and artists of the future with creative STEM programs.
@@ -629,6 +619,16 @@ Internet of Things
 Infrastructure & APIs
 Get help at
 Arduino support
+Icons8
+About Icons8
+Icons8 provides design resources: icons, UI illustrations, photos and software to class up your projects.
+Offers
+Offer
+Free 3-month subscription that includes: icons, photos, illustrations, and music.
+Tags
+Design
+Get help at
+Icons8 support
 Polypane
 About Polypane
 A powerful browser and developer tool that lets developers and designers make better websites and web apps in less time.
@@ -640,16 +640,6 @@ Design
 Developer tools
 Get help at
 Polypane support
-PomoDone
-About PomoDone
-With PomoDone, hack and track your time and boost your productivity by applying Pomodoro technique to your workflow -- eliminate distraction, sharpen focus and prevent burnout.
-Offers
-Offer
-PomoDone Lite plan free for 2-years.
-Tags
-Productivity
-Get help at
-PomoDone support
 IconScout
 About IconScout
 IconScout is a design resources marketplace with over 4.9 million icons, illustrations, 3D assets, and Lottie animations.
@@ -660,38 +650,16 @@ Tags
 Design
 Get help at
 IconScout support
-LambdaTest
-About LambdaTest
-Perform automated and live interactive cross browser testing on 2000+ real browsers and operating systems online.
+PomoDone
+About PomoDone
+With PomoDone, hack and track your time and boost your productivity by applying Pomodoro technique to your workflow -- eliminate distraction, sharpen focus and prevent burnout.
 Offers
 Offer
-Free LambdaTest Live Plan for one year.
+PomoDone Lite plan free for 2-years.
 Tags
-Developer tools
+Productivity
 Get help at
-LambdaTest support
-CodeScene
-About CodeScene
-Learn how to write healthier code, pinpoint and manage tech debt and other code quality issues. CodeScene gives you instant feedback on your code and recommendations based on the best coding practices and latest standards. Integrate CodeScene into your pull requests to get automated code reviews, set quality gates and only merge quality code. 25+ programming languages are supported.
-Offers
-Offer
-A free Student account to analyze private GitHub repositories.
-Tags
-Security & analytics
-Developer tools
-Get help at
-CodeScene support
-Scrimba
-About Scrimba
-Scrimba is an interactive learning platform for frontend developers.
-Offers
-Offer
-Level up your coding skills with interactive courses, projects, and challenges. Learn JavaScript, CSS, React, Python, and more. Enjoy 1 month of free access to Full access to Scrimba’s Pro courses, projects, and coding challenges, which includes 40+ courses.
-Tags
-Learn
-Developer tools
-Get help at
-Scrimba support
+PomoDone support
 Doppler
 About Doppler
 A different way to manage secrets. From local development to production, we work on every stack, scaling with you as your team and products grow.
@@ -704,37 +672,38 @@ Security & analytics
 Developer tools
 Get help at
 Doppler support
-HazeOver
-About HazeOver
-Get focused while working on your projects or studying with HazeOver for Mac.
+Scrimba
+About Scrimba
+Scrimba is an interactive learning platform for frontend developers.
 Offers
 Offer
-Free app license, including minor updates.
+Level up your coding skills with interactive courses, projects, and challenges. Learn JavaScript, CSS, React, Python, and more. Enjoy 1 month of free access to Full access to Scrimba’s Pro courses, projects, and coding challenges, which includes 40+ courses.
 Tags
-Productivity
+Learn
+Developer tools
 Get help at
-HazeOver support
-GitLens
-About GitLens
-GitLens is the #1 Git extension for VS Code; enriching your IDE with Git visualizations such as inline blame annotations, the Commit Graph, and the innovative Launchpad. GitLens provides auto-linking and rich hover information for GitHub pull requests and issues.
+Scrimba support
+CodeScene
+About CodeScene
+Learn how to write healthier code, pinpoint and manage tech debt and other code quality issues. CodeScene gives you instant feedback on your code and recommendations based on the best coding practices and latest standards. Integrate CodeScene into your pull requests to get automated code reviews, set quality gates and only merge quality code. 25+ programming languages are supported.
 Offers
 Offer
-The GitKraken Student plan: free for 6 months and then up to 80% off the Pro price as long as you’re a student.
+A free Student account to analyze private GitHub repositories.
+Tags
+Security & analytics
+Developer tools
+Get help at
+CodeScene support
+LambdaTest
+About LambdaTest
+Perform automated and live interactive cross browser testing on 2000+ real browsers and operating systems online.
+Offers
+Offer
+Free LambdaTest Live Plan for one year.
 Tags
 Developer tools
 Get help at
-GitLens support
-Travis CI
-About Travis CI
-Continuous integration platform for open source and private projects
-Offers
-Offer
-Private builds for free while you're a student.
-Tags
-Developer tools
-Infrastructure & APIs
-Get help at
-Travis CI support
+LambdaTest support
 Visme
 About Visme
 The all-in-one platform for creating engaging and interactive presentations, visual documents, data visualizations, short videos and other branded content you can be proud of.
@@ -746,6 +715,37 @@ Productivity
 Design
 Get help at
 Visme support
+HazeOver
+About HazeOver
+Get focused while working on your projects or studying with HazeOver for Mac.
+Offers
+Offer
+Free app license, including minor updates.
+Tags
+Productivity
+Get help at
+HazeOver support
+Travis CI
+About Travis CI
+Continuous integration platform for open source and private projects
+Offers
+Offer
+Private builds for free while you're a student.
+Tags
+Developer tools
+Infrastructure & APIs
+Get help at
+Travis CI support
+GitLens
+About GitLens
+GitLens is the #1 Git extension for VS Code; enriching your IDE with Git visualizations such as inline blame annotations, the Commit Graph, and the innovative Launchpad. GitLens provides auto-linking and rich hover information for GitHub pull requests and issues.
+Offers
+Offer
+The GitKraken Student plan: free for 6 months and then up to 80% off the Pro price as long as you’re a student.
+Tags
+Developer tools
+Get help at
+GitLens support
 Blackfire
 About Blackfire
 Code performance measurement tool. Find & fix bottlenecks.
@@ -756,6 +756,17 @@ Tags
 Security & analytics
 Get help at
 Blackfire support
+Adafruit
+About Adafruit
+Adafruit is an open-source hardware and open-source educational electronics company based in NYC, USA.
+Offers
+Offer
+One year of Adafruit IO+ and discounts on selected hardware.
+Tags
+Internet of Things
+Infrastructure & APIs
+Get help at
+Adafruit support
 ToDiagram
 About ToDiagram
 ToDiagram is a browser-based interactive data editor that turns any JSON, YAML, CSV and XML into editable diagrams with fully customizable formats, allowing you to define nodes and edges for any diagram.
@@ -768,47 +779,6 @@ Developer tools
 Infrastructure & APIs
 Get help at
 ToDiagram support
-Pageclip
-About Pageclip
-A server for your static websites and HTML forms.
-Offers
-Offer
-Free basic plan while you are a student.
-Tags
-Infrastructure & APIs
-Get help at
-Pageclip support
-Adafruit
-About Adafruit
-Adafruit is an open-source hardware and open-source educational electronics company based in NYC, USA.
-Offers
-Offer
-One year of Adafruit IO+ and discounts on selected hardware.
-Tags
-Internet of Things
-Infrastructure & APIs
-Get help at
-Adafruit support
-Imgbot
-About Imgbot
-Imgbot is a GitHub App that automatically optimizes your images.
-Offers
-Offer
-Free image optimization for all your public and private projects while you are a student.
-Tags
-Infrastructure & APIs
-Get help at
-Imgbot support
-GitKraken
-About GitKraken
-GitKraken Desktop is the most popular Git client for Windows, Mac & Linux, offering both a GUI and terminal interface. Deep integration with GitHub repos and issues enable interactive pull request management and issue management directly in the client.
-Offers
-Offer
-The GitKraken Student Plan: Free for 6 months and then up to 80% off the Pro price as long as you’re a student.
-Tags
-Developer tools
-Get help at
-GitKraken support
 AstraSecurity
 About AstraSecurity
 Security suite for your website - firewall, malware scanner & managed bug bounty platform.
@@ -819,15 +789,16 @@ Tags
 Security & analytics
 Get help at
 AstraSecurity support
-Octicons
-About Octicons
-Octicons is an open source library created specifically for GitHub's UI.
+Pageclip
+About Pageclip
+A server for your static websites and HTML forms.
 Offers
 Offer
-Using Figma designs to build the Octicons icon library
+Free basic plan while you are a student.
 Tags
+Infrastructure & APIs
 Get help at
-Octicons support
+Pageclip support
 Requestly
 About Requestly
 Requestly is an open-source tool for developers to intercept, modify, and mock HTTP requests and responses to build, test, and manage APIs
@@ -840,17 +811,6 @@ Developer tools
 Cloud
 Get help at
 Requestly support
-Xojo
-About Xojo
-A cross-platform development tool for making native apps for Desktop, Mobile, Web and Raspberry Pi.
-Offers
-Offer
-Xojo Pro license free while you are a student.
-Tags
-Design
-Developer tools
-Get help at
-Xojo support
 InterviewCake
 About InterviewCake
 Interview Cake makes coding interviews a piece of cake with practice questions, data structures and algorithms reference pages, cheat sheets, and more.
@@ -861,17 +821,6 @@ Tags
 Learn
 Get help at
 InterviewCake support
-AlgoExpert
-About AlgoExpert
-The ultimate resource to prepare for coding interviews. Everything you need, in one streamlined platform.
-Offers
-Offer
-Free access to 20 coding interview questions on AlgoExpert as well as a 10% discount on all AlgoExpert products.
-Tags
-Learn
-Personal Portfolio
-Get help at
-AlgoExpert support
 SimpleAnalytics
 About SimpleAnalytics
 Privacy-friendly analytics with a simple interface and API.
@@ -894,6 +843,57 @@ Developer tools
 Mobile
 Get help at
 WorkingCopy support
+Imgbot
+About Imgbot
+Imgbot is a GitHub App that automatically optimizes your images.
+Offers
+Offer
+Free image optimization for all your public and private projects while you are a student.
+Tags
+Infrastructure & APIs
+Get help at
+Imgbot support
+GitKraken
+About GitKraken
+GitKraken Desktop is the most popular Git client for Windows, Mac & Linux, offering both a GUI and terminal interface. Deep integration with GitHub repos and issues enable interactive pull request management and issue management directly in the client.
+Offers
+Offer
+The GitKraken Student Plan: Free for 6 months and then up to 80% off the Pro price as long as you’re a student.
+Tags
+Developer tools
+Get help at
+GitKraken support
+Octicons
+About Octicons
+Octicons is an open source library created specifically for GitHub's UI.
+Offers
+Offer
+Using Figma designs to build the Octicons icon library
+Tags
+Get help at
+Octicons support
+AlgoExpert
+About AlgoExpert
+The ultimate resource to prepare for coding interviews. Everything you need, in one streamlined platform.
+Offers
+Offer
+Free access to 20 coding interview questions on AlgoExpert as well as a 10% discount on all AlgoExpert products.
+Tags
+Learn
+Personal Portfolio
+Get help at
+AlgoExpert support
+Xojo
+About Xojo
+A cross-platform development tool for making native apps for Desktop, Mobile, Web and Raspberry Pi.
+Offers
+Offer
+Xojo Pro license free while you are a student.
+Tags
+Design
+Developer tools
+Get help at
+Xojo support
 Codecov
 About Codecov
 Codecov makes it easy to implement code coverage to develop healthier code
@@ -904,27 +904,6 @@ Tags
 Developer tools
 Get help at
 Codecov support
-GitHub Desktop
-About GitHub Desktop
-Reduces frustration and makes Git and GitHub workflows more approachable.
-Offers
-Offer
-Open Source by GitHub, free for everyone.
-Tags
-Developer tools
-Get help at
-GitHub Desktop support
-ConfigCat
-About ConfigCat
-Learn feature flags with the industry leading feature flag service.
-Offers
-Offer
-1000 feature flags, ∞ users for free.
-Tags
-Developer tools
-Infrastructure & APIs
-Get help at
-ConfigCat support
 POEditor
 About POEditor
 POEditor is a highly scalable localization management platform for teams.
@@ -936,16 +915,16 @@ Developer tools
 Infrastructure & APIs
 Get help at
 POEditor support
-SQLGate
-About SQLGate
-Simple but powerful IDE for multiple SQL databases.
+GitHub Desktop
+About GitHub Desktop
+Reduces frustration and makes Git and GitHub workflows more approachable.
 Offers
 Offer
-Access to most Standard Subscription features for 1 year.
+Open Source by GitHub, free for everyone.
 Tags
 Developer tools
 Get help at
-SQLGate support
+GitHub Desktop support
 CARTO
 About CARTO
 An open and powerful platform for spatial data analysis, visualization, and application creation.
@@ -956,6 +935,27 @@ Tags
 Infrastructure & APIs
 Get help at
 CARTO support
+ConfigCat
+About ConfigCat
+Learn feature flags with the industry leading feature flag service.
+Offers
+Offer
+1000 feature flags, ∞ users for free.
+Tags
+Developer tools
+Infrastructure & APIs
+Get help at
+ConfigCat support
+SQLGate
+About SQLGate
+Simple but powerful IDE for multiple SQL databases.
+Offers
+Offer
+Access to most Standard Subscription features for 1 year.
+Tags
+Developer tools
+Get help at
+SQLGate support
 GoRails
 About GoRails
 Tutorials for web developers learning Ruby, Rails, Javascript, Turbolinks, Stimulus.js, Vue.js, and more.
@@ -966,6 +966,17 @@ Tags
 Learn
 Get help at
 GoRails support
+DevCycle
+About DevCycle
+DevCycle is a Feature Flag Management platform built for developers.
+Offers
+Offer
+1 Free Year on our Starter Plan to Verified Students. Includes unlimited seats, unlimited feature flags, and unlimited usage.
+Tags
+Developer tools
+Security & analytics
+Get help at
+DevCycle support
 PopSQL
 About PopSQL
 Modern, collaborative SQL editor for your team — write queries, visualize data, and share your results.
@@ -976,26 +987,6 @@ Tags
 Developer tools
 Get help at
 PopSQL support
-Blockchair
-About Blockchair
-Connect to the world of blockchains through Blockchair’s professional APIs — supports most major cryptocurrencies.
-Offers
-Offer
-100,000 free requests.
-Tags
-Infrastructure & APIs
-Get help at
-Blockchair support
-Appfigures
-About Appfigures
-App Store analytics, optimization, and intelligence.
-Offers
-Offer
-Free access to universal analytics and performance reports for one year.
-Tags
-Marketing
-Get help at
-Appfigures support
 Honeybadger
 About Honeybadger
 The web developer's secret weapon: exception, uptime, and cron monitoring that's so awesome, you'll wish your site had more errors.
@@ -1006,6 +997,36 @@ Tags
 Security & analytics
 Get help at
 Honeybadger support
+Blockchair
+About Blockchair
+Connect to the world of blockchains through Blockchair’s professional APIs — supports most major cryptocurrencies.
+Offers
+Offer
+100,000 free requests.
+Tags
+Infrastructure & APIs
+Get help at
+Blockchair support
+DeepScan
+About DeepScan
+DeepScan is a platform for building better and more reliable JavaScript apps.
+Offers
+Offer
+Free 6-month trial while you are a student.
+Tags
+Developer tools
+Get help at
+DeepScan support
+Appfigures
+About Appfigures
+App Store analytics, optimization, and intelligence.
+Offers
+Offer
+Free access to universal analytics and performance reports for one year.
+Tags
+Marketing
+Get help at
+Appfigures support
 Vaadin
 About Vaadin
 Best open source Java framework for building Progressive Web Applications.
@@ -1026,27 +1047,6 @@ Tags
 Developer tools
 Get help at
 Tower support
-DeepScan
-About DeepScan
-DeepScan is a platform for building better and more reliable JavaScript apps.
-Offers
-Offer
-Free 6-month trial while you are a student.
-Tags
-Developer tools
-Get help at
-DeepScan support
-DevCycle
-About DevCycle
-DevCycle is a Feature Flag Management platform built for developers.
-Offers
-Offer
-1 Free Year on our Starter Plan to Verified Students. Includes unlimited seats, unlimited feature flags, and unlimited usage.
-Tags
-Developer tools
-Security & analytics
-Get help at
-DevCycle support
 Themeisle
 About Themeisle
 Neve’s mobile-first approach, compatibility with AMP and popular page-builders makes website building accessible for everyone.

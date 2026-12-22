@@ -1,18 +1,16 @@
-AI Gateway Pricing
-Skip to content
+AI Gateway Pricing | Vercel Documentation
 Copy Wordmark Copy Logo
 Download Brand Assets Brand Guidelines
-Docs Ask AI Log In Sign Up
+Search… ⌘K Ask AI
+Log In Sign Up
 Build Build with AI
 AI Gateway
 AI SDK
 Sandbox
-Container Registry
 Workflow
 Vercel Agent
 v0 ↗
 Vercel MCP
-AI Integrations
 Deploy & scale
 Deployments
 Vercel CI
@@ -21,7 +19,6 @@ Functions
 Delivery Network
 Storage
 Integrations
-Microfrontends
 Domains
 Operate & protect
 Firewall
@@ -29,7 +26,6 @@ Observability
 Feature Flags
 Toolbar
 Bot Management
-BotID
 Deployment Protection
 Compliance
 Learn Resources
@@ -41,31 +37,16 @@ APIs & SDKs
 Templates
 Getting Started
 Ask AI Sign Up Log In
-On this page
-Free and paid tiers
-AI Gateway Rates
-Volume discounts
-Finding model pricing
-Bring Your Own Key (BYOK)
-API credits from provider subscriptions
-Add-on surcharges
-Custom Reporting
-Provider Allowlist
-Zero Data Retention (ZDR)
-Regional Hosting
-BYOK without fallback
-Trace Drains
-View your AI Gateway Credits balance
-Top up your AI Gateway Credits
-Configure auto top-up
-Copy page Copy page
+AI Gateway
+Menu
+Ask AI about this page
 AI Gateway Pricing
-Copy page Copy page
+Copy for LLM View Markdown
 AI Gateway charges no markup and no platform fee on tokens. You pay the provider's list price on a pay-as-you-go basis. Purchase AI Gateway Credits and Vercel automatically deducts charges from your balance.
 Free and paid tiers
 Every Vercel team account gets access to both a free tier and a paid tier for AI Gateway Credits. For the paid tier, AI Gateway provides tokens with zero markup, including when you bring your own key.
 Free tier Paid tier
-Monthly credit $5 /month included Pay as you go with purchased credits
+Monthly credit $5/month included Pay as you go with purchased credits
 Model access Free Tier eligible models All available models
 Token pricing Provider list rates, zero markup Provider list rates, zero markup
 Rate limits Lower limits per model Custom limits available
@@ -100,6 +81,7 @@ Custom Reporting lets you attach tags, user IDs, and quota entity IDs to request
 Charge type Cost
 Write $0.075 / 1,000 tag/user ID/quota entity ID writes
 Query $5 / 1,000 queries to the reporting endpoint
+Note
 Each unique tag, user ID, or quota entity ID within a single request scope
 counts as one write.
 Provider Allowlist
@@ -165,12 +147,6 @@ Optionally, set Maximum Monthly Auto Top-up Limit .
 Click Save to apply your settings.
 When your balance drops below the threshold, AI Gateway automatically charges your payment method and restores your balance to the target balance that you set.
 The Maximum Monthly Auto Top-up Limit sets how much auto top-up can charge your payment method each month. Once auto top-ups reach that amount, they pause until you raise the limit or the next month starts. Manual top-ups don't count toward the limit, and you can still add credits manually after auto top-ups pause. The limit doesn't stop requests, which keep drawing on your remaining AI Gateway Credits. To limit how much your team, a project, an API key, or a team member spends on requests, set a budget .
-Previous
-Models & Providers
-Next
-Discounts
-Was this helpful?
-supported.
-Send
-AI Gateway
-Pricing
+Previous Metrics Next Discounts
+Loading status…
+Select a display theme: system light dark

@@ -1,3 +1,3 @@
 appkey: "CF_APP_WAF", // 应用标识var AC_Opt = {userUserId: requestInfo.userUserId
-TraceID: 0a0f6cde17978170665854759e7aac
---> var requestInfo = {"data":"","region":"sgp","sceneId":"19x5u7lo","token":"8c241d95043b1f81a65ceec77c26e416","traceid":"0a0f6cde17978170665854759e7aac","type":"GET","userId":"HpadJlQnz2zSKcSmjXBaqQvjYUvP4jMJIk/ZwGNDNiM=","userUserId":"6sNSZ9cy+cFEbzJiKPvXSG53ghFCw4ns80ka2HHzYes="};
+TraceID: 0a0f6cc517979054691446502e7152
+--> var requestInfo = {"data":"","region":"sgp","sceneId":"19x5u7lo","token":"2bb40cb66c9fabca15b98753e6b13b28","traceid":"0a0f6cc517979054691446502e7152","type":"GET","userId":"HpadJlQnz2zSKcSmjXBaqQvjYUvP4jMJIk/ZwGNDNiM=","userUserId":"6sNSZ9cy+cFEbzJiKPvXSG53ghFCw4ns80ka2HHzYes="};

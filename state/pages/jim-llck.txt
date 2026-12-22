@@ -3,29 +3,29 @@ AI 免费额度 / 白嫖专区 - 蓝蓝仓库
 蓝蓝仓库 全球 AI 之窗
 搜索 AI 工具、网站… Ctrl K
 AI工具
-AI对话助手 24
+AI对话助手 25
 AI绘画与图像 25
 AI视频与数字人 30
 AI音乐与语音 25
 AI写作与设计 25
-AI效率与自动化 24
-AI开发工具 24
-AI商业工具 24
+AI效率与自动化 25
+AI开发工具 25
+AI商业工具 25
 AI垂直应用 24
 AI模型与算力 25
 云服务器推荐
-云服务器推荐 45
+云服务器推荐 46
 开发者
-开发工具 46
-代码管理 46
-API服务 46
-数据库 45
-容器与 CI/CD 45
-监控日志 46
+开发工具 47
+代码管理 47
+API服务 47
+数据库 46
+容器与 CI/CD 46
+监控日志 47
 云服务 45
 技术社区 46
 在线工具 46
-网络安全 46
+网络安全 47
 设计创意
 UI设计工具 11
 图标资源 10
@@ -62,14 +62,14 @@ UI设计工具 11
 待核实 线索，尚未确认
 已过期 活动已结束
 AI 白嫖清单
-6 个平台 · 最后核实 2026-12-21
+6 个平台 · 最后核实 2026-12-22
 额度以官方为准，每日自动核对。每个数字都来自对应的官方页面，对不上会自动下架等人工复核。
 平台 注册送 每天 / 每月 有效期 / 条件 网络 核实
 七牛云 AI 大模型推理 站长推荐
 新用户 300 万 Tokens 资源包
 之前未用过推理服务的账号；产生计费后自动发放，约 1 小时延迟；用完转按量计费
 国内可用
-12-21
+12-22
 智谱开放平台 BigModel 站长推荐
 GLM-4.7-Flash 调用免费（输入/输出均免费）
 官方定价页标注免费；其他模型按量计费
@@ -98,7 +98,7 @@ OpenRouter 免费模型
 注册送 注册即送免费推理额度（官方未写具体数，以控制台为准） 条件 不同模型分别计算、主账号共享；可开安心体验模式避免扣费
 OpenRouter 免费模型 需海外网络
 每天 / 每月 :free 模型每天 50 次、每分钟 20 次 条件 累计购买满 10 credits 后每天 1000 次
-248 项有效 + 20 条待核实线索 · 18 项已过期
+247 项有效 + 21 条待核实线索 · 18 项已过期
 链接有效
 免费模型
 AMD Radeon Cloud Token Factory：免费模型 API（每日 pts 额度）
@@ -159,9 +159,6 @@ OpuAs
 豆包教育官网 doubao.com/education 页面标题为「豆包教师工作台 · 教师专属会员」，页面描述写明：认证教师身份，免费领取 6 个月教师专属会员。页面导航有「领取教师专属会员」入口，页面浮动按钮写「认证领取教师会员」。领取：打开 doubao.com/education，完成教师身份认证后领取教师专属会员。页面未写明活动截止时间。未见官方邀请双份。（官网 2026-12-12 核对；线索来源：Telegram https://t.me/SLIVERKISS_BLOG/1095 ）
 AMD AI 开发者计划：入门额度三选一（Instinct 云 $100 / Fireworks $50 / Token Lab 10 points）
 AMD 官网 Cloud Credits 页写明：AMD AI Developer Program 成员可申请入门额度，三选一。AMD Instinct Developer Cloud：共计 100 美元（约 50 小时）免费额度，激活后 30 天有效，需填写申请表，审核通过后邮件发送激活说明。Fireworks AI：共计 50 美元（约 2000 万至 5000 万 tokens）免费额度，需填写申请表；促销码须在发放起 90 天内兑换，兑换后额度用完为止。Token Lab：符合条件的成员在账号激活后获赠 10 points，有效期 30 天，无需单独提交额度申请，登录即可查看 API key 与剩余点数。领取：打开 https://developer.amd.com/cloud-credit/ 加入计划后按页面三选一。无官方邀请双份。（官网 2026-11-17 核对；线索来源：Perq https://perq.sh/offers/amd-ai-developer-program）
-OVHcloud Public Cloud 免费试用：首个项目送 US$200 额度（一个月）
-OVHcloud
-OVHcloud 官网 Public Cloud 免费试用页写明：提供 US$200 免费额度，用于创建首个 Public Cloud 项目，试用期为一个月。新老客户均可申请，前提是从未创建过 Public Cloud 项目（无论该项目是否仍在使用）。优惠须在创建首个 Public Cloud 项目时激活；激活后有效期为 1 个月，仅可用于 OVHcloud Public Cloud 产品与功能，不含免费或公测服务。开始试用前须在账户中添加有效支付方式；额度用尽后将通过该支付方式自动计费。领取：打开 https://www.ovhcloud.com/en/public-cloud/free-trial/ 创建账户并激活首个项目。无官方邀请双份。（官网 2026-11-17 核对；线索来源：Perq https://perq.sh/offers/ovhcloud-public-cloud-free-trial）
 Amazon Q Developer 免费档：每月 50 次 agentic 请求 + 1000 行 Java 升级转换
 Amazon Q Developer
 Amazon Q Developer 官网定价页写明：提供长期有效的 Free Tier。其中 IDE 插件与 CLI 的 agentic 请求（含问答聊天与 agentic 编程）为每月 50 次；Java 升级转换能力为每月 1000 行代码。Free Tier 面向以 IAM 用户或 AWS Builder ID 登录的用户；IDE 中的 Free Tier 额度仅向 Builder ID 用户提供。IAM 用户的额度按账户计，Builder ID 用户的额度按用户计。领取：打开 https://aws.amazon.com/q/developer/ 使用 AWS Builder ID 或 IAM 用户登录，在 IDE 或 CLI 中使用。无官方邀请双份。（官网 2026-11-17 核对；线索来源：Perq https://perq.sh/offers/amazon-q-developer-free）
@@ -855,6 +852,9 @@ Freepi
 Scaleway Generative APIs 免费档：100 万 tokens 与 60 分钟音频转写
 Scaleway
 Scaleway 官网 Model-as-a-service 定价页写明：Generative APIs（Serverless）提供免费档，含 100 万 tokens 与 60 分钟音频转写，可用于试用模型。领取：打开 https://www.scaleway.com/en/generative-apis/ 注册并使用 Generative APIs。无官方邀请双份。（官网 2026-11-17 核对；线索来源：Perq https://perq.sh/offers/scaleway-generative-apis-free）
+OVHcloud Public Cloud 免费试用：首个项目送 US$200 额度（一个月）
+OVHcloud
+OVHcloud 官网 Public Cloud 免费试用页写明：提供 US$200 免费额度，用于创建首个 Public Cloud 项目，试用期为一个月。新老客户均可申请，前提是从未创建过 Public Cloud 项目（无论该项目是否仍在使用）。优惠须在创建首个 Public Cloud 项目时激活；激活后有效期为 1 个月，仅可用于 OVHcloud Public Cloud 产品与功能，不含免费或公测服务。开始试用前须在账户中添加有效支付方式；额度用尽后将通过该支付方式自动计费。领取：打开 https://www.ovhcloud.com/en/public-cloud/free-trial/ 创建账户并激活首个项目。无官方邀请双份。（官网 2026-11-17 核对；线索来源：Perq https://perq.sh/offers/ovhcloud-public-cloud-free-trial）
 LG K-EXAONE 2.5 API 免费开放（OpenAI 兼容）
 LG AI Research
 LG AI Research 2026-11-09 官方新闻：K-EXAONE 2.5 API 通过 EXAONE API Platform（docs.exaone.ai）免费开放，开发者、创业公司、企业、研究机构等任何人取得 API Key 即可免费用于服务开发和研究。官方文档写明接口兼容 OpenAI（POST https://api.exaone.ai/v1/chat/completions，模型名 k-exaone_v2.5），纯文本模型，最大上下文 524,288 tokens。领取：在 docs.exaone.ai 注册并申请 API Key 后调用。官方未写调用次数上限，此处不代填。无官方邀请双份。（官网 2026-11-10 核对；线索来源：Telegram @SLIVERKISS_BLOG/1033）

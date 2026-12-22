@@ -324,7 +324,7 @@ Fully managed backup of your Managed VMware vSphere virtual machines
 Backup Licenses
 Protect your data with Veeam’s flexibility, without the complexity
 Veeam Managed Backup
-Backups for your virtual machines
+Fully managed backup of your SecNumCloud qualified Managed VMware vSphere virtual machines
 Veeam for Public VCF as-a-service
 Backups for your virtual machines
 Zerto for Managed VMware vSphere

@@ -2,7 +2,7 @@ Exa API Pricing | Pay-as-You-Go Plans for AI Search
 Exa Site Index
 Fetch the Exa site index at: https://exa.ai/llms.txt
 Use this file to discover Exa products, pricing, evaluations, comparisons, use cases, agent interfaces, and technical documentation before exploring further.
-Exa raises $500M Series D Exa raises $500M Series D to go beyond the web Read more
+Run your own search API eval Learn how to run your own search API eval: Read Guide
 [ Products ]
 Search API Accurate real-time web search
 Contents API Token efficient page extracts
@@ -379,3 +379,11 @@ Contact Us
 Startups: up to $15,000 in credits
 For eligible startups: starting credits on approval, with more unlocked through a 1:1 match. Amounts vary by partner program .
 See the Exa for Startups program
+Free Tier
+Start with $10 in free API credits
+No credit card required
+Create free account
+Free Tier
+Start with $10 in free API credits
+No credit card required
+Create free account

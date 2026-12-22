@@ -14,8 +14,6 @@ chevron_left chevron_right
 home
 speed Rate limit
 bug_report Raise issue
-Elastic Inference
-cloud On CSP arrow_drop_down
 help_outline FAQ
 menu_book Docs arrow_drop_down
 Status
@@ -58,7 +56,7 @@ curl "https://api.jina.ai/v1/embeddings" \
 -H "Content-Type: application/json " \
 -H "Authorization: Bearer $JINA_API_KEY " \
 -d @- <<EOFEOF
-"model" : "jina-embeddings-v5-omni-small" ,
+"model" : "jina-embeddings-v5.1-omni-nano" ,
 "task" : "retrieval.query" ,
 "normalized" : true ,
 "input" : [
@@ -76,11 +74,8 @@ API key
 visibility_off content_copy Available tokens
 0 sync
 This is your unique key. Store it securely!
-v5-omni: One Embedding for All
-Text, image, audio, video — one shared embedding space, two sizes. v5-omni-small (~1.74B) is the best-performing open-weight omni model under 2B parameters. v5-omni-nano (~1.04B) delivers competitive retrieval at under 1B. Both are byte-for-byte compatible with v5-text — no reindexing needed.
-Read release note arrow_forward
-v5-text: New SOTA Small Multilingual Embeddings
-jina-embeddings-v5-text delivers fifth-generation embedding quality in two efficient sizes — a 677M small and 239M nano model — with task-specific LoRA adapters, Matryoshka dimensions, 32K context on the small model and 8K on nano, and GGUF/MLX quantization for edge deployment, setting new benchmarks across MMTEB, MTEB English, and retrieval tasks.
+v5.1-omni: Stronger Image, Audio and Video Embeddings at the Same Size
+A stronger v5-omni at the same size, with every training stage tuned by recursive self-improvement (RSI). Text retrieval embeddings are unchanged from v5-omni and v5-text, so existing text indexes keep working.
 Read release note arrow_forward
 Two Ways to Purchase
 Subscribe to our API or purchase through cloud providers.
@@ -195,6 +190,8 @@ Carbon
 Our Publications
 See how our frontier search models were trained from scratch, and check out our latest publications. Meet our team at EMNLP, SIGIR, ICLR, NeurIPS and ICML!
 arXiv
+jina-embeddings-v5.1-omni: Improving Embeddings Across Tasks and Modalities
+arXiv
 jina-decision-v1: Efficient Decisions from a Token the Language Model Never Generates
 EMNLP 2026
 What Transfers from a VLM Teacher? Comparing Supervision Signals for Visual Document Retrieval
@@ -242,12 +239,14 @@ arXiv
 Jina Embeddings 2: 8192-Token General-Purpose Text Embeddings for Long Documents
 EMNLP 2023
 Jina Embeddings: A Novel Set of High-Performance Sentence Embedding Models
-24 publications in total.
+25 publications in total.
 Learning about Embeddings
 Where to start with embeddings? We've got you covered. Learn about embeddings from the ground up with our comprehensive guide.
-December 19, 2026 • 9 min read
+December 19, 2026 • 10 min read
 jina-embeddings-v5.1-omni: Stronger Image, Audio and Video Embeddings at the Same Size
 A stronger v5-omni at the same size, with every training stage tuned by recursive self-improvement (RSI).
+jina-embeddings-v5.1-omni: Improving Embeddings Across Tasks and Modalities
+We introduce jina-embeddings-v5.1-omni-nano (0.95B parameters) and jina-embeddings-v5.1-omni-small (1.56B), two omni-modal embedding models for text, image, documents, video and audio. We evaluate both models on five benchmarks spanning text, image, audio, video and mixed modalities (MTEB Multilingual v2, MIEB, MAEB, MVEB and MMEB-V3). We extend jina-embeddings-v5-omni through staged continued training while mitigating forgetting of existing capabilities. Whereas v5-omni trains only modality projectors, we further train the projectors, introduce LoRA adapters into the vision and audio encoders, and adapt the text task LoRAs. Document-selective self-distillation preserves visual document retrieval, and supervised and label-anchored contrastive losses improve classification. We also expand the scale and diversity of the multimodal training data. Relative to v5-omni, the five-benchmark mean increases by 5.3 points on jina-embeddings-v5.1-omni-nano and 3.3 points on jina-embeddings-v5.1-omni-small, led by video (+12.0 and +8.4), while multilingual text and visual document retrieval performance are maintained. Merging the task adapters retains the exact model architecture of v5-omni, and the embeddings support Matryoshka truncation and low-bit quantization.
 October 11, 2026 • 3 min read
 EMNLP 2026 BoF on Embeddings, Rerankers and Small LMs for Better Search
 4th EMNLP BoF on embeddings, rerankers and small LMs. Sunday Oct 25, 11:00 to 12:30, Room G9-10 & G11, HUNGEXPO Budapest. Walk-ins welcome, register to give a talk.
@@ -259,9 +258,6 @@ We introduce GELATO (Geometry-preserving Embeddings via Locked Aligned TOwers), 
 March 11, 2026 • 7 min read
 Bootstrapping Audio Embeddings from Multimodal LLMs
 Turn any multimodal LLM into a small audio embedding model that beats CLAP with 25x less data.
-March 06, 2026 • 6 min read
-Identifying Embedding Models from Raw Numerical Values
-A tiny transformer that fingerprints embedding models by reading raw numerical digits. No feature engineering.
 circle circle circle circle circle circle circle circle
 Decision Model, Reranker, Vector Search, and BM25
 Four complementary tools across retrieval and control flow, from first-stage recall to calibrated decisions.

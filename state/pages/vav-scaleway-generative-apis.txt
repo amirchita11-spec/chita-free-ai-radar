@@ -22,7 +22,7 @@ Chat and code
 €1.80 / million tokens
 €5.50 / million tokens
 Try
-deepseek-v4.1-flash-1017
+deepseek-v4.1-flash-1214
 Chat, code, and Vision
 €0.60 / million tokens
 €0.12 / million tokens cached

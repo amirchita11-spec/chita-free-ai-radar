@@ -5,12 +5,18 @@ EN
 Русский RU English EN Deutsch DE Français FR Español ES
 New free models
 The feed builds automatically from each four-hour provider check.
-83 new endpoints in 30 days 143 removed in 14 days Updated: December 20, 2026 at 10:38 PM UTC
+85 new endpoints in 30 days 156 removed in 14 days Updated: December 21, 2026 at 11:02 PM UTC
 Alerts on Telegram
-December 20, 2026 · 2 endpoints
+December 21, 2026 · 2 endpoints
 Model Provider AA Index Date
-GLM glm-latest:free
+Qwen4 35B qwen4-35b-a3b:free
 UnoRouter
+23.9
+December 21, 2026 at 11:02 PM UTC
+I Intellect 4 intellect-4:free
+December 21, 2026 at 06:38 AM UTC
+December 20, 2026 · 2 endpoints
+GLM glm-latest:free
 December 20, 2026 at 09:59 AM UTC
 DeepSeek V4.1 Flash deepseek-v4.1-flash-1214:free
 December 20, 2026 at 01:59 AM UTC
@@ -51,7 +57,6 @@ GPT 6 Sol gpt-6-sol:free
 GPT 6.2 Astra gpt-6.2-astra:free
 GPT 6.2 Sol gpt-6.2-sol:free
 Qwen4 35B qwen/qwen4-35b-a3b
-23.9
 December 15, 2026 at 02:44 AM UTC
 December 14, 2026 · 1 endpoint
 GLM 5.3 z-ai/glm-5.3:free
@@ -105,7 +110,7 @@ F Flint flint-latest:free
 December 3, 2026 at 07:29 AM UTC
 F Flint ~recursive/flint-latest:free
 December 3, 2026 at 03:29 AM UTC
-F Flint V1.1 flint-v1.1:free
+F Flint 1.1 flint-v1.1:free
 December 2, 2026 · 11 endpoints
 F Flint 1.1 recursive/flint-v1.1:free
 December 2, 2026 at 11:29 PM UTC
@@ -142,7 +147,7 @@ November 28, 2026 at 11:29 AM UTC
 November 27, 2026 · 3 endpoints
 O Ofl 26B Uncensored OFL-26B-Uncensored-Free
 November 27, 2026 at 11:29 PM UTC
-P phonellm-mini-alpha-2 phonellm-mini-alpha-2:free
+P Phonellm Mini Alpha 2 phonellm-mini-alpha-2:free
 November 27, 2026 at 02:58 AM UTC
 S Solar Mini 4 solar-mini-4:free
 November 26, 2026 · 12 endpoints
@@ -165,10 +170,9 @@ S Seaglass Alpha seaglass-alpha-free
 November 25, 2026 · 6 endpoints
 DeepSeek V3.2 deepseek-v3.2:free
 November 25, 2026 at 10:58 PM UTC
-Hy4flash hy4flash:free
-22.3
+H Hy4flash hy4flash:free
 K K EXAONE 2.5 k-exaone-2.5:free
-Mercury 3 mercury-3:free
+M Mercury 3 mercury-3:free
 T Tagflow Code 27B tagflow-code-27b:free
 DeepSeek V4.1 Flash deepseek/deepseek-v4.1-flash-1017-free
 TokenRouter
@@ -178,30 +182,49 @@ Q Qwen4 Max qwen4-max-free
 November 23, 2026 at 10:58 AM UTC
 No longer free
 Endpoints that disappeared from online providers in the last 14 days.
-December 20, 2026 at 06:38 PM UTC
-M MiMo V2.6 Flash mimo-v2.6-flash:free
-A Auto orcarouter/auto
-December 20, 2026 at 02:38 PM UTC
+Gemini 3 Flash gemini-3-flash:free
+December 21, 2026 at 07:02 PM UTC
 Gemini 3.1 Flash Lite gemini-3.1-flash-lite:free
+GLM 5.3 Flash glm-5.3-flash:free
+H Hy3 hy3:free
+I Intern S1 Mini intern-s1-mini:free
+I Intern S1 Pro intern-s1-pro:free
+I Intern S1 intern-s1:free
+I Intern S2 Preview 35B intern-s2-preview-35b:free
+I Intern S2 Preview 397B intern-s2-preview-397b:free
+I Intern S2 intern-s2:free
+Llama 4 Scout llama-4-scout:free
+Q Qwen 3.8 Flash Next qwen3.8-flash-next:free
 Gemini Flash Lite gemini-flash-lite-latest:free
-Q Qwen2.5 VL 7B qwen2.5-vl-7b-instruct-awq:free
-Q Qwen 3.7 Flash qwen3.7-flash:free
+December 21, 2026 at 03:02 PM UTC
+Gemma 4 12B gemma-4-12b:free
+GLM 4.5 Flash glm-4.5-flash:free
+A Auto orcarouter/auto
+December 21, 2026 at 11:02 AM UTC
 Gemini 2.5 Flash gemini-2.5-flash:free
-December 20, 2026 at 01:19 PM UTC
+MiniMax M2.7 minimax-m2.7:free
+Mistral Small 3.2 mistral-small-3.2:free
+December 21, 2026 at 10:38 AM UTC
+GPT-4o gpt-4o:free
+M MiMo V2.6 Flash mimo-v2.6-flash:free
+M Mindshub Air mindshub-air:free
+Q Qwen2.5 VL 7B qwen2.5-vl-7b-instruct-awq:free
+December 21, 2026 at 02:38 AM UTC
+L L3 8B Stheno V3.2 l3-8b-stheno-v3.2:free
+M Manta Flash 1.0 manta-flash-1.0:free
+M Mn Violet Lotus 12B mn-violet-lotus-12b:free
+Gemma SEA-LION V4 27B gemma-sea-lion-v4-27b:free
+December 20, 2026 at 10:38 PM UTC
+Llama 3.3 70B llama-3.3-70b:free
+Q Qwen 3.7 Flash qwen3.7-flash:free
+December 20, 2026 at 02:38 PM UTC
 Gemini 2.5 Flash Lite gemini-2.5-flash-lite:free
 Gemini Robotics ER 2 Preview gemini-robotics-er-2-preview:free
 L LFM 3.1 7B lfm-3-1.7b:free
 GPT 5.6 Luna gpt-5.6-luna:free
 December 20, 2026 at 05:59 AM UTC
-M Manta Flash 1.0 manta-flash-1.0:free
-Gemma 4 12B gemma-4-12b:free
 L L3 70B Euryale V2.1 l3-70b-euryale-v2.1:free
-L L3 8B Stheno V3.2 l3-8b-stheno-v3.2:free
 L L3.3 Ms Nevoria 70B l3.3-ms-nevoria-70b:free
-Mistral Small 3.2 mistral-small-3.2:free
-M Mn Violet Lotus 12B mn-violet-lotus-12b:free
-Llama 3.2 3B llama-3.2-3b:free
-December 19, 2026 at 09:59 PM UTC
 December 19, 2026 at 01:59 PM UTC
 I Ising Calibration 1.5 31B ising-calibration-1.5-31b:free
 M Muse Glimmer 30B muse-glimmer-30b:free
@@ -210,7 +233,6 @@ DeepSeek V4 Flash deepseek-v4-flash:free
 December 19, 2026 at 09:59 AM UTC
 Llama 3.2 11B Vision llama-3.2-11b-vision:free
 DeepSeek V4.1 Flash deepseek-v4.1-flash:free
-MiniMax M2.7 minimax-m2.7:free
 MiniMax M3 minimax-m3:free
 Q Qwen 3.5 Flash qwen3.5-flash:free
 December 19, 2026 at 01:59 AM UTC
@@ -222,29 +244,3 @@ Kimi K3.1 Pro kimi-k3.1-pro:free
 December 18, 2026 at 05:59 PM UTC
 MiniMax M3.1 Flash minimax-m3.1-flash:free
 Step 5 Preview step-5-preview:free
-December 18, 2026 at 09:59 AM UTC
-Gemini Flash gemini-flash-latest:free
-GPT 4o Mini gpt-4o-mini:free
-A Agnes 3.0 Flash agnes-3.0-flash:free
-December 18, 2026 at 05:59 AM UTC
-Q Qwen3 Coder Plus qwen3-coder-plus:free
-December 18, 2026 at 01:59 AM UTC
-GLM 4 1v Thinking Flash glm-4.1v-thinking-flash:free
-December 17, 2026 at 05:59 PM UTC
-DeepSeek V4 Flash deepseek-v4-flash-0731:free
-December 17, 2026 at 01:59 PM UTC
-DeepSeek V4.1 Flash deepseek-v4.1-flash-1017:free
-December 17, 2026 at 05:59 AM UTC
-GPT-4o gpt-4o:free
-GPT 5 Mini gpt-5-mini:free
-December 16, 2026 at 10:44 PM UTC
-DeepSeek V4 Flash deepseek/deepseek-v4-flash-free
-December 16, 2026 at 10:44 AM UTC
-DeepSeek V4.1 Flash deepseek/deepseek-v4.1-flash-free
-H Hy3 tencent/hy3-free
-H Hy4 Preview tencent/hy4-preview-free
-M Muse Ember 1.1 muse-ember-1.1
-Meta Model API
-December 16, 2026 at 06:44 AM UTC
-M Mindshub Air mindshub-air:free
-GLM 4 Flash glm-4-flash:free
