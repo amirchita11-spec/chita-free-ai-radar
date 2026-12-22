@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T01:16:05.493Z",
+  "updated_at": "2026-12-22T02:08:29.401Z",
   "last_run": {
     "radar": {
       "workflow": "radar",
@@ -12,10 +12,10 @@
     },
     "scout": {
       "workflow": "scout",
-      "started_at": "2026-12-21T02:14:51.454Z",
-      "finished_at": "2026-12-21T02:23:28.438Z",
+      "started_at": "2026-12-22T01:59:20.359Z",
+      "finished_at": "2026-12-22T02:08:29.401Z",
       "trigger": "schedule",
-      "run_id": "50712782355",
+      "run_id": "50949479645",
       "result": "success"
     },
     "keepalive": {
@@ -29,6 +29,14 @@
   },
   "consecutive_failures": 0,
   "history": [
+    {
+      "workflow": "scout",
+      "started_at": "2026-12-22T01:59:20.359Z",
+      "finished_at": "2026-12-22T02:08:29.401Z",
+      "trigger": "schedule",
+      "run_id": "50949479645",
+      "result": "success"
+    },
     {
       "workflow": "radar",
       "started_at": "2026-12-22T01:12:45.197Z",
@@ -14794,7 +14802,7 @@
     }
   },
   "hunt": {
-    "at": "2026-12-21T02:14:51.457Z",
+    "at": "2026-12-22T01:59:20.363Z",
     "secret": true,
     "secret_ready": true,
     "state_readable": true,
@@ -14812,7 +14820,7 @@
       {
         "id": "hunt-search-openai-proxy",
         "ok": true,
-        "found": 6
+        "found": 7
       },
       {
         "id": "hunt-search-free-api",
@@ -14833,24 +14841,19 @@
         "id": "hunt-github-trending-zh",
         "ok": true,
         "found": 20
-      },
-      {
-        "id": "hunt-inbox",
-        "ok": true,
-        "found": 2
       }
     ],
     "searches": 4,
-    "inbox_refs": 2,
-    "candidates_new": 61,
+    "inbox_refs": 0,
+    "candidates_new": 37,
     "known_skipped": 0,
-    "checked": 20,
-    "check_failed": 5,
-    "pending_left": 121,
+    "checked": 22,
+    "check_failed": 3,
+    "pending_left": 136,
     "verdicts": {
       "avoid": 0,
-      "suspicious": 2,
-      "clean": 18
+      "suspicious": 1,
+      "clean": 21
     },
     "signals": {
       "no_code": 0,
@@ -14858,7 +14861,7 @@
       "official_has_it": 0,
       "stars_mismatch": 1,
       "windows_clones": 0,
-      "readme_dates": 1
+      "readme_dates": 0
     },
     "auto_avoid_total": 1,
     "can_card": 0,
@@ -14872,9 +14875,9 @@
           ]
         }
       ],
-      "suspicious": 12,
-      "clean": 80,
-      "checked": 93,
+      "suspicious": 13,
+      "clean": 101,
+      "checked": 115,
       "restored": 0,
       "owner_has_source": 0,
       "warn_third": false
