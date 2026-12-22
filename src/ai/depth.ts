@@ -14,7 +14,7 @@ import { BudgetReached, CallCapReached, DailyStop } from "./chain.js";
 import { fencePost, quoteInSource, safeSteps } from "./safety.js";
 import { htmlToText } from "../collectors/text.js";
 import type { Candidate, Check, KeyInfo, Requirements } from "./types.js";
-import { computeBadge, intlCardWording, isFrontPage, isOwnSource, isTermsUrl, mustCheck, quoteSupports, REQ_KEYS, requirementFromSentences, sentencesOf, UNCHECKED_REQ } from "./details.js";
+import { computeBadge, intlCardWording, isFrontPage, isOwnSource, isTermsUrl, parentPage, mustCheck, quoteSupports, REQ_KEYS, requirementFromSentences, sentencesOf, UNCHECKED_REQ } from "./details.js";
 import { FIELD_QUERY, onDomain, SearchStop, siteDomain, type OfficialSearch } from "./search.js";
 
 export const INCOMPLETE_FA = "تکمیل";
@@ -221,10 +221,16 @@ export interface DepthDeps { chain: Chain; reader: PageReader; search?: Official
 export async function deepenCard(c0: Candidate, d: DepthDeps, sum: DepthSummary): Promise<Candidate> {
   let c = c0;
   sum.cards++;
+  // س-۱۱۷ fix 7 kept (card 7): a link that is itself a terms page is the terms page; the source is the offer page above it
+  let fixedTerms: string | null = null;
+  if (c.official_url && isTermsUrl(c.official_url) && !/pricing|plans?(?:[-_/.]|$)/i.test(new URL(c.official_url).pathname)) {
+    const up = parentPage(c.official_url);
+    if (up && !isFrontPage(up)) { fixedTerms = c.official_url; c = { ...c, official_url: up, terms_url: fixedTerms }; }
+  }
   const pages = await readOfficialSet(c, d.reader, sum, d.maxPages ?? 3);
   if (pages.length) {
     const r = await askDeep(d.chain, c, pages, sum);
-    if (r) { const a = applyDeep(c, r, pages); c = { ...a.card, terms_read: true, terms_url: termsUrlOf(a.card, pages) }; sum.filled_by_depth += a.filled; }
+    if (r) { const a = applyDeep(c, r, pages); c = { ...a.card, terms_read: true, terms_url: fixedTerms ?? termsUrlOf(a.card, pages) }; sum.filled_by_depth += a.filled; }
     else c = fillFromPages(c, pages);
   }
   // targeted searches inside the official domain for the fields still empty (Q76: a channel's card warning is one of them)

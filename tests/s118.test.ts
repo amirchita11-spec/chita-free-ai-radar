@@ -205,3 +205,16 @@ test("no search key in the repository secrets: no search is tried or counted", a
   await deepenCard(base({}), { chain, reader, search: s }, sum);
   assert.equal(sum.searches, 0);
 });
+
+test("card 7 kept: a source link that is the terms page stays the terms page; the source becomes the offer page above it", async () => {
+  const site: Record<string, string> = {
+    "https://kiro.dev/students/": html("Kiro for Students. Up to 1,000 credits per month." + LONG, ["/faq/"]),
+    "https://kiro.dev/students/terms/": html("Students enrolled at a participating university. Proof of student status upon request." + LONG),
+    "https://kiro.dev/faq/": html("FAQ." + LONG),
+  };
+  const reader: PageReader = { fetch: async (u) => (site[u] ? { html: site[u]!, url: u } : null) };
+  const { chain } = chainOf([JSON.stringify({})]);
+  const c = await deepenCard(base({ kind: "student", official_url: "https://kiro.dev/students/terms/" }), { chain, reader }, emptyDepth());
+  assert.equal(c.official_url, "https://kiro.dev/students/"); assert.equal(c.terms_url, "https://kiro.dev/students/terms/");
+  assert.equal(c.extra_req!.partner_schools, "yes");
+});
