@@ -230,7 +230,8 @@ export async function deepenCard(c0: Candidate, d: DepthDeps, sum: DepthSummary)
   // targeted searches inside the official domain for the fields still empty (Q76: a channel's card warning is one of them)
   const dom = siteDomain(c.official_url);
   const wanted = emptyImportant(c, !!c.evidence?.channel_card);
-  if (d.search && dom && wanted.length) {
+  const canSearch = !!d.search && (d.search.keys.tinyfish === "present" || d.search.keys.tavily === "present");
+  if (d.search && canSearch && dom && wanted.length) {
     const found: Page[] = [];
     const seen = new Set(pages.map((p) => p.url.replace(/\/+$/, "")));
     let n = 0;
@@ -239,8 +240,9 @@ export async function deepenCard(c0: Candidate, d: DepthDeps, sum: DepthSummary)
       let ans;
       try { ans = await d.search.search(`${c.provider} ${FIELD_QUERY[f] ?? f}`, dom, `Find the official ${c.provider} page that states: ${FIELD_QUERY[f] ?? f}`); }
       catch (e) { if (e instanceof SearchStop) { sum.stopped = "daily search cap"; break; } throw e; }
-      n++; sum.searches++;
+      n++;
       if (!ans) continue;
+      sum.searches++;
       sum.search_engines[ans.engine] = (sum.search_engines[ans.engine] ?? 0) + 1;
       const hit = ans.hits.find((h) => !seen.has(h.url.split("#")[0]!.replace(/\/+$/, "")));
       if (!hit) continue;

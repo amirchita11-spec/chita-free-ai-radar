@@ -195,3 +195,13 @@ test("deepenCard: pages → one AI read → searches only for what is still empt
   assert.equal(sum.searches, 1); assert.equal(sum.search_pages, 1); assert.equal(c.terms_url, "https://acme.ai/pricing");
   assert.equal(reviewConsistency(c).warnings.length, 0, "the official «no» clears the channel warning");
 });
+
+test("no search key in the repository secrets: no search is tried or counted", async () => {
+  const reader: PageReader = { fetch: async () => null };
+  const { chain } = chainOf([]);
+  const s = createOfficialSearch({}, {}, "d", async () => { throw new Error("must not be called"); });
+  assert.deepEqual(s.keys, { tinyfish: "missing", tavily: "missing" });
+  const sum = emptyDepth();
+  await deepenCard(base({}), { chain, reader, search: s }, sum);
+  assert.equal(sum.searches, 0);
+});
