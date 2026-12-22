@@ -30,6 +30,7 @@ test("Q75: proxy and internet-traffic offers move to the private «filtered» li
   assert.equal(nonAiReason("بسته ترافیک اینترنت رایگان"), "proxy");
   assert.equal(nonAiReason("یک سرور مجازی با 2 هسته پردازنده و 12 گیگابایت رم"), null); // hosting stays
   assert.equal(nonAiReason("۳۰۰ دلار اعتبار ابری Google Cloud"), null); // cloud credit stays
+  assert.equal(nonAiReason("طرح رایگان میزبانی ابری: 1 سرویس وب و 4 سایت استاتیک با 50 گیگابایت ترافیک ماهانه"), null); // a hosting plan's traffic stays
   assert.equal(nonAiReason("Claude API proxy relay with free credits"), null); // an AI relay stays (warning section)
   const ix = new OfferIndex([{ key: { pk: "p", names: [], nums: [], page: null }, card: base({ provider: "ProxyCo", title_fa: "پروکسی رایگان", what_you_get_fa: "۱ گیگابایت پروکسی" }), copies: 0, sources: ["tg-x"], first_seen: "", last_seen: "" }]);
   const moved = ix.moveNonAi(NOW.toISOString());

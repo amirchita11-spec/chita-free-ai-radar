@@ -332,9 +332,11 @@ const NON_AI: [string, RegExp][] = [
  * AI sign, against a narrow one (a proxy offer often says «API»; an AI relay names a model or an AI company). */
 const PROXY = /(?<!\p{L})(?:proxy|proxies|پروکسی|پراکسی|پروکسی‌ها|代理|прокси)(?!\p{L})|residential\s*ip|(?:ترافیک|traffic|bandwidth|پهنای باند)\s*(?:اینترنت|internet|data|رایگان|free)|\d+\s*(?:gb|گیگ(?:ابایت)?)\s*(?:of\s*)?(?:free\s*)?(?:traffic|ترافیک|data\b)/iu;
 const STRONG_AI = /\bai\b|a\.i\.|\bllms?\b|\bgpt|chatgpt|openai|gemini|claude|anthropic|deepseek|qwen|llama|mistral|grok|kimi|\bglm|minimax|copilot|cursor|inference|machine learning|neural|diffusion|midjourney|sora|kling|\bveo\b|runway|elevenlabs|هوش\s*مصنوعی|مدل(?:‌|\s)*(?:زبانی|هوش)|人工智能|大模型/i;
+/** Q75: hosting and cloud credit stay, even when they mention monthly traffic (a hosting plan's bandwidth). */
+const HOSTING = /hosting|میزبانی|هاستینگ|(?<!\p{L})(?:vps|serverless)(?!\p{L})|cloud\s*(?:server|credit|hosting)|اعتبار\s*ابری|سرور\s*(?:مجازی|ابری)|static\s*sites?|سایت\s*استاتیک|web\s*services?|سرویس\s*وب/iu;
 export function nonAiReason(text: string): string | null {
   const t = latinDigits(text);
-  if (PROXY.test(t) && !STRONG_AI.test(t)) return "proxy";
+  if (PROXY.test(t) && !STRONG_AI.test(t) && !HOSTING.test(t)) return "proxy";
   if (AI_SIGN.test(t)) return null;
   for (const [k, re] of NON_AI) if (re.test(t)) return k;
   return null;
