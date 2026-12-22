@@ -188,7 +188,8 @@ export function applyTerms(c: Candidate, raw: unknown, pageText: string, termsUr
   const { req, evidence } = readRequirements(o.requirements, pageText, c.requirements ?? UNCHECKED_REQ, "terms");
   const gq = s(o.guide_evidence);
   const steps = Array.isArray(o.guide_fa) && gq && quoteInSource(gq, pageText) ? safeSteps((o.guide_fa as unknown[]).filter((x): x is string => typeof x === "string").slice(0, 5)).steps : [];
-  const guide = steps.length >= 3 ? steps.map(intlCardWording) : (c.guide_fa ?? []);
+  // the card numbers the steps itself: a number the answer wrote in front of a step is dropped («۱. ۱.» seen in س-۱۱۷)
+  const guide = steps.length >= 3 ? steps.map((x) => intlCardWording(x.replace(/^\s*[0-9۰-۹٠-٩]{1,2}\s*[.)\-:،]\s*/, ""))) : (c.guide_fa ?? []);
   // س-۱۱۷ fix 7: only a terms, pricing or FAQ page is shown as «صفحه‌ی شرایط»; never the front page
   const tu = isTermsUrl(termsUrl) && !isFrontPage(termsUrl) ? termsUrl : (c.terms_url ?? null);
   const out: Candidate = { ...c, requirements: req, badge: computeBadge(req, c.needs_vpn), guide_fa: guide, terms_url: tu, terms_read: true, evidence: { ...c.evidence, ...evidence, ...(steps.length >= 3 ? { guide: gq! } : {}) } };

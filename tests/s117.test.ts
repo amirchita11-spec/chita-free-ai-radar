@@ -157,6 +157,9 @@ test("fix 7: «صفحه‌ی شرایط» is a terms, pricing or FAQ page, never
   // card 1: front page answer is never kept as the terms page
   const c1 = { id: "h", item_id: "h", kind: "cloud_credit", title_fa: "x", what_you_get_fa: "y", conditions_fa: [], requirements: { ...UNCHECKED_REQ }, needs_vpn: "unknown", evidence: {}, official_url: "https://hoody.com/", sources: ["gh-x"], ai_rules: { regional: false, shared_key: "none" } } as unknown as Candidate;
   assert.equal(applyTerms(c1, {}, "Hoody home", "https://hoody.com/").terms_url, null);
+  // steps keep no number of their own (the card numbers them)
+  const g = applyTerms(c1, { guide_fa: ["۱. به سایت بروید.", "2) ثبت‌نام کنید.", "۳. وارد شوید."], guide_evidence: "Sign up" }, "Sign up to start.", "https://hoody.com/pricing/");
+  assert.deepEqual(g.guide_fa, ["به سایت بروید.", "ثبت‌نام کنید.", "وارد شوید."]);
   const PAGE = "<html><body>" + "words ".repeat(40) + "No credit card required.</body></html>";
   const fetched: string[] = [];
   const chain = fakeChain(['{"requirements":{"intl_card":{"v":"no","evidence":"No credit card required."}},"guide_fa":[]}', '{"requirements":{},"guide_fa":[]}']).chain;
