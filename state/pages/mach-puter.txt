@@ -750,6 +750,7 @@
 "openrouter:openrouter/fusion"
 "openrouter:openrouter/pareto-code"
 "openrouter:particle-ai/particle-1"
+"openrouter:particle-ai/particle-1:free"
 "openrouter:perceptron/perceptron-mk1"
 "openrouter:perceptron/perceptron-mk1.5"
 "openrouter:perplexity/sonar"
