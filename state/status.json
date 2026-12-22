@@ -11243,8 +11243,8 @@
             "calls": 64
           },
           "2026-12-22": {
-            "tokens": 0,
-            "calls": 15
+            "tokens": 3358,
+            "calls": 20
           }
         },
         "gemini": {
@@ -11257,8 +11257,8 @@
             "calls": 268
           },
           "2026-12-22": {
-            "tokens": 177721,
-            "calls": 66
+            "tokens": 218502,
+            "calls": 83
           }
         },
         "groq": {
@@ -14965,7 +14965,8 @@
           "candidates": 1,
           "duplicates": 0
         }
-      }
+      },
+      "search_usage": {}
     }
   },
   "hunt": {
