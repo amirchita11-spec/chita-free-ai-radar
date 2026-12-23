@@ -17,10 +17,11 @@ import { renderCard32 } from "./output/card32.js";
 import { guardReason } from "./output/review.js";
 import { parseSensitive } from "./lib/sensitive.js";
 import { hasVaultKey, seal, unseal } from "./lib/vault.js";
-import { foldBetter, mergeBetter } from "./ai/better.js";
+import { foldBetter, mergeBetter, offerPageFix } from "./ai/better.js";
 import { applyManualTests, withGate, withReview } from "./ai/depth.js";
 import { loadManualTests } from "./radar.js";
 import type { Candidate } from "./ai/types.js";
+import { recheckRequirements } from "./ai/details.js";
 import { hostOf, isPublicUrl } from "./lib/url.js";
 import type { RawItem } from "./lib/types.js";
 
@@ -68,7 +69,8 @@ try {
   }
 } catch { /* none yet */ }
 const manual = await loadManualTests(dataDir, secret!);
-const finish = (c: Candidate) => withGate(withReview(manual.length ? applyManualTests(c, manual) : c));
+// س-۱۲۰: every merged card is re-checked under today's rules first (a quote that no longer holds goes back to «بررسی نشده»)
+const finish = (c0: Candidate) => { const c = recheckRequirements(offerPageFix(c0)).card; return withGate(withReview(manual.length ? applyManualTests(c, manual) : c)); };
 const merged: { c: Candidate; kept: "fresh" | "merged" | "earlier" }[] = [];
 const freshIds = new Set(res.candidates.map((c) => c.item_id));
 for (const c of res.candidates) { const before = foldBetter(prior.get(c.item_id) ?? []); merged.push({ c: finish(before ? mergeBetter(before, c) : c), kept: before ? "merged" : "fresh" }); }

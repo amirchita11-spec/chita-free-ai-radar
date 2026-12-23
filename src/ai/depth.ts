@@ -14,6 +14,7 @@ import { BudgetReached, CallCapReached, DailyStop } from "./chain.js";
 import { fencePost, quoteInSource, safeSteps } from "./safety.js";
 import { htmlToText } from "../collectors/text.js";
 import type { Candidate, Check, KeyInfo, Requirements } from "./types.js";
+import { cardTextOf, paidContext } from "./details.js";
 import { computeBadge, intlCardWording, isFrontPage, isOwnSource, isTermsUrl, parentPage, mustCheck, quoteSupports, REQ_KEYS, requirementFromSentences, sentencesOf, UNCHECKED_REQ } from "./details.js";
 import { FIELD_QUERY, onDomain, SearchStop, siteDomain, type OfficialSearch } from "./search.js";
 import { isPersianText } from "./better.js";
@@ -152,7 +153,7 @@ export function applyDeep(c: Candidate, raw: unknown, pages: Page[]): { card: Ca
     const v = x?.v === "yes" || x?.v === "no" ? (x.v as Check) : null;
     const q = str(x?.evidence);
     const p = pageOf(pages, q, x?.url);
-    if (v && p && quoteSupports(k, v, q)) { req[k] = v; ev[`req_${k}`] = q!; ev[`req_src_${k}`] = "terms"; ev[`req_url_${k}`] = p.url; filled++; }
+    if (v && p && quoteSupports(k, v, q) && !(k === "intl_card" && paidContext(cardTextOf(c), q, p.url))) { req[k] = v; ev[`req_${k}`] = q!; ev[`req_src_${k}`] = "terms"; ev[`req_url_${k}`] = p.url; filled++; }
   }
   // partner schools (student plans): a sentence naming participating/partner universities is a «بله»
   const extra = { ...(c.extra_req ?? {}) } as Record<ExtraKey, Check>;
@@ -297,7 +298,7 @@ async function askDeep(chain: Chain, c: Candidate, pages: Page[], sum: DepthSumm
 // ---------------------------------------------------------------------------------------------------------------
 // 3. Consistency reviewer (code, never the AI). Each issue makes the card «ناتمام» (private only); warnings are lines.
 
-const LIMITED = /موجودی محدود|ظرفیت محدود|limited (?:stock|availability|supply|spots|seats|time)|first\s+[\d,]+\s+(?:users|people|sign-?ups)|[\d,۰-۹]+\s*(?:نفر|کاربر)\s*(?:اول|نخست)|نفرات اول|کاربران اول|while supplies last|تا پایان موجودی|preview|پیش[‌\s]?نمایش|early access|دسترسی زودهنگام|\bbeta\b|بتا/i;
+const LIMITED = /موجودی(?:\s+\S+){0,3}\s+محدود|موجودی محدود|ظرفیت محدود|limited (?:stock|availability|supply|spots|seats|time)|first\s+[\d,]+\s+(?:users|people|sign-?ups)|[\d,۰-۹]+\s*(?:نفر|کاربر)\s*(?:اول|نخست)|نفرات اول|کاربران اول|while supplies last|تا پایان موجودی|preview|پیش[‌\s]?نمایش|early access|دسترسی زودهنگام|\bbeta\b|بتا/i;
 const SAYS: [keyof Requirements | "partner_schools", RegExp][] = [
   ["region_only", /فقط (?:برای|در) کشور|کشورهای خاص|منطقه[‌\s]?ای|only (?:available )?in (?:the )?[A-Z]|select(?:ed)? countries|regional/i],
   ["intl_card", /کارت (?:بین[‌\s]?المللی|بانکی|اعتباری)|credit card|payment method/i],

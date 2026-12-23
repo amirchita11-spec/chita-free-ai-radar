@@ -160,3 +160,20 @@ test("Q77: the search-key check prints answered / not answered per key, never th
   assert.equal(seen.length, 2, "one search per key");
   assert.deepEqual((await checkSearchKeys({})).map((l) => l.key), ["missing", "missing"]);
 });
+
+test("س-۱۲۰: a quote about a paid upgrade or another plan never decides the free part (sample cards 2 and 7); limited stock is caught", async () => {
+  const { paidContext, recheckRequirements } = await import("../src/ai/details.js");
+  const { offerPageFix } = await import("../src/ai/better.js");
+  assert.equal(paidContext("اعتبار رایگان Kiro برای دانشجویان", "Upgrading to a paid subscription requires a valid credit card.", "https://kiro.dev/pricing/"), true);
+  assert.equal(paidContext("دوره‌های آموزشی رایگان OpenAI", "A credit card is required.", "https://help.openai.com/en/articles/8980713-sign-up-for-chatgpt-business"), true);
+  assert.equal(paidContext("ابزار رایگان", "A credit card is required to start the free trial.", "https://acme.ai/pricing"), false);
+  const kiro = base({ kind: "student", title_fa: "اعتبار رایگان Kiro برای دانشجویان", requirements: { ...UNCHECKED_REQ, intl_card: "yes" }, evidence: { what_you_get_fa: "x", req_intl_card: "Upgrading to a paid subscription requires a valid credit card.", req_src_intl_card: "terms", req_url_intl_card: "https://kiro.dev/pricing/" } });
+  assert.equal(recheckRequirements(kiro).card.requirements!.intl_card, "unchecked");
+  const manual = base({ requirements: { ...UNCHECKED_REQ, intl_card: "no" }, evidence: { req_intl_card: "آزموده‌شده توسط ما (2026-12-24)", req_src_intl_card: "manual" } });
+  assert.equal(recheckRequirements(manual).card.requirements!.intl_card, "no", "our manual test stays");
+  // the reviewer sees «limited stock» written with words in between (card 1)
+  assert.ok(reviewConsistency(base({ category: "always_free", what_you_get_fa: "۳ کامپیوتر همیشه روشن. موجودی این پیشنهاد محدود است." })).issues.some((x) => x.includes("موجودی محدود")));
+  // a terms page kept as the source becomes the terms page; the source is the offer page above it
+  const f = offerPageFix(base({ official_url: "https://kiro.dev/students/terms/" }));
+  assert.equal(f.official_url, "https://kiro.dev/students/"); assert.equal(f.terms_url, "https://kiro.dev/students/terms/");
+});

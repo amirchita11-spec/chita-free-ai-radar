@@ -217,6 +217,14 @@ export function quoteDirection(k: (typeof REQ_KEYS)[number], quote: string): Che
   if (SAYS_YES.test(quote)) return "yes";
   return null;
 }
+/** س-۱۲۰: a quote or page about a paid upgrade or another plan (business, enterprise, team) says nothing about the free
+ * part, unless the card itself is about that plan (sample cards 2 and 7). */
+export const PAID_CONTEXT = /upgrad|\bpaid\b|\bbusiness\b|enterprise|\bteams?\b\s*(?:plan|workspace|subscription)?|\bpro\s+(?:plan|subscription)|purchas|\bbuy\b|خرید|ارتقا|پولی|اشتراک (?:پولی|تجاری)/i;
+export function paidContext(cardText: string, quote: string | null | undefined, url?: string | null): boolean {
+  const ctx = `${quote ?? ""} ${(url ?? "").replace(/[-_/]/g, " ")}`;
+  return PAID_CONTEXT.test(ctx) && !PAID_CONTEXT.test(cardText);
+}
+export const cardTextOf = (c: Pick<Candidate, "title_fa" | "what_you_get_fa">) => `${c.title_fa ?? ""}\n${c.what_you_get_fa ?? ""}`;
 export function quoteSupports(k: (typeof REQ_KEYS)[number], v: Check, quote: string | null | undefined): boolean {
   return (v === "yes" || v === "no") && !!quote && quoteDirection(k, quote) === v;
 }
@@ -232,11 +240,13 @@ export function recheckRequirements(c: Candidate): { card: Candidate; kept: numb
     if (v !== "yes" && v !== "no") continue;
     // س-۱۱۷ fix 4: a quote from someone else's post or channel never decides «بله» or «نه»; only the company's own post
     // or its official page. A stored quote with no record of where it came from counts as the post's.
+    if (ev[`req_src_${k}`] === "manual") { kept++; continue; } // س-۱۲۰ fix 4: our own manual test stays
     const fromOfficial = ev[`req_src_${k}`] === "terms" || own;
-    if (fromOfficial && quoteSupports(k, v, ev[`req_${k}`])) { kept++; continue; }
+    // س-۱۲۰: a quote about a paid upgrade or another plan never decides the free part
+    if (fromOfficial && quoteSupports(k, v, ev[`req_${k}`]) && !(k === "intl_card" && paidContext(cardTextOf(c), ev[`req_${k}`], ev[`req_url_${k}`]))) { kept++; continue; }
     // س-۱۱۸ (Q76): a channel's «card needed» stays as a warning line; the line itself is «بررسی نشده»
     if (!fromOfficial && k === "intl_card" && v === "yes" && quoteSupports(k, v, ev[`req_${k}`])) ev.channel_card = ev[`req_${k}`]!;
-    req[k] = "unchecked"; delete ev[`req_${k}`]; delete ev[`req_src_${k}`]; changed++;
+    req[k] = "unchecked"; delete ev[`req_${k}`]; delete ev[`req_src_${k}`]; delete ev[`req_url_${k}`]; changed++;
   }
   let card_needed = c.card_needed;
   if ((card_needed === "yes" || card_needed === "no") && req.intl_card !== card_needed) card_needed = "unknown";

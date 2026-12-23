@@ -3,7 +3,8 @@
 // quote; a card that passed the completeness gate never falls back because of a worse run; the kind, category or
 // access never changes between runs without new official evidence (the change is kept as «drift» for the reviewer).
 import type { Access, Candidate, Check, KeyInfo, Requirements } from "./types.js";
-import { computeBadge, isOwnSource, REQ_KEYS, UNCHECKED_REQ } from "./details.js";
+import { computeBadge, isFrontPage, isOwnSource, isTermsUrl, parentPage, REQ_KEYS, UNCHECKED_REQ } from "./details.js";
+import { siteDomain } from "./search.js";
 import { gateMissing } from "./depth.js";
 
 /** Share of Persian letters among all letters (Latin names inside a Persian sentence are fine). */
@@ -96,7 +97,8 @@ export function mergeBetter(old: Candidate, fresh: Candidate): Candidate {
   // terms page, expiry, official link
   if (fresh.terms_read) { out.terms_read = true; out.terms_url = fresh.terms_url ?? old.terms_url ?? null; }
   if (!old.expires_at && fresh.expires_at) { out.expires_at = fresh.expires_at; take(["expires_at"]); }
-  if (!old.official_url && fresh.official_url) out.official_url = fresh.official_url;
+  // the offer page, not a terms page, is the card's source (fix 7 of س-۱۱۷ kept across merges)
+  if ((!old.official_url && fresh.official_url) || (old.official_url && fresh.official_url && isTermsUrl(old.official_url) && !isTermsUrl(fresh.official_url) && siteDomain(old.official_url) === siteDomain(fresh.official_url))) out.official_url = fresh.official_url;
   out.searched = [...new Set([...(old.searched ?? []), ...(fresh.searched ?? [])])];
   if (!out.searched.length) delete out.searched;
   // kind, category, access: changed only with new official evidence; otherwise kept, and the change is noted as drift
@@ -120,4 +122,14 @@ export function foldBetter(cards: Candidate[]): Candidate | null {
   let c: Candidate | null = null;
   for (const x of cards) c = c ? mergeBetter(c, x) : x;
   return c;
+}
+
+/** س-۱۱۷ fix 7 kept on stored and merged cards: a terms page used as the source becomes the terms page, and the source
+ * is the offer page above it on the same site (never the front page). No network: the address alone. */
+export function offerPageFix(c: Candidate): Candidate {
+  const u = c.official_url;
+  if (!u || !isTermsUrl(u) || /pricing|plans?(?:[-_/.]|$)/i.test(new URL(u).pathname)) return c;
+  const up = parentPage(u);
+  if (!up || isFrontPage(up)) return c;
+  return { ...c, official_url: up, terms_url: c.terms_url ?? u };
 }

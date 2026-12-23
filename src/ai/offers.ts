@@ -5,7 +5,7 @@
 import { isPublicUrl } from "../lib/url.js";
 import { cardTextForFilter, missingMust, nonAiReason, recheckStoredCard } from "./details.js";
 import { applyManualTests, withGate, withReview, type ManualTest } from "./depth.js";
-import { mergeBetter } from "./better.js";
+import { mergeBetter, offerPageFix } from "./better.js";
 import type { Candidate } from "./types.js";
 
 export const EXPIRED_LABEL_FA = "تمام‌شده";
@@ -185,7 +185,7 @@ export class OfferIndex {
   /** Q74 counts of the last relabelAll (stored cards re-checked without AI) */
   recheck = { kept: 0, changed: 0, kind: 0, category: 0, expiry: 0 };
   relabel(o: ReviewOffer, now: Date): void {
-    const rs = recheckStoredCard(o.card, resolveExpiry);
+    const rs = recheckStoredCard(offerPageFix(o.card), resolveExpiry);
     o.card = this.manual.length ? applyManualTests(rs.card, this.manual) : rs.card;
     this.recheck.kept += rs.kept; this.recheck.changed += rs.changed;
     if (rs.kindChanged) this.recheck.kind++; if (rs.categoryChanged) this.recheck.category++; if (rs.expiryFilled) this.recheck.expiry++;
