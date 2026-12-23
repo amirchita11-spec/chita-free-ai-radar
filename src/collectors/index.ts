@@ -278,13 +278,14 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
       if (src.collector === "official_page") {
         const r = await withTimeout(srcNet.fetchText(src.url, { headers: { accept: "text/html" } }), limit);
         const page = normalizePageText(r.text, s.official_page_max_chars);
-        const text = src.sensitive ? scrub(page, sens) : page;
+        // س-۱۲۰ (Q79): every stored page is scrubbed, not only pages of sensitive sources (a third-party page may name one)
+        const text = scrub(page, sens);
         if (text.length < 40) throw new Error("official page has almost no text");
         drafts = pageChangeDrafts(src.id, src.url, src.provider, opts.pages?.[src.id], text);
         if (opts.pages?.[src.id] !== text) pages[src.id] = text;
         st.page_checked_on = tehranParts(now).date;
       } else if (src.collector === "data_diff") {
-        drafts = await withTimeout(readData(src, s, srcNet, opts.pages?.[src.id], pages, src.sensitive ? sens : undefined, src.hunt ? huntTag ?? null : undefined), limit);
+        drafts = await withTimeout(readData(src, s, srcNet, opts.pages?.[src.id], pages, sens, src.hunt ? huntTag ?? null : undefined), limit);
       } else {
         drafts = await withTimeout(runCollector(src, s, srcNet), limit);
       }

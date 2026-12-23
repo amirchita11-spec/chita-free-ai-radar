@@ -53,3 +53,5 @@ jobs:
         run: docker rm -f radar-solver >/dev/null 2>&1 || true
       - if: ${{ always() && !inputs.break_source }}
         run: scripts/data-branch.sh commit "radar ${{ github.event_name }} run ${{ github.run_id }}"
+        env:
+          RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}

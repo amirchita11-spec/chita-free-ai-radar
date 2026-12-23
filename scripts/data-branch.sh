@@ -16,6 +16,8 @@ case "${1:-}" in
     fi
     ;;
   commit)
+    # س-۱۲۰ (Q79): no stored text with a sensitive name is ever committed to the data branch
+    if [ -f dist/src/leakcheck.js ]; then node dist/src/leakcheck.js "$DIR" || { echo "data leak check failed: nothing committed" >&2; exit 1; }; fi
     cd "$DIR"
     git add -A
     if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi

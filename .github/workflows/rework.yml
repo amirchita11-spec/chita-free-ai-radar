@@ -47,3 +47,5 @@ jobs:
         run: docker rm -f radar-solver >/dev/null 2>&1 || true
       - if: always()
         run: scripts/data-branch.sh commit "rework sample run ${{ github.run_id }}"
+        env:
+          RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}

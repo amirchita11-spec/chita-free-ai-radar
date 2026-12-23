@@ -31,3 +31,5 @@ jobs:
           RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}
       - if: always()
         run: scripts/data-branch.sh commit "scout ${{ github.event_name }} run ${{ github.run_id }}"
+        env:
+          RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}

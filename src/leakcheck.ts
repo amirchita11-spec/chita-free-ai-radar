@@ -1,0 +1,33 @@
+// س-۱۲۰ (manager, 2026-12-23, answer of question 79): the leak test reaches the data branch too. Every stored text on
+// the data branch (pages, raw posts, state files; sealed .enc files excepted, they are encrypted) is checked with the
+// same sensitive list as the public repository test. Prints counts only (and the file path, never the name found);
+// any hit fails, so scripts/data-branch.sh does not commit it.
+import { readdir, readFile, stat } from "node:fs/promises";
+import { join, relative } from "node:path";
+import { leaksSensitive, parseSensitive, type Sensitive } from "./lib/sensitive.js";
+
+export async function scanDir(root: string, s: Sensitive): Promise<{ files: number; hits: string[] }> {
+  const hits: string[] = [];
+  let files = 0;
+  const walk = async (d: string): Promise<void> => {
+    for (const n of await readdir(d)) {
+      if (n === ".git" || n === "node_modules") continue;
+      const p = join(d, n);
+      if ((await stat(p)).isDirectory()) { await walk(p); continue; }
+      if (/\.(?:enc|bundle|zip|png|jpe?g|gif|webp)$/i.test(n)) continue;
+      files++;
+      if (leaksSensitive(await readFile(p, "utf8"), s)) hits.push(relative(root, p));
+    }
+  };
+  await walk(root);
+  return { files, hits };
+}
+
+if (process.argv[1]?.endsWith("leakcheck.js")) {
+  const dir = process.argv[2] ?? "data-branch";
+  const s = parseSensitive(process.env.RADAR_SENSITIVE);
+  if (!s.names.length) { console.log("data leak check: RADAR_SENSITIVE not set, skipped"); process.exit(0); }
+  const r = await scanDir(dir, s);
+  console.log(`data leak check: files ${r.files} hits ${r.hits.length}${r.hits.length ? ` (${r.hits.join(", ")})` : ""}`);
+  if (r.hits.length) process.exit(1);
+}

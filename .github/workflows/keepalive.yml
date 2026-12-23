@@ -26,3 +26,5 @@ jobs:
       - run: npm run keepalive -- --data data-branch
       - if: always()
         run: scripts/data-branch.sh commit "keepalive ${{ github.event_name }} run ${{ github.run_id }}"
+        env:
+          RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}
