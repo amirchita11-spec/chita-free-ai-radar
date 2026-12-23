@@ -4,7 +4,8 @@
 // the public file and carry the label «تمام‌شده» in the private review list. Pure functions, no network.
 import { isPublicUrl } from "../lib/url.js";
 import { cardTextForFilter, missingMust, nonAiReason, recheckStoredCard } from "./details.js";
-import { withGate, withReview } from "./depth.js";
+import { applyManualTests, withGate, withReview, type ManualTest } from "./depth.js";
+import { mergeBetter } from "./better.js";
 import type { Candidate } from "./types.js";
 
 export const EXPIRED_LABEL_FA = "تمام‌شده";
@@ -140,7 +141,9 @@ export class OfferIndex {
   offers: ReviewOffer[];
   /** س-۱۱۷ fix 2: stored offers that are not AI, moved here (private «filtered» list); never deleted without the manager's yes */
   filtered: (ReviewOffer & { filtered_as: string; filtered_at: string })[];
-  constructor(offers: ReviewOffer[] = [], filtered: (ReviewOffer & { filtered_as: string; filtered_at: string })[] = []) { this.offers = offers; this.filtered = filtered; }
+  /** س-۱۲۰ fix 4: our own manual test results, applied to the matching stored cards on every relabel */
+  manual: ManualTest[] = [];
+  constructor(offers: ReviewOffer[] = [], filtered: (ReviewOffer & { filtered_as: string; filtered_at: string })[] = [], manual: ManualTest[] = []) { this.offers = offers; this.filtered = filtered; this.manual = manual; }
   /** Moves every stored offer that is not AI to the filtered list; returns how many moved, by kind. */
   moveNonAi(at: string): Record<string, number> {
     const moved: Record<string, number> = {};
@@ -167,8 +170,10 @@ export class OfferIndex {
       hit.copies++;
       hit.sources = [...new Set([...hit.sources, ...c.sources])];
       hit.last_seen = at;
-      if (!hit.card.official_url && c.official_url) { hit.card = c; hit.key = k; }
-      if (!hit.card.expires_at && c.expires_at) hit.card = { ...hit.card, expires_at: c.expires_at };
+      // س-۱۲۰ fix 1: «only better» — the stored card is merged field by field, never replaced by a worse build
+      const hadLink = !!hit.card.official_url;
+      hit.card = mergeBetter(hit.card, c);
+      if (!hadLink && hit.card.official_url) hit.key = k;
       this.relabel(hit, now);
       return { offer: hit, isNew: false };
     }
@@ -181,7 +186,7 @@ export class OfferIndex {
   recheck = { kept: 0, changed: 0, kind: 0, category: 0, expiry: 0 };
   relabel(o: ReviewOffer, now: Date): void {
     const rs = recheckStoredCard(o.card, resolveExpiry);
-    o.card = rs.card;
+    o.card = this.manual.length ? applyManualTests(rs.card, this.manual) : rs.card;
     this.recheck.kept += rs.kept; this.recheck.changed += rs.changed;
     if (rs.kindChanged) this.recheck.kind++; if (rs.categoryChanged) this.recheck.category++; if (rs.expiryFilled) this.recheck.expiry++;
     // Q71: a referral path in the link is swapped for the clean page of the same official site, or the card stays private

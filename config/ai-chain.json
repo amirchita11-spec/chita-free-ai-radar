@@ -4,7 +4,7 @@
   "ai_enabled": true,
   "backlog_archive_days": 3,
   "backlog_archive_days_first_day": 1,
-  "extract_batch_size": 5,
+  "extract_batch_size": 3,
   "dedupe_before_ai": true,
   "daily_stop_ratio": 0.8,
   "review_only_hours": 8760,
@@ -104,5 +104,8 @@
   "search_per_card": 3,
   "_note_s118": "س-۱۱۸ (manager, 2026-12-22 18:08): deep reads replace the single terms read: for each new card (max depth_cards_per_run) the offer page plus up to depth_pages official pages of the same domain (pricing/terms, FAQ, docs), thin pages read again in the browser rung of the ladder; one AI request for the set, then targeted in-domain searches (TinyFish first, Tavily fallback, free mode only, fixed 25 a day, search_per_card) for important empty fields, and one AI request for the pages found. Code reviewer and completeness gate after. All inside the 360 stop.",
   "_note_s114": "س-۱۱۴ (manager, 2026-12-21 17:20; spec 3.2): new card fields (kind, access, key details, requirements yes/no/unchecked, Iranian-user badge, 3-5 step guide only from the official page, terms page read). terms_reads_per_run: official terms/FAQ reads for new student/course/unchecked cards per run, each one AI request inside the daily cap and the 360 stop. review_only stays (8760): nothing public.",
-  "retry_per_run": 10
+  "retry_per_run": 10,
+  "stored_depth_per_run": 3,
+  "stored_depth_per_day": 30,
+  "_note_s120": "س-۱۲۰ (manager, 2026-12-23 19:07): extraction batch 3 (was 5, a batch of five ran past the wait limit); a card made by the third service is «موقت» and made again with Gemini in the next run; new builds merge field by field («only better»); Q78: stored cards read deeply, 3 a run and at most 30 a Tehran day, live AI cards only, key cards first then the newest, only after a calm run and inside the 360 stop."
 }

@@ -11,6 +11,7 @@ import { screenBatch, type ScreenOut } from "./screen.js";
 import type { AiItem, Candidate, Reject } from "./types.js";
 import { deepenCard, emptyDepth, withGate, withReview, type DepthSummary, type PageReader } from "./depth.js";
 import type { OfficialSearch } from "./search.js";
+import { mergeBetter } from "./better.js";
 
 export interface AiRunSummary {
   at: string;
@@ -59,6 +60,8 @@ export interface AiState extends AiStatusUsage {
   yield?: Record<string, SourceYield>;
   /** س-۱۱۸: targeted searches per Tehran day (fixed cap 25 for the whole radar) */
   search_usage?: Record<string, number>;
+  /** س-۱۲۰ (Q78): stored cards read deeply per Tehran day (cap 30) */
+  stored_depth_usage?: Record<string, number>;
 }
 
 const blankYield = (): SourceYield => ({ screened: 0, free: 0, trial: 0, irrelevant: 0, dropped: 0, candidates: 0, duplicates: 0 });
@@ -99,6 +102,8 @@ export interface RunAiOptions {
   terms?: { fetch: (url: string) => Promise<{ html: string; url: string } | null>; max: number };
   /** س-۱۱۸: deep reads (up to 3 official pages, browser for thin pages) + targeted in-domain searches; replaces terms */
   depth?: { reader: PageReader; search?: OfficialSearch | null; max: number; perCard: number; maxPages?: number };
+  /** س-۱۲۰ (Q78): stored cards read deeply, a few a run, only when the previous and this run were calm */
+  stored?: { cards: { key: string; card: Candidate }[]; max: number; prevCalm: boolean };
   /** S-094: receives the chain's per-request audit at the end of the run. */
   onAudit?: (audit: CallAudit[]) => void;
 }
@@ -108,7 +113,26 @@ export interface Unfinished { item_id: string; source_id: string; url: string; t
 /** س-۱۱۷: private lists — «filtered» (not an AI offer; never deleted without the manager's yes) and «review» (the AI
  * answered but gave no quote for what you get, even after one more ask). */
 export interface PrivateItem { item_id: string; source_id: string; url: string; title: string; reason: string; at: string; kind?: string }
-export interface RunAiResult { candidates: Candidate[]; queue: AiItem[]; summary: AiRunSummary; unfinished: Unfinished[]; filtered: PrivateItem[]; review: PrivateItem[] }
+export interface RunAiResult { candidates: Candidate[]; queue: AiItem[]; summary: AiRunSummary; unfinished: Unfinished[]; filtered: PrivateItem[]; review: PrivateItem[]; stored_deepened?: { key: string; card: Candidate }[] }
+/** س-۱۲۰ fix 2: label of a card made by the third (fallback) service */
+export const PROVISIONAL_FA = "موقت";
+/** س-۱۲۰ fix 2: marks a card made by a later service than the first as «موقت»; true = keep the item in the queue so the
+ * next run makes it again with the first service (Gemini), at most RETRY_MAX times. */
+export function markProvisional(c: Candidate, item: AiItem, s: unknown, firstExtract: string): boolean {
+  if (!c.ai.extract.startsWith(`${firstExtract}/`)) {
+    c.provisional = true;
+    const n = item.provisional_rebuild ?? 0;
+    if (n < RETRY_MAX) { item.provisional_rebuild = n + 1; item.retry_screen = s; return true; }
+    return false;
+  }
+  delete c.provisional;
+  if (item.provisional_rebuild) delete item.provisional_rebuild;
+  return false;
+}
+/** س-۱۲۰ (Q78): was any AI service busy or slow in this run (429, 503, other 5xx, timeout)? */
+export function runBusy(audit: CallAudit[]): boolean {
+  return audit.some((a) => a.outcome === "error" && (a.status === 429 || a.status === 503 || a.status === "429" || a.status === "503" || (typeof a.status === "number" && a.status >= 500) || /timeout|abort/i.test(String(a.status))));
+}
 export const UNFINISHED_FA = "ناتمام";
 export const RETRY_MAX = 2;
 /** Q73: did the first service of the extraction chain answer busy (503 or 429) for this item in this run? */
@@ -128,6 +152,7 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
     calls: 0, ms: 0, stopped_by: null, services_log: [], keepalive: null,
   };
   const candidates: Candidate[] = [];
+  let stored: { key: string; card: Candidate }[] | undefined;
   const unfinished: Unfinished[] = [];
   const filtered: PrivateItem[] = [];
   const review: PrivateItem[] = [];
@@ -138,7 +163,7 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
   const firstExtract = o.cfg.extract[0]?.id ?? "gemini";
   const pre0 = new Map<string, ScreenOut>(o.prescreened ?? []);
   let retryIn = 0;
-  const queueIn = o.queue.filter((i) => { if (!i.ai_retry) return true; if (retryIn >= retryCap) return false; retryIn++; if (i.retry_screen) pre0.set(i.id, i.retry_screen as ScreenOut); return true; });
+  const queueIn = o.queue.filter((i) => { if (!i.ai_retry && !i.provisional_rebuild) return true; if (retryIn >= retryCap) return false; retryIn++; if (i.retry_screen) pre0.set(i.id, i.retry_screen as ScreenOut); return true; });
   sum.retry = { requeued: 0, retried: retryIn, unfinished: 0 };
   // S-100: copies of one offer go to the AI once (dedupe_before_ai); the copies wait on the item that is sent.
   const dupMembers = new Map<string, AiItem[]>();
@@ -212,6 +237,9 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
             reject(item, out.reason); o.onItem?.(item, s, null, out.reason, out.detail); return;
           }
           out.candidate.ai.screen = "screen";
+          // س-۱۲۰ fix 2: a card made by a later service (not the first) is «موقت» and goes back to the queue once or
+          // twice, so the next run makes it again with Gemini; the better build then wins field by field
+          if (markProvisional(out.candidate, item, s, firstExtract)) done.delete(item.id);
           const copies = dupMembers.get(item.id) ?? [];
           if (copies.length) out.candidate.sources = [...new Set([...out.candidate.sources, ...copies.map((c) => c.source_id)])];
           candidates.push(out.candidate);
@@ -231,6 +259,16 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
         try { candidates[i] = await deepenCard(candidates[i]!, { chain, reader: o.depth.reader, search: o.depth.search, searchPerCard: o.depth.perCard, maxPages: o.depth.maxPages }, ds); }
         catch (err) { if (err instanceof ChainExhausted) { ds.stopped = "no AI service answered"; break; } throw err; }
         sum.terms_read = (sum.terms_read ?? 0) + (candidates[i]!.terms_read ? 1 : 0);
+      }
+      // س-۱۲۰ (Q78): stored cards, a few a run, only after a calm run and while this run is calm
+      if (o.stored && o.stored.max > 0 && o.stored.prevCalm && !runBusy(chain.audit)) {
+        stored = [];
+        for (const s0 of o.stored.cards.slice(0, o.stored.max)) {
+          if (runBusy(chain.audit)) { ds.stopped = "stored deep read stopped: a service was busy"; break; }
+          try { const c1 = await deepenCard(s0.card, { chain, reader: o.depth.reader, search: o.depth.search, searchPerCard: o.depth.perCard, maxPages: o.depth.maxPages }, ds); stored.push({ key: s0.key, card: withGate(withReview({ ...mergeBetter(s0.card, c1), deep_at: sum.at })) }); }
+          catch (err) { if (err instanceof ChainExhausted) { ds.stopped = "no AI service answered"; break; } throw err; }
+        }
+        ds.stored = stored.length;
       }
       if (o.depth.search) sum.search = { keys: o.depth.search.keys, used_today: o.depth.search.used(), log: o.depth.search.log.slice(-10) };
     } else if (o.terms && o.terms.max > 0) await readTermsStep(chain, candidates, o.terms, sum);
@@ -252,7 +290,7 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
   sum.ms = now().getTime() - t0;
   sum.services_log = chain.log.slice(-20);
   o.onAudit?.(chain.audit);
-  return { candidates, queue: rest, summary: sum, unfinished, filtered, review };
+  return { candidates, queue: rest, summary: sum, unfinished, filtered, review, ...(stored ? { stored_deepened: stored } : {}) };
 }
 
 class Stop extends Error {}

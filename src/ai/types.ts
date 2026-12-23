@@ -23,6 +23,8 @@ export interface AiItem {
   ai_retry?: number;
   /** Q73: the screening answer kept for the retry, so the retry does not screen again */
   retry_screen?: unknown;
+  /** س-۱۲۰ fix 2: times the item went back to the queue because its card came from the third service («موقت») */
+  provisional_rebuild?: number;
 }
 
 /** A candidate offer (SPEC §5 fields) — status is always "unverified" in phase 4 (D-076). */
@@ -94,6 +96,18 @@ export interface Candidate {
   review_warnings?: string[];
   /** س-۱۱۸ completeness gate: what the card still misses for the (future) public list; private list «تکمیل» */
   gate_missing?: string[];
+  /** س-۱۲۰ fix 2: made by the third (fallback) service: «موقت», made again with Gemini in the next run */
+  provisional?: boolean;
+  /** س-۱۲۰ fix 1/3: kind, category or access differed between two builds without new official evidence (kept old) */
+  drift?: string[];
+  /** س-۱۲۰ fix 4: fields a targeted in-domain search was really run for (an engine answered) */
+  searched?: string[];
+  /** س-۱۲۰ fix 4: the international-card line is still unknown after the deep read and the search → private «آزمون دستی» */
+  manual_test?: boolean;
+  /** س-۱۲۰ fix 4: our own manual test results («آزموده‌شده توسط ما» with the date) */
+  tested_by_us?: { at: string; field: string; v: Check; note?: string }[];
+  /** س-۱۲۰ (Q78): when the stored card was last deep-read */
+  deep_at?: string;
   sources: string[];
   first_seen: string;
   last_verified: null;

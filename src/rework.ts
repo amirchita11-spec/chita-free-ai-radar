@@ -16,7 +16,11 @@ import { applyCardRules } from "./output/cards.js";
 import { renderCard32 } from "./output/card32.js";
 import { guardReason } from "./output/review.js";
 import { parseSensitive } from "./lib/sensitive.js";
-import { hasVaultKey, seal } from "./lib/vault.js";
+import { hasVaultKey, seal, unseal } from "./lib/vault.js";
+import { foldBetter, mergeBetter } from "./ai/better.js";
+import { applyManualTests, withGate, withReview } from "./ai/depth.js";
+import { loadManualTests } from "./radar.js";
+import type { Candidate } from "./ai/types.js";
 import { hostOf, isPublicUrl } from "./lib/url.js";
 import type { RawItem } from "./lib/types.js";
 
@@ -55,11 +59,25 @@ const res = await runAi({
 });
 await ladder.close();
 const sens = parseSensitive(secret);
-const cards = res.candidates.map((c) => {
-  const it = items.find((i) => i.id === c.item_id)!;
+// س-۱۲۰ fix 1 («only better»): the earlier builds of each item (every sealed line of this file, oldest first) are
+// folded field by field, and the fresh build is merged into them; an item with no card this time keeps its best card
+const prior = new Map<string, Candidate[]>();
+try {
+  for (const l of (await readFile(join(dataDir, "state/review/rework-sample.enc"), "utf8")).split("\n").filter(Boolean)) {
+    try { for (const x of (unseal<{ cards: { candidate: Candidate }[] }>(l, secret!).cards ?? [])) if (ids.has(x.candidate.item_id)) prior.set(x.candidate.item_id, [...(prior.get(x.candidate.item_id) ?? []), x.candidate]); } catch { /* skip */ }
+  }
+} catch { /* none yet */ }
+const manual = await loadManualTests(dataDir, secret!);
+const finish = (c: Candidate) => withGate(withReview(manual.length ? applyManualTests(c, manual) : c));
+const merged: { c: Candidate; kept: "fresh" | "merged" | "earlier" }[] = [];
+const freshIds = new Set(res.candidates.map((c) => c.item_id));
+for (const c of res.candidates) { const before = foldBetter(prior.get(c.item_id) ?? []); merged.push({ c: finish(before ? mergeBetter(before, c) : c), kept: before ? "merged" : "fresh" }); }
+for (const [id, list] of prior) if (!freshIds.has(id)) { const b = foldBetter(list); if (b) merged.push({ c: finish(b), kept: "earlier" }); }
+const cards = merged.map(({ c, kept }) => {
+  const it = items.find((i) => i.id === c.item_id) ?? { text: "", title: "", url: "" } as never;
   const v = applyCardRules(c, it, false);
   const text = v.card ? renderCard32(c, v.card) : null;
-  return { candidate: c, text, guard: text ? guardReason(`${text}\n${JSON.stringify(c)}`, sens) : null, rule: v.card ? null : (v as { reason: string }).reason };
+  return { candidate: c, kept, text, guard: text ? guardReason(`${text}\n${JSON.stringify(c)}`, sens) : null, rule: v.card ? null : (v as { reason: string }).reason };
 });
 const rejects = state.rejects.filter((r) => ids.has(r.item_id)).map((r) => ({ item_id: r.item_id, reason: r.reason }));
 // Q73: an item kept for a retry (first service busy) is not rejected here: it is shown as «ناتمام»
@@ -77,9 +95,10 @@ try {
   const st = JSON.parse(await readFile(join(dataDir, "state/status.json"), "utf8")) as { ai?: { state?: AiState } };
   if (st.ai?.state) { st.ai.state.usage = state.usage; st.ai.state.search_usage = state.search_usage; await writeFile(join(dataDir, "state/status.json"), JSON.stringify(st, null, 2) + "\n", "utf8"); }
 } catch { /* status missing: nothing to write */ }
-const fr = fillRate(res.candidates);
+const fr = fillRate(cards.map((x) => x.candidate));
+const fresh = fillRate(res.candidates);
 // public log: counts only
 const by: Record<string, number> = {};
 for (const a of audit as { stage: string; service: string; outcome: string; status: unknown }[]) { const k = `${a.stage}/${a.service}/${a.outcome}/${a.status}`; by[k] = (by[k] ?? 0) + 1; }
 console.log(`rework audit: ${JSON.stringify(by)}`);
-console.log(`rework: items ${items.length}/${ids.size}, cards ${cards.length}, rejected ${rejects.length}, unfinished ${unfinished.length}, filtered ${filtered.length}, review ${review.length}, missing ${missing.length}, guard hits ${cards.filter((c) => c.guard).length}, terms read ${res.summary.terms_read ?? 0}, depth ${JSON.stringify(res.summary.depth ?? {})}, browser-rendered ${ladder.rendered}, fill ${fr.filled}/${fr.fields} (${fr.pct}%), search used today ${search.used()} [${search.log.join(" ")}], requests ${JSON.stringify(used)}, stopped ${res.summary.stopped_by ?? "no"}`);
+console.log(`rework: items ${items.length}/${ids.size}, cards ${cards.length}, rejected ${rejects.length}, unfinished ${unfinished.length}, filtered ${filtered.length}, review ${review.length}, missing ${missing.length}, guard hits ${cards.filter((c) => c.guard).length}, terms read ${res.summary.terms_read ?? 0}, depth ${JSON.stringify(res.summary.depth ?? {})}, browser-rendered ${ladder.rendered}, fill ${fr.filled}/${fr.fields} (${fr.pct}%) [this build alone ${fresh.filled}/${fresh.fields}], gate passed ${cards.filter((x) => !x.candidate.gate_missing?.length).length}/${cards.length}, manual test ${cards.filter((x) => x.candidate.manual_test).length}, provisional ${cards.filter((x) => x.candidate.provisional).length}, kept earlier ${cards.filter((x) => x.kept === "earlier").length}, search used today ${search.used()} [${search.log.join(" ")}], requests ${JSON.stringify(used)}, stopped ${res.summary.stopped_by ?? "no"}`);

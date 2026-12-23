@@ -32,6 +32,9 @@ export interface ChainCfg {
   depth_cards_per_run?: number;
   depth_pages?: number;
   search_per_card?: number;
+  /** س-۱۲۰ (Q78): stored cards read deeply per run and per Tehran day */
+  stored_depth_per_run?: number;
+  stored_depth_per_day?: number;
   max_calls_per_run: number;
   ai_budget_ms: number;
   call_timeout_ms: number;

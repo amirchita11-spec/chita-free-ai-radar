@@ -86,8 +86,8 @@ test("S-112: an expired card never enters the public file, and one already there
 test("S-112: routing — copies fold, expired goes only to review with the label, review-only keeps everything private", () => {
   const cards = [
     card({ ...stealth[0]!, expires_at: "2026-11-06" }), card({ ...stealth[1]!, expires_at: "2026-11-06" }),
-    card({ provider: "Bolt", title_fa: "Bolt free plan", what_you_get_fa: "300000 tokens a day" }),
-    card({ provider: "Bolt", title_fa: "Bolt free plan", what_you_get_fa: "300000 tokens a day" }),
+    card({ provider: "Bolt", title_fa: "Bolt free plan", what_you_get_fa: "۳۰۰۰۰۰ توکن در روز" }),
+    card({ provider: "Bolt", title_fa: "Bolt free plan", what_you_get_fa: "۳۰۰۰۰۰ توکن در روز" }),
   ];
   const ro = routeCards(cards, new OfferIndex(), true, NOW, () => null);
   assert.equal(ro.publicCards.length, 0); assert.equal(ro.toReview.length, 2); assert.equal(ro.folded, 2); assert.equal(ro.expired, 1);

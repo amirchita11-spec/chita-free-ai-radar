@@ -13,7 +13,7 @@ const okPost: HttpPost = async () => ({ status: 200, headers: new Headers(), tex
 
 test("S-109: config — temperature fixed, batch and dedupe back off after the failed test, 80% stop, 24 h review, AI switch untouched by this test", async () => {
   const c = await chainCfg();
-  assert.equal(c.extract_batch_size, 5); assert.equal(c.dedupe_before_ai, true); assert.equal(c.ai_enabled, true); // س-۱۱۰: go-live test 50608563614 passed → on (24 h review only)
+  assert.equal(c.extract_batch_size, 3); assert.equal(c.dedupe_before_ai, true); // س-۱۲۰: batch 3 (a batch of five ran past the wait limit) assert.equal(c.ai_enabled, true); // س-۱۱۰: go-live test 50608563614 passed → on (24 h review only)
   assert.equal(c.daily_stop_ratio, 0.8); assert.ok((c.review_only_hours ?? 0) >= 24); // س-۱۱۱: held above 24 until the manager approves publication
   const g = c.screen.find((l) => l.id === "gemini")!;
   assert.equal(stopAt(g, c.daily_stop_ratio), 360); // 80% of the lower cap (official limit not published → our 450)

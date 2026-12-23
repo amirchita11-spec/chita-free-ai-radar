@@ -8,7 +8,8 @@ import { appendRaw, GROUPS_PATH, pruneRaw, readJson, readPages, SEEN_PATH, write
 import type { Ladder } from "./bypass/index.js";
 import { collectAll, pruneGroups, pruneSeen, type GroupIndex, type SeenIndex } from "./collectors/index.js";
 import { countOutcome, countScreen, emptyAiState, runAi, UNFINISHED_FA } from "./ai/index.js";
-import { gateMissing, INCOMPLETE_FA, type PageReader } from "./ai/depth.js";
+import { gateMissing, INCOMPLETE_FA, manualValue, MANUAL_TEST_FA, type ManualTest, type PageReader } from "./ai/depth.js";
+import { join as join2 } from "node:path";
 import { createOfficialSearch } from "./ai/search.js";
 import { tehranDay } from "./ai/offers.js";
 import { EXPIRED_LABEL_FA, EXPIRY_UNKNOWN_FA, expiryUnknown, isExpired, mergePublic, OfferIndex, referralFix, type ReviewOffer } from "./ai/offers.js";
@@ -36,6 +37,22 @@ export const AI_UNFINISHED_PATH = "state/review/ai-unfinished.enc";
 export const AI_FILTERED_PATH = "state/review/ai-filtered.enc";
 /** س-۱۱۷ fix 3: the AI answered but gave no quote for what you get, even after one more ask; sealed, one line per run */
 export const AI_NO_EVIDENCE_PATH = "state/review/ai-no-evidence.enc";
+/** س-۱۲۰ fix 4: our own manual test results (one sealed line per result, added by the builder on the manager's word) */
+export const AI_MANUAL_TESTS_PATH = "state/review/manual-tests.enc";
+/** س-۱۲۰ fix 4: the private list «آزمون دستی», in value order; one sealed line, rewritten every run */
+export const AI_MANUAL_LIST_PATH = "state/review/manual-test-list.enc";
+
+/** س-۱۲۰ (Q78): stored cards for a deep read: live, AI (the filtered list is apart), not read deeply yet; key cards
+ * first, then the newest. */
+export function pickStoredForDepth(offers: ReviewOffer[]): ReviewOffer[] {
+  return offers.filter((o) => !o.label && !o.card.deep_at && !!o.card.official_url)
+    .sort((a, b) => Number(b.card.kind === "api_key") - Number(a.card.kind === "api_key") || (b.first_seen ?? "").localeCompare(a.first_seen ?? ""));
+}
+export async function loadManualTests(dataDir: string, secret: string): Promise<ManualTest[]> {
+  const out: ManualTest[] = [];
+  try { for (const l of (await readFile(join2(dataDir, AI_MANUAL_TESTS_PATH), "utf8")).split("\n").filter(Boolean)) { try { out.push(unseal<ManualTest>(l, secret)); } catch { /* skip */ } } } catch { /* none yet */ }
+  return out;
+}
 
 /** Q67 (manager, 2026-12-21): Reddit (and its short links) is a lead, never the link of a public card. */
 export function isLeadOnlyLink(u: string | null | undefined): boolean {
@@ -83,7 +100,7 @@ export async function loadOfferIndex(dataDir: string, secret: string, now: Date)
     if (line) {
       let filtered: ConstructorParameters<typeof OfferIndex>[1] = [];
       try { const fl = (await readFile(join(dataDir, AI_FILTERED_PATH), "utf8")).trim(); if (fl) filtered = unseal<{ offers: NonNullable<typeof filtered> }>(fl, secret).offers; } catch { /* none yet */ }
-      const ix = new OfferIndex(unseal<{ offers: ReviewOffer[] }>(line, secret).offers, filtered); ix.relabelAll(now); return ix;
+      const ix = new OfferIndex(unseal<{ offers: ReviewOffer[] }>(line, secret).offers, filtered, await loadManualTests(dataDir, secret)); ix.relabelAll(now); return ix;
     }
   } catch { /* not there yet: rebuild below */ }
   const ix = new OfferIndex();
@@ -187,13 +204,29 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
         }
         const officialHosts = [...new Set(o.cfg.sources.filter((x) => x.group === "vav").flatMap((x) => [x.provider ?? "", hostOf(x.url) ?? ""]).filter(Boolean))];
         const itemById = new Map(queue.map((i) => [i.id, i]));
+        // س-۱۲۰ (Q78, manager's yes 2026-12-23): stored cards read deeply, at most 30 a day inside the 360 stop, only after
+        // a calm hourly run (no busy or slow service in the last run's log) and while this run stays calm
+        const index = hasVaultKey(secret) ? await loadOfferIndex(o.dataDir, secret, start) : new OfferIndex();
+        const day = tehranDay(start);
+        const storedUsage = ((aiState as { stored_depth_usage?: Record<string, number> }).stored_depth_usage ??= {});
+        const storedLeft = Math.max(0, (o.chain.stored_depth_per_day ?? 0) - (storedUsage[day] ?? 0));
+        const storedMax = Math.min(o.chain.stored_depth_per_run ?? 0, storedLeft);
+        const prevCalm = !(status.ai?.last?.services_log ?? []).length && !status.ai?.last?.stopped_by;
+        const storedPick = storedMax > 0 ? pickStoredForDepth(index.offers).slice(0, storedMax).map((x) => ({ key: x.card.item_id, card: x.card })) : [];
         const res = await runAi({ cfg: o.chain, env: o.env ?? process.env, queue, state: aiState, ctx: { stripParams: s.strip_params, officialHosts, now: start }, persianSources: new Set(), disabled: o.aiDisabled, post: o.aiPost, now,
           onScreen: (item, sc) => countScreen(aiState, item, sc), onItem: (item, _s, out, reason) => countOutcome(aiState, item, out, reason),
           // س-۱۱۴: official terms/FAQ read for new cards, through the same polite net (per-domain pause, rule 7)
           terms: { max: o.chain.terms_reads_per_run ?? 0, fetch: async (u) => { if (!isPublicUrl(u)) return null; try { const r = await o.net.fetchText(u, { headers: { accept: "text/html" }, maxBytes: 1_000_000 }); return { html: r.text, url: r.url }; } catch { return null; } } },
           // س-۱۱۸: deep official reads (browser rung of the ladder for thin pages) and targeted in-domain searches (25/day)
           ...((o.chain.depth_cards_per_run ?? 0) > 0 ? { depth: { reader: officialReader(o.net, o.ladder), max: o.chain.depth_cards_per_run!, perCard: o.chain.search_per_card ?? 3, maxPages: o.chain.depth_pages ?? 3,
-            search: createOfficialSearch(o.env ?? process.env, (aiState.search_usage ??= {}), tehranDay(start)) } } : {}) });
+            search: createOfficialSearch(o.env ?? process.env, (aiState.search_usage ??= {}), tehranDay(start)) } } : {}),
+          ...(storedPick.length ? { stored: { cards: storedPick, max: storedMax, prevCalm } } : {}) });
+        for (const d of res.stored_deepened ?? []) {
+          const off = index.offers.find((x) => x.card.item_id === d.key);
+          if (off) off.card = d.card;
+          storedUsage[day] = (storedUsage[day] ?? 0) + 1;
+        }
+        for (const k of Object.keys(storedUsage)) if (k < tehranDay(new Date(start.getTime() - 7 * 86_400_000))) delete storedUsage[k];
         queue = res.queue;
         last = { ...res.summary, dropped_old: q.dropped_old, archived_old: b.archived.length };
         // س-۱۰۹ (manager, 2026-12-20): the first review_only_hours (24) after switching on, every card goes only to the
@@ -202,7 +235,6 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
         const guardBy: Record<GuardReason, number> = { sensitive_name: 0, avoid_address: 0, key: 0, referral: 0 };
         // S-112 (manager, 2026-12-21): after the AI, one offer is one card (provider + the offer itself, not the text),
         // and an expired card never reaches the public file; in the private review list it carries «تمام‌شده».
-        const index = hasVaultKey(secret) ? await loadOfferIndex(o.dataDir, secret, start) : new OfferIndex();
         const at = start.toISOString();
         const toReview: { candidate: Candidate; guard: GuardReason | null; label?: string }[] = [];
         const publicCards: Candidate[] = [];
@@ -232,6 +264,9 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
           for (const f of res.filtered) index.filtered.push({ key: { pk: "", names: [], nums: [], page: null }, card: { item_id: f.item_id, title_fa: f.title, sources: [f.source_id] } as unknown as Candidate, copies: 0, sources: [f.source_id], first_seen: at, last_seen: at, filtered_as: f.kind ?? "", filtered_at: at });
           await writeFile(join(o.dataDir, AI_OFFERS_PATH), seal({ at, offers: index.offers }, secret) + "\n", "utf8");
           await writeFile(join(o.dataDir, AI_FILTERED_PATH), seal({ at, offers: index.filtered }, secret) + "\n", "utf8");
+          // س-۱۲۰ fix 4: the private list «آزمون دستی», highest value first
+          const manualList = index.offers.filter((x) => !x.label && x.card.manual_test).map((x) => ({ item_id: x.card.item_id, provider: x.card.provider, title_fa: x.card.title_fa, value: manualValue(x.card, x.copies, start) })).sort((a, b) => b.value - a.value);
+          await writeFile(join(o.dataDir, AI_MANUAL_LIST_PATH), seal({ at, label: MANUAL_TEST_FA, items: manualList }, secret) + "\n", "utf8");
         }
         const prevOffers = await readJson<{ candidates: Candidate[] } | null>(o.dataDir, OFFERS_PATH, null);
         if (publicCards.length || prevOffers) {
