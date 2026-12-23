@@ -75,7 +75,7 @@ test("س-۱۲۱ manual tests of 2 Dey 1405: label with the date, kind, optional 
   const T: ManualTest[] = [
     { at: "2026-12-23", item_id: "h", field: "intl_card", v: "no" },
     { at: "2026-12-23", item_id: "h", field: "kind", v: "tool_app" },
-    { at: "2026-12-23", item_id: "h", field: "guide_optional_step", v: "3" },
+    { at: "2026-12-23", item_id: "h", field: "guide_optional_step", v: "مخزن|github" },
     { at: "2026-12-23", item_id: "s", field: "vpn_works", v: "آمریکا کار کرد؛ فنلاند نه" },
     { at: "2026-12-23", item_id: "s", field: "base_url", v: "https://api.acme.ai/v1", note: "نمونه‌کد صفحه‌ی شروع" },
     { at: "2026-12-23", item_id: "k", field: "untestable", v: "فقط دانشجوی فعلی" },

@@ -465,8 +465,10 @@ export function applyManualTests(c0: Candidate, tests: ManualTest[]): Candidate 
       const k: KeyInfo = { where: null, base_url: null, model: null, openai_compatible: "unchecked", ...(c.key_info ?? {}) };
       k[t.field] = t.v; c.key_info = k; ev[`key_${t.field}`] = `${label}${t.note ? `: ${t.note}` : ""}`; ev[`key_src_${t.field}`] = "manual";
     } else if (t.field === "guide_optional_step") {
-      const n = Number(t.v) - 1;
-      if (guide[n] && !guide[n]!.includes("(اختیاری)")) guide[n] = `${guide[n]} (اختیاری)`;
+      // a number is the step; words mark every step that names them (steps move when the guide is rebuilt)
+      const words = t.v.split("|").map((w) => w.trim().toLowerCase()).filter(Boolean);
+      const idx = /^\d+$/.test(t.v) ? [Number(t.v) - 1] : guide.map((g, i) => (words.some((w) => g.toLowerCase().includes(w)) ? i : -1)).filter((i) => i >= 0);
+      for (const n of idx) if (guide[n] && !guide[n]!.includes("(اختیاری)")) guide[n] = `${guide[n]} (اختیاری)`;
     } else if (t.field === "guide_note") {
       if (!notes.includes(t.v)) notes.push(t.v);
     } else if (t.field === "untestable") {
