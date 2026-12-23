@@ -192,12 +192,17 @@ export function applyDeep(c: Candidate, raw: unknown, pages: Page[]): { card: Ca
     key_info = k0;
   }
   // س-۱۲۱ (manager): the API address and the model id are also read from the code samples of the official pages (no AI)
-  const fromCode = keyFromCode(c, pages);
+  const fromCode = c.kind === "api_key" ? keyFromCode(c, pages) : {};
   if (fromCode.base_url || fromCode.model) {
     const k1: KeyInfo = { where: null, base_url: null, model: null, openai_compatible: "unchecked", ...(key_info ?? {}) };
     if (fromCode.base_url && (!k1.base_url || !ev.key_base_url)) { k1.base_url = fromCode.base_url.v; ev.key_base_url = fromCode.base_url.line; ev.key_url_base_url = fromCode.base_url.url; ev.key_src_base_url = "code"; filled++; }
     if (fromCode.model && (!k1.model || !isModelId(k1.model))) { k1.model = fromCode.model.v; ev.key_model = fromCode.model.line; ev.key_url_model = fromCode.model.url; ev.key_src_model = "code"; filled++; }
     key_info = k1;
+  }
+  // a display name the AI gave («DeepSeek V4.1 Flash») becomes the request id only when that exact id is on an official page
+  if (key_info?.model && !isModelId(key_info.model)) {
+    const id = modelIdOnPages(key_info.model, pages);
+    if (id) { const disp = key_info.model; key_info = { ...key_info, model: id.v }; ev.key_model_display = ev.key_model_display ?? disp; ev.key_model = id.v; ev.key_url_model = id.url; ev.key_src_model = "page"; filled++; }
   }
   // guide: 3–5 steps only when its quote is on a page
   let guide = c.guide_fa ?? [], guide_url = c.guide_url;
@@ -525,7 +530,15 @@ export function codeBlocks(html: string): string[] {
 }
 /** A model id as sent in a request: one token, no spaces (deepseek-v4.1-flash, fugu-max-v2.0), never a display name. */
 export function isModelId(s: string | null | undefined): boolean {
-  return !!s && s.length <= 100 && /^[A-Za-z0-9][\w.\-:/@]*$/.test(s) && /[a-z0-9]/.test(s) && !/^https?:/i.test(s);
+  return !!s && s.length <= 100 && /^[A-Za-z0-9][\w.\-:/@]*$/.test(s) && /[a-z0-9]/.test(s) && !/^https?:/i.test(s) && !/your[_-]?|placeholder|example|xxx|<|>|model[_-]?id/i.test(s);
+}
+/** The lower-case, dash-joined form of a display name, when that exact id is written on an official page. */
+export function modelIdOnPages(display: string, pages: Page[]): { v: string; url: string } | null {
+  const slug = display.trim().toLowerCase().replace(/\s+/g, "-");
+  if (!isModelId(slug)) return null;
+  const re = new RegExp(`(?:^|[^\\w.\\-])${slug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w.\\-])`);
+  for (const p of pages) if (re.test(p.html) || re.test(p.text)) return { v: slug, url: p.url };
+  return null;
 }
 const BASE_KEY = /(?:base[_-]?url|baseURL|api[_-]?base|OPENAI_(?:API_)?BASE(?:_URL)?|endpoint|api_url|host)\s*[:=]\s*["'`]?(https:\/\/[^\s"'`),;]+)/i;
 const CALL_URL = /(https:\/\/[^\s"'`),;]+?)\/(?:chat\/completions|completions|responses|messages|embeddings|models)\b/i;
@@ -541,11 +554,12 @@ export function keyFromCode(c: Candidate, pages: Page[]): { base_url?: { v: stri
         if (!out.base_url) {
           const m = line.match(BASE_KEY) ?? line.match(CALL_URL);
           const u = m?.[1]?.replace(/\/+$/, "");
-          if (u && onDomain(u, dom) && apiAddressShape(u)) out.base_url = { v: u, line: line.trim().slice(0, 300), url: p.url };
+          // the quote kept is only the address part of the line (a token or key name next to it never enters the card)
+          if (u && onDomain(u, dom) && apiAddressShape(u)) out.base_url = { v: u, line: m![0].slice(0, 200), url: p.url };
         }
         if (!out.model) {
           const m = line.match(MODEL_KEY);
-          if (m && isModelId(m[1]) && !/^(?:gpt-4o?|gpt-3\.5-turbo|your[-_]model|model[-_]?name|MODEL)$/i.test(m[1]!)) out.model = { v: m[1]!, line: line.trim().slice(0, 300), url: p.url };
+          if (m && isModelId(m[1]) && !/^(?:gpt-4o?|gpt-3\.5-turbo|model[-_]?name|MODEL)$/i.test(m[1]!)) out.model = { v: m[1]!, line: m[0].slice(0, 200), url: p.url };
         }
       }
     }
@@ -569,6 +583,11 @@ export function routeInGuide(route: string, guide: string): boolean {
 export function normalizeCard(c0: Candidate): Candidate {
   let c: Candidate = { ...c0 };
   const ev: Record<string, string> = { ...(c.evidence ?? {}) };
+  // key details belong to key cards only (a cloud card's code sample with a token never stays on the card)
+  if (c.kind !== "api_key" && (c.key_info || Object.keys(ev).some((k) => k.startsWith("key_")))) {
+    c.key_info = null;
+    for (const k of Object.keys(ev)) if (/^key_(?:base_url|model|where|url_|src_)/.test(k)) delete ev[k];
+  }
   if (c.key_info) {
     const k: KeyInfo = { ...c.key_info };
     if (k.model && !isModelId(k.model)) { ev.key_model_display = k.model; k.model = null; delete ev.key_model; }

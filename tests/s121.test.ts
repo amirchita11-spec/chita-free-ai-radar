@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { UNCHECKED_REQ } from "../src/ai/details.js";
-import { applyDeep, applyManualTests, codeBlocks, gateMissing, isModelId, keyFromCode, manualTestDue, normalizeCard, reviewConsistency, routeInGuide, withGate, withReview, type ManualTest, type Page } from "../src/ai/depth.js";
+import { applyDeep, applyManualTests, codeBlocks, gateMissing, isModelId, modelIdOnPages, keyFromCode, manualTestDue, normalizeCard, reviewConsistency, routeInGuide, withGate, withReview, type ManualTest, type Page } from "../src/ai/depth.js";
 import { renderCard32 } from "../src/output/card32.js";
 import { applyCardRules } from "../src/output/cards.js";
 import { leadReport, sourceLatency } from "../src/lead.js";
@@ -35,7 +35,11 @@ r = client.chat.completions.create(model=&quot;fugu-max-v2.0&quot;, messages=[])
 
 test("س-۱۲۱ fix 2: the model is the request id, never a display name; the address needs its official quote", () => {
   assert.ok(isModelId("deepseek-v4.1-flash-1214-free")); assert.ok(isModelId("fugu-max-v2.0"));
-  assert.ok(!isModelId("DeepSeek V4.1 Flash")); assert.ok(!isModelId("Fugu Max v2"));
+  assert.ok(!isModelId("DeepSeek V4.1 Flash")); assert.ok(!isModelId("Fugu Max v2")); assert.ok(!isModelId("custom/YOUR_MODEL_ID"));
+  assert.deepEqual(modelIdOnPages("DeepSeek V4.1 Flash", [page("https://acme.ai/pricing", '{"models":["deepseek-v4.1-flash","deepseek-v4.1-flash-speed"]}')]), { v: "deepseek-v4.1-flash", url: "https://acme.ai/pricing" });
+  assert.equal(modelIdOnPages("Fugu Max v2", [page("https://acme.ai/pricing", "fugu-max-v2.0")]), null);
+  // a cloud card's code sample with a token never becomes key details or evidence
+  assert.equal(applyDeep(base({ kind: "cloud_credit" }), {}, [page("https://acme.ai/docs", "<pre>new Client({ baseURL: 'https://api.acme.ai/v1', token: process.env.ACME_TOKEN })</pre>")]).card.key_info, null);
   const c = normalizeCard(base({ kind: "api_key", key_info: { where: "Console", base_url: "https://acme.ai/v1", model: "Acme Max v2", openai_compatible: "yes" }, evidence: { key_openai_compatible: "OpenAI-compatible" } }));
   assert.equal(c.key_info?.model, null); assert.equal(c.key_info?.base_url, null, "no quote on an official page: «بررسی نشده»");
   assert.equal(c.kind, "api_key", "an official OpenAI-compatible sign keeps the key card, which then fails the gate");
