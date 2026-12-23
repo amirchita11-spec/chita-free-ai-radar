@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { UNCHECKED_REQ } from "../src/ai/details.js";
-import { applyDeep, applyManualTests, codeBlocks, gateMissing, isModelId, modelIdOnPages, keyFromCode, manualTestDue, normalizeCard, reviewConsistency, routeInGuide, withGate, withReview, type ManualTest, type Page } from "../src/ai/depth.js";
+import { applyDeep, applyManualTests, codeBlocks, gateMissing, isModelId, modelFitsOffer, modelIdOnPages, keyFromCode, manualTestDue, normalizeCard, reviewConsistency, routeInGuide, withGate, withReview, type ManualTest, type Page } from "../src/ai/depth.js";
 import { renderCard32 } from "../src/output/card32.js";
 import { applyCardRules } from "../src/output/cards.js";
 import { leadReport, sourceLatency } from "../src/lead.js";
@@ -23,12 +23,12 @@ test("س-۱۲۱: the API address and the model id come from the code samples of 
 client = OpenAI(base_url=&quot;https://api.acme.ai/v1&quot;, api_key=KEY)
 r = client.chat.completions.create(model=&quot;fugu-max-v2.0&quot;, messages=[])</code></pre>`;
   assert.equal(codeBlocks(html).length, 1);
-  const k = keyFromCode(base({ kind: "api_key" }), [page("https://console.acme.ai/get-started", html)]);
+  const k = keyFromCode(base({ kind: "api_key", title_fa: "Fugu Max" }), [page("https://console.acme.ai/get-started", html)]);
   assert.equal(k.base_url?.v, "https://api.acme.ai/v1"); assert.equal(k.model?.v, "fugu-max-v2.0");
   // a curl call gives the address too; another site's address never counts
   assert.equal(keyFromCode(base({}), [page("https://acme.ai/docs", "<pre>curl https://api.acme.ai/v1/chat/completions -d '{\"model\": \"acme-1\"}'</pre>")]).base_url?.v, "https://api.acme.ai/v1");
   assert.equal(keyFromCode(base({}), [page("https://acme.ai/docs", "<pre>base_url=\"https://api.other.com/v1\"</pre>")]).base_url, undefined);
-  const d = applyDeep(base({ kind: "api_key", access: ["api"] }), {}, [page("https://console.acme.ai/get-started", html)]);
+  const d = applyDeep(base({ kind: "api_key", access: ["api"], title_fa: "۱۰ دلار اعتبار Fugu Max" }), {}, [page("https://console.acme.ai/get-started", html)]);
   assert.equal(d.card.key_info?.base_url, "https://api.acme.ai/v1"); assert.equal(d.card.key_info?.model, "fugu-max-v2.0");
   assert.equal(normalizeCard(d.card).key_info?.base_url, "https://api.acme.ai/v1", "a code-sample address is backed by its line");
 });
@@ -37,6 +37,8 @@ test("س-۱۲۱ fix 2: the model is the request id, never a display name; the ad
   assert.ok(isModelId("deepseek-v4.1-flash-1214-free")); assert.ok(isModelId("fugu-max-v2.0"));
   assert.ok(!isModelId("DeepSeek V4.1 Flash")); assert.ok(!isModelId("Fugu Max v2")); assert.ok(!isModelId("custom/YOUR_MODEL_ID"));
   assert.deepEqual(modelIdOnPages("DeepSeek V4.1 Flash", [page("https://acme.ai/pricing", '{"models":["deepseek-v4.1-flash","deepseek-v4.1-flash-speed"]}')]), { v: "deepseek-v4.1-flash", url: "https://acme.ai/pricing" });
+  assert.equal(modelFitsOffer("custom/glm-5.3-flash", base({ title_fa: "دسترسی رایگان به مدل DeepSeek V4.1 Flash" })), false);
+  assert.equal(modelFitsOffer("deepseek-v4.1-flash", base({ title_fa: "دسترسی رایگان به مدل DeepSeek V4.1 Flash" })), true);
   assert.equal(modelIdOnPages("Fugu Max v2", [page("https://acme.ai/pricing", "fugu-max-v2.0")]), null);
   // a cloud card's code sample with a token never becomes key details or evidence
   assert.equal(applyDeep(base({ kind: "cloud_credit" }), {}, [page("https://acme.ai/docs", "<pre>new Client({ baseURL: 'https://api.acme.ai/v1', token: process.env.ACME_TOKEN })</pre>")]).card.key_info, null);

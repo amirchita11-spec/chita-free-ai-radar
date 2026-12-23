@@ -532,6 +532,13 @@ export function codeBlocks(html: string): string[] {
 export function isModelId(s: string | null | undefined): boolean {
   return !!s && s.length <= 100 && /^[A-Za-z0-9][\w.\-:/@]*$/.test(s) && /[a-z0-9]/.test(s) && !/^https?:/i.test(s) && !/your[_-]?|placeholder|example|xxx|<|>|model[_-]?id/i.test(s);
 }
+/** A model id belongs to this offer when it shares a distinctive word with the offer's own text (a code sample's other
+ * model, e.g. a «small fast» helper model, is not the offer's model). */
+export function modelFitsOffer(id: string, c: Pick<Candidate, "title_fa" | "what_you_get_fa" | "evidence">): boolean {
+  const text = `${c.title_fa}\n${c.what_you_get_fa}\n${(c.evidence as Record<string, string> | undefined)?.what_you_get_fa ?? ""}\n${(c.evidence as Record<string, string> | undefined)?.key_model_display ?? ""}`.toLowerCase();
+  const words = id.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !/^(?:custom|free|latest|preview|chat|instruct|model|api|flash|pro|mini|max|lite|turbo|fast|small|large|plus|ultra|speed|base|v\d+)$/.test(w));
+  return !words.length || words.some((w) => text.includes(w));
+}
 /** The lower-case, dash-joined form of a display name, when that exact id is written on an official page. */
 export function modelIdOnPages(display: string, pages: Page[]): { v: string; url: string } | null {
   const slug = display.trim().toLowerCase().replace(/\s+/g, "-");
@@ -542,7 +549,7 @@ export function modelIdOnPages(display: string, pages: Page[]): { v: string; url
 }
 const BASE_KEY = /(?:base[_-]?url|baseURL|api[_-]?base|OPENAI_(?:API_)?BASE(?:_URL)?|endpoint|api_url|host)\s*[:=]\s*["'`]?(https:\/\/[^\s"'`),;]+)/i;
 const CALL_URL = /(https:\/\/[^\s"'`),;]+?)\/(?:chat\/completions|completions|responses|messages|embeddings|models)\b/i;
-const MODEL_KEY = /["']?model["']?\s*[:=]\s*["'`]([A-Za-z0-9][\w.\-:/@]{1,99})["'`]/i;
+const MODEL_KEY = /(?:^|[^\w])["']?model["']?\s*[:=]\s*["'`]([A-Za-z0-9][\w.\-:/@]{1,99})["'`]/i;
 /** The API address and the model id from the code samples of official pages of the offer's own site. */
 export function keyFromCode(c: Candidate, pages: Page[]): { base_url?: { v: string; line: string; url: string }; model?: { v: string; line: string; url: string } } {
   const dom = c.official_url ? siteDomain(c.official_url) : null;
@@ -559,7 +566,7 @@ export function keyFromCode(c: Candidate, pages: Page[]): { base_url?: { v: stri
         }
         if (!out.model) {
           const m = line.match(MODEL_KEY);
-          if (m && isModelId(m[1]) && !/^(?:gpt-4o?|gpt-3\.5-turbo|model[-_]?name|MODEL)$/i.test(m[1]!)) out.model = { v: m[1]!, line: m[0].slice(0, 200), url: p.url };
+          if (m && isModelId(m[1]) && modelFitsOffer(m[1]!, c) && !/^(?:gpt-4o?|gpt-3\.5-turbo|model[-_]?name|MODEL)$/i.test(m[1]!)) out.model = { v: m[1]!, line: m[0].slice(0, 200), url: p.url };
         }
       }
     }
@@ -591,6 +598,7 @@ export function normalizeCard(c0: Candidate): Candidate {
   if (c.key_info) {
     const k: KeyInfo = { ...c.key_info };
     if (k.model && !isModelId(k.model)) { ev.key_model_display = k.model; k.model = null; delete ev.key_model; }
+    if (k.model && ev.key_src_model !== "manual" && !modelFitsOffer(k.model, { ...c, evidence: ev as Candidate["evidence"] })) { ev.key_model_other = k.model; k.model = null; delete ev.key_model; }
     if (k.base_url) {
       const quoted = ev.key_src_base_url === "manual" || (!!ev.key_base_url && ev.key_base_url.includes(k.base_url.replace(/\/+$/, "").replace(/^https:\/\//, "")));
       if (!/^https:\/\//i.test(k.base_url) || !apiAddressShape(k.base_url) || !quoted) { ev.key_base_url_unbacked = k.base_url; k.base_url = null; delete ev.key_base_url; }
