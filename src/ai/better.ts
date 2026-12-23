@@ -3,6 +3,7 @@
 // quote; a card that passed the completeness gate never falls back because of a worse run; the kind, category or
 // access never changes between runs without new official evidence (the change is kept as «drift» for the reviewer).
 import type { Access, Candidate, Check, KeyInfo, Requirements } from "./types.js";
+import { routeInGuide } from "./depth.js";
 import { computeBadge, isFrontPage, isOwnSource, isTermsUrl, parentPage, REQ_KEYS, UNCHECKED_REQ } from "./details.js";
 import { siteDomain } from "./search.js";
 import { gateMissing } from "./depth.js";
@@ -91,9 +92,15 @@ export function mergeBetter(old: Candidate, fresh: Candidate): Candidate {
     if (fo !== "unchecked" && (k.openai_compatible === "unchecked" || (fe.key_openai_compatible && !oe.key_openai_compatible))) { k.openai_compatible = fo; take(["key_openai_compatible"]); }
     out.key_info = k;
   }
+  // س-۱۲۱ info lines: an earlier quote stays, a new one fills an empty line
+  if (old.info || fresh.info) out.info = { ...(fresh.info ?? {}), ...(old.info ?? {}) };
   // guide
   const go = rankGuide(old), gf = rankGuide(fresh);
-  if (gf > 0 && freshWins(go, gf)) { out.guide_fa = fresh.guide_fa; out.guide_official = fresh.guide_official; if (fresh.guide_url) out.guide_url = fresh.guide_url; else delete out.guide_url; take(["guide"]); if (gf >= officialLevel && go < officialLevel) newOfficial = true; }
+  // س-۱۲۱ fix 4: when the offer has a claim route, a guide that follows it beats one that does not
+  const route = fresh.info?.claim_route?.v ?? old.info?.claim_route?.v;
+  const follows = (c: Candidate) => !!route && (c.guide_fa ?? []).length >= 3 && routeInGuide(route, (c.guide_fa ?? []).join("\n"), c.provider);
+  const routeWins = !!route && follows(fresh) && !follows(old);
+  if ((gf > 0 && freshWins(go, gf) && !(route && follows(old) && !follows(fresh))) || routeWins) { out.guide_fa = fresh.guide_fa; out.guide_official = fresh.guide_official; if (fresh.guide_url) out.guide_url = fresh.guide_url; else delete out.guide_url; take(["guide"]); if (gf >= officialLevel && go < officialLevel) newOfficial = true; }
   // terms page, expiry, official link
   if (fresh.terms_read) { out.terms_read = true; out.terms_url = fresh.terms_url ?? old.terms_url ?? null; }
   if (!old.expires_at && fresh.expires_at) { out.expires_at = fresh.expires_at; take(["expires_at"]); }

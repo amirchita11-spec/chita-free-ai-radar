@@ -109,3 +109,14 @@ test("س-۱۲۱ (ت): lead over the benchmark channels and per-source delay, fro
   const fly = r.detail.find((d) => d.domain === "fly.ai")!; assert.equal(fly.won, false); assert.equal(fly.ours_source, "cn");
   const lat = sourceLatency(rows); assert.equal(lat.find((x) => x.source_id === "bench")!.median_min, 70);
 });
+
+test("س-۱۲۱ fix 4: with a claim route, the guide that follows it wins the merge; the provider's own name does not count", async () => {
+  const { mergeBetter } = await import("../src/ai/better.js");
+  const route = { v: "فقط حسابی که از داخل برنامه‌ی Sakana Code وارد شود", src: "terms" as const, quote: "q", url: "u" };
+  assert.ok(!routeInGuide(route.v, "به کنسول Sakana AI بروید", "Sakana AI"));
+  const ev = { what_you_get_fa: "x", guide: "g" };
+  const old = base({ provider: "Sakana AI", guide_fa: ["به کنسول Sakana AI بروید", "کلید بسازید", "استفاده کنید"], guide_official: true, evidence: ev, info: { claim_route: route } });
+  const fresh = base({ provider: "Sakana AI", guide_fa: ["Sakana Code را نصب کنید", "از داخل برنامه وارد شوید", "اعتبار را در کنسول ببینید"], guide_official: true, evidence: ev });
+  const m = mergeBetter(old, fresh);
+  assert.match(m.guide_fa![0]!, /Sakana Code/); assert.equal(m.info?.claim_route?.v, route.v);
+});

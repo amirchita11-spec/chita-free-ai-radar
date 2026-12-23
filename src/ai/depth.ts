@@ -207,9 +207,11 @@ export function applyDeep(c: Candidate, raw: unknown, pages: Page[]): { card: Ca
   // guide: 3–5 steps only when its quote is on a page
   let guide = c.guide_fa ?? [], guide_url = c.guide_url;
   const gq = str(o.guide_evidence); const gp = pageOf(pages, gq, o.guide_url);
-  if (gp && Array.isArray(o.guide_fa) && !(c.guide_official && guide.length >= 3)) {
+  const routeV = info.claim_route?.v;
+  const guideOffRoute = !!routeV && guide.length > 0 && !routeInGuide(routeV, guide.join("\n"), c.provider);
+  if (gp && Array.isArray(o.guide_fa) && (!(c.guide_official && guide.length >= 3) || guideOffRoute)) {
     const steps = safeSteps((o.guide_fa as unknown[]).filter((x): x is string => typeof x === "string").slice(0, 5)).steps.map((x) => intlCardWording(x.replace(/^\s*[0-9۰-۹٠-٩]{1,2}\s*[.)\-:،]\s*/, "")));
-    if (steps.length >= 3) { guide = steps; guide_url = gp.url; ev.guide = gq!; filled++; }
+    if (steps.length >= 3 && !(guideOffRoute && !routeInGuide(routeV!, steps.join("\n"), c.provider))) { guide = steps; guide_url = gp.url; ev.guide = gq!; filled++; }
   }
   const out: Candidate = { ...c, what_you_get_fa: whatFa, requirements: req, extra_req: extra, key_info, ...(Object.keys(info).length ? { info } : {}), guide_fa: guide, ...(guide_url ? { guide_url } : {}), guide_official: (guide.length >= 3 && !!ev.guide) || c.guide_official, badge: computeBadge(req, c.needs_vpn), evidence: ev };
   // the code also fills student/regional lines from any official page sentence (no AI needed)
@@ -358,7 +360,7 @@ export function reviewConsistency(c: Candidate): Review {
     if (re.test(body) || re.test(guide)) issues.push(`متن یا راهنما «${LINE_FA[k]}» را می‌گوید ولی خانه‌اش «بررسی نشده» است`);
   }
   // س-۱۲۱ fix 4: the offer names a route for getting the credit and the guide does not follow it (card 9)
-  if (c.info?.claim_route && guide && !routeInGuide(c.info.claim_route.v, guide)) issues.push("راهنما مسیر «راه گرفتن اعتبار» را دنبال نمی‌کند");
+  if (c.info?.claim_route && guide && !routeInGuide(c.info.claim_route.v, guide, c.provider)) issues.push("راهنما مسیر «راه گرفتن اعتبار» را دنبال نمی‌کند");
   // a guide step that goes to payment or billing while the card line is «بررسی نشده» (card 9)
   if (req.intl_card === "unchecked" && PAY_STEP.test(guide)) { issues.push("قدم راهنما به بخش پرداخت می‌رود ولی کارت بین‌المللی «بررسی نشده» است"); warnings.push(MAYBE_CARD_WARN_FA); }
   // س-۱۲۰ fix 3: an «API address» that is a pricing, FAQ or front page, without the shape of a real API address (card 6)
@@ -575,8 +577,9 @@ export function keyFromCode(c: Candidate, pages: Page[]): { base_url?: { v: stri
 }
 const ROUTE_STOP = new Set(["only", "from", "with", "inside", "account", "accounts", "sign", "into", "that", "this", "their", "your", "the", "and", "credit", "credits", "free"]);
 /** Whether the guide follows the claim route: a distinctive word of the route (an app or a code name) is in the steps. */
-export function routeInGuide(route: string, guide: string): boolean {
-  const words = [...new Set((route.match(/[A-Za-z][A-Za-z0-9.\-]{2,}/g) ?? []).map((w) => w.toLowerCase()).filter((w) => !ROUTE_STOP.has(w)))];
+export function routeInGuide(route: string, guide: string, provider?: string | null): boolean {
+  const prov = new Set((provider ?? "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
+  const words = [...new Set((route.match(/[A-Za-z][A-Za-z0-9.\-]{2,}/g) ?? []).map((w) => w.toLowerCase()).filter((w) => !ROUTE_STOP.has(w) && !prov.has(w) && !["api", "platform", "app", "ai"].includes(w)))];
   if (!words.length) return true;
   const g = guide.toLowerCase();
   return words.some((w) => g.includes(w));
