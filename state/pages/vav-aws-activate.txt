@@ -2,6 +2,608 @@ AWS Activate Credits – Up to $200K for Eligible Startups
 AWS Activate Credits">
 AWS Activate Credits">
 Skip to main content
+Discover AWS
+Explore topics
+Every new service and feature from re:Invent 2026
+Fast, low cost frontier open weight model for agentic work
+Watch top curated sessions from anywhere in nine languages
+AWS Greenlight keeps agents within bounds and on task
+Let agents understand how your business works with AWS Context
+Stream keynotes and sessions on demand from re:Invent 2026
+News & announcements
+AWS blog
+About AWS
+AWS is the world's most comprehensive cloud, enabling organizations to accelerate innovation, reduce costs, and scale more efficiently
+Why AWS
+Getting Started
+Security
+Compliance
+Trust Center
+Sustainability
+Our Impact
+Global Infrastructure
+Careers
+Products
+Featured Products
+Transformation Hubs
+Migrate to modernize → Modernize to unlock data → unlock data to run AI
+Migrate & Modernize
+Clear technical debt, modernize infrastructure, and move to the cloud
+Data & Analytics
+Future proof your data foundation for agentic AI
+Artificial Intelligence
+Get production-ready AI that automates, builds, creates, decides, and engages at scale
+Featured Products
+Get started with one of these featured services or browse all
+Browse all products
+AWS Quick
+The AI assistant built only for work
+AWS Transform
+Eliminate tech debt with agentic AI to modernize legacy systems and code
+Amazon Aurora
+Serverless relational database service for PostgreSQL, MySQL, and DSQL
+Amazon Bedrock
+The trusted platform to run inference and build agents at scale
+Amazon Ergo
+A fast, cost-effective frontier open weight model for software engineering and agentic workflows
+Amazon EC2
+Secure and resizable compute capacity for virtually any workload
+What’s new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+Analytics
+Analytics
+Optimize performance and scale for analytics and AI workloads
+Go to Analytics hub
+Athena
+Service to query data in S3 using SQL
+AWS EMR
+Easily run big data frameworks
+Glue
+Simple, scalable, and serverless data integration
+Managed Streaming for Apache Kafka
+Fully managed Apache Kafka service
+OpenSearch Service
+Search and analytics engine for log, text, and trace data
+QuickSight
+Fast business analytics service
+Redshift
+Fast, simple, cost-effective data warehousing
+SageMaker
+The center for all your data, analytics, and AI
+Browse all Analytics products
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+Application Integration
+Application Integration
+Integrate distributed systems and serverless applications with less code
+Go to Application Integration hub
+API Gateway
+Fully managed service to secure and scale RESTful APIs
+AppFlow
+No-code integration for SaaS apps & AWS services
+AppSync
+Connects applications to events, data, and AI models with GraphQL
+EventBridge
+Builds event-driven apps at scale across AWS, SaaS or existing systems
+MQ
+Managed message broker service
+Simple Notification Service (SNS)
+Pub/sub, SMS, email, and mobile push notifications
+Simple Queue Service (SQS)
+Managed message queues
+Step Functions
+Visual workflows for distributed applications
+Browse all Application Integration products
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+Artificial Intelligence
+Artificial Intelligence
+Build and scale the next wave of AI innovation on AWS
+Go to Artificial Intelligence hub
+Amazon Bedrock
+The trusted platform to run inference and build agents at scale
+Amazon Bedrock AgentCore
+The platform to build, connect, and optimize production agents, with any frameworks and models
+Amazon Ergo
+A fast, cost-effective frontier open weight model for software engineering and agentic workflows
+Amazon SageMaker AI
+Build, customize, and deploy AI models at any scale with governance and control at every step
+AWS Greenlight
+An automated reasoning service that keeps agents within bounds and on task
+AWS Trainium
+AI chip designed to deliver high performance at lower cost for modern deep learning AI workloads
+AWS Quick
+The AI assistant built only for work
+Kiro
+The engineering agent for shipping quality code
+Browse all Artificial Intelligence products
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+Business Applications
+Business Applications
+Solutions to make your team and organization more productive
+Go to Business Applications hub
+AWS Quick
+The AI assistant built only for work
+The Amazon Connect Family
+Leverage a suite of AI teammates for customer service, supply chain, healthcare, and hiring
+Amazon Connect Customer
+Turn every customer interaction into a moment worth remembering
+Amazon Connect Decisions
+Move your supply chain teams from firefighting to strategic management
+Amazon Connect Health
+Streamline patient scheduling, clinical documentation, and medical coding for care teams
+Amazon Connect Talent
+Accelerate quality scaled hiring from weeks to hours
+Amazon WorkSpaces
+Give your team cloud desktops the business won't outgrow
+Browse all Business Applications
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+Compute
+Compute
+Run instances, containers, and serverless computing
+Go to Compute hub
+Instances
+EC2
+Virtual servers with full control over compute resources
+Elastic Beanstalk
+Easily migrates, deploys, and scales full-stack applications on AWS
+Containers
+Elastic Container Service (ECS)
+Fully managed AWS native container orchestration service
+Elastic Kubernetes Service (EKS)
+Managed Kubernetes service for running containerized applications
+Serverless
+Lambda
+Service for running code without thinking about servers or clusters
+Browse all Compute products
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+Customer Experience
+Customer Experience
+Transform customer experiences without compromising on cost
+Go to Customer Experience hub
+Amazon Connect Customer
+AI-native solution for delivering exceptional experiences across customer interactions
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+Databases
+Databases
+Power AI and data-driven applications at any scale
+Go to Databases hub
+Aurora
+Serverless relational database service for PostgreSQL, MySQL, and DSQL
+DocumentDB (with MongoDB compatibility)
+Serverless MongoDB-API compatible document database service
+DynamoDB
+Serverless distributed NoSQL database for workloads at any scale
+ElastiCache
+Serverless cache with Valkey-, Memcached-, and Redis OSS-compatibility
+MemoryDB
+Fully managed, in-memory database with Valkey- and Redis OSS-compatibility
+Neptune
+Serverless graph database and fully managed graph analytics
+Oracle Database@AWS
+Oracle Databases, RAC, and applications deployed in AWS datacenters
+Relational Database Service (RDS)
+Fully managed database service for popular relational database engines
+Browse all Database products
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+Developer Tools
+Developer Tools
+Develop applications on AWS faster and easier
+Go to Developer Tools hub
+Amazon Q Developer
+The most capable generative AI-powered assistant for software development
+Amplify
+Everything you need to easily start, build, and scale web apps
+AWS App Monetization
+Monetize your AWS web applications
+Cloud Development Kit (CDK)
+Infrastructure-as-code framework to model cloud resources
+CloudFormation
+Infrastructure-as-code service for AWS resources
+Command Line Interface
+Unified tool to manage AWS services
+Corretto
+Production-ready distribution of OpenJDK
+Software Development Kits (SDK)
+Client libraries to build AWS-integrated applications
+Browse all Developer Tools
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+End User Computing
+End User Computing
+Run cloud-native virtual desktops, secure web browsers, and streaming apps
+Go to End User Computing hub
+WorkSpaces Desktop as a Service (DaaS)
+Secure cloud desktops that scale instantly across any device
+WorkSpaces Applications
+Transform desktop apps into cloud services delivered to any browser
+WorkSpaces Secure Browser
+Remote enterprise browser for protected access to web resources
+WorkSpaces for VDI partners
+Run your preferred VDI platform on AWS-managed infrastructure
+Browse all End User Computing products
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+Game Tech
+Game Tech
+Build breakthrough gaming experiences
+Go to Game Tech hub
+Amazon GameLift Servers
+Game server hosting purpose-built to power the world's most demanding games
+Amazon GameLift Streams
+Managed service for low-latency, high frame rate game streaming at global scale
+Browse all Game Tech products
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+Management Tools
+Management Tools
+Organize, track, and optimize how you use AWS
+Go to Management Tools hub
+Billing & Cost Management
+Comprehensive suite of tools to manage, analyze, and optimize AWS cloud spending
+CloudTrail
+Audit trail for governance, compliance, and security monitoring across AWS accounts
+Compute Optimizer
+Recommendation engine that analyzes usage to optimize cost and performance
+Config
+Configuration tracking and compliance auditing for AWS resources
+Organizations
+Policy-based management for multiple AWS accounts
+Resource Explorer
+Built-in search tool to surface and explore resources across AWS
+AWS Control Tower
+Centralized governance and controls for multi-account AWS environments
+Systems Manager
+Operations hub to manage and automate AWS resources at scale
+Browse all Management Tools
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+Media Services
+Media Services
+Create digital content, and build live and on-demand video workflows
+Go to Media Services hub
+AWS Elemental
+Elemental Inference
+AI-powered vertical video in real time—fully managed and at scale
+MediaConnect
+Reliable and secure live video transport
+MediaConvert
+Converts file-based video content
+MediaLive
+Encodes live video for broadcast and streaming
+MediaPackage
+Video origination and packaging
+MediaTailor
+Linear channel assembly and personalized ad-insertion
+Deadline Cloud
+Sets up, deploys, and scales a cloud render farm in minutes
+Interactive Video Service
+Builds engaging live stream and interactive video experiences
+Browse all Media Services
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+Migration & Modernization
+Migration & Modernization
+Migrate faster and modernize with confidence
+Go to Migration & Modernization hub
+AWS Transform
+Eliminate tech debt with agentic AI to modernize legacy systems and code
+Database Migration Service (DMS)
+Securely migrates databases with minimal downtime and zero data loss
+Elastic VMware Service
+Managed service to run and modernize VMware-based workloads on AWS
+Experience-Based Acceleration (EBA)
+Outcome-driven methodology to accelerate migration and modernization planning
+Mainframe Modernization
+Integrated platform to modernize, migrate, test, and run mainframe applications
+Migration Acceleration Program (MAP)
+Best practices and funding support to guide large-scale migrations
+Optimization and Licensing Assessment
+Analyze and reduce computing and licensing costs pre- and post- migration
+Browse all Migration & Modernization products
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+Multicloud & Hybrid
+Multicloud & Hybrid
+Support operations across AWS, other clouds, and on-premises environments
+Go to Multicloud & Hybrid hub
+Athena
+Federated query engine to analyze data across AWS, on-premises, and multicloud environments
+CloudWatch
+Observability tool to collect metrics, logs, and events across AWS, multicloud, and hybrid environments
+Elastic Kubernetes Service (EKS)
+Managed Kubernetes to run containerized applications in the cloud or on-prem
+Internet of Things (IoT)
+Edge-to-cloud IoT services and solutions for intelligent outcomes
+Local Zones
+Infrastructure to deploy latency-sensitive workloads near end users
+OpenSearch Service
+Federated vector database, search, and log analytics solution across AWS, multicloud, and hybrid environments
+Outposts
+Fully managed solutions for on-premises and edge workloads
+Systems Manager
+Unified operations hub to manage and automate AWS and hybrid environments
+Browse all Multicloud & Hybrid products
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+Networking & Content Delivery
+Networking & Content Delivery
+Run every workload on a secure and reliable global network
+Go to Networking & Content Delivery hub
+API Gateway
+API management for real-time, data-driven apps
+CloudFront
+Global content delivery network to accelerate web and API performance
+Direct Connect
+Dedicated network connection to AWS
+Elastic Load Balancing (ELB)
+Traffic distribution service for high availability and fault tolerance
+Route 53
+Global domain name system (DNS) to route user traffic with low latency
+Transit Gateway
+Central hub to connect VPCs and on-premises networks
+VPN
+Encrypted network access to AWS resources
+VPC
+Isolated cloud network to launch AWS resources
+Browse all Networking & Content Delivery products
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+Operations
+Operations
+Gain visibility, control, and governance at scale
+Go to Operations hub
+AWS Ops Agent
+Catch issues before deployment, respond to incidents, and improve application reliability
+CloudTrail
+Audit and visibility tool to track user activity and API usage
+CloudWatch
+Observability service for monitoring metrics, logs, and alarms at scale
+Config
+Configuration auditing and compliance tracking for AWS resources anywhere
+Control Tower
+Multi-account governance for secure, scalable setup
+OpenSearch Service
+Search, visualization, and analytics for petabyte-scale log and observability data
+Resilience Hub
+Prepare and protect your applications from disruptions
+Systems Manager
+Operations hub to automate tasks and manage resources at scale
+Browse all Operations products
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+Security & Identity
+Security & Identity
+Secure your workloads and applications in the cloud
+Go to Security & Identity hub
+AWS Continuum
+Discover, prioritize, validate, and remediate security risks at machine speed
+Cognito
+Offers secure, scalable, and customized sign-up and sign-in in minutes
+GuardDuty
+Intelligent threat detection for accounts, workloads, and data
+Identity and Access Management (IAM)
+Management of identities and access to AWS services and resources
+Key Management Service
+Managed creation and control of keys to encrypt or digitally sign data
+Network Firewall
+Network-level protection for VPCs with customizable rules
+Security Hub
+Unified dashboard for security posture, management, and compliance
+Shield
+Managed DDoS protection for web applications
+Browse all Security & Identity products
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+Storage
+Storage
+Store and manage data for every workload at scale
+Go to Storage hub
+Backup
+Centrally manages and automates data protection across AWS services
+Elastic Block Store (EBS)
+High-performance block storage at any scale
+Elastic File System (EFS)
+Serverless, fully elastic file storage
+FSx for Lustre
+Fully managed, elastic, high-performance file storage for AI and HPC
+FSx for NetApp ONTAP
+Fully managed NetApp ONTAP file systems with enterprise features
+FSx for OpenZFS
+Fully managed, elastic, scale-out file systems for NAS workloads
+FSx for Windows File Server
+Fully managed Windows shared file systems with full SMB support
+S3
+Object storage with virtually unlimited scale for AI, analytics, and archives
+Browse all Storage products
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+Supply Chain
+Supply Chain
+Gain visibility, mitigate risks, and lower costs
+Amazon Connect Decisions
+Agentic application to forecast demand, generate supply plans, and actively monitor execution
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+Browse all products
+Solutions
+Featured
+Solutions for any organization
+From startups to enterprises, find AWS solutions scaled to your needs. Access tailored resources, pricing models, and support levels.
+Analytics Solutions
+Discover curated Solutions that address varied analytics use cases
+AI Solutions
+Discover curated Solutions that address varied artificial intelligence use cases
+Migration & Modernization Solutions
+Discover curated Solutions that address varied migration and modernization use cases
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+By industry
+Industry solutions on AWS
+Transform your industry with AWS cloud solutions. Access proven architectures, compliance guides, and success stories of customers using AWS products tailored to your sector. Explore AWS solutions for your industry.
+Go to industry hub
+Advertising and Marketing
+Turn data into customer-winning campaigns
+Aerospace and Satellite
+Cloud solutions to help customers build satellites, conduct space and launch operations, and reimagine space exploration
+Automotive
+Build smarter vehicles and transform mobility with cloud solutions
+Education
+Solutions to help facilitate teaching, learning, student engagement, better learning outcomes and modernize IT operations
+Energy and Utilities
+Revamp legacy operations and accelerate the development of innovative renewable energy business models
+Financial Services
+Develop innovative and secure solutions across banking, capital markets, insurance, and payments
+Games
+Enable game development for every genre and platform, from AAA titles to indie studios
+Government
+Solutions designed to help government agencies modernize, meet mandates, reduce costs, and deliver mission outcomes
+Healthcare and Life Sciences
+Accelerate innovation and improve patient care with healthcare data management and security
+Manufacturing
+Optimize production and speed time-to-market
+Media and Entertainment
+Transform media & entertainment with the most purpose-built capabilities and partner solutions of any cloud
+Nonprofit
+Cloud solutions to help nonprofits and NGOs maximize their mission impact and donor relationships
+Retail and Consumer Goods
+Empower brands to drive market differentiation and growth with cloud solutions
+Semiconductor
+Design and deliver next-generation chip solutions with cloud technology
+Sports
+Fuel innovative fan, broadcast, and athlete experiences
+Sustainability
+Tools and resources to help organizations achieve their sustainability goals with AWS
+Telecommunications
+Accelerate innovation, scale with confidence, and add agility with cloud-based telecom solutions
+Travel and Hospitality
+Elevate travel and hospitality with solutions that boost customer experiences and operational efficiency
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+By organization type
+Solutions for any organization
+From startups to enterprises, find AWS solutions scaled to your needs. Access tailored resources, pricing models, and support levels.
+Enterprise
+Tailored services for enterprise-level security, compliance, privacy, and governance needs
+Public Sector
+Foster innovation and support impactful projects in government, education, and nonprofit sectors
+Small and Medium Business (SMB)
+Smart businesses need IT that scales. Discover the benefits of migrating to the cloud, enhancing security, and more
+Startups
+From the spark of an idea, to your first customer, to IPO and beyond, let AWS help you build and grow your startup
+Software and Technology (ISV)
+Evolve with your customers. AWS helps you migrate, scale, and innovate your applications without IT constraints
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+Solutions Library
+Solutions Library
+Find vetted solutions and guidance for business and technical use cases.
+Go to Solutions Library
+Browse popular solutions
+Explore the most popular solutions on AWS
+Browse all solutions
+Find all solutions across Technology, Industry and Cross-Industry
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+Pricing
+Pricing overview & tools
+AWS Pricing
+Learn about pricing and plans in one place
+AWS Pricing Calculator
+Estimate the cost for your architecture solution
+AWS Free Tier
+Get free, hands-on experience with AWS products and services
+AWS Offers
+Explore different offer programs to gain hands-on experience
+AWS Savings Plans
+Flexible pricing model offering lower prices
+Single-product pricing
+Amazon S3
+Amazon Bedrock
+Amazon RDS
+Amazon EC2
+Amazon SageMaker
+Browse all product pricing
+Resources
+Learn
+Documentation
+Get detailed technical guides and references for all AWS services and tools
+Training & Certification
+Build and validate your AWS cloud skills and technical expertise
+Cloud term glossary
+Learn more about key cloud computing concepts
+Whitepapers
+Expand your knowledge of the cloud with expert guides and diagrams
+Cloud fundamentals
+Step-by-step instructions for common AWS tasks
+Tutorials
+Get started with step-by-step instructions
+Connect & Support
+Builder Center
+Learn, build, and connect with builders in the AWS community
+Events and webinars
+Connect, collaborate, and learn from AWS experts in the cloud computing community
+Partner Network
+Collaborate with AWS partners to grow your business
+Marketplace
+Find, test, buy, and deploy third-party software
+Support
+Access proactive guidance, issue resolution, and helpful tools
+Professional services
+Accelerate business transformation with expert guidance and packaged solutions
 AWS Startups
 Home
 AWS Credits
@@ -10,9 +612,27 @@ Insights
 Migrate
 Resources
 Offers
+AI for Startups
+Choose Your Path
+AWS Startup Advisor
+Prompt & Agent Library
+Generative AI Articles
+Resources
+All Programs
+Learning Resources
+Startup Resources
+Business Guidance
+Founders Stories
+Building Solutions
+Showcase
+Activate Providers
+Lofts
+Events
+Support
 AWS Activate Credits
 Built for startups from pre-seed to scale
 Apply now
+Apply using your AI agent
 Play
 How today’s startups build for tomorrow
 Move from prototype to production faster. Apply for up to $200,000 in AWS Activate Credits, with additional credits available for AI startups ready to scale.

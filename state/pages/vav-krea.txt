@@ -56,23 +56,15 @@ svg]:px-8 font-book h-10 w-full justify-center rounded-full text-sm active:scale
 Unlimited Pro & Max Nano Banana 3
 Kling Image 4.0
 offer terms Free Generations Kling 4.5 Preview Seedance 2.6
-Krea 3 svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Agent svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Bots svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-No credit card required
-Full access to real-time models
-All image models
-All video models
-All 3D & lipsync models
-LoRA training
-Limited image upscaling
-Krea Nodes
-App Builder
-Early access to new features
-Commercial license
-Bulk discounts on compute unit packs
+Included in plan
+Krea Bots
+Compute pack discounts
+Limited concurrency
+Access to all Seedance models
+Access to selected models & features
+Limited model training
 Unlimited relaxed generations
-Expanded concurrency and queueing
+Early access to new features
 svg]:pointer-events-none h-4.5 px-[7px] text-[11px] leading-4 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 rounded-full [a&]:hover:bg-primary/80 mt-4 max-w-full min-w-0 gap-1 border-transparent bg-blue-600 text-white cursor-pointer transition-colors hover:bg-blue-700 invisible"> Promo placeholder
 Basic
 svg]:pointer-events-none h-4.5 gap-1 px-[7px] has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 rounded-full [a&]:hover:bg-primary/80 saving-badge text-[12px] leading-none bg-blue-600 text-white"> 40% off
@@ -85,21 +77,15 @@ svg]:px-8 font-book h-10 w-full justify-center rounded-full text-sm active:scale
 Unlimited Pro & Max Nano Banana 3
 Kling Image 4.0
 offer terms Free Generations Kling 4.5 Preview Seedance 2.6
-Krea 3 svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Agent svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Bots svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-All image models
-Selected video models
-All 3D & lipsync models
-LoRA training (50 images)
-Image upscaling up to 22K
-Krea Nodes
-App Builder
-Early access to new features
-Commercial license
-Bulk discounts on compute unit packs
+Included in plan
+Krea Bots
+Compute pack discounts
+Limited concurrency
+Access to all Seedance models
+Access to selected models & features
+Limited model training
 Unlimited relaxed generations
-Expanded concurrency and queueing
+Early access to new features
 svg]:pointer-events-none h-4.5 px-[7px] text-[11px] leading-4 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 rounded-full [a&]:hover:bg-primary/80 mt-4 max-w-full min-w-0 gap-1 border-transparent bg-blue-600 text-white cursor-pointer transition-colors hover:bg-blue-700 invisible"> Promo placeholder
 svg]:pointer-events-none has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] rounded-full [a&]:hover:bg-primary/80 h-auto max-w-full flex-none items-center justify-center gap-1.5 border-0 text-center text-sm leading-tight font-medium whitespace-normal shadow-none bg-transparent px-0 py-0 text-white [&>svg]:size-3 [&>svg]:shrink-0 [&>svg]:fill-current"> Most popular
 Pro
@@ -113,21 +99,15 @@ svg]:px-8 font-book h-10 w-full justify-center rounded-full text-sm active:scale
 Unlimited 7 days Nano Banana 3
 Kling Image 4.0
 offer terms Free Generations Kling 4.5 Preview 5 free Seedance 2.6 5 free
-Krea 3 svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Agent svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Bots svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-All image models
-All video models
-All 3D & lipsync models
-LoRA training (50 images)
-Image upscaling up to 22K
-Krea Nodes
-App Builder
-Early access to new features
-Commercial license
-Bulk discounts on compute unit packs
+Included in plan
+Krea Bots
+Compute pack discounts
+Unlimited concurrency
+Access to all Seedance models
+Access to all models
+Limited model training
 Unlimited relaxed generations
-Expanded concurrency and queueing
+Early access to new features
 svg]:pointer-events-none h-4.5 px-[7px] text-[11px] leading-4 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 rounded-full [a&]:hover:bg-primary/80 mt-4 max-w-full min-w-0 gap-1 border-transparent bg-blue-600 text-white cursor-pointer transition-colors hover:bg-blue-700 invisible"> Promo placeholder
 Max
 svg]:pointer-events-none h-4.5 gap-1 px-[7px] has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 rounded-full [a&]:hover:bg-primary/80 saving-badge text-[12px] leading-none bg-blue-600 text-white"> 70% off
@@ -141,21 +121,15 @@ svg]:px-8 font-book h-10 w-full justify-center rounded-full text-sm active:scale
 Unlimited 7 days Nano Banana 3
 Kling Image 4.0
 offer terms Free Generations Kling 4.5 Preview 10 free Seedance 2.6 10 free
-Krea 3 svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Agent svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Bots svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-All image models
-All video models
-All 3D & lipsync models
-Unlimited LoRA training (2,000 images)
-Image upscaling up to 22K
-Krea Nodes
-App Builder
-Early access to new features
-Commercial license
-Bulk discounts on compute unit packs
+Included in plan
+Krea Bots
+Compute pack discounts
+Unlimited concurrency
+Access to all Seedance models
+Access to all models
+Unlimited model training
 Unlimited relaxed generations
-Expanded concurrency and queueing
+Early access to new features
 svg]:pointer-events-none h-4.5 px-[7px] text-[11px] leading-4 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 rounded-full [a&]:hover:bg-primary/80 mt-4 max-w-full min-w-0 gap-1 border-transparent bg-blue-600 text-white cursor-pointer transition-colors hover:bg-blue-700 invisible"> Promo placeholder
 See all features For Teams and Enterprises
 SOC 2
@@ -168,47 +142,30 @@ svg]:pointer-events-none h-4.5 gap-1 px-[7px] has-data-[icon=inline-end]:pr-[2.5
 $200
 $96 /month
 svg]:px-8 font-book bg-primary-200 text-primary-900 dark:bg-white dark:text-black h-10 w-full justify-center gap-0.5 rounded-full text-sm active:scale-[0.99]" type="button"> Try Business
-Krea 3 svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Agent svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Bots svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Up to 50 seats included
-Business Terms of Service
-Share private Node Apps with your workspace
-Custom user roles and permissions
-Fine-grained controls for model access
-Commercial license
+Included in plan
+Krea Bots
+Compute pack discounts
+Unlimited concurrency
+Access to all Seedance models
+Access to all models
+Unlimited model training
 Unlimited relaxed generations
-Unlimited LoRA training (2,000 images)
-Custom Terms of Service
-SAML Single Sign-On (SSO)
-Priority support with SLA
-Per-member spend limits
-Indemnification
-SOC 2
+Early access to new features
 Image concurrency Unlimited
 Video concurrency Unlimited
 Images per LoRA 2000
 Enterprise
 Custom pricing
 svg]:px-8 font-book h-10 w-full justify-center rounded-full bg-white text-sm text-black active:scale-[0.99]" type="button"> Contact Sales
-Krea 3 svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Agent svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Bots svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Custom seat count
-Share private Node Apps with your workspace
-Custom user roles and permissions
-Fine-grained controls for model access
-Commercial license
+Included in plan
+Krea Bots
+Compute pack discounts
+Unlimited concurrency
+Access to all Seedance models
+Access to all models
+Unlimited model training
 Unlimited relaxed generations
-Custom Terms of Service
-SAML Single Sign-On (SSO)
-Priority support with SLA
-Per-member spend limits
-Indemnification
-SOC 2
-Slack connect
-Custom compute packages
-Audit logs svg]:pointer-events-none h-4.5 gap-1 px-[7px] has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 rounded-full bg-background [a&]:hover:bg-muted ml-1 border-amber-500/30 text-xs text-amber-400"> SOON
+Early access to new features
 Image concurrency Unlimited
 Video concurrency Unlimited
 Images per LoRA Custom
@@ -219,23 +176,15 @@ svg]:px-8 font-book h-10 w-full justify-center rounded-full text-sm active:scale
 Unlimited Pro & Max Nano Banana 3
 Kling Image 4.0
 offer terms Free Generations Kling 4.5 Preview Seedance 2.6
-Krea 3 svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Agent svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Bots svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-No credit card required
-Full access to real-time models
-All image models
-All video models
-All 3D & lipsync models
-LoRA training
-Limited image upscaling
-Krea Nodes
-App Builder
-Early access to new features
-Commercial license
-Bulk discounts on compute unit packs
+Included in plan
+Krea Bots
+Compute pack discounts
+Limited concurrency
+Access to all Seedance models
+Access to selected models & features
+Limited model training
 Unlimited relaxed generations
-Expanded concurrency and queueing
+Early access to new features
 svg]:pointer-events-none h-4.5 px-[7px] text-[11px] leading-4 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 rounded-full [a&]:hover:bg-primary/80 mt-4 max-w-full min-w-0 gap-1 border-transparent bg-blue-600 text-white cursor-pointer transition-colors hover:bg-blue-700 invisible"> Promo placeholder
 Basic
 svg]:pointer-events-none h-4.5 gap-1 px-[7px] has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 rounded-full [a&]:hover:bg-primary/80 saving-badge text-[12px] leading-none bg-blue-600 text-white"> 40% off
@@ -248,21 +197,15 @@ svg]:px-8 font-book h-10 w-full justify-center rounded-full text-sm active:scale
 Unlimited Pro & Max Nano Banana 3
 Kling Image 4.0
 offer terms Free Generations Kling 4.5 Preview Seedance 2.6
-Krea 3 svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Agent svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Bots svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-All image models
-Selected video models
-All 3D & lipsync models
-LoRA training (50 images)
-Image upscaling up to 22K
-Krea Nodes
-App Builder
-Early access to new features
-Commercial license
-Bulk discounts on compute unit packs
+Included in plan
+Krea Bots
+Compute pack discounts
+Limited concurrency
+Access to all Seedance models
+Access to selected models & features
+Limited model training
 Unlimited relaxed generations
-Expanded concurrency and queueing
+Early access to new features
 svg]:pointer-events-none h-4.5 px-[7px] text-[11px] leading-4 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 rounded-full [a&]:hover:bg-primary/80 mt-4 max-w-full min-w-0 gap-1 border-transparent bg-blue-600 text-white cursor-pointer transition-colors hover:bg-blue-700 invisible"> Promo placeholder
 svg]:pointer-events-none has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] rounded-full [a&]:hover:bg-primary/80 h-auto max-w-full flex-none items-center justify-center gap-1.5 border-0 text-center text-sm leading-tight font-medium whitespace-normal shadow-none bg-transparent px-0 py-0 text-white [&>svg]:size-3 [&>svg]:shrink-0 [&>svg]:fill-current"> Most popular
 Pro
@@ -276,21 +219,15 @@ svg]:px-8 font-book h-10 w-full justify-center rounded-full text-sm active:scale
 Unlimited 7 days Nano Banana 3
 Kling Image 4.0
 offer terms Free Generations Kling 4.5 Preview 5 free Seedance 2.6 5 free
-Krea 3 svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Agent svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Bots svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-All image models
-All video models
-All 3D & lipsync models
-LoRA training (50 images)
-Image upscaling up to 22K
-Krea Nodes
-App Builder
-Early access to new features
-Commercial license
-Bulk discounts on compute unit packs
+Included in plan
+Krea Bots
+Compute pack discounts
+Unlimited concurrency
+Access to all Seedance models
+Access to all models
+Limited model training
 Unlimited relaxed generations
-Expanded concurrency and queueing
+Early access to new features
 svg]:pointer-events-none h-4.5 px-[7px] text-[11px] leading-4 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 rounded-full [a&]:hover:bg-primary/80 mt-4 max-w-full min-w-0 gap-1 border-transparent bg-blue-600 text-white cursor-pointer transition-colors hover:bg-blue-700 invisible"> Promo placeholder
 Max
 svg]:pointer-events-none h-4.5 gap-1 px-[7px] has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 rounded-full [a&]:hover:bg-primary/80 saving-badge text-[12px] leading-none bg-blue-600 text-white"> 70% off
@@ -304,21 +241,15 @@ svg]:px-8 font-book h-10 w-full justify-center rounded-full text-sm active:scale
 Unlimited 7 days Nano Banana 3
 Kling Image 4.0
 offer terms Free Generations Kling 4.5 Preview 10 free Seedance 2.6 10 free
-Krea 3 svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Agent svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Bots svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-All image models
-All video models
-All 3D & lipsync models
-Unlimited LoRA training (2,000 images)
-Image upscaling up to 22K
-Krea Nodes
-App Builder
-Early access to new features
-Commercial license
-Bulk discounts on compute unit packs
+Included in plan
+Krea Bots
+Compute pack discounts
+Unlimited concurrency
+Access to all Seedance models
+Access to all models
+Unlimited model training
 Unlimited relaxed generations
-Expanded concurrency and queueing
+Early access to new features
 svg]:pointer-events-none h-4.5 px-[7px] text-[11px] leading-4 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 rounded-full [a&]:hover:bg-primary/80 mt-4 max-w-full min-w-0 gap-1 border-transparent bg-blue-600 text-white cursor-pointer transition-colors hover:bg-blue-700 invisible"> Promo placeholder
 See all features
 For Teams and Enterprises
@@ -333,23 +264,15 @@ Secure and collaborative workspace for growing teams
 $200
 $96 /month
 svg]:px-8 font-book h-10 w-[225px] shrink-0 justify-center rounded-full bg-primary-200 text-sm font-medium text-primary-900 transition-colors duration-200 active:scale-[0.99] dark:bg-white dark:text-black" type="button"> Try Business
-Krea 3 svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Agent svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Bots svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Up to 50 seats included
-Business Terms of Service
-Share private Node Apps with your workspace
-Custom user roles and permissions
-Fine-grained controls for model access
-Commercial license
+Included in plan
+Krea Bots
+Compute pack discounts
+Unlimited concurrency
+Access to all Seedance models
+Access to all models
+Unlimited model training
 Unlimited relaxed generations
-Unlimited LoRA training (2,000 images)
-Custom Terms of Service
-SAML Single Sign-On (SSO)
-Priority support with SLA
-Per-member spend limits
-Indemnification
-SOC 2
+Early access to new features
 Image concurrency Unlimited
 Video concurrency Unlimited
 Images per LoRA 2000
@@ -357,24 +280,15 @@ Enterprise
 Enterprise-grade security with dedicated support, access to Krea's educational services and admin features for scale
 Custom pricing
 svg]:px-8 font-book h-10 w-[225px] shrink-0 justify-center rounded-full bg-white text-sm font-medium text-black active:scale-[0.99]" type="button"> Contact Sales
-Krea 3 svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Agent svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Krea Bots svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted bg-muted text-foreground ml-1 inline-flex h-[18px] items-center justify-center rounded-sm border-0 px-1.5 py-0 text-[10px] leading-none font-medium"> NEW
-Custom seat count
-Share private Node Apps with your workspace
-Custom user roles and permissions
-Fine-grained controls for model access
-Commercial license
+Included in plan
+Krea Bots
+Compute pack discounts
+Unlimited concurrency
+Access to all Seedance models
+Access to all models
+Unlimited model training
 Unlimited relaxed generations
-Custom Terms of Service
-SAML Single Sign-On (SSO)
-Priority support with SLA
-Per-member spend limits
-Indemnification
-SOC 2
-Slack connect
-Custom compute packages
-Audit logs svg]:pointer-events-none h-4.5 gap-1 px-[7px] has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 rounded-full bg-background [a&]:hover:bg-muted ml-1 border-amber-500/30 text-xs text-amber-400"> SOON
+Early access to new features
 Image concurrency Unlimited
 Video concurrency Unlimited
 Images per LoRA Custom
@@ -392,7 +306,7 @@ Premium quality
 ~60 Nano Banana Pro images 4,680 units
 3 Need anything else?
 Add features to match your workflow
-svg]:px-2.5" type="button" id="bits-s385" aria-haspopup="menu" aria-expanded="false" data-state="closed" data-dropdown-menu-trigger=""> Add features
+svg]:px-2.5" type="button" id="bits-s233" aria-haspopup="menu" aria-expanded="false" data-state="closed" data-dropdown-menu-trigger=""> Add features
 Monthly Yearly Save up to 70%
 svg]:pointer-events-none has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] rounded-full [a&]:hover:bg-primary/80 h-auto max-w-full flex-none items-center justify-center gap-1.5 border-0 text-center text-sm leading-tight font-medium whitespace-normal shadow-none bg-transparent px-0 py-0 text-white [&>svg]:size-3 [&>svg]:shrink-0 [&>svg]:fill-current"> Recommended
 Max
@@ -432,7 +346,7 @@ Pro
 $21 /mo
 Max
 $42 /mo
-svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action text-primary-900 min-h-0 items-center gap-4 rounded-md py-0 text-base leading-6 font-medium shadow-none transition-opacity hover:no-underline focus-visible:ring-[3px] dark:text-white [&[data-state=open]_.comparison-mobile-accordion-chevron]:rotate-180" id="bits-s405" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> Video Generation
+svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action text-primary-900 min-h-0 items-center gap-4 rounded-md py-0 text-base leading-6 font-medium shadow-none transition-opacity hover:no-underline focus-visible:ring-[3px] dark:text-white [&[data-state=open]_.comparison-mobile-accordion-chevron]:rotate-180" id="bits-s253" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> Video Generation
 Generation counts. Settings are shown when relevant.
 Video concurrency
 Seedance 2.5
@@ -451,7 +365,7 @@ LTX-2 19B
 ~592 videos
 ~1,184 videos
 View 61 more
-svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action text-primary-900 min-h-0 items-center gap-4 rounded-md py-0 text-base leading-6 font-medium shadow-none transition-opacity hover:no-underline focus-visible:ring-[3px] dark:text-white [&[data-state=open]_.comparison-mobile-accordion-chevron]:rotate-180" id="bits-s411" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> Image Generation
+svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action text-primary-900 min-h-0 items-center gap-4 rounded-md py-0 text-base leading-6 font-medium shadow-none transition-opacity hover:no-underline focus-visible:ring-[3px] dark:text-white [&[data-state=open]_.comparison-mobile-accordion-chevron]:rotate-180" id="bits-s259" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> Image Generation
 Generation counts. Settings are shown when relevant.
 Image concurrency
 Unlimited
@@ -473,7 +387,7 @@ GPT Image 2.6 Sunburst
 ~157 images
 ~314 images
 View 49 more
-svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action text-primary-900 min-h-0 items-center gap-4 rounded-md py-0 text-base leading-6 font-medium shadow-none transition-opacity hover:no-underline focus-visible:ring-[3px] dark:text-white [&[data-state=open]_.comparison-mobile-accordion-chevron]:rotate-180" id="bits-s417" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> Features & Access
+svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action text-primary-900 min-h-0 items-center gap-4 rounded-md py-0 text-base leading-6 font-medium shadow-none transition-opacity hover:no-underline focus-visible:ring-[3px] dark:text-white [&[data-state=open]_.comparison-mobile-accordion-chevron]:rotate-180" id="bits-s265" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> Features & Access
 Access to Krea 3 svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted inline-flex h-[18px] items-center justify-center rounded-sm border-0 bg-emerald-500/10 px-1.5 py-0 text-[10px] leading-none font-semibold text-emerald-400"> NEW
 Access to Krea Agent svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted inline-flex h-[18px] items-center justify-center rounded-sm border-0 bg-emerald-500/10 px-1.5 py-0 text-[10px] leading-none font-semibold text-emerald-400"> NEW
 Krea Bots svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted inline-flex h-[18px] items-center justify-center rounded-sm border-0 bg-emerald-500/10 px-1.5 py-0 text-[10px] leading-none font-semibold text-emerald-400"> NEW
@@ -495,7 +409,7 @@ Early access to new features
 Commercial license
 Business Terms of Service
 Indemnification
-svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action text-primary-900 min-h-0 items-center gap-4 rounded-md py-0 text-base leading-6 font-medium shadow-none transition-opacity hover:no-underline focus-visible:ring-[3px] dark:text-white [&[data-state=open]_.comparison-mobile-accordion-chevron]:rotate-180" id="bits-s435" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> Other Models
+svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action text-primary-900 min-h-0 items-center gap-4 rounded-md py-0 text-base leading-6 font-medium shadow-none transition-opacity hover:no-underline focus-visible:ring-[3px] dark:text-white [&[data-state=open]_.comparison-mobile-accordion-chevron]:rotate-180" id="bits-s283" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> Other Models
 Realtime
 45,000 images
 180,000 images
@@ -516,7 +430,7 @@ Edit
 100 models
 400 models
 800 models
-svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action text-primary-900 min-h-0 items-center gap-4 rounded-md py-0 text-base leading-6 font-medium shadow-none transition-opacity hover:no-underline focus-visible:ring-[3px] dark:text-white [&[data-state=open]_.comparison-mobile-accordion-chevron]:rotate-180" id="bits-s439" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> Usage & Compute Units
+svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action text-primary-900 min-h-0 items-center gap-4 rounded-md py-0 text-base leading-6 font-medium shadow-none transition-opacity hover:no-underline focus-visible:ring-[3px] dark:text-white [&[data-state=open]_.comparison-mobile-accordion-chevron]:rotate-180" id="bits-s287" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> Usage & Compute Units
 Buy extra compute
 Discounts on extra compute
 Discounts on compute units
@@ -525,7 +439,7 @@ Rollovers on compute units
 High priority queues
 Unlimited LoRA trainings
 Priority support
-svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action text-primary-900 min-h-0 items-center gap-4 rounded-md py-0 text-base leading-6 font-medium shadow-none transition-opacity hover:no-underline focus-visible:ring-[3px] dark:text-white [&[data-state=open]_.comparison-mobile-accordion-chevron]:rotate-180" id="bits-s455" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> Workspace & Admin
+svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action text-primary-900 min-h-0 items-center gap-4 rounded-md py-0 text-base leading-6 font-medium shadow-none transition-opacity hover:no-underline focus-visible:ring-[3px] dark:text-white [&[data-state=open]_.comparison-mobile-accordion-chevron]:rotate-180" id="bits-s303" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> Workspace & Admin
 SAML Single Sign-On (SSO)
 Multiple Seats per workspace
 Collaboration Features
@@ -622,7 +536,7 @@ Other Models
 Usage & Compute Units
 Workspace & Admin
 Frequently Asked Questions
-svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s472" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> How much does each Krea plan cost?
+svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s320" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> How much does each Krea plan cost?
 List prices in US dollars, before any discount or promotion:
 Free: $0, with 100 compute units per day.
 Basic: $9 per month billed monthly, or $5.25 per month billed yearly, with 5,000 compute units per month.
@@ -642,11 +556,11 @@ Business 750k: $1,575 per month billed monthly, or $1,260 per month billed yearl
 Business 1M: $2,000 per month billed monthly, or $1,600 per month billed yearly, with 1,000,000 compute units per month.
 Business 1.5M: $2,850 per month billed monthly, or $2,280 per month billed yearly, with 1,500,000 compute units per month.
 Enterprise: custom pricing. Contact sales for a quote.
-svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s476" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> What does the Free plan include?
+svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s324" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> What does the Free plan include?
 The Free plan costs $0 and comes with 100 compute units per day.
 Included: Krea 3, Krea Agent, No credit card required, Full access to real-time models, Limited image upscaling.
 Not included: Krea Bots, All image models, All video models, All 3D & lipsync models, LoRA training, Krea Nodes, App Builder, Early access to new features, Commercial license, Bulk discounts on compute unit packs, Unlimited relaxed generations, Expanded concurrency and queueing.
-svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s480" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> How much does a Seedance 2.5 video cost on Krea?
+svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s328" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> How much does a Seedance 2.5 video cost on Krea?
 A 5-second 720p Seedance 2.5 video with no video reference uses about 856 compute units. At each plan's list price, that works out to about:
 Basic: $1.54 per video billed monthly, or $0.90 billed yearly.
 Pro: $1.50 per video billed monthly, or $0.90 billed yearly.
@@ -654,27 +568,27 @@ Max: $1.41 to $1.50 per video billed monthly, or $0.85 to $0.90 billed yearly.
 Business: $1.63 to $2.14 per video billed monthly, or $1.30 to $1.71 billed yearly.
 On Basic, Pro, and Max, that is $0.17 to $0.18 per second of video billed yearly, or $0.28 to $0.31 billed monthly. Longer and higher-resolution videos use more compute units.
 The plan cards count a shorter 4-second 480p video, which uses about 305 compute units, or between $0.08 and $0.19 per second.
-svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s484" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> What's the difference between plans?
+svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s332" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> What's the difference between plans?
 Free plan is for basic use with pay-as-you-go compute units. Basic, Pro, and Max are individual plans with increasing compute units, concurrency, and features like commercial license and priority jobs. Business is for teams: one flat price includes up to 50 members, and every member gets full benefits including usage analytics, commercial license, and priority email support. Enterprise offers custom seat counts with custom compute packages, dedicated support, SAML Single Sign-On (SSO), and advanced analytics.
-svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s488" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> How do compute units work?
+svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s336" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> How do compute units work?
 Workspaces share a pool of compute units that can be allocated across all members. Business plans offer flexible packs from 20k to 1.5M units per month at discounted rates. Enterprise plans have custom packages with volume discounts. You can monitor usage per member in Business plans; per-member spend limits are available in Enterprise plans.
-svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s492" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> How do credit rollovers work?
+svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s340" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> How do credit rollovers work?
 Basic, Pro, and Max plans allocate compute units monthly and they do not roll over. Business and Enterprise plans allow unused compute credits to roll over to the next billing period with customizable rollover periods. Contact our sales team to learn more.
-svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s496" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> What is SAML SSO and why do I need it?
+svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s344" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> What is SAML SSO and why do I need it?
 SAML Single Sign-On (SSO) allows members to access Krea using their existing company credentials (Google Workspace, Microsoft Azure AD, Okta, etc.). This improves security, simplifies user management, ensures compliance with corporate IT policies, and provides centralized access control. Available in Enterprise plans.
-svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s500" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> How does billing work?
+svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s348" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> How does billing work?
 Plans are billed monthly or yearly with centralized payment management. All members' usage is consolidated into a single invoice, and compute units are shared across the entire workspace. You can choose between different compute packs based on your needs, and unused units expire at the end of each billing cycle.
-svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s504" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> What support options are available?
+svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s352" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> What support options are available?
 Free includes community support via Discord. Business plans include priority email support with faster response times. Enterprise plans include dedicated support, a dedicated account manager, and custom onboarding.
-svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s508" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> Do plans include a commercial license?
+svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s356" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> Do plans include a commercial license?
 Yes, Basic, Pro, Max, Business, and Enterprise plans include a commercial license that allows you to use all generated content for commercial purposes without restrictions. This includes images, videos, and other AI-generated assets for marketing, advertising, products, and client work.
-svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s512" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> Can I switch between plans?
+svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s360" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> Can I switch between plans?
 Yes, you can upgrade or downgrade your plan at any time. Changes take effect immediately and billing is prorated. When upgrading, you'll only pay the difference for the remainder of your billing cycle. When downgrading, credits will be applied to future invoices.
-svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s516" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> Is Business plan seat-based or team-based?
+svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s364" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> Is Business plan seat-based or team-based?
 Business plan is team-based. You pay for the compute pack you choose, and up to 50 members are included at no extra cost per member. Every member automatically receives all Business plan features and entitlements. All members share the workspace's compute units from your chosen pack. Teams that need more than 50 seats should talk to us about Enterprise.
-svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s520" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> How do I add or remove members?
+svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s368" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> How do I add or remove members?
 Workspace administrators can add or remove members through the settings dashboard. New members receive an invitation email and gain immediate access once they accept. Removed members lose access to workspace resources but retain their personal accounts and any personal creations.
-svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s524" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> What happens if we exceed our compute units?
+svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action hover-supported:group-hover:opacity-60 min-h-0 items-center gap-5 py-0 text-base leading-[1.2] font-medium tracking-[-0.02em] shadow-none transition-opacity will-change-transform hover:no-underline focus-visible:rounded-md @xl:min-h-[4rem] @xl:gap-4 @xl:py-6 @xl:text-xl @xl:leading-normal @xl:tracking-normal [&[data-state=open]_svg]:rotate-180" id="bits-s372" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> What happens if we exceed our compute units?
 Free plan includes a daily compute allowance that refills every day — once it's used up, you'll need to wait for the next refill or upgrade to a paid plan. Business plans allow you to purchase additional compute packs or upgrade to a higher tier — adding more members doesn't increase your cost. Enterprise plans have auto top-ups that ensure uninterrupted service with volume discounts on additional usage.
 Still have questions?
 Our team is here to help you choose the right plan for your organization.

@@ -1,4 +1,5 @@
 Tavily Pricing
+Introducing Tavily Snapshot: a frozen web for training, evals, forecasting, & more
 /pricing plans
 Find a plan to power your AI Agents
 Researcher

@@ -481,7 +481,7 @@ Quickly and efficiently sell online
 Sovereign messaging for complete data protection
 All Exchange plans
 The market standard, hosted in Europe.
-AI Summit ( Open in new tab ) Public Cloud Private Cloud VPS & Dedicated Servers Domain / Hosting / Email
+Public Cloud Private Cloud VPS & Dedicated Servers Domain / Hosting / Email
 Compute Containers Storage Network Databases Analytics AI Quantum Security Operations Developer
 On-demand computing infrastructure
 Virtual Machine Instances Cloud GPU Serverless ( Open in new tab ) Confidential VM ( Open in new tab ) Savings Plans

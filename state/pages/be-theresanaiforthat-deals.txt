@@ -5,7 +5,7 @@ Submit your AI! -->
 2024 State Of AI Tools report -->
 Sponsor
 MyCo - The AI assistant for small businesses. Already knows your business. Right in iMessage. Try it free
-89,497 searches today
+118,994 searches today
 Ctrl + K
 Search Ctrl + K
 The front page of AI. Used by 90M+ humans.
@@ -55,6 +55,9 @@ Displays AI tools with both free basic features and optional premium upgrades.
 🕒
 Lists AI tools offering time-limited free trials of their full feature set.
 Apply Filter
+Buy & Charter Featured
+Vidnix | AI Text to Video Generator Featured
+Taplio Featured
 Generate image
 Generate video
 Generate text

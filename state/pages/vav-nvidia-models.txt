@@ -118,36 +118,36 @@ of 4 pages
 Search ⌘K Ctrl+K
 ? Login
 image-to-3d
-5K 5K downloads in the last 30 days
-5d Last updated on December 16, 2026
+6K 6K downloads in the last 30 days
+6d Last updated on December 16, 2026
 Classification
 + 2 Routing
 Scoring
-5K 5K downloads in the last 30 days
+6K 6K downloads in the last 30 days
 2M 2M API calls in the last 30 days
-6d Last updated on December 15, 2026
-21M 21M API calls in the last 30 days
 7d Last updated on December 15, 2026
+26M 26M API calls in the last 30 days
+8d Last updated on December 15, 2026
 moe
 + 2 conversational
 image-text-to-text
-8M 8M API calls in the last 30 days
-12d Last updated on December 9, 2026
+9M 9M API calls in the last 30 days
+13d Last updated on December 9, 2026
 Classification
 + 2 Routing
 Scoring
 3M 3M API calls in the last 30 days
-12d Last updated on December 9, 2026
+13d Last updated on December 9, 2026
 moe
 + 2 conversational
 image-text-to-text
 12M 12M API calls in the last 30 days
-19d Last updated on December 2, 2026
+20d Last updated on December 2, 2026
 Nemotron Retriever
 + 2 reranking
 Retrieval Augmented Generation
 980K 980K API calls in the last 30 days
-20d Last updated on December 1, 2026
+21d Last updated on December 1, 2026
 ASR
 + 8 Automatic Speech Recognition
 Automatic Speech Translation
@@ -159,7 +159,7 @@ NVIDIA NIM
 multilingual
 29K 29K downloads in the last 30 days
 8K 8K API calls in the last 30 days
-28d Last updated on November 23, 2026
+29d Last updated on November 23, 2026
 Entity Extraction
 + 1 PII Detection
 2M 2M API calls in the last 30 days
@@ -168,16 +168,16 @@ Open Weights
 + 3 Reasoning
 Long Context
 Agentic Coding
-85M 85M API calls in the last 30 days
+83M 83M API calls in the last 30 days
 1mo Last updated on November 4, 2026
 text and table extraction
 + 1 document parsing
 7M 7M API calls in the last 30 days
-1mo Last updated on October 23, 2026
+2mo Last updated on October 23, 2026
 Agent
 + 2 Reasoning
 Long Context
-54M 54M API calls in the last 30 days
+52M 52M API calls in the last 30 days
 2mo Last updated on October 22, 2026
 Nemotron Retriever
 + 2 reranking
@@ -188,7 +188,7 @@ Nemotron Retriever
 + 3 Agentic Retrieval
 Text-to-Embedding
 Retrieval Augmented Generation
-60M 60M API calls in the last 30 days
+58M 58M API calls in the last 30 days
 2mo Last updated on October 20, 2026
 Nemotron Retriever
 + 3 Agentic Retrieval
@@ -199,7 +199,7 @@ Retrieval Augmented Generation
 coding
 + 2 text-to-text
 reasoning
-97M 97M API calls in the last 30 days
+93M 93M API calls in the last 30 days
 2mo Last updated on October 20, 2026
 biology
 + 4 BioNemo
@@ -213,15 +213,15 @@ image editing
 + 2 Text-to-Image
 Image Generation
 12K 12K downloads in the last 30 days
-497K 497K API calls in the last 30 days
+501K 501K API calls in the last 30 days
 2mo Last updated on October 15, 2026
 Agent
 + 4 MoE
 Multimodal
 Reasoning
 Long Context
-37K 37K downloads in the last 30 days
-466M 466M API calls in the last 30 days
+38K 38K downloads in the last 30 days
+477M 477M API calls in the last 30 days
 2mo Last updated on October 15, 2026
 Multimodal
 + 6 Reasoning
@@ -230,27 +230,27 @@ Text-to-Text
 Image-to-Text
 Large Language Models
 Tool Use
-61M 61M API calls in the last 30 days
+60M 60M API calls in the last 30 days
 2mo Last updated on October 15, 2026
 Prediction
 + 3 Structured Data
 Tabular Models
 In-Context Learning
 5K 5K downloads in the last 30 days
-188K 188K API calls in the last 30 days
+182K 182K API calls in the last 30 days
 2mo Last updated on October 6, 2026
 skeleton
 + 2 body pose
 nvidia ai for media
 12K 12K downloads in the last 30 days
-102K 102K API calls in the last 30 days
+96K 96K API calls in the last 30 days
 2mo Last updated on September 30, 2026
 Prediction
 + 3 Structured Data
 Relational Models
 Graph Learning
 8K 8K downloads in the last 30 days
-237K 237K API calls in the last 30 days
+224K 224K API calls in the last 30 days
 3mo Last updated on September 15, 2026
 Multimodal
 + 6 Image-to-Text
@@ -259,5 +259,5 @@ Chat
 Text-to-Text
 Large Language Models
 Tool Use
-76M 76M API calls in the last 30 days
+77M 77M API calls in the last 30 days
 3mo Last updated on September 15, 2026

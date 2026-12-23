@@ -1,5 +1,5 @@
 Azure for Students | Microsoft Azure
-This is the Trace Id: e00ff157655cebc97cd78e2043944ae8
+This is the Trace Id: 99aedd16a6f3020e5656fdfcfbd8e70c
 Skip to main content
 Azure
 Get to know Azure

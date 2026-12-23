@@ -466,11 +466,11 @@ LLM Gateway
 Apply powerful language models directly to your audio data through a single API. Ask questions, generate insights, and build custom workflows all without managing LLM infrastructure.
 Search models
 Sort Input price — low to high Output price — low to high Provider — grouped Model name — A to Z
-Provider AssemblyAI 2 AWS Bedrock 26 Digital Ocean 4 Fireworks 8 Vertex 13 Inception Labs 2 Open AI 10
-Input rate Under $1 / 1M in 32 $1–$5 / 1M in 24 $5+ / 1M in 9
-Service tiers Has Fast 37 Has Ultrafast 2
+Provider AssemblyAI 2 AWS Bedrock 27 Digital Ocean 4 Fireworks 8 Vertex 14 Inception Labs 2 Open AI 10
+Input rate Under $1 / 1M in 32 $1–$5 / 1M in 25 $5+ / 1M in 10
+Service tiers Has Fast 38 Has Ultrafast 2
 Reset
-Showing 65 of 65 models
+Showing 67 of 67 models
 Models Input Output
 Nemotron Lightning 3.5 30B A3B $0.05 / 1M $0.20 / 1M
 Nemotron Lightning 3.5 30B A3B Fast tier $0.06 / 1M $0.25 / 1M
@@ -535,6 +535,8 @@ Gemini 3.5 Flash $1.50 / 1M $9.00 / 1M
 Gemini 3.5 Flash Fast tier $2.70 / 1M $16.20 / 1M
 Gemini 4 Hydrogen $1.50 / 1M $7.50 / 1M
 Gemini 4 Hydrogen Fast tier $2.70 / 1M $13.50 / 1M
+Gemini Helium $1.50 / 1M $7.50 / 1M
+Gemini Helium Fast tier $2.70 / 1M $13.50 / 1M
 GPT-5.2 $1.75 / 1M $14.00 / 1M
 GPT-5.2 Fast tier $3.50 / 1M $28.00 / 1M
 GPT-4.1 $2.00 / 1M $8.00 / 1M
@@ -573,6 +575,7 @@ Opus 4.8 $5.00 / 1M $25.00 / 1M
 Opus 5 $5.00 / 1M $25.00 / 1M
 GPT-6.2 Astra $8.00 / 1M $40.00 / 1M
 GPT-6.2 Astra Fast tier $16.00 / 1M $80.00 / 1M
+GPT-6.3 Astra $8.00 / 1M $40.00 / 1M
 GPT-6 Astra $10.00 / 1M $50.00 / 1M
 GPT-6 Astra Fast tier $20.00 / 1M $100.00 / 1M
 GPT-6 Astra Ultrafast tier $60.00 / 1M $300.00 / 1M

@@ -5,7 +5,7 @@ EN
 Русский RU English EN Deutsch DE Français FR Español ES
 New free models
 The feed builds automatically from each four-hour provider check.
-85 new endpoints in 30 days 156 removed in 14 days Updated: December 21, 2026 at 11:02 PM UTC
+85 new endpoints in 30 days 143 removed in 14 days Updated: December 22, 2026 at 11:02 PM UTC
 Alerts on Telegram
 December 21, 2026 · 2 endpoints
 Model Provider AA Index Date
@@ -110,7 +110,7 @@ F Flint flint-latest:free
 December 3, 2026 at 07:29 AM UTC
 F Flint ~recursive/flint-latest:free
 December 3, 2026 at 03:29 AM UTC
-F Flint 1.1 flint-v1.1:free
+F Flint V1.1 flint-v1.1:free
 December 2, 2026 · 11 endpoints
 F Flint 1.1 recursive/flint-v1.1:free
 December 2, 2026 at 11:29 PM UTC
@@ -165,6 +165,7 @@ Q Qwen3 235B qwen3-235b-instruct:free
 Grok 4.7 grok-4.7:free
 November 26, 2026 at 10:58 AM UTC
 Gemma 4 31B gemma-4-31b:free
+4.4
 November 26, 2026 at 02:58 AM UTC
 S Seaglass Alpha seaglass-alpha-free
 November 25, 2026 · 6 endpoints
@@ -182,11 +183,28 @@ Q Qwen4 Max qwen4-max-free
 November 23, 2026 at 10:58 AM UTC
 No longer free
 Endpoints that disappeared from online providers in the last 14 days.
+Claude Haiku 5.5 claude-haiku-5-5:free
+December 22, 2026 at 07:02 PM UTC
 Gemini 3 Flash gemini-3-flash:free
-December 21, 2026 at 07:02 PM UTC
+December 22, 2026 at 03:02 PM UTC
 Gemini 3.1 Flash Lite gemini-3.1-flash-lite:free
-GLM 5.3 Flash glm-5.3-flash:free
+Gemini Flash Lite gemini-flash-lite-latest:free
+Gemini 2.5 Flash gemini-2.5-flash:free
+December 22, 2026 at 11:02 AM UTC
+Gemini Robotics ER 2 Preview gemini-robotics-er-2-preview:free
+M Manta Mini 1.0 manta-mini-1.0:free
+DeepSeek V4.1 Flash deepseek-v4.1-flash:free
+December 22, 2026 at 07:02 AM UTC
+GPT 4o Mini gpt-4o-mini:free
+December 22, 2026 at 03:02 AM UTC
+L L3 70B Euryale V2.1 l3-70b-euryale-v2.1:free
+L L3 8B Stheno V3.2 l3-8b-stheno-v3.2:free
+MiniMax M2.7 minimax-m2.7:free
+Mistral Small 3.2 mistral-small-3.2:free
+M Mn Violet Lotus 12B mn-violet-lotus-12b:free
+Llama 3.2 3B llama-3.2-3b:free
 H Hy3 hy3:free
+December 21, 2026 at 07:02 PM UTC
 I Intern S1 Mini intern-s1-mini:free
 I Intern S1 Pro intern-s1-pro:free
 I Intern S1 intern-s1:free
@@ -194,53 +212,38 @@ I Intern S2 Preview 35B intern-s2-preview-35b:free
 I Intern S2 Preview 397B intern-s2-preview-397b:free
 I Intern S2 intern-s2:free
 Llama 4 Scout llama-4-scout:free
-Q Qwen 3.8 Flash Next qwen3.8-flash-next:free
-Gemini Flash Lite gemini-flash-lite-latest:free
 December 21, 2026 at 03:02 PM UTC
-Gemma 4 12B gemma-4-12b:free
-GLM 4.5 Flash glm-4.5-flash:free
-A Auto orcarouter/auto
-December 21, 2026 at 11:02 AM UTC
-Gemini 2.5 Flash gemini-2.5-flash:free
-MiniMax M2.7 minimax-m2.7:free
-Mistral Small 3.2 mistral-small-3.2:free
 December 21, 2026 at 10:38 AM UTC
 GPT-4o gpt-4o:free
-M MiMo V2.6 Flash mimo-v2.6-flash:free
 M Mindshub Air mindshub-air:free
-Q Qwen2.5 VL 7B qwen2.5-vl-7b-instruct-awq:free
 December 21, 2026 at 02:38 AM UTC
-L L3 8B Stheno V3.2 l3-8b-stheno-v3.2:free
 M Manta Flash 1.0 manta-flash-1.0:free
-M Mn Violet Lotus 12B mn-violet-lotus-12b:free
-Gemma SEA-LION V4 27B gemma-sea-lion-v4-27b:free
-December 20, 2026 at 10:38 PM UTC
 Llama 3.3 70B llama-3.3-70b:free
+December 20, 2026 at 10:38 PM UTC
 Q Qwen 3.7 Flash qwen3.7-flash:free
 December 20, 2026 at 02:38 PM UTC
 Gemini 2.5 Flash Lite gemini-2.5-flash-lite:free
-Gemini Robotics ER 2 Preview gemini-robotics-er-2-preview:free
 L LFM 3.1 7B lfm-3-1.7b:free
 GPT 5.6 Luna gpt-5.6-luna:free
 December 20, 2026 at 05:59 AM UTC
-L L3 70B Euryale V2.1 l3-70b-euryale-v2.1:free
 L L3.3 Ms Nevoria 70B l3.3-ms-nevoria-70b:free
 December 19, 2026 at 01:59 PM UTC
 I Ising Calibration 1.5 31B ising-calibration-1.5-31b:free
 M Muse Glimmer 30B muse-glimmer-30b:free
-Nemotron 3 Ultra nemotron-3-ultra-550b-a55b:free
 DeepSeek V4 Flash deepseek-v4-flash:free
 December 19, 2026 at 09:59 AM UTC
 Llama 3.2 11B Vision llama-3.2-11b-vision:free
-DeepSeek V4.1 Flash deepseek-v4.1-flash:free
 MiniMax M3 minimax-m3:free
 Q Qwen 3.5 Flash qwen3.5-flash:free
 December 19, 2026 at 01:59 AM UTC
 Q Qwen 3.7 Max qwen3.7-max:free
 Q Qwen 3.7 Plus qwen3.7-plus:free
 S Sapphira L3.3 70B 0.1 sapphira-l3.3-70b-0.1:free
-December 18, 2026 at 09:59 PM UTC
 Kimi K3.1 Pro kimi-k3.1-pro:free
 December 18, 2026 at 05:59 PM UTC
 MiniMax M3.1 Flash minimax-m3.1-flash:free
 Step 5 Preview step-5-preview:free
+December 18, 2026 at 09:59 AM UTC
+Gemini Flash gemini-flash-latest:free
+A Agnes 3.0 Flash agnes-3.0-flash:free
+December 18, 2026 at 05:59 AM UTC

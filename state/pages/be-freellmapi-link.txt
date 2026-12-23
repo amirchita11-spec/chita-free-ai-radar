@@ -4,6 +4,7 @@ Free LLM API Tokens
 What’s new
 This page lists providers added, changed or removed on the tracker, grouped by date. Later entries are computed from the git history of data.json . We never invent a date or an entry.
 Subscribe: RSS feed . Machine-readable copy: changes.json .
+SubQ Savant: official pricing page now states free until 2026-12-21T07:59:00Z, then 50% off; listing updated with the end time.
 Added Inferaft .
 Openference: official free list adds DeepSeek-V4.1-Flash-1214-Free through 31 Jan 2027 and lists DeepSeek-V4.1-Flash-1017-Free through 31 Dec 2026.
 NaraRouter: official pricing page no longer lists Muse Ember 1.1 Free on the Free plan; SubQ Savant 1.4 is still listed.
@@ -49,12 +50,12 @@ Added UncensoredLabs .
 Added SubQ Savant .
 Packet.ai Token Factory: official page still lists $0 per token until 16 Dec 2026; kept.
 OpenRouter: official models API still has no baidu/ernie-5.5-flash-preview:free; no new :free model since the 7 Dec 2026 check.
+Earlier updates (28 days) 7 Dec 2026
 Added Cartesia .
 Added HeyGen Voice Turbo .
 OpenRouter: official models API no longer lists baidu/ernie-5.5-flash-preview:free.
 Openference: official free list no longer includes GLM-5.3-Flash-Free (ended 4 Dec 2026). DeepSeek-V4.1-Flash-1017-Free is listed through 31 Jan 2027; Inkling-2-Mini-Uncensored-Free through 31 Dec 2026; Qwen4-35B-A3B-Uncensored-Free through 11 Dec 2026.
 Hetzner Inference API: official product pages now describe a generally available API billed per million tokens; the previous free experiment is described in the past tense.
-Earlier updates (27 days) 3 Dec 2026
 Added Openference .
 100milionseek: official homepage now states the standard 100 million tokens/day allowance; the 1T milestone bonus of 500 million tokens/day ended at 02:14 UTC on 3 Dec 2026.
 OpenRouter: official models API no longer lists inclusionai/ling-3.2-flash:free; baidu/ernie-5.5-flash-preview:free remains on the :free list.

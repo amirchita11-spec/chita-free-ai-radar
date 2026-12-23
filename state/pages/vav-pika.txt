@@ -60,7 +60,7 @@ Explore
 Pika MCP
 Pika for ChatGPT
 Experiments
-iOS app
+Mobile App
 Use Cases
 Pricing
 Pricing

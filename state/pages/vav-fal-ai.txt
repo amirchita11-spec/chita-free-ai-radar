@@ -832,20 +832,6 @@ Example run
 $0.30 · 1 generation · standard
 Per $1
 3.33 generations · standard
-Hunyuan 3D Pro Image to 3D
-Price
-$0.50 / generation
-Example run
-$0.50 · 1 generation · no pbr
-Per $1
-2 generations · no pbr
-Hunyuan 3D Pro Text to 3D
-Price
-$0.50 / generation
-Example run
-$0.50 · 1 generation · no pbr
-Per $1
-2 generations · no pbr
 Trellis 2
 Price
 $0.30 / generation
@@ -941,20 +927,6 @@ Example run
 $0.20 · 1 rig
 Per $1
 5 rigs
-Hunyuan 3D Rapid Image to 3D
-Price
-$0.30 / generation
-Example run
-$0.30 · 1 generation · no pbr
-Per $1
-3.33 generations · no pbr
-Hunyuan 3d
-Price
-$0.30 / generation
-Example run
-$0.30 · 1 generation · no pbr
-Per $1
-3.33 generations · no pbr
 Hyper3D Rodin
 Price
 $0.40 / generation
@@ -989,7 +961,7 @@ Get Started
 Contact Sales
 Learn More
 Status Documentation Pricing Serverless Enterprise Genmedia CLI Events Verify fal-Generated Content Report Content Gen Media Report 2026
-Trust & Safety Careers Blog Changelog Legal Your Privacy Choices Plugins MCP Learn Get in touch
+Trust & Safety Careers Blog Changelog Legal Your Privacy Choices Plugins MCP Learn Contact Support
 Image Models
 Seedream 5.0 GPT Image 2.6 FLUX 3 Image Nano Banana 2.1 Nano Banana 3 Krea 3 Qwen Image 3 Explore Image Models
 Video Models

@@ -1,7 +1,7 @@
 Discover the latest AI websites & AI tools - Toolify
 Sponsored by
-Tripo AI
-- AI-powered 3D model generator from images and text.
+Wink
+- AI tools for enhancing, restoring, retouching, and creating videos and images
 Toolify
 Free Tools
 Products
@@ -50,9 +50,9 @@ More Business
 AI Ad Library
 Login
 en
-Sponsored by Wink
+Sponsored by [حذف‌شده]
 Discover The Best AI Websites & Tools
-31893 AIs and 459 categories
+31906 AIs and 459 categories
 in the best AI tools directory. AI tools list & GPTs store are updated daily by ChatGPT.
 Search
 Today New
@@ -60,11 +60,44 @@ Most Saved Most Used Browser Extension Apps Discord of AI
 Just launched
 Stackie.AI
 A life logger for journaling, tracking habits, managing information, and AI-assisted learning.
+Karie AI
+AI customer support across channels with Stripe-powered revenue recovery
+AI Promo Codes
+Find promo codes, discounts, free plans, and trials for AI tools.
+[حذف‌شده]
+AI API, 99.9% SLA. Your AI, Always On.Most models offer cost savings of 20–60%; nanobanana pro api costs only 0.03.
+Shorli
+AI tool for finding, editing, and captioning short clips from long videos
+HotAPI
+Uncensored Multimodal AI API for Video, Image, Voice & LLM — 96+ Models, One Key.
+CodingPass
+One subscription for AI models across coding agents
+AIReiter
+Unified API for image, video, audio, and text generation
+Morse Feed
+Morse Feed is an all-in-one open-web feed reader, AI news companion, and cross-posting hub built for the Americas (English, Spanish, and Portuguese). Follow RSS, YouTube, Reddit, Bluesky, Mastodon, Substack, and podcasts in one calm chronological feed—no algorithmic noise.
+NanoAPI
+Pay-as-you-go API for AI video, image generation, and editing
+Hi Doctor
+See an EU-licensed doctor online, no waiting room
+Khan Academy
+Free online learning and teaching tools, with paid options for schools and districts.
+Tripo AI
+AI-powered 3D model generator from images and text.
+Try Now
+AD
+Mailspring
+A desktop email client with unified mail, calendars, and productivity tools
+Digital Maker AI
+Create faceless videos and digital products with AI.
+AI tools for enhancing, restoring, retouching, and creating videos and images
+TalentsAI
+Remote expert projects for creating and evaluating AI training data
+Free
 Fixture - Agentic CRM
 Fixture is an agentic, AI-native CRM and GTM suite for founder-led startups and early GTM teams.
 GPT Image 3
 AI image generation and editing studio for production-ready visuals
-AI-powered 3D model generator from images and text.
 Eevi
 AI language tutor for adaptive conversation and speaking practice
 Kling 4.5
@@ -75,27 +108,24 @@ SparkRay
 SparkRay is a unified generative AI API and browser Studio providing pay-as-you-go USD access to 400+ image, video, audio, music, 3D, and chat models through one API key, SDK suite, and hosted MCP server.
 OnVibe
 AI social marketing platform that creates and improves brand-informed social media content.
+Designkit Free Background Remover
+Designkit offers free AI background removal for up to 100 images daily, with batch processing, custom backgrounds, and resizing.
 AirBuild
 AI agents build native iOS apps and automate App Store review.
 Certvo
 Scans websites for WCAG issues and suggests reviewable code fixes.
 SideKernel
 Open-source macOS microVM sandbox for AI coding agents
-Free
-[حذف‌شده]
-AI API, 99.9% SLA. Your AI, Always On.Most models offer cost savings of 20–60%; nanobanana pro api costs only 0.03.
-Try Now
-AD
 Spritix
 Generate and refine game-ready character sprites from one image
 ProfileForge
 AI career toolkit for resumes, LinkedIn profiles, job applications, and interview preparation
-Wink
-AI tools for enhancing, restoring, retouching, and creating videos and images
 CEOInterviews.AI
 Search verified transcripts of executive interviews and conversations.
 Brightforge
 AI workspace for chat, video creation, app building, and learning
+Crazyrouter
+The enterprise-grade, cost-effective AI API gateway that provides one API key to access 300+ AI models through OpenAI-compatible endpoints, with optimized routing for lower costs and easier integration.
 PartnerPlex AI
 AI assistant for finding AWS partner programs and funding
 Buzzmark
@@ -108,10 +138,10 @@ TODO for AI
 A shared AI workspace where teams and agents complete business tasks.
 DwellerIQ
 AI-powered Chicago landlord answers, citations, and compliance tools
-ThumbnailCreator.com
-AI tool for creating stunning YouTube thumbnails quickly.
 DAIZ
 AI-powered planner for personalized European city itineraries
+Vmake Labs Video Enhancer
+Vmake Labs Video Enhancer uses AI to improve video quality, restore details, reduce blur, and upscale videos to 8K.
 Quilko
 AI that writes X posts in your style and schedules approved content
 BASE 3D-AR Studio
@@ -124,10 +154,10 @@ Karada.ai
 Build, host, and manage Go MCP servers with gateways and plugins.
 Memo Card
 AI lecture transcription, translation, and source-linked study notes
-Designkit Free Background Remover
-Designkit offers free AI background removal for up to 100 images daily, with batch processing, custom backgrounds, and resizing.
 Muse Video AI
 Create 4–30s 720p sound-on AI videos with Meta Muse Video 2, Muse Image 2, Kling 4.5 & Seedance 2.6. Pay-as-you-go credit packs, no subscription, auto-refund.
+Modelflare
+Modelflare is a stable, lower-cost API gateway for GPT, Claude, Grok, GLM, Seedance, MiniMax, and other models, with routes as low as 1.5% of the official price. The same account opens Castaly, a studio for generating images and video, comparing models and prices, and remixing community work.
 Oversia
 Your AI can spend your money. Oversia makes it ask you first. Before your AI pays, signs you up or borrows in your name, your phone asks: one tap, yes or stop. And your kids' AI asks you first too.
 RankLume
@@ -140,10 +170,10 @@ Song AI Studio丨AI music generator
 Create AI songs with vocals or instrumentals from prompts and lyrics.
 Tranzly
 WordPress translation plugin for multilingual sites and SEO
-AdsCreator.com
-AI Ad Creation Tool - Just Paste your Website URL & get Professional AI Ads
 Scout AI
 AI agent for automated creator discovery, outreach, and influencer campaign management
+seedrouter
+One API for image, video, language, and audio AI models
 SkynetAccessibility Scanner
 An automated accessibility audit tool identifies WCAG & ADA compliance gaps, provides accessibility scores, and provides AI accessibility remediation recommendations.
 Zentivue
@@ -156,10 +186,10 @@ Muse 2 Video
 Browser-based AI video creation with multi-shot scenes and generated sound.
 Muse Video 2
 Generate 720p AI videos with reference inputs and synchronized audio.
-Crazyrouter
-The enterprise-grade, cost-effective AI API gateway that provides one API key to access 300+ AI models through OpenAI-compatible endpoints, with optimized routing for lower costs and easier integration.
 Seedance 2.6 On reAPI
 Generate cinematic videos with Seedance 2.6 using text and multimodal references.
+SJolt
+Unified API for AI image and video generation
 Synesta
 An all-in-one AI studio for creating images, videos, music, voice, and 3D content.
 Zinn Digital
@@ -172,33 +202,112 @@ All in One Accessibility®
 AI-powered enterprise accessibility compliance solution!
 VberAI
 AI-Native Game Production Platform
-SYNTX.AI
-SYNTX.AI - 100+ best AI tools with one subscription ⚡️
+Direct 4 to 45 second 1080p AI videos on kling4-5.si using Kling 4.5. Guide multi-shot scripts up to 20,000 characters or lock first and last keyframes, keeping facial acting, natural pauses, physical motion, and two-channel stereo music coherent across six aspect ratios from 21:9 to 9:16.
+PlusGO
+PlusGO — 面向中国大陆用户的 ChatGPT Go / Plus / Pro 充值服务。支付宝 / 微信付款，无需海外信用卡、无需账号密码，约 2 分钟开通到自己的账号，失败全额退款。
+AI Magazine Maker
+AI tool for designing, illustrating, and publishing magazines
+Tideout
+An AI coach that helps adults quit porn by exploring what triggers their urges.
+FoxLeaf: Audiobooks & AI Art
+FoxLeaf generates illustrations while you listen to an audiobook. It also includes Foxy's Canvas, a free AI image generator. On iPhone and Android.
+LeadsFyndr
+Find local business leads, audit websites, and create personalized outreach.
+Redact PDF AI
+AI tool for securely detecting and permanently redacting sensitive information in documents.
+SportsCardNetwork
+Sports card inventory, multichannel listings, and dealer accounting software
+Greta.sh
+AI platform for building and deploying full-stack apps from prompts
+BetterZap
+An AI chatbot that answers your WhatsApp customers from your own knowledge base, plus scheduling and a light CRM, in a Chrome extension.
+Haira
+AI hiring platform for resume ranking, candidate screening, and interviews
+Xiryn
+Private, open-source AI agents that work on your computer.
+OpenVet
+Cited AI clinical decision support for veterinarians
+SmartClips
+AI tool for turning long videos into captioned social clips
+DearHiringManager.io
+Find hiring-manager contacts and draft a tailored job outreach email
+Sylva
+Personalised family support for parents of neurodivergent children
+Rainbrand
+Centralized brand context and assets for AI agents and products
+Now Link
+Save up to 85% on all your text model spend across Claude and OpenAI. Each image generated via GPT Image 2.5 costs only ~$0.0018, while a full 4K resolution image from Nano Banana Pro is priced at just $0.02 per image. 99% reliable service uptime, no unexpected outages.
+Ploid
+People search and intelligence platform for finding and researching people
+RevSure
+Human-supervised AI workers and analytics for go-to-market teams
+ClawCall
+AI assistant that makes calls, navigates menus, and waits on hold
+Jalapeno Cloud
+OpenAI-compatible API for pay-as-you-go AI model inference
+Semora
+Student planner that organizes syllabi, deadlines, grades, and study plans.
+Zatoona AI
+An AI study assistant for Egypt’s national curriculum, with step-by-step explanations.
+MusicBuddy
+AI music creation, editing, publishing, and promotion platform
+GenPPT
+AI PowerPoint and presentation maker that turns prompts, PDFs, or URLs into designed editable .pptx decks.
+Attractiveness Test
+AI tool for exploring facial proportions and photo-based attractiveness measurements
+LabTool.AI
+Generate, edit, and re-style images and videos with 24 AI models on one infinite canvas.
+Seed Audio
+AI platform for generating speech, music, and sound effects
+LetsGen
+Create AI images, videos, original characters, music, and voices in one creative studio.
+Muse Video 2 AI Video Generator
+Generate 720p AI videos with synchronized audio from prompts and references.
+Kling 4.5 AI Video Generator
+Generate videos from text or images with synchronized stereo sound.
+Available on musevideo2.tv, Muse Video 2 (Muse Video 2.0) is a multimodal AI video studio that generates 4–30 second 720p clips with dialogue, sound effects and music made together with the picture. Combine up to 20 images, 5 videos and 5 audio clips to keep characters consistent across cuts.
+APIMaster
+GPT up to 95% off + $20 trial. Fingerprint-verified APIs. Low-cost and stable.
+Hunter MCP
+Meet Hunter MCP: your entire Hunter prospecting and outreach workflow, right inside your AI assistant. Find companies, discover decision-makers, find and verify professional email addresses, enrich contact data, manage leads, and even create and manage email sequences from scratch — all through natural-language conversations. Whether you're using Claude, ChatGPT, Gemini, Perplexity, or another MCP-compatible client, Hunter MCP lets you put your Hunter account to work without constantly switching tabs or manually moving data between tools.
+AI video generator with 480p drafting and output up to 1080p
+testee.
+Top-tier AI interviewer: structured interviews, scored with evidence.
+ArabyBot
+Arabic AI customer messaging, sales automation, and online store platform
+Qureo
+AI-powered personalised learning platform for primary school students.
+Meowgic
+AI team for e-commerce operations, storefront improvements, campaigns, and custom apps
+Angebotsmeister
+Voice-powered quoting and invoicing software for trades businesses
+Agentkit
+AI agents trained on business content for support, lead capture, and automation
 Featured*
 LipSync.video
 Free online AI tool for creating lifelike lip-synced videos easily.
-Vmake Labs Video Enhancer
-Vmake Labs Video Enhancer uses AI to improve video quality, restore details, reduce blur, and upscale videos to 8K.
+ThumbnailCreator.com
+AI tool for creating stunning YouTube thumbnails quickly.
+AdsCreator.com
+AI Ad Creation Tool - Just Paste your Website URL & get Professional AI Ads
+SYNTX.AI
+SYNTX.AI - 100+ best AI tools with one subscription ⚡️
 Dreamto AI
 Every top model, the lowest cost.
-seedrouter
-One API for image, video, language, and audio AI models
-Modelflare
-Modelflare is a stable, lower-cost API gateway for GPT, Claude, Grok, GLM, Seedance, MiniMax, and other models, with routes as low as 1.5% of the official price. The same account opens Castaly, a studio for generating images and video, comparing models and prices, and remixing community work.
-SJolt
-Unified API for AI image and video generation
+TTAPI
+One API. Access the World’s Leading AI Models for Less.
 Wollo AI
 Chat with AI characters that feel real, create your own, and earn as a creator — an AI character chat and social platform.
 FaceSeek - AI Face Search
 AI-powered platform for reverse face search, identity verification, and creative AI tools.
 Kivo
 AI presentations inspired by your favorite designs.
-GenPPT
-AI PowerPoint and presentation maker that turns prompts, PDFs, or URLs into designed editable .pptx decks.
+PostMcpAi
+AI-powered social media publishing across seven networks
 WZRD
 AI workspace for creating interactive, voice-enabled documents, forms, slides, and business experiences
-Agentkit
-AI agents trained on business content for support, lead capture, and automation
+Meshy
+Meshy is a 3D AI platform for generating 3D models from text or images.
 lingjingtv
 Lingjingtv.ai is an AI short drama workspace for creators. Build stories, scripts, storyboards, characters and shots in one workflow, no need to switch tools.
 TestDriver
@@ -207,98 +316,98 @@ Miro
 AI innovation Workspace
 Raccoon AI
 The AI Coworker for Apps, Research, Docs & Everything Else. Raccoon AI is a collaborative AI agent and workspace for getting real work done. You describe what you need and build it together with an AI agent that has its own computer, terminal, browser, and internet. You see every thought, every file it creates, every decision it makes. You steer when it drifts. You ship when it's right. Deploy web apps. Run deep research. Analyze data. Create pitch decks, videos, images, documents and more.
-Chatbot App
-Multi-Model AI Chat Platform that lets you switch between 30+ leading AI models instantly or run them side by side, including ChatGPT, Claude, Gemini, and more, all in one place.
+Topview AI
+#1 Marketing Video Agent - Turn Your Product Into Viral Videos
 Apper - App & Website Builder
 Already pay for Claude or ChatGPT? Build real apps and websites with it - no extra AI credits.
 ace.me
 Your new website, email address & cloud storage. Simple. Fast. Secure.
 Articos
 Articos is a fast, recruitment free user research platform that helps you validate product ideas, test UX flows, and understand customer needs without waiting weeks to find real participants. Instead of booking calls and chasing no shows, you run AI moderated interviews with realistic synthetic users that match your target personas. In a short time, you get clear feedback on what people understand, what confuses them, what they would pay for, and what would stop them from using your product. It is built for founders, product managers, designers, and agencies who need quick direction before the
-Emporia Research
-A platform connecting researchers with LinkedIn verified B2B & Healthcare participants for high-quality data collection.
+Dokie AI
+Dokie AI is an all-in-one AI PPT maker that helps you create professional AI slides in minutes. Powered by advanced AI, Dokie works as a smart presentation generator, turning text, ideas, or documents into well-structured, visually polished PowerPoint slides—fast, easy, and beginner-friendly.
 Kollavo - Get Cited in AI Search | $99/mo Managed Service
 To show up in the answer, you need to be in the source.
-AdCreative.ai
-AI-powered platform for generating conversion-focused ad creatives and optimizing advertising strategies.
-Rekam AI-Your One-Stop Voice Creation Platform
-All-in-one AI voice creation platform for text-to-speech, voice clone, and speech-to-text.
-Trayo AI
-AI buying signals platform for GTM teams
+Kaopu API
+Unified AI API gateway and admin dashboard for routing multiple AI models.
 APIDot
 Unified AI API platform for low-cost, production-ready image and video model integration.
+CalBye
+AI-powered nutrition app for instant calorie tracking and personalized diet coaching via meal photos.
 HitPublish AI
 AI content generator and automatic multi-site publisher for WordPress.
-FN2
-Compare Earnings Calls w/ AI - Autonomous Stock Research
-Gobii
-Hire AI employees that automate your web workflows — built on a production-grade platform that runs 24/7 without the maintenance headaches.
-MenuForma
-AI-powered digital QR menu and online ordering platform for restaurants.
-Wondershare Filmora
-AI video editor with tools for all skill levels and creative assets.
+Lufe AI Translator
+AI-powered bilingual translation extension for web, PDF, and images.
+Rekam AI-Your One-Stop Voice Creation Platform
+All-in-one AI voice creation platform for text-to-speech, voice clone, and speech-to-text.
 Diagrimo
 AI-powered tool to turn ideas/text into clear diagrams & infographics.
-Skild Art
-一站式 AI 视觉创作平台，为商业营销而生
+AdControlCenter
+AI platform for creating, managing, and optimizing multi-network advertising campaigns
+Happy Shrimp Music
+AI platform for generating complete songs from text prompts
+Wondershare Filmora
+AI video editor with tools for all skill levels and creative assets.
+Insta growth Ai
+AI tool for Instagram growth, captions, hooks, hashtags, and profile audits
+Oakleaf 3D
+AI tool for converting images into 3D-printable STL models
+Van Gogh Free Video Generator
+AI video generator for artistic videos from text/images.
 Media.io Free AI Image Generator
 Media.io Free AI Image Generator is an online AI image creation tool that helps users create original visuals from text prompts or reference photos. It is designed for creators, marketers, bloggers, designers, ecommerce sellers, and anyone who needs quick images for social media, marketing, blogs, presentations, product visuals, and creative projects.
-freebeat AI
-Turn Music & Ideas into Viral Videos In One Click
-ScholarSail
-Connected AI study workspace for flashcards, mind maps, memory palaces, and focused planning
-BeautyPlus
-Free AI photo editor with filters, image generation, video enhancement, and more.
 SiftQ
 SiftQ is an AI video generation platform powered by MiniMax H3, offering high-quality 2K and 768p video generation at up to 81% lower pricing than MiniMax's official rates.
 KiloClaw
 Managed hosting for OpenClaw. Set up OpenClaw in seconds.
-Easy-Peasy.AI
-All-in-one AI platform for content, images, audio, and transcription.
-Zawa
-AI brand kit generator and design tool for small businesses
-Qoder
-Agentic coding platform for real software development with AI agents.
+BeautyPlus
+Free AI photo editor with filters, image generation, video enhancement, and more.
+Clico
+AI assistant that brings writing, summarization, and search to every browser text box.
+HappySeeds
+Turn any idea into an AI-powered app. Describe it, we make it work.
+Flowith 2.0
+AI Creation Workspace for knowledge transformation and collaboration with AI models.
 Capafy AI
 Capafy AI is an AI agent store for Claude Code, Codex, and OpenClaw Skills. Discover expert Skills, run them online, or upload your own to make money.
-OnAPI
-One key, every modality—run text, images, video, and code through GPT, Claude, Gemini, Sora, Veo, and Banana from a single endpoint. Two channels, your call: route everyday traffic through the value tier to keep costs down, and flip critical workloads to the official tier when stability matters.
 AIVideoFree
 Free online AI tool generating high-quality videos and images from text or photos.
+OfoxAI
+Unified API gateway to access 100+ LLMs like GPT, Claude, and Gemini.
 AirMusic
 AI music and video generator for creating unique, royalty-free tracks and viral content.
 DAIVIO
 AI-powered analytics platform for data exploration, visualization, and no-code machine learning.
 Decksy AI
 AI presentation maker that creates researched, professional slides from topics, text, or uploaded documents.
-Nextify.ai
-AI platform for generating high-performing ad creatives and UGC videos instantly.
-Vmake AI
-AI Social Video Studio: Create, enhance, and optimize social videos that sell.
-Velo
-AI video infrastructure to explain, train, and sell faster.
-Music Prompt Studio
-AI tool for creating structured music prompts and generating songs
 Verdent
 Build Your Product With Plain Words In Minutes
+Anna For Creators
+The best AI chat bot that chats and sells on OnlyFans 24/7 for models and agencies. 0% commission.
+X-Pilot
+#1 AI Educational Videos Generator，Knowledge to Video in 1-Click
 PoloX AI - Design and create in agent conversations and an infinite canvas.
 AI workspace for generating and editing images, videos, and creative assets
-Runable
-Runable is a general AI agent that can execute any task, from building web apps, slides, reports, and documents to generating images, videos, and podcasts, all in one place. It doesn’t just create it connects. Runable integrates with thousands of your favorite apps so you can simply ask it to do the work for you.
-Mexty
-Mexty is an AI-native learning platform for creating, delivering, managing, and tracking interactive learning experiences.
-Masonry AI
-One prompt, every AI model: compare image and video generation across all platforms in a canvas
+Airbrush Studio
+A desktop photo software designed for anyone who wants high quality beautiful portraits, fast.
+Seko
+Advanced AI video generation platform with multi-episode workflow capabilities.
+Music Prompt Studio
+AI tool for creating structured music prompts and generating songs
+Nextify.ai
+AI platform for generating high-performing ad creatives and UGC videos instantly.
+Nextbrowser
+Automate logins, scraping, outreach, and more — just by chatting with AI.
 Sugarbug
 Workflow intelligence that connects your tools into a living knowledge graph.
-Atoms
-AI platform using specialized agents to build full-stack apps and websites without code.
-Pexo
-Pexo is the AI video partner that meets you where you are.
-Get Simple Chat
-Get Simple Chat is a no-code AI chatbot platform for any website. Pick from 52 industry templates, upload your knowledge base, and embed a one-line snippet — live in 5 minutes. Replies in 80+ languages, 4 selectable AI models, white-label for agencies.
+Runable
+Runable is a general AI agent that can execute any task, from building web apps, slides, reports, and documents to generating images, videos, and podcasts, all in one place. It doesn’t just create it connects. Runable integrates with thousands of your favorite apps so you can simply ask it to do the work for you.
+ezsub
+Unbeatable Price! Get ChatGPT Plus for only $12.95 with NO credit card required. Smooth local payments for global users.
 Teammates.ai
 AI-powered customer service, sales, and lead generation solutions.
+getsolved.ai
+AI assistant for writing, research, and learning.
 fridgesnap.AI
 AI tool turning fridge photos into chef-crafted recipes to save money and reduce waste.
 Demi AI

@@ -1,8 +1,10 @@
 Blog — OpenRouter Blog OpenRouter Blog
-Securing the inference supply chain: how OpenRouter tests and audits providers
-Introducing stronger safeguards for your data on OpenRouter. We now test every endpoint for signs of prompt retention and model swaps. Our new Verified ZDR tier adds independent verification of providers' data retention practices, and trusted execution environment (TEE) endpoints let you run models on hardware where the provider can't read your prompts.
+Scaling Batch API: reliable and half-price inference at scale
+Since our September beta, the OpenRouter Batch API has grown to 984.6M requests and 3.10T tokens across 137 models, with webhooks, paginated results, image generation, multimodal inputs, and large-scale BYOK support. Across 434,687 recent Gemini batch jobs, 99.2% finished in under an hour.
 OpenRouter is Joining Stripe
 Surpassing Frontier Performance with Fusion
+Securing the inference supply chain: how OpenRouter tests and audits providers
+Introducing stronger safeguards for your data on OpenRouter. We now test every endpoint for signs of prompt retention and model swaps. Our new Verified ZDR tier adds independent verification of providers' data retention practices, and trusted execution environment (TEE) endpoints let you run models on hardware where the provider can't read your prompts.
 Provider canary testing
 Zero data retention and data policies are set out in our provider agreements. We also test whether providers adhere to them, with canary probes and fingerprinting on every endpoint, ZDR or not.
 Provider security transparency on OpenRouter
@@ -19,8 +21,6 @@ Pairing Gemini 4 Neon, Nano Banana 3, and Claude Fable 5.2 for Better Landing Pa
 When you ask one model to build a landing page, you usually get performative AI slop and generic layouts. Here is how we paired Gemini 4 Neon, Nano Banana 3, and Claude Fable 5.2 inside one agent via OpenRouter MCP, the prompt we used for a physical product, and how to iterate on it with your own taste.
 Subagents: How They Work and When They Save Money
 If your agent reads a lot of pages or calls a lot of tools, all of that text ends up in your main model's context. You pay the main model's price for every token of it. Subagents help by letting your main model hand that reading to a cheaper model. The cheaper model, called the worker, does the job in its own context and sends back only the answer. Your main model, called the orchestrator, never reads the pages.
-What Are Claude Skills, and How Do They Work?
-Most teams have instructions they want a model to follow every time, such as a release-notes format or the fields their billing system expects. Paste them all into the system prompt, and you send every one of those tokens on every request, even when the user asks about something else. Claude skills avoid that. A skill is a folder of instructions, reference files and scripts that Claude loads only when a task matches it. Until then, the model sees only the skill's name and a short description.
 View all posts RSS
 OpenRouter is Joining Stripe
 Surpassing Frontier Performance with Fusion

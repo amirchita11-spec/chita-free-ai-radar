@@ -41,7 +41,7 @@ AI Gateway
 Menu
 Ask AI about this page
 AI Gateway Pricing
-Copy for LLM View Markdown
+Copy for LLM View Markdown Ask AI about this page
 AI Gateway charges no markup and no platform fee on tokens. You pay the provider's list price on a pay-as-you-go basis. Purchase AI Gateway Credits and Vercel automatically deducts charges from your balance.
 Free and paid tiers
 Every Vercel team account gets access to both a free tier and a paid tier for AI Gateway Credits. For the paid tier, AI Gateway provides tokens with zero markup, including when you bring your own key.

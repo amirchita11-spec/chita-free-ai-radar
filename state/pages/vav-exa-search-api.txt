@@ -15,6 +15,7 @@ Library Structured data for your agents
 [ Integrations ]
 Exa Connect Access third-party data providers
 MCP Web search for your AI tools
+All Integrations Use Exa in your frameworks and apps
 [ Use cases ]
 GTM Account and contact intelligence
 Coding Code and documentation context
@@ -34,6 +35,7 @@ Customers How top teams are using Exa
 Webinars Learn from Exa and our community
 Partners Partner with Exa
 For Startups Credits to build on Exa
+For Open Source Sponsorships for maintainers
 Demos See Exa in action
 About Our story and team
 [ More ]
@@ -42,7 +44,7 @@ Research
 Brand
 Contact us
 [Featured]
-Introducing Exa 3.1
+Exa Snapshot is Generally Available
 Read Article
 Sign in Contact sales Sign up API Dashboard
 Products
@@ -60,6 +62,7 @@ Library Structured data for your agents
 [ Integrations ]
 Exa Connect Access third-party data providers
 MCP Web search for your AI tools
+All Integrations Use Exa in your frameworks and apps
 [ Use cases ]
 GTM Account and contact intelligence
 Coding Code and documentation context
@@ -78,6 +81,7 @@ Customers How top teams are using Exa
 Webinars Learn from Exa and our community
 Partners Partner with Exa
 For Startups Credits to build on Exa
+For Open Source Sponsorships for maintainers
 Demos See Exa in action
 About Our story and team
 [ More ]
@@ -115,8 +119,8 @@ Usage alerts
 Standard email support
 Third-party data sources in Exa Agent
 Growth
-$1k /mo, billed annually
-Paid upfront as prepaid credits. Built for growing teams
+$1k /mo or $10k/yr
+Month to month or annual prepaid credits. Built for growing teams
 For Teams
 Upgrade to Growth
 Everything in Developer, plus:
@@ -197,7 +201,7 @@ Get started
 Add Zero Data Retention with a Growth plan
 Upgrade to Growth directly from your dashboard. Enable zero retention of queries and results on supported products.
 Zero Data Retention on supported products
-Paid annually upfront, as prepaid credits
+$1k/mo or $10k/yr, as prepaid credits
 50 Search QPS
 Upgrade now ZDR docs FAQs
 Zero Data Retention FAQ
@@ -327,6 +331,7 @@ Lite Search Auto Search Deep Search Contents Monitors Answer
 Base price, with up to 10 results (per 1k requests) $4 $7 $12 $1 /1k pages $2 $5
 Cost per additional result above 10 (per 1k results) $1 $1 $1 - $1 -
 AI page summaries (per 1k pages) - $1 $1 $1 $1 -
+See what common workloads cost in Exa API pricing explained , and how these rates compare with other providers in search API pricing compared .
 Agent pricing
 By default, Agent uses effort: auto. Compute and tool usage scale to the task. Choose a fixed effort mode for predictable per-request pricing.
 For request parameters, run lifecycle events, and examples, see the Agent docs .
