@@ -391,7 +391,7 @@ export function manualValue(c: Candidate, copies = 0, now = new Date()): number 
   const base: Record<string, number> = { api_key: 40, cloud_credit: 35, tool_app: 25, student: 15, course: 10, unknown: 10 };
   let v = base[c.kind ?? "unknown"] ?? 10;
   if (c.category === "always_free") v += 20; else if (c.category === "monthly_credit") v += 15;
-  const usd = Math.max(0, ...[...`${c.title_fa} ${c.what_you_get_fa}`.replace(/,/g, "").matchAll(/\$\s?(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s?(?:دلار|USD|\$)/gi)].map((m) => Number(m[1] ?? m[2] ?? 0)));
+  const usd = Math.max(0, ...[...`${c.title_fa} ${c.what_you_get_fa}`.replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/,/g, "").matchAll(/\$\s?(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s?(?:دلار|USD|\$)/gi)].map((m) => Number(m[1] ?? m[2] ?? 0)));
   v += Math.min(20, usd / 5);
   v += Math.min(10, copies * 2);
   if (c.badge === "red") v -= 30;
