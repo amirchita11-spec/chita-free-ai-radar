@@ -129,7 +129,7 @@ test("fix 4: an unknown card line after the deep read and the search goes to «�
   assert.equal(tested.requirements!.intl_card, "no"); assert.equal(tested.manual_test, undefined); assert.equal(tested.tested, true);
   assert.ok(!tested.gate_missing!.some((x) => x.includes("کارت بین‌المللی")));
   const t = renderCard32(tested, applyCardRules(tested, { title: "", text: "", url: "" }, false).card!);
-  assert.match(t, /آزموده‌شده توسط ما: .*24 December 2026/); assert.match(t, /کارت بین‌المللی: نه \(آزموده‌شده توسط ما\)/);
+  assert.match(t, /آزموده شده: آزموده‌شده توسط ما، ۳ دی ۱۴۰۵/); assert.match(t, /کارت بین‌المللی: نه \(آزموده‌شده توسط ما، ۳ دی ۱۴۰۵\)/);
   // value order: a key card with dollars above a course; a red badge below
   assert.ok(manualValue(base({ kind: "api_key", what_you_get_fa: "۲۰ دلار اعتبار $20" })) > manualValue(base({ kind: "course" })));
   assert.ok(manualValue(base({ kind: "api_key", badge: "red" })) < manualValue(base({ kind: "api_key" })));

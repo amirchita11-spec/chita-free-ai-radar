@@ -9,7 +9,7 @@ import { fencePost } from "./safety.js";
 import { preDrop } from "./safety.js";
 import { screenBatch, type ScreenOut } from "./screen.js";
 import type { AiItem, Candidate, Reject } from "./types.js";
-import { deepenCard, emptyDepth, withGate, withReview, type DepthSummary, type PageReader } from "./depth.js";
+import { applyManualTests, deepenCard, emptyDepth, withGate, withReview, type DepthSummary, type ManualTest, type PageReader } from "./depth.js";
 import type { OfficialSearch } from "./search.js";
 import { mergeBetter } from "./better.js";
 
@@ -101,7 +101,7 @@ export interface RunAiOptions {
    * the caller's fetch keeps the per-domain pause and rule 7; each read is one request in the daily cap. */
   terms?: { fetch: (url: string) => Promise<{ html: string; url: string } | null>; max: number };
   /** س-۱۱۸: deep reads (up to 3 official pages, browser for thin pages) + targeted in-domain searches; replaces terms */
-  depth?: { reader: PageReader; search?: OfficialSearch | null; max: number; perCard: number; maxPages?: number };
+  depth?: { reader: PageReader; search?: OfficialSearch | null; max: number; perCard: number; maxPages?: number; /** س-۱۲۱: our manual facts (e.g. the offer's own page) applied before the deep read */ manual?: ManualTest[] };
   /** س-۱۲۰ (Q78): stored cards read deeply, a few a run, only when the previous and this run were calm */
   stored?: { cards: { key: string; card: Candidate }[]; max: number; prevCalm: boolean };
   /** S-094: receives the chain's per-request audit at the end of the run. */
@@ -254,6 +254,7 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
       const ds = (sum.depth ??= emptyDepth());
       let n = 0;
       for (let i = 0; i < candidates.length && n < o.depth.max; i++) {
+        if (o.depth.manual?.length) candidates[i] = applyManualTests(candidates[i]!, o.depth.manual);
         if (!candidates[i]!.official_url) continue;
         n++;
         try { candidates[i] = await deepenCard(candidates[i]!, { chain, reader: o.depth.reader, search: o.depth.search, searchPerCard: o.depth.perCard, maxPages: o.depth.maxPages }, ds); }

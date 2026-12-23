@@ -105,7 +105,17 @@ export interface Candidate {
   /** س-۱۲۰ fix 4: the international-card line is still unknown after the deep read and the search → private «آزمون دستی» */
   manual_test?: boolean;
   /** س-۱۲۰ fix 4: our own manual test results («آزموده‌شده توسط ما» with the date) */
-  tested_by_us?: { at: string; field: string; v: Check; note?: string }[];
+  tested_by_us?: { at: string; field: string; v: string; note?: string }[];
+  /** س-۱۲۱ fixes 4–5: how the credit is really claimed, the system needed, blocked regions, which VPN country works,
+   * whether inputs are used for training, the credit test; each from an official quote (terms) or our manual test */
+  info?: Partial<Record<InfoKey, { v: string; src: "terms" | "manual"; quote?: string; url?: string; at?: string }>>;
+  /** س-۱۲۱: notes under the guide from our manual test (required form fields, optional steps) */
+  guide_notes?: string[];
+  /** س-۱۲۱: cannot be tested by us (current students only, or a region we cannot reach): out of the manual-test list */
+  untestable?: string;
+  /** س-۱۲۱ fixes 1 and 3: why the code changed the kind or the category (no external API address; limited stock) */
+  kind_note?: string;
+  category_note?: string;
   /** س-۱۲۰ (Q78): when the stored card was last deep-read */
   deep_at?: string;
   sources: string[];
@@ -116,6 +126,7 @@ export interface Candidate {
 
 export type OfferKind = "api_key" | "tool_app" | "cloud_credit" | "student" | "course" | "unknown";
 export type Access = "api" | "web" | "mobile" | "extension";
+export type InfoKey = "claim_route" | "os_required" | "blocked_regions" | "vpn_works" | "data_training" | "credit_test";
 export type Check = "yes" | "no" | "unchecked";
 export interface KeyInfo { where: string | null; base_url: string | null; model: string | null; openai_compatible: Check }
 export interface Requirements { intl_card: Check; foreign_phone: Check; edu_email: Check; docs_upload: Check; region_only: Check }

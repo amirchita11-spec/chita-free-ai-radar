@@ -10,7 +10,7 @@ import type { Candidate } from "../src/ai/types.js";
 
 const NOW = new Date("2026-12-21T10:00:00Z"); // 13:30 Tehran
 // س-۱۱۸: a card that passes the completeness gate (what you get, official card answer, three official steps)
-const COMPLETE = { requirements: { intl_card: "no", foreign_phone: "unchecked", edu_email: "unchecked", docs_upload: "unchecked", region_only: "unchecked" }, guide_fa: ["a", "b", "c"], key_info: { where: "Console", base_url: "https://api.example/v1", model: "m-1", openai_compatible: "unchecked" }, evidence: { what_you_get_fa: "x", req_intl_card: "No credit card required", req_src_intl_card: "terms", guide: "g" } } as Partial<Candidate>;
+const COMPLETE = { requirements: { intl_card: "no", foreign_phone: "unchecked", edu_email: "unchecked", docs_upload: "unchecked", region_only: "unchecked" }, guide_fa: ["a", "b", "c"], key_info: { where: "Console", base_url: "https://api.example/v1", model: "m-1", openai_compatible: "unchecked" }, evidence: { what_you_get_fa: "x", req_intl_card: "No credit card required", req_src_intl_card: "terms", guide: "g", key_base_url: "base_url=\"https://api.example/v1\"" } } as Partial<Candidate>;
 const card = (p: Partial<Candidate>): Candidate => ({
   id: `c-${Math.random().toString(16).slice(2)}`, item_id: "i", title_fa: "", provider: "", official_url: null, category: "always_free", domains: [],
   what_you_get_fa: "", expires_at: null, conditions_fa: [], activity_rule_fa: "نامعلوم", needs_vpn: "unknown", phone: "unknown", phone_country: null,

@@ -21,6 +21,7 @@ import { appendHuntInbox, huntAvoid } from "./hunt/index.js";
 import { applyCardRules, cardText } from "./output/cards.js";
 import { guardReason, type GuardReason } from "./output/review.js";
 import { hasVaultKey, seal, unseal } from "./lib/vault.js";
+import { LEAD_PATH, leadReport, loadBenchmark, readRaw, sourceLatency } from "./lead.js";
 
 export const AI_QUEUE_PATH = "state/ai-queue.json";
 export const OFFERS_PATH = "state/offers.json";
@@ -185,6 +186,19 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
       const prevQ = await readJson<{ items: AiItem[] }>(o.dataDir, AI_QUEUE_PATH, { items: [] });
       const q = updateQueue(prevQ.items, r.items.map((i) => toAiItem(i, srcById)), start);
       let queue = q.queue;
+      // س-۱۲۱ (ت): benchmark channels are only a yardstick: their posts never become cards
+      const bench = hasVaultKey(secret) ? await loadBenchmark(o.dataDir, secret!) : new Set<string>();
+      const benchSkipped = queue.filter((i) => bench.has(i.source_id)).length;
+      if (benchSkipped) queue = queue.filter((i) => !bench.has(i.source_id));
+      if (bench.size) {
+        const rows = await readRaw(o.dataDir, 8, start);
+        const lead = leadReport(rows, bench);
+        // public status carries counts only; the groups, times and sources stay in the sealed file
+        (status as unknown as Record<string, unknown>).lead = { at: start.toISOString(), groups: lead.groups, won: lead.won, pct: lead.pct, median_lead_min: lead.median_lead_min, median_win_min: lead.median_win_min, bench_items_skipped: benchSkipped };
+        const fsp = await import("node:fs/promises");
+        await fsp.mkdir(join2(o.dataDir, "state/review"), { recursive: true });
+        await fsp.writeFile(join2(o.dataDir, LEAD_PATH), seal({ at: start.toISOString(), lead, latency: sourceLatency(rows).slice(0, 60) }, secret!) + "\n", "utf8");
+      }
       const aiState = status.ai?.state ?? emptyAiState();
       // S-113: per-source count of posts dropped by the 7-day rule (post date), for the source reports
       for (const [id, n] of Object.entries(q.dropped_by_source ?? {})) { const y = ((aiState.yield ??= {})[id] ??= { screened: 0, free: 0, trial: 0, irrelevant: 0, dropped: 0, candidates: 0, duplicates: 0 }); y.too_old = (y.too_old ?? 0) + n; }
@@ -218,7 +232,7 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
           // س-۱۱۴: official terms/FAQ read for new cards, through the same polite net (per-domain pause, rule 7)
           terms: { max: o.chain.terms_reads_per_run ?? 0, fetch: async (u) => { if (!isPublicUrl(u)) return null; try { const r = await o.net.fetchText(u, { headers: { accept: "text/html" }, maxBytes: 1_000_000 }); return { html: r.text, url: r.url }; } catch { return null; } } },
           // س-۱۱۸: deep official reads (browser rung of the ladder for thin pages) and targeted in-domain searches (25/day)
-          ...((o.chain.depth_cards_per_run ?? 0) > 0 ? { depth: { reader: officialReader(o.net, o.ladder), max: o.chain.depth_cards_per_run!, perCard: o.chain.search_per_card ?? 3, maxPages: o.chain.depth_pages ?? 3,
+          ...((o.chain.depth_cards_per_run ?? 0) > 0 ? { depth: { reader: officialReader(o.net, o.ladder), max: o.chain.depth_cards_per_run!, perCard: o.chain.search_per_card ?? 3, maxPages: o.chain.depth_pages ?? 3, manual: index.manual,
             search: createOfficialSearch(o.env ?? process.env, (aiState.search_usage ??= {}), tehranDay(start)) } } : {}),
           ...(storedPick.length ? { stored: { cards: storedPick, max: storedMax, prevCalm } } : {}) });
         for (const d of res.stored_deepened ?? []) {

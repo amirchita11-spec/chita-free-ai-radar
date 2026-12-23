@@ -3879,6 +3879,33 @@
       "pause_ms": 5000,
       "max_requests": 2,
       "note_s113": "manager 2026-12-21: Reddit via the public Arctic Shift archive (no key, no login); daily 05:00 Tehran, at most 2 requests, >=5 s apart, 429 stops; 7-day rule by post date; Reddit link private only"
+    },
+    {
+      "id": "site-thatpromo",
+      "group": "be",
+      "type": "feed",
+      "collector": "feed",
+      "url": "https://that.promo/feed.xml",
+      "weight": 3,
+      "enabled": true,
+      "needs_bypass": false,
+      "added": "س-۱۲۱: first public listing of an offer lost to a benchmark channel (2026-12-24)"
+    },
+    {
+      "id": "site-aiyangmaozhan",
+      "group": "be",
+      "type": "web_page",
+      "collector": "web_list",
+      "url": "https://aiyangmaozhan.com/",
+      "weight": 2,
+      "enabled": true,
+      "needs_bypass": false,
+      "relay_hub": true,
+      "max_items": 100,
+      "link_patterns": [
+        "^https://aiyangmaozhan\\.com/offer/[^/?#]+$"
+      ],
+      "added": "س-۱۲۱: gathers posts from official and community accounts (2026-12-24)"
     }
   ]
 }

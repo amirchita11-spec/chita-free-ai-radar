@@ -51,12 +51,13 @@ const search = createOfficialSearch(process.env, (state.search_usage ??= {}), te
 console.log(`search keys: tinyfish ${search.keys.tinyfish}, tavily ${search.keys.tavily}`);
 const officialHosts = [...new Set(cfg.sources.filter((x) => x.group === "vav").flatMap((x) => [x.provider ?? "", hostOf(x.url) ?? ""]).filter(Boolean))];
 let audit: unknown[] = [];
+const manual = await loadManualTests(dataDir, secret!);
 const res = await runAi({
   onAudit: (a) => { audit = a.map((x) => ({ tag: x.tag, stage: x.stage, service: x.service, status: x.status, outcome: x.outcome, chars: x.chars })); },
   cfg: { ...chain, dedupe_before_ai: false }, env: process.env, queue: items, state, ctx: { stripParams: cfg.settings.strip_params, officialHosts, now: new Date() }, persianSources: new Set(),
   terms: { max: ids.size, fetch: async (u) => { if (!isPublicUrl(u)) return null; try { const r = await net.fetchText(u, { headers: { accept: "text/html" }, maxBytes: 1_000_000 }); return { html: r.text, url: r.url }; } catch { return null; } } },
   // س-۱۱۸: the same deep reads and targeted searches as the hourly run (search usage counted in the shared daily cap)
-  depth: { reader: officialReader(net, ladder), max: ids.size, perCard: chain.search_per_card ?? 3, maxPages: chain.depth_pages ?? 3, search },
+  depth: { reader: officialReader(net, ladder), max: ids.size, perCard: chain.search_per_card ?? 3, maxPages: chain.depth_pages ?? 3, search, manual },
 });
 await ladder.close();
 const sens = parseSensitive(secret);
@@ -68,7 +69,6 @@ try {
     try { for (const x of (unseal<{ cards: { candidate: Candidate }[] }>(l, secret!).cards ?? [])) if (ids.has(x.candidate.item_id)) prior.set(x.candidate.item_id, [...(prior.get(x.candidate.item_id) ?? []), x.candidate]); } catch { /* skip */ }
   }
 } catch { /* none yet */ }
-const manual = await loadManualTests(dataDir, secret!);
 // س-۱۲۰: every merged card is re-checked under today's rules first (a quote that no longer holds goes back to «بررسی نشده»)
 const finish = (c0: Candidate) => { const c = recheckRequirements(offerPageFix(c0)).card; return withGate(withReview(manual.length ? applyManualTests(c, manual) : c)); };
 const merged: { c: Candidate; kept: "fresh" | "merged" | "earlier" }[] = [];
