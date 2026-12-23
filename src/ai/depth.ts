@@ -449,7 +449,8 @@ export function applyManualTests(c0: Candidate, tests: ManualTest[]): Candidate 
   const ev: Record<string, string> = { ...(c.evidence ?? {}) };
   const info = { ...(c.info ?? {}) };
   const notes = [...(c.guide_notes ?? [])];
-  let guide = [...(c.guide_fa ?? [])];
+  // marks come only from the manual results of this pass (an older mark on a step that moved is cleared)
+  let guide = (c.guide_fa ?? []).map((g) => g.replace(/\s*\(اختیاری\)$/, ""));
   const done: NonNullable<Candidate["tested_by_us"]> = [];
   for (const t of [...mine].sort((a, b) => a.at.localeCompare(b.at))) {
     const label = testedLabel(t.at);
