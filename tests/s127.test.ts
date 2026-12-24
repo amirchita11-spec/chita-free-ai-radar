@@ -69,3 +69,19 @@ test("س-۱۲۷: the official link must be the company's own site (a deals site,
   assert.equal(officialHostFits({ provider: "Grok", official_url: "https://www.nodeseek.com/post-1" }), false);
   assert.equal(officialHostFits({ provider: "Acme", official_url: null }), false);
 });
+
+test("س-۱۲۷: a key whose API address is on another company's site does not pass the gate; site filters and feed", async () => {
+  const { gateMissing } = await import("../src/ai/depth.js");
+  const k = (base_url: string) => base({ kind: "api_key", provider: "freellm.net", official_url: "https://freellm.net/docs", guide_fa: ["a", "b", "c"], guide_official: true, evidence: { what_you_get_fa: "x", guide: "g" }, key_info: { where: "Console", base_url, model: "m-1", openai_compatible: "yes" } });
+  assert.ok(gateMissing(k("https://proxy.otherbroker.com/v1")).includes("نشانی اتصال روی سایت دیگری است"));
+  assert.ok(!gateMissing(k("https://api.freellm.net/v1")).includes("نشانی اتصال روی سایت دیگری است"));
+  const { buildSite } = await import("../src/site/index.js");
+  const cards = [withGate(base({ item_id: "a", kind: "tool_app", title_fa: "اعتبار در برنامه", domains: ["coding"] })), withGate(base({ item_id: "w", section: "warning", title_fa: "هشدار واسطه" })),
+    withGate(base({ item_id: "c", kind: "cloud_credit", title_fa: "اعتبار ابری", requirements: { ...UNCHECKED_REQ, intl_card: "yes" }, evidence: { req_intl_card: "A credit card is required", req_src_intl_card: "terms" } }))];
+  const f = buildSite(cards, new Date("2026-12-24T17:00:00Z"));
+  assert.match(f["theme.css"]!, /--main:/); assert.match(f["index.html"]!, /var\(--main\)/);
+  assert.match(f["index.html"]!, /آفرهای کارت‌دار را نشان نده/); assert.match(f["index.html"]!, /آفرهای فیلترشکن‌دار را نشان نده/); assert.match(f["index.html"]!, /آفرهای شماره‌ی خارجی‌دار را نشان نده/);
+  assert.match(f["index.html"]!, /data-type="cloud_hosting"[^>]*data-card="1"/);
+  assert.match(f["index.html"]!, /<html lang="fa" dir="rtl">/);
+  const feed = JSON.parse(f["data.json"]!); assert.equal(feed.count, 2, "warnings stay out of the feed"); assert.match(feed.updated_at, /^2026-12-24T/);
+});

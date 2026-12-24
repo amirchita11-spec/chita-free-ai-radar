@@ -444,6 +444,8 @@ export function officialHostFits(c: Pick<Candidate, "provider" | "official_url">
   const label = host.split(".").slice(-2, -1)[0] ?? "";
   return words.some((w) => flat.includes(w)) || (label.length >= 3 && words.join("").includes(label));
 }
+function siteOf(u: string | null | undefined): string { try { return new URL(u ?? "").hostname.toLowerCase().split(".").slice(-2).join("."); } catch { return ""; } }
+export function sameSite(a: string | null | undefined, b: string | null | undefined): boolean { const x = siteOf(a); return !!x && x === siteOf(b); }
 export function gateMissing(c: Candidate): string[] {
   const m: string[] = [];
   if (!officialHostFits(c)) m.push("صفحه‌ی رسمی خود شرکت");
@@ -455,6 +457,8 @@ export function gateMissing(c: Candidate): string[] {
   // س-۱۲۷: the three steps must come from an official page (a channel's or a list's steps do not count)
   if (!((c.guide_fa ?? []).length >= 3 && !!ev.guide && !!c.guide_official)) m.push("سه قدم راهنمای رسمی");
   if (c.kind === "api_key") { if (!c.key_info?.base_url) m.push("نشانی اتصال"); if (!c.key_info?.model) m.push("اسم دقیق مدل"); }
+  // س-۱۲۷: a key whose API address sits on another company's site (a relay) never passes as the company's own key
+  if (c.kind === "api_key" && c.key_info?.base_url && !sameSite(c.key_info.base_url, c.official_url) && !officialHostFits({ provider: c.provider, official_url: c.key_info.base_url })) m.push("نشانی اتصال روی سایت دیگری است");
   // س-۱۲۱ fix 3: a card marked «ناتمام» never passes the gate
   if (c.consistency_issues?.length || c.missing_required?.length) m.push("رفع «ناتمام»");
   return m;
