@@ -194,7 +194,7 @@ export function applyDeep(c: Candidate, raw: unknown, pages: Page[]): { card: Ca
     const k0: KeyInfo = { where: null, base_url: null, model: null, openai_compatible: "unchecked", ...(c.key_info ?? {}) };
     for (const f of ["where", "base_url", "model"] as const) {
       if (k0[f]) continue;
-      const x = o.key?.[f]; const v = str(x?.v); const q = str(x?.evidence); const p = pageOf(pages, q, x?.url);
+      const x = o.key?.[f]; const v = f === "base_url" ? cleanApiAddress(str(x?.v)) ?? undefined : str(x?.v); const q = str(x?.evidence); const p = pageOf(pages, q, x?.url);
       if (!v || !p || !quoteInSource(v, p.text)) continue;
       if (f === "base_url" && !apiAddressShape(v)) continue; // س-۱۲۰ fix 3: a pricing, FAQ or front page is no API address
       k0[f] = v; ev[`key_${f}`] = q!; ev[`key_url_${f}`] = p.url; filled++;
@@ -445,7 +445,16 @@ export function manualTestDue(c: Candidate): boolean {
 }
 
 /** س-۱۲۰ fix 3: the shape of a real API address (not a pricing, FAQ, docs or front page). */
+/** س-۱۲۶ (manager 2026-12-24 19:47): an API address is stored clean: no spaces, no zero-width marks, no punctuation
+ * stuck to either end (Persian or Latin comma, full stop, semicolon, colon, brackets, quotes). */
+export function cleanApiAddress(u: string | null | undefined): string | null {
+  if (!u) return null;
+  let v = u.replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, "").trim();
+  v = v.replace(/^[\s،,.;:؛()[\]{}<>«»"'`]+/, "").replace(/[\s،,.;:؛()[\]{}<>«»"'`]+$/, "");
+  return /^https:\/\/[^\s]+$/.test(v) ? v : null;
+}
 export function apiAddressShape(u: string): boolean {
+  if (cleanApiAddress(u) !== u) return false;
   let x: URL;
   try { x = new URL(u); } catch { return false; }
   if (x.protocol !== "https:") return false;
@@ -670,6 +679,8 @@ export function normalizeCard(c0: Candidate): Candidate {
     c.key_info = null;
     for (const k of Object.keys(ev)) if (/^key_(?:base_url|model|where|url_|src_)/.test(k)) delete ev[k];
   }
+  // س-۱۲۶: every stored API address is cleaned; one that is not a clean https address is dropped («بررسی نشده»)
+  if (c.key_info?.base_url) { const b = cleanApiAddress(c.key_info.base_url); c.key_info = { ...c.key_info, base_url: b }; if (!b) { delete ev.key_base_url; delete ev.key_url_base_url; delete ev.key_src_base_url; } }
   if (c.key_info) {
     const k: KeyInfo = { ...c.key_info };
     if (k.model && !isModelId(k.model)) { ev.key_model_display = k.model; k.model = null; delete ev.key_model; }
