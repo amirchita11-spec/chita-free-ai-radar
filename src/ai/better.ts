@@ -40,7 +40,7 @@ function rankKey(c: Candidate, f: "where" | "base_url" | "model"): number {
   const ev = evOf(c);
   return ev[`key_${f}`] && ev[`key_url_${f}`] ? 3 : ev[`key_${f}`] ? 2 : 1;
 }
-function rankGuide(c: Candidate): number {
+export function rankGuide(c: Candidate): number {
   const g = c.guide_fa ?? [];
   if (g.length >= 3 && c.guide_official && evOf(c).guide) return 3;
   return g.length ? 1 : 0;

@@ -7,6 +7,10 @@ on:
       ids:
         description: "Comma-separated item ids (max 20)"
         required: true
+      guide_diag:
+        description: "س-۱۲۴: sealed guide-only diagnostic (1 = on)"
+        required: false
+        default: "0"
 permissions:
   contents: write
   actions: read
@@ -38,6 +42,7 @@ jobs:
       - run: node dist/src/rework.js
         env:
           REWORK_IDS: ${{ inputs.ids }}
+          REWORK_GUIDE_DIAG: ${{ inputs.guide_diag }}
           RADAR_AI_BUDGET_MS: "900000"
           RADAR_DATA_DIR: data-branch
           RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}
