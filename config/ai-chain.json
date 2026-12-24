@@ -103,7 +103,17 @@
   "_note_s109": "س-۱۰۹ (manager, 2026-12-20): temperature 0; extract_batch_size 5 and dedupe_before_ai on, both behind the go-live 30-sample test (ai_enabled stays false until it passes). daily_stop_ratio 0.8: the whole AI step stops for the day at 80% of the lower of the official free daily limit (read from the official page on the day; null = not published there) and our own cap (450). review_only_hours 24: cards only in the private encrypted review list. Go-live test run 50552750262 (2026-12-20) FAILED (rule 4: 1/2, rule 6: 0/1), so per the manager's order the AI stays off and batch and dedupe are back off.",
   "terms_reads_per_run": 3,
   "search_hourly_cap": 15,
-  "complete": { "gemini_per_day": 40, "gemini_under": 320, "searches_per_day": 10, "cards_per_run": 8, "runs_per_day": 3 },
+  "complete": {
+    "gemini_per_day": 40,
+    "gemini_under": 320,
+    "searches_per_day": 10,
+    "cards_per_run": 8,
+    "runs_per_day": 3,
+    "find": {
+      "searches_per_day": 5,
+      "cards_per_run": 25
+    }
+  },
   "depth_cards_per_run": 3,
   "depth_pages": 3,
   "search_per_card": 3,

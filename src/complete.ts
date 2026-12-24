@@ -15,6 +15,8 @@ import { emptyAiState, type AiState } from "./ai/index.js";
 import { mergeBetter } from "./ai/better.js";
 import { recheckRequirements } from "./ai/details.js";
 import { gateCounts, pickForCompletion } from "./ai/complete.js";
+import { emptyFindStats, findOfficial, pickForFinding, type FindStats } from "./ai/findofficial.js";
+import { SearchStop } from "./ai/search.js";
 import { hasVaultKey, seal } from "./lib/vault.js";
 
 const dataDir = process.env.RADAR_DATA_DIR ?? "data-branch";
@@ -27,7 +29,7 @@ const cc = chainCfg.complete ?? { gemini_per_day: 40, gemini_under: 320, searche
 const statusPath = join(dataDir, "state/status.json");
 const status = JSON.parse(await readFile(statusPath, "utf8")) as { ai?: { state?: AiState }; complete?: unknown };
 const state: AiState = JSON.parse(JSON.stringify(status.ai?.state ?? emptyAiState()));
-type CU = { runs: number; tried: number; completed: number; gemini: number; searches: number; by_type: Record<string, { tried: number; completed: number }> };
+type CU = { runs: number; tried: number; completed: number; gemini: number; searches: number; by_type: Record<string, { tried: number; completed: number }>; find?: FindStats };
 const cuAll = ((state as { complete_usage?: Record<string, CU> }).complete_usage ??= {});
 const cu: CU = (cuAll[day] ??= { runs: 0, tried: 0, completed: 0, gemini: 0, searches: 0, by_type: {} });
 
@@ -46,6 +48,24 @@ const net = createNet(cfg.settings.min_domain_interval_ms);
 const ladder = createLadder(net, { browser: createBrowserRung(), solver: createSolverRung(dockerSolverDeps(net)) }, cfg.settings.bypass_budget_ms);
 const reader = officialReader(net, ladder);
 const ds = emptyDepth();
+// س-۱۲۸ (answer 90): first find the company's own page for cards whose link is not official. Links first (no search);
+// a search only when no link was found, at most 5 a day out of the queue's 10. No Gemini here.
+const fc = chainCfg.complete?.find ?? { searches_per_day: 5, cards_per_run: 25 };
+const fst: FindStats = (cu.find ??= emptyFindStats());
+const runFind = emptyFindStats();
+let findStopped = "";
+for (const o of pickForFinding(index.offers)) {
+  if (runFind.tried >= fc.cards_per_run) break;
+  const canSearch = fst.searches + runFind.searches < Math.min(fc.searches_per_day, cc.searches_per_day) && search.left() > 0;
+  if (o.card.find_links_done && !canSearch) continue;
+  try {
+    o.card = withGate(withReview(recheckRequirements(await findOfficial(o.card, reader, search, canSearch, runFind, now)).card));
+  } catch (err) {
+    if (err instanceof SearchStop) { findStopped = err.message; break; }
+    throw err;
+  }
+}
+fst.tried += runFind.tried; fst.searches += runFind.searches; fst.by_link += runFind.by_link; fst.by_search += runFind.by_search; fst.not_found += runFind.not_found;
 const picks = pickForCompletion(index.offers, now);
 let stopped = "";
 let tried = 0;
@@ -79,6 +99,7 @@ await writeFile(join(dataDir, AI_OFFERS_PATH), seal({ at: now.toISOString(), off
 // the shared caps hold across runs: usage, searches, the queue's own counts; plus a counts-only summary
 const st = JSON.parse(await readFile(statusPath, "utf8")) as Record<string, unknown> & { ai?: { state?: AiState } };
 if (st.ai?.state) { st.ai.state.usage = state.usage; st.ai.state.search_usage = state.search_usage; (st.ai.state as { complete_usage?: unknown }).complete_usage = cuAll; }
-st.complete = { at: now.toISOString(), tried, stopped: stopped || null, today: cu, gate_before: { passed: before.passed, one_missing: before.one_missing }, gate_after: { live: after.live, passed: after.passed, one_missing: after.one_missing, by_type: after.by_type }, search_yield: ds.search_yield ?? {}, pages_read: ds.pages_read, ai_calls: ds.ai_calls };
+st.complete = { at: now.toISOString(), tried, find_run: runFind, find_stopped: findStopped || null, stopped: stopped || null, today: cu, gate_before: { passed: before.passed, one_missing: before.one_missing }, gate_after: { live: after.live, passed: after.passed, one_missing: after.one_missing, by_type: after.by_type }, search_yield: ds.search_yield ?? {}, pages_read: ds.pages_read, ai_calls: ds.ai_calls };
 await writeFile(statusPath, JSON.stringify(st, null, 2) + "\n", "utf8");
+console.log(`find official: tried ${runFind.tried}, by link ${runFind.by_link}, by search ${runFind.by_search}, searches ${runFind.searches} (today ${fst.searches}/${fc.searches_per_day}), not found ${runFind.not_found}${findStopped ? `, stopped ${findStopped}` : ""}`);
 console.log(`complete: tried ${tried}, completed today ${cu.completed}/${cu.tried}, gemini today ${gem()} (queue ${cu.gemini}/${cc.gemini_per_day}), searches queue ${cu.searches}/${cc.searches_per_day}, gate passed ${before.passed} → ${after.passed} of ${after.live}, one missing ${after.one_missing}, stopped ${stopped || "no"}`);

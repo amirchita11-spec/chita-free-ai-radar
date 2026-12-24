@@ -34,6 +34,10 @@ export interface Candidate {
   title_fa: string;
   provider: string;
   official_url: string | null;
+  /** س-۱۲۸: tries of the «find the official page» step, whether its link step ran, and how a page was found. */
+  find_official_tries?: number;
+  find_links_done?: boolean;
+  official_found?: { how: "link" | "search"; at: string; from?: string };
   category: Category | "unknown";
   domains: Domain[];
   what_you_get_fa: string;

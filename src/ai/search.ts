@@ -83,6 +83,41 @@ export function createOfficialSearch(env: Record<string, string | undefined>, us
       }
       return null;
     },
+    /** س-۱۲۸ (answer 90): one search with no domain limit, only to find a company's own site; every hit is checked in
+     * code by the caller (the domain must fit the company and the offer must be on the page). Same cap and counter. */
+    async searchOpen(query: string, purpose: string): Promise<SearchAnswer | null> {
+      if ((usage[day] ?? 0) >= cap) throw new SearchStop(`daily search cap ${cap} reached`);
+      const keep = (hits: SearchHit[]) => hits.filter((h) => { try { return new URL(h.url).protocol === "https:" && isPublicUrl(h.url); } catch { return false; } }).slice(0, 5);
+      if (tf && !tfDown) {
+        usage[day] = (usage[day] ?? 0) + 1;
+        try {
+          const q = new URLSearchParams({ query, purpose: purpose.slice(0, 300) });
+          const r = await http(`${TINYFISH}?${q}`, { method: "GET", headers: { "X-API-Key": tf, accept: "application/json" } });
+          if (r.status === 402 || r.status === 429) { tfDown = true; log.push(`tinyfish ${r.status}`); }
+          else if (r.status >= 200 && r.status < 300) {
+            const res = ((r.json as { results?: { url?: string; title?: string; snippet?: string }[] })?.results ?? []).map((x) => ({ url: String(x.url ?? ""), title: String(x.title ?? ""), snippet: String(x.snippet ?? "") }));
+            log.push(`tinyfish open ok ${res.length}`);
+            return { hits: keep(res), engine: "tinyfish" };
+          } else log.push(`tinyfish ${r.status}`);
+        } catch { log.push("tinyfish error"); }
+        // one search per card: no second engine when the first one was paid for and answered nothing usable
+        return null;
+      }
+      if (tv && !tvDown) {
+        usage[day] = (usage[day] ?? 0) + 1;
+        try {
+          const r = await http(TAVILY, { method: "POST", headers: { authorization: `Bearer ${tv}`, "content-type": "application/json" }, body: JSON.stringify({ query, max_results: 5, search_depth: "basic", topic: "general" }) });
+          if (r.status === 402 || r.status === 429 || r.status === 432 || r.status === 433) { tvDown = true; log.push(`tavily ${r.status}`); return null; }
+          if (r.status >= 200 && r.status < 300) {
+            const res = ((r.json as { results?: { url?: string; title?: string; content?: string }[] })?.results ?? []).map((x) => ({ url: String(x.url ?? ""), title: String(x.title ?? ""), snippet: String(x.content ?? "") }));
+            log.push(`tavily open ok ${res.length}`);
+            return { hits: keep(res), engine: "tavily" };
+          }
+          log.push(`tavily ${r.status}`);
+        } catch { log.push("tavily error"); }
+      }
+      return null;
+    },
   };
 }
 export type OfficialSearch = ReturnType<typeof createOfficialSearch>;
