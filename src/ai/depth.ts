@@ -154,10 +154,6 @@ function pageOf(pages: Page[], quote: string | null, url: unknown): Page | null 
 }
 
 export type ExtraKey = "partner_schools";
-/** س-۱۲۴ (Q85 a): one diagnostic run for card 9 only; records the guide fields of each deep-read answer. Off unless set. */
-export interface GuideDiag { item_id: string; ai_guide: string[] | null; ai_guide_evidence: string | null; ai_guide_url: string | null; quote_found_on_page: string | null; route: string | null; old_guide: string[]; old_official: boolean; old_off_route: boolean; tried: boolean; applied: boolean; removed_command?: number; removed_multi?: number; safe_steps?: string[]; new_follows_route?: boolean | null }
-let guideDiag: ((d: GuideDiag) => void) | null = null;
-export function setGuideDiag(f: ((d: GuideDiag) => void) | null): void { guideDiag = f; }
 /** Applies a deep-read answer: each value only with a quote found on one of the official pages (code-checked). Returns
  * how many fields it filled. */
 export function applyDeep(c: Candidate, raw: unknown, pages: Page[]): { card: Candidate; filled: number } {
@@ -225,15 +221,10 @@ export function applyDeep(c: Candidate, raw: unknown, pages: Page[]): { card: Ca
   const gq = str(o.guide_evidence); const gp = pageOf(pages, gq, o.guide_url);
   const routeV = info.claim_route?.v;
   const guideOffRoute = !!routeV && guide.length > 0 && !routeInGuide(routeV, guide.join("\n"), c.provider);
-  const dg: GuideDiag = { item_id: c.item_id, ai_guide: Array.isArray(o.guide_fa) ? (o.guide_fa as unknown[]).filter((x): x is string => typeof x === "string").slice(0, 8) : null, ai_guide_evidence: gq ?? null, ai_guide_url: str(o.guide_url) ?? null, quote_found_on_page: gp?.url ?? null, route: routeV ?? null, old_guide: [...guide], old_official: !!c.guide_official, old_off_route: guideOffRoute, tried: false, applied: false };
   if (gp && Array.isArray(o.guide_fa) && (!(c.guide_official && guide.length >= 3) || guideOffRoute)) {
-    const ss = safeSteps((o.guide_fa as unknown[]).filter((x): x is string => typeof x === "string").slice(0, 5));
-    const steps = ss.steps.map((x) => intlCardWording(x.replace(/^\s*[0-9۰-۹٠-٩]{1,2}\s*[.)\-:،]\s*/, "")));
-    const ok = steps.length >= 3 && !(guideOffRoute && !routeInGuide(routeV!, steps.join("\n"), c.provider));
-    Object.assign(dg, { tried: true, removed_command: ss.removed_command, removed_multi: ss.removed_multi, safe_steps: steps, new_follows_route: routeV ? routeInGuide(routeV, steps.join("\n"), c.provider) : null, applied: ok });
-    if (ok) { guide = steps; guide_url = gp.url; ev.guide = gq!; filled++; }
+    const steps = safeSteps((o.guide_fa as unknown[]).filter((x): x is string => typeof x === "string").slice(0, 5)).steps.map((x) => intlCardWording(x.replace(/^\s*[0-9۰-۹٠-٩]{1,2}\s*[.)\-:،]\s*/, "")));
+    if (steps.length >= 3 && !(guideOffRoute && !routeInGuide(routeV!, steps.join("\n"), c.provider))) { guide = steps; guide_url = gp.url; ev.guide = gq!; filled++; }
   }
-  guideDiag?.(dg);
   const out: Candidate = { ...c, what_you_get_fa: whatFa, requirements: req, extra_req: extra, key_info, ...(Object.keys(info).length ? { info } : {}), guide_fa: guide, ...(guide_url ? { guide_url } : {}), guide_official: (guide.length >= 3 && !!ev.guide) || c.guide_official, badge: computeBadge(req, c.needs_vpn), evidence: ev };
   // the code also fills student/regional lines from any official page sentence (no AI needed)
   return { card: fillFromPages(out, pages), filled };

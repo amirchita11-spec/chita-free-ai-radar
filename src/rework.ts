@@ -18,8 +18,7 @@ import { guardReason } from "./output/review.js";
 import { parseSensitive } from "./lib/sensitive.js";
 import { hasVaultKey, seal, unseal } from "./lib/vault.js";
 import { foldBetter, mergeBetter, offerPageFix } from "./ai/better.js";
-import { applyManualTests, withGate, withReview, setGuideDiag, routeInGuide, type GuideDiag } from "./ai/depth.js";
-import { rankGuide } from "./ai/better.js";
+import { applyManualTests, withGate, withReview } from "./ai/depth.js";
 import { loadManualTests } from "./radar.js";
 import type { Candidate } from "./ai/types.js";
 import { recheckRequirements } from "./ai/details.js";
@@ -53,10 +52,6 @@ console.log(`search keys: tinyfish ${search.keys.tinyfish}, tavily ${search.keys
 const officialHosts = [...new Set(cfg.sources.filter((x) => x.group === "vav").flatMap((x) => [x.provider ?? "", hostOf(x.url) ?? ""]).filter(Boolean))];
 let audit: unknown[] = [];
 const manual = await loadManualTests(dataDir, secret!);
-// س-۱۲۴ (Q85 a): guide-only diagnostic, sealed; deleted after the fix
-const diagOn = process.env.REWORK_GUIDE_DIAG === "1";
-const diag: GuideDiag[] = [];
-if (diagOn) setGuideDiag((d) => diag.push(d));
 const res = await runAi({
   onAudit: (a) => { audit = a.map((x) => ({ tag: x.tag, stage: x.stage, service: x.service, status: x.status, outcome: x.outcome, chars: x.chars })); },
   cfg: { ...chain, dedupe_before_ai: false }, env: process.env, queue: items, state, ctx: { stripParams: cfg.settings.strip_params, officialHosts, now: new Date() }, persianSources: new Set(),
@@ -78,8 +73,6 @@ try {
 const finish = (c0: Candidate) => { const c = recheckRequirements(offerPageFix(c0)).card; return withGate(withReview(manual.length ? applyManualTests(c, manual) : c)); };
 const merged: { c: Candidate; kept: "fresh" | "merged" | "earlier" }[] = [];
 const freshIds = new Set(res.candidates.map((c) => c.item_id));
-const mergeDiag: unknown[] = [];
-for (const c of res.candidates) { if (diagOn) { const b = foldBetter(prior.get(c.item_id) ?? []); const route = c.info?.claim_route?.v ?? b?.info?.claim_route?.v; const fol = (x?: Candidate | null) => !!x && !!route && (x.guide_fa ?? []).length >= 3 && routeInGuide(route, (x.guide_fa ?? []).join("\n"), x.provider); mergeDiag.push({ item_id: c.item_id, provider: c.provider ?? null, fresh_guide: c.guide_fa ?? [], fresh_official: !!c.guide_official, fresh_rank: rankGuide(c), fresh_follows: fol(c), old_guide: b?.guide_fa ?? [], old_rank: b ? rankGuide(b) : null, old_follows: fol(b), route: route ?? null }); } }
 for (const c of res.candidates) { const before = foldBetter(prior.get(c.item_id) ?? []); merged.push({ c: finish(before ? mergeBetter(before, c) : c), kept: before ? "merged" : "fresh" }); }
 for (const [id, list] of prior) if (!freshIds.has(id)) { const b = foldBetter(list); if (b) merged.push({ c: finish(b), kept: "earlier" }); }
 const cards = merged.map(({ c, kept }) => {
@@ -99,7 +92,6 @@ const used: Record<string, number> = {};
 for (const [svc, days] of Object.entries(state.usage)) for (const [d, u] of Object.entries(days)) { const b = before[svc]?.[d]?.calls ?? 0; if (u.calls - b) used[`${svc} ${d}`] = u.calls - b; }
 await mkdir(join(dataDir, "state/review"), { recursive: true });
 await appendFile(join(dataDir, "state/review/rework-sample.enc"), seal({ at: new Date().toISOString(), cards, rejects, unfinished, filtered, review, missing, summary: res.summary, used, audit, rendered: ladder.rendered }, secret) + "\n", "utf8");
-if (diagOn) { await writeFile(join(dataDir, "state/review/diag-guide.enc"), seal({ at: new Date().toISOString(), deep: diag, merge: mergeDiag }, secret) + "\n", "utf8"); console.log(`guide diag: deep answers ${diag.length}, merge rows ${mergeDiag.length} (sealed)`); }
 // س-۱۱۸: this run's AI and search use is written back to the shared state, so the daily caps hold across runs
 try {
   const st = JSON.parse(await readFile(join(dataDir, "state/status.json"), "utf8")) as { ai?: { state?: AiState } };
