@@ -1,0 +1,35 @@
+name: telegram
+# س-۱۲۷ (answer 88): built and OFF. Manual only, no schedule. It does nothing unless config/telegram.json has
+# "enabled": true and the three secrets exist; every post goes to the manager first and reaches the channel only after
+# the manager presses «منتشر شود».
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: radar-data
+  cancel-in-progress: false
+jobs:
+  telegram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: scripts/data-branch.sh checkout
+      - run: node dist/src/telegram/run.js
+        env:
+          RADAR_DATA_DIR: data-branch
+          RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
+      - if: always()
+        run: scripts/data-branch.sh commit "telegram run ${{ github.run_id }}"
+        env:
+          RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}
