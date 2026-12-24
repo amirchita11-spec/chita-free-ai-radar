@@ -46,7 +46,7 @@ export const MAYBE_CARD_WARN_FA = "ممکنه کارت لازم باشه";
 export const THIN_PAGE_CHARS = 1200;
 export const PAGE_CHARS = 5000;
 
-export interface Page { url: string; html: string; text: string; rendered: boolean; role: "offer" | "pricing" | "faq" | "docs" | "search" }
+export interface Page { url: string; html: string; text: string; rendered: boolean; role: "offer" | "pricing" | "faq" | "docs" | "search"; /** س-۱۲۲: the text that was sent to the AI (head plus focused lines) */ sent?: string }
 export interface PageReader {
   fetch(u: string): Promise<{ html: string; url: string } | null>;
   /** browser rung of the radar's ladder: the page as the browser builds it; absent when no browser is available */
@@ -135,7 +135,7 @@ Fill only what the pages say:
 - requirements: intl_card (credit/debit card or payment method needed to get the free part?), foreign_phone, edu_email, docs_upload (document, student ID, enrolment proof, verification service; also "upon request"), region_only (only some countries), partner_schools (only participating/partner universities) — each "yes" or "no" with a quote that names the requirement and says which way
 - key (API offers only): where (the console/dashboard page or menu where the key is made), base_url (the API address, only if written on the page, starting with https://), model (exact model id as written), openai_compatible ("yes" only if the page says so)
 - info (each only if a page says it, v in short PERSIAN, with the exact English/original quote): claim_route (the exact way the free credit is really given, e.g. "only to accounts that sign in from inside the X app", "enter code Y"), os_required (operating systems the needed app runs on), blocked_regions (countries or regions where the offer is not available), data_training (whether inputs may be used to train models by default)
-- guide_fa: 3 to 5 short Persian steps to get the offer, only from one page that describes the steps; [] if none. If the page names a condition for getting the credit (claim_route), the steps MUST follow that exact route, from the page that describes that route. When the credit is given only to accounts that sign in from inside an app or tool, the steps are: install that app or tool (on the systems the page names), sign in from inside it, then see the credit in the account balance or console the page names; never a console-only API-key guide.
+- guide_fa: 3 to 5 short Persian steps to get the offer, only from one page that describes the steps; [] if none. If the page names a condition for getting the credit (claim_route), the steps MUST follow that exact route, from the page that describes that route. When the credit is given only to accounts that sign in from inside an app or tool, the steps are: install that app or tool (on the systems the page names), sign in from inside it, then see the credit in the account balance or console the page names; never a console-only API-key guide. Write every step in plain words: never a terminal command, a code line or a shell pipe in a step (say «install the command-line tool from the official page» instead).
 - key details may come from code samples on the page (base_url and the model id inside a code block count as quotes)
 Answer with ONE JSON object:
 {"what_you_get":{"evidence":"...","url":"..."},"what_you_get_fa":"...","requirements":{"intl_card":{"v":"yes|no","evidence":"...","url":"..."}},"key":{"where":{"v":"...","evidence":"...","url":"..."},"base_url":{...},"model":{...},"openai_compatible":{"v":"yes|no","evidence":"...","url":"..."}},"info":{"claim_route":{"v":"...","evidence":"...","url":"..."}},"guide_fa":["..."],"guide_evidence":"...","guide_url":"..."}`;
@@ -145,9 +145,12 @@ const str = (x: unknown) => (typeof x === "string" && x.trim() ? x.trim() : null
 /** The page whose text holds the quote (the named url first). */
 function pageOf(pages: Page[], quote: string | null, url: unknown): Page | null {
   if (!quote) return null;
+  // س-۱۲۲: a long page is sent as its head plus focused lines (all original lines, in order); a quote that spans two of
+  // those lines is checked against the text that was sent too
+  const has = (p: Page) => quoteInSource(quote, p.text) || (!!p.sent && quoteInSource(quote, p.sent));
   const named = pages.find((p) => p.url === url);
-  if (named && quoteInSource(quote, named.text)) return named;
-  return pages.find((p) => quoteInSource(quote, p.text)) ?? null;
+  if (named && has(named)) return named;
+  return pages.find(has) ?? null;
 }
 
 export type ExtraKey = "partner_schools";
@@ -345,7 +348,8 @@ export function focusText(text: string, limit: number): string {
 
 async function askDeep(chain: Chain, c: Candidate, pages: Page[], sum: DepthSummary): Promise<unknown | null> {
   const per = Math.floor((PAGE_CHARS * 3) / Math.max(1, pages.length));
-  const body = pages.map((p) => `<page url="${p.url}" role="${p.role}">\n${fencePost(focusText(p.text, Math.min(PAGE_CHARS, per)), Math.min(PAGE_CHARS, per))}\n</page>`).join("\n");
+  for (const p of pages) p.sent = focusText(p.text, Math.min(PAGE_CHARS, per));
+  const body = pages.map((p) => `<page url="${p.url}" role="${p.role}">\n${fencePost(p.sent!, Math.min(PAGE_CHARS, per))}\n</page>`).join("\n");
   chain.tag = `depth:${c.item_id}`;
   try {
     sum.ai_calls++;

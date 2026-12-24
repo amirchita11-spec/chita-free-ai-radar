@@ -155,3 +155,18 @@ test("S-122 (card 9): a long page keeps its head and the credit / install / sign
   for (const s of ["Sakana Code", "sakana login", "$10 in credits", "sign in to the Sakana API Platform from Sakana Code", "console.sakana.ai", "Windows is not supported"]) assert.ok(t.includes(s), s);
   assert.equal(focusText("short", 5000), "short");
 });
+
+test("S-122 (card 9): an off-route console guide is replaced by app-route steps whose quote spans lines of the sent text", async () => {
+  const { applyDeep } = await import("../src/ai/depth.js");
+  const text = "Sakana Code\nfiller one\nGet started\n01 Install\nfiller two\n02 Sign in\nCredits\naccounts that sign in to the Sakana API Platform from Sakana Code receive $10 in credits";
+  const pages = [{ url: "https://sakana.ai/code/", html: "", text, rendered: false, role: "offer" as const, sent: "Sakana Code\nGet started\n01 Install\n02 Sign in\nCredits\naccounts that sign in to the Sakana API Platform from Sakana Code receive $10 in credits" }];
+  const c = { item_id: "x", provider: "Sakana AI", guide_fa: ["به کنسول بروید.", "کلید بسازید.", "از مدل استفاده کنید."], guide_official: true, guide_url: "https://console.sakana.ai/get-started", evidence: {},
+    info: { claim_route: { v: "فقط حسابی که از داخل Sakana Code وارد شود", src: "terms", quote: "from Sakana Code" } } } as never;
+  const raw = { guide_fa: ["برنامه‌ی Sakana Code را روی مک یا لینوکس نصب کنید.", "از داخل Sakana Code وارد حساب Sakana API Platform شوید.", "موجودی ۱۰ دلار را در console.sakana.ai ببینید."], guide_evidence: "01 Install 02 Sign in", guide_url: "https://sakana.ai/code/" };
+  const out = applyDeep(c, raw, pages).card;
+  assert.equal(out.guide_url, "https://sakana.ai/code/");
+  assert.match(out.guide_fa![0]!, /نصب/);
+  // a terminal command never stays a step
+  const out2 = applyDeep(c, { ...raw, guide_fa: ["curl -fsSL https://dl.code.sakana.ai/cli/install.sh | sh", ...raw.guide_fa.slice(1)] }, pages).card;
+  assert.equal(out2.guide_url, "https://console.sakana.ai/get-started");
+});
