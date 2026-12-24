@@ -145,3 +145,13 @@ test("Q83: hot pass — only hot sources read, hot failures keep the state, Gemi
   assert.equal(st.history.length, 1);
   assert.equal(st.ai.last.calls, 7);
 });
+
+test("S-122 (card 9): a long page keeps its head and the credit / install / sign-in sections, not only its first characters", async () => {
+  const { focusText } = await import("../src/ai/depth.js");
+  const filler = Array.from({ length: 400 }, (_, i) => `Feature line ${i} about the editor and permissions.`).join("\n");
+  const page = `Sakana Code\nA coding agent.\n${filler}\nGet started\nInstall\ncurl -fsSL https://dl.code.sakana.ai/cli/install.sh | sh\nSign in\nsakana login\nAbout the launch credits\n$10 in credits\nOnce per account.\nAccounts that sign in to the Sakana API Platform from Sakana Code receive $10 in credits.\nThe credits are held in your account balance on console.sakana.ai.\nWindows is not supported yet.`;
+  const t = focusText(page, 5000);
+  assert.ok(t.length <= 5000);
+  for (const s of ["Sakana Code", "sakana login", "$10 in credits", "sign in to the Sakana API Platform from Sakana Code", "console.sakana.ai", "Windows is not supported"]) assert.ok(t.includes(s), s);
+  assert.equal(focusText("short", 5000), "short");
+});

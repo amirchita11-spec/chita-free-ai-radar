@@ -135,7 +135,7 @@ Fill only what the pages say:
 - requirements: intl_card (credit/debit card or payment method needed to get the free part?), foreign_phone, edu_email, docs_upload (document, student ID, enrolment proof, verification service; also "upon request"), region_only (only some countries), partner_schools (only participating/partner universities) — each "yes" or "no" with a quote that names the requirement and says which way
 - key (API offers only): where (the console/dashboard page or menu where the key is made), base_url (the API address, only if written on the page, starting with https://), model (exact model id as written), openai_compatible ("yes" only if the page says so)
 - info (each only if a page says it, v in short PERSIAN, with the exact English/original quote): claim_route (the exact way the free credit is really given, e.g. "only to accounts that sign in from inside the X app", "enter code Y"), os_required (operating systems the needed app runs on), blocked_regions (countries or regions where the offer is not available), data_training (whether inputs may be used to train models by default)
-- guide_fa: 3 to 5 short Persian steps to get the offer, only from one page that describes the steps; [] if none. If the page names a condition for getting the credit (claim_route), the steps MUST follow that exact route, from the page that describes that route.
+- guide_fa: 3 to 5 short Persian steps to get the offer, only from one page that describes the steps; [] if none. If the page names a condition for getting the credit (claim_route), the steps MUST follow that exact route, from the page that describes that route. When the credit is given only to accounts that sign in from inside an app or tool, the steps are: install that app or tool (on the systems the page names), sign in from inside it, then see the credit in the account balance or console the page names; never a console-only API-key guide.
 - key details may come from code samples on the page (base_url and the model id inside a code block count as quotes)
 Answer with ONE JSON object:
 {"what_you_get":{"evidence":"...","url":"..."},"what_you_get_fa":"...","requirements":{"intl_card":{"v":"yes|no","evidence":"...","url":"..."}},"key":{"where":{"v":"...","evidence":"...","url":"..."},"base_url":{...},"model":{...},"openai_compatible":{"v":"yes|no","evidence":"...","url":"..."}},"info":{"claim_route":{"v":"...","evidence":"...","url":"..."}},"guide_fa":["..."],"guide_evidence":"...","guide_url":"..."}`;
@@ -322,9 +322,30 @@ function termsUrlOf(c: Candidate, pages: Page[]): string | null {
   return t?.url ?? c.terms_url ?? null;
 }
 
+/** س-۱۲۲ (card 9): a long page keeps its head and the sections about the credit, how to get it, sign-in, systems,
+ * regions and training, in page order, instead of only its first characters (Sakana's «Credits» section sat at 14k). */
+const FOCUS = /\bcredits?\b|\bfree\b|get started|getting started|\binstall|sign[ -]?in|log ?in|\blogin\b|\bclaim|\beligib|first [\d,]+|\buntil\b|\bexpire|valid for|balance|console|macos|linux|windows|\bregion|countr|not available|training|opt[ -]?out|api key|base url|endpoint|student|\bcard\b|phone/i;
+export function focusText(text: string, limit: number): string {
+  if (text.length <= limit) return text;
+  const lines = text.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+  const keep = new Set<number>();
+  let used = 0;
+  for (let i = 0; i < lines.length && used < limit * 0.3; i++) { keep.add(i); used += lines[i]!.length + 1; }
+  const hits = lines.map((l, i) => (FOCUS.test(l) ? i : -1)).filter((i) => i >= 0);
+  for (const i of hits) {
+    for (const j of [i - 1, i, i + 1]) {
+      if (j < 0 || j >= lines.length || keep.has(j)) continue;
+      if (used + lines[j]!.length + 1 > limit) continue;
+      keep.add(j); used += lines[j]!.length + 1;
+    }
+    if (used >= limit) break;
+  }
+  return [...keep].sort((a, b) => a - b).map((i) => lines[i]!).join("\n").slice(0, limit);
+}
+
 async function askDeep(chain: Chain, c: Candidate, pages: Page[], sum: DepthSummary): Promise<unknown | null> {
   const per = Math.floor((PAGE_CHARS * 3) / Math.max(1, pages.length));
-  const body = pages.map((p) => `<page url="${p.url}" role="${p.role}">\n${fencePost(p.text, Math.min(PAGE_CHARS, per))}\n</page>`).join("\n");
+  const body = pages.map((p) => `<page url="${p.url}" role="${p.role}">\n${fencePost(focusText(p.text, Math.min(PAGE_CHARS, per)), Math.min(PAGE_CHARS, per))}\n</page>`).join("\n");
   chain.tag = `depth:${c.item_id}`;
   try {
     sum.ai_calls++;
