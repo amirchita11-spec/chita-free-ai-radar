@@ -11631,8 +11631,8 @@
             "calls": 360
           },
           "2026-12-24": {
-            "tokens": 829321,
-            "calls": 310
+            "tokens": 853883,
+            "calls": 315
           }
         },
         "groq": {
@@ -15528,6 +15528,21 @@
       "stored_depth_usage": {
         "2026-12-23": 3,
         "2026-12-24": 9
+      },
+      "complete_usage": {
+        "2026-12-24": {
+          "runs": 1,
+          "tried": 8,
+          "completed": 1,
+          "gemini": 5,
+          "searches": 0,
+          "by_type": {
+            "app_or_site": {
+              "tried": 8,
+              "completed": 1
+            }
+          }
+        }
       }
     }
   },
@@ -15653,5 +15668,69 @@
       "run_id": "51631630059",
       "result": "success"
     }
+  },
+  "complete": {
+    "at": "2026-12-24T17:18:39.524Z",
+    "tried": 8,
+    "stopped": null,
+    "today": {
+      "runs": 1,
+      "tried": 8,
+      "completed": 1,
+      "gemini": 5,
+      "searches": 0,
+      "by_type": {
+        "app_or_site": {
+          "tried": 8,
+          "completed": 1
+        }
+      }
+    },
+    "gate_before": {
+      "passed": 10,
+      "one_missing": 150
+    },
+    "gate_after": {
+      "live": 893,
+      "passed": 11,
+      "one_missing": 149,
+      "by_type": {
+        "media": {
+          "live": 76,
+          "passed": 1
+        },
+        "app_or_site": {
+          "live": 260,
+          "passed": 3
+        },
+        "warning": {
+          "live": 251,
+          "passed": 5
+        },
+        "plan": {
+          "live": 71,
+          "passed": 1
+        },
+        "cloud_hosting": {
+          "live": 68,
+          "passed": 0
+        },
+        "untyped": {
+          "live": 50,
+          "passed": 0
+        },
+        "key": {
+          "live": 104,
+          "passed": 1
+        },
+        "gateway": {
+          "live": 13,
+          "passed": 0
+        }
+      }
+    },
+    "search_yield": {},
+    "pages_read": 21,
+    "ai_calls": 5
   }
 }
