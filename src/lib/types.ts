@@ -90,6 +90,9 @@ export interface SourceConfig {
   replaced_url?: string; // S-113: the address this source used before; the first read at the new one starts fresh (baseline)
   pause_ms?: number; // arctic_shift: least time between two requests to the archive (default 5000)
   max_requests?: number; // arctic_shift: pages of 100 per read (default 2)
+  max_daily_requests?: number; // arctic_shift: requests per Tehran day across every attempt and retry (default = max_requests) (Q84)
+  hold_until?: string; // ISO time: the source is not read before it (Q84: off until the final try)
+  final_try_on?: string; // Tehran date YYYY-MM-DD: a failure on or after it turns the source off for good (Q84)
 }
 
 export interface EventPrefixes {
@@ -194,6 +197,8 @@ export interface SourceState {
   url_hash?: string; // S-113: short hash of the address the stored state belongs to (never the address)
   last_requests?: number; // arctic_shift: requests of the last read
   last_429?: number; // arctic_shift: 429 answers of the last read (stops the read)
+  day_requests?: { date: string; n: number }; // arctic_shift: requests sent on this Tehran day, every attempt counted (Q84)
+  off_for_good?: boolean; // Q84: the final try failed; never read again until the config is changed by hand
 }
 
 export interface CollectSummary {

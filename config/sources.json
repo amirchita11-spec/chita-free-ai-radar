@@ -3861,6 +3861,10 @@
       "trial_since": "2026-12-21",
       "pause_ms": 5000,
       "max_requests": 2,
+      "max_daily_requests": 2,
+      "hold_until": "2026-12-31T05:00:00+03:30",
+      "final_try_on": "2026-12-31",
+      "note_q84": "manager 2026-12-24: off until 31 Dec; one try on 31 Dec; if the archive is still broken, off for good and report only; at most 2 requests per Tehran day across every retry",
       "note_s113": "manager 2026-12-21: Reddit via the public Arctic Shift archive (no key, no login); daily 05:00 Tehran, at most 2 requests, >=5 s apart, 429 stops; 7-day rule by post date; Reddit link private only"
     },
     {
@@ -3878,6 +3882,10 @@
       "trial_since": "2026-12-21",
       "pause_ms": 5000,
       "max_requests": 2,
+      "max_daily_requests": 2,
+      "hold_until": "2026-12-31T05:00:00+03:30",
+      "final_try_on": "2026-12-31",
+      "note_q84": "manager 2026-12-24: off until 31 Dec; one try on 31 Dec; if the archive is still broken, off for good and report only; at most 2 requests per Tehran day across every retry",
       "note_s113": "manager 2026-12-21: Reddit via the public Arctic Shift archive (no key, no login); daily 05:00 Tehran, at most 2 requests, >=5 s apart, 429 stops; 7-day rule by post date; Reddit link private only"
     },
     {

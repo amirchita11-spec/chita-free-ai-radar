@@ -48,6 +48,13 @@ export function postToDraft(p: Post, sub: string): Draft | null {
 
 export interface ArcticOpts { pauseMs?: number; maxRequests?: number; sleep?: (ms: number) => Promise<void> }
 
+/** Q84: requests left today for an Arctic Shift source; every attempt and every retry counts (cap = max_daily_requests ?? max_requests ?? 2). */
+export function arcticBudgetLeft(src: SourceConfig, used: { date: string; n: number } | undefined, today: string): number {
+  const cap = src.max_daily_requests ?? src.max_requests ?? 2;
+  const n = used && used.date === today ? used.n : 0;
+  return Math.max(0, cap - n);
+}
+
 export async function readArctic(src: SourceConfig, net: Net, o: ArcticOpts = {}): Promise<Draft[]> {
   const u = new URL(src.url);
   if (u.hostname !== ARCTIC_HOST) throw new Error("arctic_shift source must use the Arctic Shift API host");

@@ -27,6 +27,15 @@ export const TESTED_BY_US_FA = "آزموده‌شده توسط ما";
 /** س-۱۲۱: a card only a current student or a blocked region could test */
 export const UNTESTABLE_FA = "قابل آزمون نیست";
 /** «آزموده‌شده توسط ما، ۲ دی ۱۴۰۵» (س-۱۲۱ fix 6) */
+export const OFFICIAL_CHECKED_FA = "بررسی‌شده از منبع رسمی";
+/** س-۱۲۲: «بررسی‌شده از منبع رسمی، ۳ دی ۱۴۰۵» from the last read of an official page */
+export function officialLabel(at: string): string {
+  const d = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { timeZone: "Asia/Tehran", day: "numeric", month: "long", year: "numeric" }).format(new Date(at));
+  return `${OFFICIAL_CHECKED_FA}، ${d}`;
+}
+/** س-۱۲۲: «آزموده‌شده توسط ما» only when a real manual result (not «قابل آزمون نیست») is stored */
+export function hasRealTest(c: { tested_by_us?: { field: string }[] }): boolean { return !!c.tested_by_us?.some((t) => t.field !== "untestable"); }
+
 export function testedLabel(at: string): string {
   const d = new Date(at.length === 10 ? `${at}T12:00:00+03:30` : at);
   return `${TESTED_BY_US_FA}، ${new Intl.DateTimeFormat("fa-IR-u-ca-persian", { timeZone: "Asia/Tehran", day: "numeric", month: "long", year: "numeric" }).format(d)}`;
@@ -272,7 +281,7 @@ export async function deepenCard(c0: Candidate, d: DepthDeps, sum: DepthSummary)
   const pages = await readOfficialSet(c, d.reader, sum, d.maxPages ?? 3);
   if (pages.length) {
     const r = await askDeep(d.chain, c, pages, sum);
-    if (r) { const a = applyDeep(c, r, pages); c = { ...a.card, terms_read: true, terms_url: fixedTerms ?? termsUrlOf(a.card, pages) }; sum.filled_by_depth += a.filled; }
+    if (r) { const a = applyDeep(c, r, pages); c = { ...a.card, terms_read: true, official_read_at: new Date().toISOString(), terms_url: fixedTerms ?? termsUrlOf(a.card, pages) }; sum.filled_by_depth += a.filled; }
     else c = fillFromPages(c, pages);
   }
   // targeted searches inside the official domain for the fields still empty (Q76: a channel's card warning is one of them)
@@ -434,6 +443,29 @@ export function manualValue(c: Candidate, copies = 0, now = new Date()): number 
   if (c.badge === "red") v -= 30;
   if (c.expires_at) { const d = (Date.parse(c.expires_at) - now.getTime()) / 86_400_000; if (d < 7) v -= 10; }
   return Math.round(v * 10) / 10;
+}
+
+/** س-۱۲۲ (manager 2026-12-24): manual tests are optional; at most 2 suggestions per week (Tehran, week from Saturday):
+ * the highest value, or where the bank card or the region is unclear. Picks of the current week are kept; never tested or untestable ones. */
+export interface WeeklyPicks { week: string; picks: { item_id: string; provider: string | null; title_fa: string; why: string; value: number }[] }
+export function weekOf(now: Date): string {
+  const t = new Date(now.getTime() + 3.5 * 3_600_000); // Tehran wall clock
+  const dow = (t.getUTCDay() + 1) % 7; // Saturday = 0
+  const start = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate() - dow));
+  return start.toISOString().slice(0, 10);
+}
+export function weeklyPicks(prev: WeeklyPicks | null, cards: { card: Candidate; copies: number; label?: unknown }[], now: Date, max = 2): WeeklyPicks {
+  const week = weekOf(now);
+  const kept = prev && prev.week === week ? prev.picks.slice(0, max) : [];
+  const taken = new Set(kept.map((p) => p.item_id));
+  const pool = cards.filter((x) => !x.label && !x.card.untestable && !hasRealTest(x.card) && !taken.has(x.card.item_id)).map((x) => {
+    const c = x.card;
+    const cardUnclear = (c.requirements?.intl_card ?? "unchecked") === "unchecked";
+    const regionUnclear = !c.info?.blocked_regions && !c.info?.vpn_works;
+    const why = cardUnclear ? "کارت بانکی مبهم" : regionUnclear ? "منطقه مبهم" : "پرامتیاز";
+    return { item_id: c.item_id, provider: c.provider ?? null, title_fa: c.title_fa, why, value: manualValue(c, x.copies, now) + (cardUnclear ? 15 : regionUnclear ? 10 : 0) };
+  }).sort((a, b) => b.value - a.value || a.item_id.localeCompare(b.item_id));
+  return { week, picks: [...kept, ...pool].slice(0, max) };
 }
 
 /** س-۱۲۰ fix 4: one result of our own manual test (sealed list state/review/manual-tests.enc). */

@@ -1,0 +1,90 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { arcticBudgetLeft, resetArcticPacing } from "../src/collectors/arctic.js";
+import { holdCheck } from "../src/collectors/index.js";
+import { HttpError, type Net } from "../src/lib/net.js";
+import type { SourceConfig, SourcesFile, SourceState } from "../src/lib/types.js";
+
+const SRC: SourceConfig = { id: "reddit-arctic-x", group: "he", type: "feed", collector: "arctic_shift", url: "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=LocalLLaMA", weight: 1, enabled: true, needs_bypass: false, schedule: "hourly", lead_only: true, pause_ms: 0, max_requests: 2 };
+
+test("Q84: daily cap counts every attempt and retry (2 per Tehran day)", () => {
+  assert.equal(arcticBudgetLeft(SRC, undefined, "2026-12-22"), 2);
+  assert.equal(arcticBudgetLeft(SRC, { date: "2026-12-22", n: 1 }, "2026-12-22"), 1);
+  assert.equal(arcticBudgetLeft(SRC, { date: "2026-12-22", n: 5 }, "2026-12-22"), 0);
+  assert.equal(arcticBudgetLeft(SRC, { date: "2026-12-21", n: 5 }, "2026-12-22"), 2);
+  assert.equal(arcticBudgetLeft({ ...SRC, max_daily_requests: 1 }, undefined, "2026-12-22"), 1);
+});
+
+test("Q84: hold until a time, off for good after the final try", () => {
+  const st = {} as SourceState;
+  const s2 = { ...SRC, hold_until: "2026-12-31T05:00:00+03:30" };
+  assert.match(holdCheck(s2, st, new Date("2026-12-30T12:00:00+03:30"))!, /held/);
+  assert.equal(holdCheck(s2, st, new Date("2026-12-31T05:00:00+03:30")), null);
+  assert.match(holdCheck(SRC, { off_for_good: true } as SourceState, new Date())!, /for good/);
+});
+
+test("Q84: the 22 Dec case: hourly retries of a 500 send at most 2 requests that day, then the final try turns it off for good", async () => {
+  const { collectAll } = await import("../src/collectors/index.js");
+  const cfg = JSON.parse(await readFile("config/sources.json", "utf8")) as SourcesFile;
+  const src = { ...SRC, final_try_on: "2026-12-31" };
+  cfg.sources = [src];
+  let sent = 0;
+  const net: Net = { fetchText: async () => { sent++; throw new HttpError("HTTP 500", 500); } } as unknown as Net;
+  let prev: Record<string, SourceState> = {};
+  for (const h of ["05:40", "06:40", "07:40", "08:40", "09:27"]) {
+    resetArcticPacing();
+    const r = await collectAll(cfg, net, { now: new Date(`2026-12-22T${h}:00+03:30`), seen: {}, groups: {}, prevStates: prev });
+    prev = r.states;
+  }
+  assert.equal(sent, 2);
+  assert.deepEqual(prev[src.id]!.day_requests, { date: "2026-12-22", n: 2 });
+  assert.notEqual(prev[src.id]!.off_for_good, true);
+  // final day: one failing try turns it off for good; later runs send nothing
+  prev[src.id]!.state = "ok"; prev[src.id]!.retry_after = null;
+  resetArcticPacing();
+  let r = await collectAll(cfg, net, { now: new Date("2026-12-31T05:05:00+03:30"), seen: {}, groups: {}, prevStates: prev });
+  assert.equal(r.states[src.id]!.off_for_good, true);
+  assert.equal(r.states[src.id]!.state, "disabled_manual");
+  const before = sent;
+  r = await collectAll(cfg, net, { now: new Date("2027-01-02T05:05:00+03:30"), seen: {}, groups: {}, prevStates: r.states });
+  assert.equal(sent, before);
+  assert.equal(r.states[src.id]!.off_for_good, true);
+});
+
+test("Q84: both Reddit sources are held until 31 Dec with a final try and a 2-request day cap", async () => {
+  const cfg = JSON.parse(await readFile("config/sources.json", "utf8")) as SourcesFile;
+  for (const id of ["reddit-arctic-localllama", "reddit-arctic-singularity"]) {
+    const s = cfg.sources.find((x) => x.id === id)!;
+    assert.equal(s.max_daily_requests, 2); assert.equal(s.final_try_on, "2026-12-31"); assert.equal(s.hold_until, "2026-12-31T05:00:00+03:30");
+  }
+});
+
+test("S-122: label rule — «آزموده‌شده توسط ما» only with a real manual test, else «بررسی‌شده از منبع رسمی، تاریخ» from the last official read", async () => {
+  const { cardCheckLine } = await import("../src/output/card32.js");
+  const { mergeBetter } = await import("../src/ai/better.js");
+  const base = { tested_by_us: [] } as unknown as Parameters<typeof cardCheckLine>[0];
+  assert.equal(cardCheckLine(base), "آزموده شده: هنوز نه");
+  assert.equal(cardCheckLine({ ...base, official_read_at: "2026-12-24T10:00:00Z" }), "بررسی‌شده از منبع رسمی، ۳ دی ۱۴۰۵");
+  assert.equal(cardCheckLine({ ...base, official_read_at: "2026-12-24T10:00:00Z", tested_by_us: [{ at: "2026-12-23", field: "untestable", v: "x" }] }), "بررسی‌شده از منبع رسمی، ۳ دی ۱۴۰۵");
+  assert.match(cardCheckLine({ ...base, official_read_at: "2026-12-24T10:00:00Z", tested_by_us: [{ at: "2026-12-23", field: "intl_card", v: "no" }] }), /^آزموده شده: آزموده‌شده توسط ما، ۲ دی ۱۴۰۵$/);
+  // the merge keeps the newest official read
+  const m = mergeBetter({ ...base, official_read_at: "2026-12-20T00:00:00Z" } as never, { ...base, official_read_at: "2026-12-24T00:00:00Z" } as never);
+  assert.equal(m.official_read_at, "2026-12-24T00:00:00Z");
+});
+
+test("S-122: at most 2 manual-test suggestions a week; unclear card or region first; tested and untestable never; picks kept inside the week", async () => {
+  const { weeklyPicks, weekOf } = await import("../src/ai/depth.js");
+  const mk = (id: string, p: Record<string, unknown>) => ({ copies: 0, card: { item_id: id, provider: id, title_fa: id, kind: "api_key", category: "unknown", requirements: { intl_card: "no" }, info: { blocked_regions: { v: "x", src: "terms" } }, ...p } as never });
+  const cards = [mk("a", {}), mk("b", { requirements: { intl_card: "unchecked" } }), mk("c", { info: {} }), mk("d", { untestable: "x", requirements: { intl_card: "unchecked" } }), mk("e", { requirements: { intl_card: "unchecked" }, tested_by_us: [{ at: "2026-12-23", field: "foreign_phone", v: "no" }] })];
+  const now = new Date("2026-12-24T12:00:00+03:30");
+  const w = weeklyPicks(null, cards, now);
+  assert.equal(w.picks.length, 2);
+  assert.deepEqual(w.picks.map((p) => p.item_id), ["b", "c"]);
+  assert.equal(w.picks[0]!.why, "کارت بانکی مبهم"); assert.equal(w.picks[1]!.why, "منطقه مبهم");
+  // same week: kept, no third
+  assert.deepEqual(weeklyPicks(w, [mk("z", { requirements: { intl_card: "unchecked" } }), ...cards], new Date("2026-12-25T12:00:00+03:30")).picks.map((p) => p.item_id), ["b", "c"]);
+  // next week starts Saturday (Tehran)
+  assert.equal(weekOf(new Date("2026-12-25T23:00:00+03:30")), "2026-12-19");
+  assert.equal(weekOf(new Date("2026-12-26T00:30:00+03:30")), "2026-12-26");
+});

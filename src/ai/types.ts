@@ -118,6 +118,8 @@ export interface Candidate {
   category_note?: string;
   /** س-۱۲۰ (Q78): when the stored card was last deep-read */
   deep_at?: string;
+  /** س-۱۲۲: when an official page of this offer was last read (fills «بررسی‌شده از منبع رسمی، تاریخ») */
+  official_read_at?: string;
   sources: string[];
   first_seen: string;
   last_verified: null;

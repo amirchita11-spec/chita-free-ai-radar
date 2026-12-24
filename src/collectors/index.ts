@@ -1,6 +1,6 @@
 // Phase 2 pipeline: collect → normalize → dedupe (two levels). Each source runs on its own;
 // one failing source never stops the others (builder rule 7).
-import { arcticStats, readArctic } from "./arctic.js";
+import { arcticBudgetLeft, arcticStats, readArctic } from "./arctic.js";
 import { createHash, createHmac } from "node:crypto";
 import { vaultKey } from "../lib/vault.js";
 import type { CollectSettings, CollectSummary, Draft, RawItem, SourceConfig, SourceState, SourcesFile } from "../lib/types.js";
@@ -69,7 +69,7 @@ export type SeenIndex = Record<string, string>;
 export interface GroupEntry { first_seen: string; last_seen: string; count: number; sources: string[]; items: string[] }
 export type GroupIndex = Record<string, GroupEntry>;
 
-export async function runCollector(src: SourceConfig, s: CollectSettings, net: Net): Promise<Draft[]> {
+export async function runCollector(src: SourceConfig, s: CollectSettings, net: Net, budget?: number): Promise<Draft[]> {
   const max = src.max_items ?? s.default_max_items;
   switch (src.collector) {
     case "github_list": {
@@ -101,7 +101,7 @@ export async function runCollector(src: SourceConfig, s: CollectSettings, net: N
       return parseRelayCards(r.text, r.url, max);
     }
     case "arctic_shift":
-      return readArctic(src, net);
+      return readArctic(src, net, budget !== undefined ? { maxRequests: Math.min(budget, src.max_requests ?? 2) } : {});
     case "official_page":
     case "data_diff":
       throw new Error(`${src.collector} is read by collectAll (needs the stored snapshot)`);
@@ -127,6 +127,7 @@ function freshState(src: SourceConfig, prev?: SourceState): SourceState {
     last_attempt: prev?.last_attempt ?? null, last_ok: prev?.last_ok ?? null, fail_count: prev?.fail_count ?? 0,
     retry_after: prev?.retry_after ?? null, last_error: prev?.last_error ?? null, last_count: 0, last_new: 0, duration_ms: 0,
     http_etag: prev?.http_etag ?? null, http_last_modified: prev?.http_last_modified ?? null, gate_last: prev?.gate_last ?? null, last_bytes: prev?.last_bytes, not_modified: false,
+    ...(prev?.day_requests ? { day_requests: prev.day_requests } : {}), ...(prev?.off_for_good ? { off_for_good: true } : {}),
   };
 }
 
@@ -158,6 +159,13 @@ export function checkInstability(st: SourceState, s: CollectSettings, now: Date)
     st.disabled_reason = `unstable: failed ${fails} of ${st.recent.length} runs in ${s.instability_window_hours} h; waits for phase 3 bypass`;
     st.retry_after = new Date(now.getTime() + s.retry_disabled_after_days * DAY).toISOString();
   }
+}
+
+/** Q84: why a source must not be read now (off for good, or held until a set time), else null. */
+export function holdCheck(src: SourceConfig, st: SourceState, now: Date): string | null {
+  if (st.off_for_good) return "off for good after the final try (Q84)";
+  if (src.hold_until && now.getTime() < Date.parse(src.hold_until)) return `held until ${src.hold_until} (Q84)`;
+  return null;
 }
 
 /** Whether a source is attempted this run (D-025, D-046, D-047, D-061, D-065). Sets st.skip_reason when not. */
@@ -254,7 +262,13 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
     }
     if ((sens.sourceAvoid ?? sens.avoid).some((re) => re.test(src.url))) { st.state = "disabled_manual"; st.disabled_reason = "avoid list: never read (S-098)"; return; }
     const wasWaiting = st.state === "needs_bypass";
+    // Q84: a source whose final try failed stays off for good; a held source is not read before hold_until.
+    const hold = holdCheck(src, st, now);
+    if (hold) { st.skip_reason = hold; if (st.off_for_good) { st.state = "disabled_manual"; } return; }
     applyTransientRule(st, s);
+    const today = tehranParts(now).date;
+    const arcticLeft = src.collector === "arctic_shift" ? arcticBudgetLeft(src, st.day_requests, today) : Infinity;
+    if (src.collector === "arctic_shift" && arcticLeft <= 0 && !opts.probe) { st.skip_reason = `daily request cap used (${st.day_requests?.n ?? 0}) (Q84)`; return; }
     if (opts.probe) { /* S-097: the one-time test reads every source once */ }
     else if (!shouldAttempt(src, st, now, s)) return; // keeps disabled_auto / needs_bypass / needs_proxy until retry_after
     // S-097: a big file is read only after its commit feed shows a new newest entry (or when no snapshot exists yet).
@@ -287,7 +301,7 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
       } else if (src.collector === "data_diff") {
         drafts = await withTimeout(readData(src, s, srcNet, opts.pages?.[src.id], pages, sens, src.hunt ? huntTag ?? null : undefined), limit);
       } else {
-        drafts = await withTimeout(runCollector(src, s, srcNet), limit);
+        drafts = await withTimeout(runCollector(src, s, srcNet, src.collector === "arctic_shift" ? arcticLeft : undefined), limit);
       }
       if (src.keyword_filter) { const re = new RegExp(src.keyword_filter, "i"); drafts = drafts.filter((d) => re.test(`${d.title}\n${d.text}`)); }
       if (scheduleOf(src) !== "hourly") st.page_checked_on = tehranParts(now).date;
@@ -343,6 +357,16 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
       }
     } finally {
       st.duration_ms = Date.now() - t0;
+      if (src.collector === "arctic_shift") {
+        const a = arcticStats.get(src.id); const sent = a?.requests ?? 0;
+        const d = tehranParts(now).date;
+        st.day_requests = { date: d, n: (st.day_requests?.date === d ? st.day_requests.n : 0) + sent };
+        arcticStats.delete(src.id);
+        if (st.state !== "ok" && src.final_try_on && d >= src.final_try_on) {
+          st.off_for_good = true; st.state = "disabled_manual"; st.retry_after = null;
+          st.disabled_reason = `final try on ${d} failed; off for good (Q84)`;
+        }
+      }
       if (src.watch_instability) checkInstability(st, s, now);
     }
   };

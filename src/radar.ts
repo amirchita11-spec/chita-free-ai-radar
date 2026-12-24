@@ -8,7 +8,7 @@ import { appendRaw, GROUPS_PATH, pruneRaw, readJson, readPages, SEEN_PATH, write
 import type { Ladder } from "./bypass/index.js";
 import { collectAll, pruneGroups, pruneSeen, type GroupIndex, type SeenIndex } from "./collectors/index.js";
 import { countOutcome, countScreen, emptyAiState, runAi, UNFINISHED_FA } from "./ai/index.js";
-import { gateMissing, INCOMPLETE_FA, manualValue, MANUAL_TEST_FA, type ManualTest, type PageReader } from "./ai/depth.js";
+import { gateMissing, INCOMPLETE_FA, manualValue, MANUAL_TEST_FA, weeklyPicks, type ManualTest, type PageReader, type WeeklyPicks } from "./ai/depth.js";
 import { join as join2 } from "node:path";
 import { createOfficialSearch } from "./ai/search.js";
 import { tehranDay } from "./ai/offers.js";
@@ -42,6 +42,8 @@ export const AI_NO_EVIDENCE_PATH = "state/review/ai-no-evidence.enc";
 export const AI_MANUAL_TESTS_PATH = "state/review/manual-tests.enc";
 /** س-۱۲۰ fix 4: the private list «آزمون دستی», in value order; one sealed line, rewritten every run */
 export const AI_MANUAL_LIST_PATH = "state/review/manual-test-list.enc";
+/** س-۱۲۲: at most 2 manual-test suggestions per week (sealed) */
+export const AI_MANUAL_PICKS_PATH = "state/review/manual-picks.enc";
 
 /** س-۱۲۰ (Q78): stored cards for a deep read: live, AI (the filtered list is apart), not read deeply yet; key cards
  * first, then the newest. */
@@ -264,6 +266,7 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
         const folded = routed.folded, expiredNow = routed.expired;
         let stored = false;
         let movedNonAi: Record<string, number> = {};
+        let manualPicks = 0;
         if (hasVaultKey(secret)) {
           const { appendFile, mkdir, writeFile } = await import("node:fs/promises");
           const { dirname, join } = await import("node:path");
@@ -281,13 +284,19 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
           // س-۱۲۰ fix 4: the private list «آزمون دستی», highest value first
           const manualList = index.offers.filter((x) => !x.label && x.card.manual_test).map((x) => ({ item_id: x.card.item_id, provider: x.card.provider, title_fa: x.card.title_fa, value: manualValue(x.card, x.copies, start) })).sort((a, b) => b.value - a.value);
           await writeFile(join(o.dataDir, AI_MANUAL_LIST_PATH), seal({ at, label: MANUAL_TEST_FA, items: manualList }, secret) + "\n", "utf8");
+          // س-۱۲۲: manual tests are optional; at most 2 suggestions a week
+          { let prevPicks: WeeklyPicks | null = null;
+            try { const raw = (await readFile(join(o.dataDir, AI_MANUAL_PICKS_PATH), "utf8")).trim(); if (raw) prevPicks = unseal<WeeklyPicks>(raw, secret); } catch { /* first week */ }
+            const wp = weeklyPicks(prevPicks, index.offers, start);
+            await writeFile(join(o.dataDir, AI_MANUAL_PICKS_PATH), seal(wp, secret) + "\n", "utf8");
+            manualPicks = wp.picks.length; }
         }
         const prevOffers = await readJson<{ candidates: Candidate[] } | null>(o.dataDir, OFFERS_PATH, null);
         if (publicCards.length || prevOffers) {
           await writeJsonSorted(o.dataDir, OFFERS_PATH, { candidates: mergePublic(prevOffers?.candidates ?? [], publicCards, start) } as Record<string, unknown>);
         }
         const ic = index.counts();
-        last = { ...last, review: { review_only: reviewOnly, to_review: toReview.length, stored, public: publicCards.length, guard_rejected: Object.values(guardBy).reduce((a, b) => a + b, 0), guard_by_reason: guardBy, duplicates_folded: folded, expired: expiredNow, offers_total: ic.offers, offers_expired: ic.expired, recheck: index.recheck, filtered_total: index.filtered.length, filtered_moved: movedNonAi } };
+        last = { ...last, review: { review_only: reviewOnly, to_review: toReview.length, stored, public: publicCards.length, guard_rejected: Object.values(guardBy).reduce((a, b) => a + b, 0), guard_by_reason: guardBy, duplicates_folded: folded, expired: expiredNow, offers_total: ic.offers, offers_expired: ic.expired, recheck: index.recheck, filtered_total: index.filtered.length, filtered_moved: movedNonAi, manual_picks_week: manualPicks } };
       }
       await writeJsonSorted(o.dataDir, AI_QUEUE_PATH, { items: queue } as Record<string, unknown>);
       status = { ...status, ai: { last, state: aiState } };

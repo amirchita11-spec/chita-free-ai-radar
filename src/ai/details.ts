@@ -192,7 +192,7 @@ export function applyTerms(c: Candidate, raw: unknown, pageText: string, termsUr
   const guide = steps.length >= 3 ? steps.map((x) => intlCardWording(x.replace(/^\s*[0-9۰-۹٠-٩]{1,2}\s*[.)\-:،]\s*/, ""))) : (c.guide_fa ?? []);
   // س-۱۱۷ fix 7: only a terms, pricing or FAQ page is shown as «صفحه‌ی شرایط»; never the front page
   const tu = isTermsUrl(termsUrl) && !isFrontPage(termsUrl) ? termsUrl : (c.terms_url ?? null);
-  const out: Candidate = { ...c, requirements: req, badge: computeBadge(req, c.needs_vpn), guide_fa: guide, terms_url: tu, terms_read: true, evidence: { ...c.evidence, ...evidence, ...(steps.length >= 3 ? { guide: gq! } : {}) } };
+  const out: Candidate = { ...c, requirements: req, badge: computeBadge(req, c.needs_vpn), guide_fa: guide, terms_url: tu, terms_read: true, official_read_at: new Date().toISOString(), evidence: { ...c.evidence, ...evidence, ...(steps.length >= 3 ? { guide: gq! } : {}) } };
   // س-۱۱۷ fix 5: a student or regional card fills those requirements from the page's own sentence when the answer did not
   return fillMustCheck(out, pageText, "terms");
 }

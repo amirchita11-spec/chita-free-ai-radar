@@ -103,6 +103,7 @@ export function mergeBetter(old: Candidate, fresh: Candidate): Candidate {
   if ((gf > 0 && freshWins(go, gf) && !(route && follows(old) && !follows(fresh))) || routeWins) { out.guide_fa = fresh.guide_fa; out.guide_official = fresh.guide_official; if (fresh.guide_url) out.guide_url = fresh.guide_url; else delete out.guide_url; take(["guide"]); if (gf >= officialLevel && go < officialLevel) newOfficial = true; }
   // terms page, expiry, official link
   if (fresh.terms_read) { out.terms_read = true; out.terms_url = fresh.terms_url ?? old.terms_url ?? null; }
+  { const a = [old.official_read_at, fresh.official_read_at].filter((x): x is string => !!x).sort(); if (a.length) out.official_read_at = a[a.length - 1]; }
   if (!old.expires_at && fresh.expires_at) { out.expires_at = fresh.expires_at; take(["expires_at"]); }
   // the offer page, not a terms page, is the card's source (fix 7 of س-۱۱۷ kept across merges)
   if ((!old.official_url && fresh.official_url) || (old.official_url && fresh.official_url && isTermsUrl(old.official_url) && !isTermsUrl(fresh.official_url) && siteDomain(old.official_url) === siteDomain(fresh.official_url))) out.official_url = fresh.official_url;

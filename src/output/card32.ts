@@ -3,7 +3,7 @@
 import type { Candidate } from "../ai/types.js";
 import { apiAccessFor, ACCESS_FA, BADGE_FA, CHECK_FA, KIND_FA, REQ_FA, REQ_KEYS, TERMS_READ_FA, TESTED_FA, UNCHECKED_REQ } from "../ai/details.js";
 import type { CardView } from "./cards.js";
-import { INCOMPLETE_FA, MANUAL_TEST_FA, TESTED_BY_US_FA, testedLabel, UNTESTABLE_FA } from "../ai/depth.js";
+import { hasRealTest, INCOMPLETE_FA, MANUAL_TEST_FA, OFFICIAL_CHECKED_FA, officialLabel, TESTED_BY_US_FA, testedLabel, UNTESTABLE_FA } from "../ai/depth.js";
 import type { InfoKey } from "../ai/types.js";
 const INFO_FA: Record<InfoKey, string> = { claim_route: "راه گرفتن اعتبار", os_required: "سیستم‌عامل لازم", blocked_regions: "منطقه‌های مسدود", vpn_works: "فیلترشکن کدام کشور کار می‌کند", data_training: "استفاده از ورودی‌ها برای آموزش مدل", credit_test: "دریافت اعتبار" };
 const INFO_ALWAYS: InfoKey[] = ["claim_route", "os_required", "blocked_regions", "vpn_works"];
@@ -23,7 +23,7 @@ export function faDate(iso: string): string {
 export function renderCard32(c: Candidate, v: CardView): string {
   const req = c.requirements ?? UNCHECKED_REQ;
   const badge = c.badge ?? "yellow";
-  const tags = [LABEL_FA[c.screen_label], ...v.labels, ...(c.terms_read ? [TERMS_READ_FA] : []), ...(c.missing_required?.length || c.consistency_issues?.length ? ["ناتمام"] : []), ...(c.gate_missing?.length ? [INCOMPLETE_FA] : []), ...(c.provisional ? ["موقت"] : []), ...(c.manual_test ? [MANUAL_TEST_FA] : []), ...(c.tested_by_us?.some((t) => t.field !== "untestable") ? [TESTED_BY_US_FA] : []), ...(c.untestable ? [UNTESTABLE_FA] : [])];
+  const tags = [LABEL_FA[c.screen_label], ...v.labels, ...(c.terms_read ? [TERMS_READ_FA] : []), ...(c.missing_required?.length || c.consistency_issues?.length ? ["ناتمام"] : []), ...(c.gate_missing?.length ? [INCOMPLETE_FA] : []), ...(c.provisional ? ["موقت"] : []), ...(c.manual_test ? [MANUAL_TEST_FA] : []), ...(hasRealTest(c) ? [TESTED_BY_US_FA] : c.official_read_at ? [OFFICIAL_CHECKED_FA] : []), ...(c.untestable ? [UNTESTABLE_FA] : [])];
   const L: string[] = [v.title, `نشان کاربر ایرانی: ${BADGE_DOT[badge]} ${BADGE_FA[badge]}`, `برچسب: ${tags.join("، ")}`, `بخش: ${v.section === "warning" ? "هشدار" : "اصلی"}`,
     `دسته: ${KIND_FA[c.kind ?? "unknown"]}`, `روش استفاده: ${(c.kind === "api_key" ? apiAccessFor("api_key", c.access) : c.access ?? []).length ? (c.kind === "api_key" ? apiAccessFor("api_key", c.access) : c.access!).map((a) => ACCESS_FA[a]).join("، ") : "بررسی نشده"}`, `نوع: ${CAT_FA[c.category] ?? "نامعلوم"}${c.category_note ? ` (${c.category_note})` : ""}`, ...(c.kind_note ? [`توضیح دسته: ${c.kind_note}`] : []), "", ...v.body, ""];
   if (c.kind === "api_key") {
@@ -51,7 +51,7 @@ export function renderCard32(c: Candidate, v: CardView): string {
   L.push("");
   if (c.guide_fa?.length) L.push("راهنما (از صفحه‌ی رسمی):", ...c.guide_fa.map((s, i) => `${(i + 1).toLocaleString("fa-IR")}. ${s}`), ...(c.guide_notes ?? []).map((n) => `نکته (${manualAt(c, "guide_note")}): ${n}`), "");
   else L.push("راهنما: بررسی نشده (صفحه‌ی رسمی هنوز خوانده نشده یا قدم‌ها را نگفته)", "");
-  L.push(`پیدا شده: ${faDate(c.first_seen)}`, `انقضا: ${c.expires_at ? faDate(c.expires_at) : "اعلام نشده"}`, `وضعیت: تأییدنشده`, c.tested_by_us?.some((t) => t.field !== "untestable") ? `${TESTED_FA}: ${[...new Set(c.tested_by_us.filter((t) => t.field !== "untestable").map((t) => testedLabel(t.at)))].join("، ")}` : `${TESTED_FA}: هنوز نه (فقط با آزمون دستی ما)`);
+  L.push(`پیدا شده: ${faDate(c.first_seen)}`, `انقضا: ${c.expires_at ? faDate(c.expires_at) : "اعلام نشده"}`, `وضعیت: تأییدنشده`, cardCheckLine(c));
   L.push("منبع رسمی:", v.link ?? "ندارد");
   if (c.terms_url) L.push("صفحه‌ی شرایط که خوانده شد:", c.terms_url);
   if (c.guide_url) L.push("صفحه‌ی راهنما که خوانده شد:", c.guide_url);
@@ -62,4 +62,12 @@ export function renderCard32(c: Candidate, v: CardView): string {
 function manualAt(c: Candidate, field: string): string {
   const t = [...(c.tested_by_us ?? [])].filter((x) => x.field === field).sort((a, b) => b.at.localeCompare(a.at))[0];
   return t ? testedLabel(t.at) : TESTED_BY_US_FA;
+}
+
+/** س-۱۲۲ (manager 2026-12-24): «آزموده‌شده توسط ما، تاریخ» only when a manual test is really stored; otherwise
+ * «بررسی‌شده از منبع رسمی، تاریخ» from the last read of an official page; otherwise nothing is claimed. */
+export function cardCheckLine(c: Candidate): string {
+  if (hasRealTest(c)) return `${TESTED_FA}: ${[...new Set(c.tested_by_us!.filter((t) => t.field !== "untestable").map((t) => testedLabel(t.at)))].join("، ")}`;
+  if (c.official_read_at) return officialLabel(c.official_read_at);
+  return `${TESTED_FA}: هنوز نه`;
 }
