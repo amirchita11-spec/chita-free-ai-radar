@@ -52,10 +52,12 @@ Output
 1M tokens
 2026-11-23T05:00:00Z|2026-12-16T00:00:00Z|input=0.01|cached=0.001|output=0.04|note=short
 2026-12-16T00:00:00Z|2027-01-07T00:00:00Z|input=0.03|cached=0.003|output=0.12|note=short
-2027-01-07T00:00:00Z||input=0.08|cached=0.008|output=0.32
+2027-01-04T05:00:00Z|2027-01-07T00:00:00Z|input=0.03|cached=0.003|output=0.12|note=short|c-input=0.01|c-cached=0.001|c-output=0.04|c-until=2027-01-18T00:00:00Z|c-doc=https://console.upstage.ai/docs/guides/contributor-mode?utm_source=text-link&utm_medium=web-pricing-api&utm_campaign=pricing-update&utm_content=solar-mini4-5-contributor
+2027-01-07T00:00:00Z||input=0.08|cached=0.008|output=0.32|c-input=0.01|c-cached=0.001|c-output=0.04|c-until=2027-01-18T00:00:00Z|c-doc=https://console.upstage.ai/docs/guides/contributor-mode?utm_source=text-link&utm_medium=web-pricing-api&utm_campaign=pricing-update&utm_content=solar-mini4-5-contributor
+2027-01-18T00:00:00Z||input=0.08|cached=0.008|output=0.32|c-input=0.03|c-cached=0.003|c-output=0.12|c-doc=https://console.upstage.ai/docs/guides/contributor-mode?utm_source=text-link&utm_medium=web-pricing-api&utm_campaign=pricing-update&utm_content=solar-mini4-5-contributor
 Solar Mini 4
 Compact model that runs agents at scale: just 3B active parameters for high-frequency, cost-sensitive work
-* End of service on 2026-12-30 (KST).
+* End of service on 2027-01-04 (KST).
 Input
 0.10
 1M tokens

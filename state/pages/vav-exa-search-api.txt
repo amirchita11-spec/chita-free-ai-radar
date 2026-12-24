@@ -101,7 +101,7 @@ Free
 $10 credits a month plus a $10 bonus, no payment method required
 For Individuals
 Start building for free
-Access to all endpoints , plus:
+Access to all endpoints except Exa Snapshot, plus:
 10 Search QPS
 Up to 100 results per search
 50 Agent concurrency
@@ -114,6 +114,7 @@ For Builders
 Get an API key
 Everything in Starter, plus:
 25 Search QPS
+Exa Snapshot (last 8 months)
 SOC 2 Type II
 Usage alerts
 Standard email support

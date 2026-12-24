@@ -1,7 +1,7 @@
 Free AI credits: free tiers, trials and startup programs | Scopeful
 Skip to content Calculate my cost
 Free AI credits, and who can claim them
-44 open entries : 20 startup & creator claim links and 24 tool free tiers.
+45 open entries : 20 startup & creator claim links and 25 tool free tiers.
 Browse programs Calculate my cost
 Daily refill Suno 50 credits a day Free tier
 Monthly refill ElevenLabs 10,000 characters a month Free tier
@@ -34,6 +34,7 @@ Higgsfield Free tier Free value Free plan Who qualifies Anyone who signs up at h
 ImagineArt Free tier Free value Free plan Who qualifies Anyone who signs up at imagine.art. Refills Not stated Claim
 Kling AI Free tier Free value Free plan Who qualifies Anyone who signs up at kling.ai. Personal use only. Refills Not stated Claim
 Luma Dream Machine Free tier Free value Free plan Who qualifies Anyone who signs up at lumalabs.ai. Personal use only. Refills Not stated Claim
+Melius Free tier Free value Free plan Who qualifies Anyone who signs up at melius.com. Refills Not stated Claim
 OpenArt Free tier Free value Free plan Who qualifies Anyone who signs up at openart.ai. Personal use only. Refills Not stated Claim
 Together AI Free tier Free value Free plan Who qualifies Anyone who signs up at together.ai. Refills Not stated Claim
 AWS Free Tier Trial Free value $200 in credits · 6 months Who qualifies New AWS customers only. $100 at signup + up to $100 more by exploring key services. Card required. Refills Once Claim
@@ -54,9 +55,9 @@ Microsoft for Startups Startup program Free value $200 to $150,000 in Azure cred
 NVIDIA Inception → Nebius Startup program Free value $150,000 GPU credits Who qualifies Incorporated AI startup <10 years old · 2+ team · working website · NVIDIA Inception member Refills Once Claim
 NVIDIA Inception → Scaleway Startup program Free value €42,000 cloud credits Who qualifies EU-based startups · NVIDIA Inception member · same baseline eligibility Refills Once Claim
 Runway Startup program Free value 500k API credits · Tier 5 limits Who qualifies Seed to Series C startups building on Runway APIs Refills Once Claim
-Showing 1 – 10 of 44 programs
-Amounts as listed on each program’s own page. This list last changed on 22 Dec 2026. Check the program’s page before you apply.
-No free way in found Adobe Firefly, Black Forest Labs, EvoLink, Ideogram, Magnific, Melius, Midjourney, MiniMax, Pika, WaveSpeed AI .
+Showing 1 – 10 of 45 programs
+Amounts as listed on each program’s own page. This list last changed on 23 Dec 2026. Check the program’s page before you apply.
+No free way in found Adobe Firefly, Black Forest Labs, EvoLink, Ideogram, Magnific, Midjourney, MiniMax, Pika, WaveSpeed AI .
 Questions
 What counts as free credits? Two things: a tool's own free tier for every new account, and free credit programs (trials, creator programs, student packs, and startup grants) with who qualifies.
 Do I need a Scopeful account or paid plan to claim these? No. Every program, startup grant, and tool free tier listed here opens directly with zero Scopeful login and zero paywall.

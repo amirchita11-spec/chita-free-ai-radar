@@ -21,7 +21,7 @@ With Modal, you always pay for what you use and nothing more. You never pay for 
 Get started Contact sales
 Functions & Servers
 Hour Per hour Second Per second
-GPU Tasks
+GPU
 Nvidia B300 $ 0.002497 0 . 0 0 2 4 9 7 / sec
 Nvidia B200 $ 0.002081 0 . 0 0 2 0 8 1 / sec
 Nvidia H200 SXM $ 0.001386 0 . 0 0 1 3 8 6 / sec
@@ -66,8 +66,8 @@ equivalent to $0.000005/GiB/sec
 fixed billing
 GPU
 GPU Sandbox docs
-A default-sized Sandbox costs $0.0207/hour on
-average and can burst to 4 cores and 8 GiB reliably.
+A default-sized Sandbox costs $0.0207/hour on average and can burst to 4 cores and 8
+GiB reliably.
 Limit Caps what your Sandbox can use (the size of its computer).
 Bursting Grows past the request when needed. Pay only for what you use.
 Request Guaranteed. Billed even when idle.
@@ -100,10 +100,7 @@ Qwen3.8-Max $2.00 / Mtok $0.25 / Mtok $6.00 / Mtok Try model
 Qwen3.8-Max VL $2.00 / Mtok $0.25 / Mtok $6.00 / Mtok Try model
 Qwen4 35B A3B $0.06 / Mtok $0.003 / Mtok $0.36 / Mtok Try model
 Why serverless?
-Modal is serverless, which means that we instantly autoscale up and
-down for you based on request volume. For spiky or unpredictable
-workloads, we are more cost-effective than fixed on-demand/reserved
-compute.
+Modal is serverless, which means that we instantly autoscale up and down for you based on request volume. For spiky or unpredictable workloads, we are more cost-effective than fixed on-demand/reserved compute.
 Traditional cloud
 You’re billed for reserved GPUs, even when usage drops.
 Fixed compute 100 75 50 25 0 12 AM 3 AM 6 AM 9 AM 12 PM 3 PM 6 PM 9 PM 12 AM
@@ -232,8 +229,8 @@ How are the Sandbox equivalent fixed billing rates calculated?
 We aggregated peak-to-average ratios across our Sandbox customer base to understand how provisioned billing providers would have to price 4 CPU cores and 8 GiB of memory to provide an equivalent service to Modal. In a 31-hour sample of 39,220 Sandboxes, fixed capacity sized to each Sandbox's observed peak needed 14.3x the CPU-hours and 4.4x the RAM-hours actually used.
 Do I need to purchase credits?
 Workspaces receive a free allotment of compute per month, but usage on the Starter and Team plans is pay-as-you-go and does not require pre-purchasing compute or tokens. If you want to limit your monthly spend, you can set a Workspace budget .
-Can I add more than three team members on the starter plan?
-The starter plan allows up to three users in a workspace. Upgrading to the team plan unlocks an unlimited number of seats.
+Can I add more than 3 team members on the starter plan?
+The starter plan allows up to 3 users in a workspace. Upgrading to the team plan unlocks an unlimited number of seats.
 What kinds of applications can I deploy using Modal?
 You can deploy any application that can be containerized, using Python. Modal is especially well-suited for compute-intensive workloads that benefit from horizontal scaling. This includes ML inference at scale, model training & fine-tuning, data pipelines, numerical & scientific computing, compute-heavy job queues, and much more.
 Can I use my AWS, GCP, or Azure credits on Modal?

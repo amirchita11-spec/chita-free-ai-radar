@@ -5,12 +5,16 @@ EN
 Русский RU English EN Deutsch DE Français FR Español ES
 New free models
 The feed builds automatically from each four-hour provider check.
-85 new endpoints in 30 days 143 removed in 14 days Updated: December 22, 2026 at 11:02 PM UTC
+86 new endpoints in 30 days 134 removed in 14 days Updated: December 24, 2026 at 03:02 AM UTC
 Alerts on Telegram
-December 21, 2026 · 2 endpoints
+December 24, 2026 · 2 endpoints
 Model Provider AA Index Date
-Qwen4 35B qwen4-35b-a3b:free
+Qwen SEA-LION V5 27B qwen-sea-lion-v5-27b:free
 UnoRouter
+December 24, 2026 at 03:02 AM UTC
+Qwen SEA-LION V5 397B Plus Nvfp4 qwen-sea-lion-v5-397b-a17b-plus-nvfp4:free
+December 21, 2026 · 2 endpoints
+Qwen4 35B qwen4-35b-a3b:free
 23.9
 December 21, 2026 at 11:02 PM UTC
 I Intellect 4 intellect-4:free
@@ -110,7 +114,7 @@ F Flint flint-latest:free
 December 3, 2026 at 07:29 AM UTC
 F Flint ~recursive/flint-latest:free
 December 3, 2026 at 03:29 AM UTC
-F Flint V1.1 flint-v1.1:free
+F Flint 1.1 flint-v1.1:free
 December 2, 2026 · 11 endpoints
 F Flint 1.1 recursive/flint-v1.1:free
 December 2, 2026 at 11:29 PM UTC
@@ -178,30 +182,30 @@ T Tagflow Code 27B tagflow-code-27b:free
 DeepSeek V4.1 Flash deepseek/deepseek-v4.1-flash-1017-free
 TokenRouter
 November 25, 2026 at 02:58 AM UTC
-November 23, 2026 · 1 endpoint
-Q Qwen4 Max qwen4-max-free
-November 23, 2026 at 10:58 AM UTC
 No longer free
 Endpoints that disappeared from online providers in the last 14 days.
-Claude Haiku 5.5 claude-haiku-5-5:free
-December 22, 2026 at 07:02 PM UTC
-Gemini 3 Flash gemini-3-flash:free
-December 22, 2026 at 03:02 PM UTC
-Gemini 3.1 Flash Lite gemini-3.1-flash-lite:free
+A Auto orcarouter/auto
+December 23, 2026 at 11:02 PM UTC
+Q Qwen 3.8 Flash Next qwen3.8-flash-next:free
+December 23, 2026 at 07:02 PM UTC
+DeepSeek V4.1 Flash DeepSeek-V4.1-Flash-1017-Free
+A Allam 2 7B allam-2-7b:free
+GLM 4 1v Thinking Flash glm-4.1v-thinking-flash:free
+Nemotron 3 Ultra nemotron-3-ultra-550b-a55b:free
 Gemini Flash Lite gemini-flash-lite-latest:free
-Gemini 2.5 Flash gemini-2.5-flash:free
-December 22, 2026 at 11:02 AM UTC
+December 23, 2026 at 03:02 PM UTC
 Gemini Robotics ER 2 Preview gemini-robotics-er-2-preview:free
-M Manta Mini 1.0 manta-mini-1.0:free
+December 23, 2026 at 11:02 AM UTC
 DeepSeek V4.1 Flash deepseek-v4.1-flash:free
-December 22, 2026 at 07:02 AM UTC
-GPT 4o Mini gpt-4o-mini:free
-December 22, 2026 at 03:02 AM UTC
-L L3 70B Euryale V2.1 l3-70b-euryale-v2.1:free
-L L3 8B Stheno V3.2 l3-8b-stheno-v3.2:free
-MiniMax M2.7 minimax-m2.7:free
-Mistral Small 3.2 mistral-small-3.2:free
-M Mn Violet Lotus 12B mn-violet-lotus-12b:free
+December 23, 2026 at 07:02 AM UTC
+GPT-4o gpt-4o:free
+Gemini 2.5 Flash Lite gemini-2.5-flash-lite:free
+December 23, 2026 at 03:02 AM UTC
+L L3.3 Ms Nevoria 70B l3.3-ms-nevoria-70b:free
+Gemma SEA-LION V4 27B gemma-sea-lion-v4-27b:free
+December 22, 2026 at 11:02 PM UTC
+December 22, 2026 at 07:02 PM UTC
+December 22, 2026 at 03:02 PM UTC
 Llama 3.2 3B llama-3.2-3b:free
 H Hy3 hy3:free
 December 21, 2026 at 07:02 PM UTC
@@ -214,19 +218,14 @@ I Intern S2 intern-s2:free
 Llama 4 Scout llama-4-scout:free
 December 21, 2026 at 03:02 PM UTC
 December 21, 2026 at 10:38 AM UTC
-GPT-4o gpt-4o:free
 M Mindshub Air mindshub-air:free
 December 21, 2026 at 02:38 AM UTC
-M Manta Flash 1.0 manta-flash-1.0:free
 Llama 3.3 70B llama-3.3-70b:free
 December 20, 2026 at 10:38 PM UTC
 Q Qwen 3.7 Flash qwen3.7-flash:free
 December 20, 2026 at 02:38 PM UTC
-Gemini 2.5 Flash Lite gemini-2.5-flash-lite:free
-L LFM 3.1 7B lfm-3-1.7b:free
 GPT 5.6 Luna gpt-5.6-luna:free
 December 20, 2026 at 05:59 AM UTC
-L L3.3 Ms Nevoria 70B l3.3-ms-nevoria-70b:free
 December 19, 2026 at 01:59 PM UTC
 I Ising Calibration 1.5 31B ising-calibration-1.5-31b:free
 M Muse Glimmer 30B muse-glimmer-30b:free
@@ -247,3 +246,13 @@ December 18, 2026 at 09:59 AM UTC
 Gemini Flash gemini-flash-latest:free
 A Agnes 3.0 Flash agnes-3.0-flash:free
 December 18, 2026 at 05:59 AM UTC
+Q Qwen3 Coder Plus qwen3-coder-plus:free
+December 18, 2026 at 01:59 AM UTC
+DeepSeek V4 Flash deepseek-v4-flash-0731:free
+December 17, 2026 at 01:59 PM UTC
+DeepSeek V4.1 Flash deepseek-v4.1-flash-1017:free
+December 17, 2026 at 05:59 AM UTC
+GPT 5 Mini gpt-5-mini:free
+December 16, 2026 at 10:44 PM UTC
+DeepSeek V4 Flash deepseek/deepseek-v4-flash-free
+December 16, 2026 at 10:44 AM UTC

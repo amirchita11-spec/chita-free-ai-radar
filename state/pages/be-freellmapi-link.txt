@@ -4,6 +4,11 @@ Free LLM API Tokens
 What’s new
 This page lists providers added, changed or removed on the tracker, grouped by date. Later entries are computed from the git history of data.json . We never invent a date or an entry.
 Subscribe: RSS feed . Machine-readable copy: changes.json .
+Added AblitLLM .
+Added deAPI .
+Added HiAPI .
+Removed SubQ Savant from the list.
+Removed SubQ Savant: its free period ended on 2026-12-21.
 SubQ Savant: official pricing page now states free until 2026-12-21T07:59:00Z, then 50% off; listing updated with the end time.
 Added Inferaft .
 Openference: official free list adds DeepSeek-V4.1-Flash-1214-Free through 31 Jan 2027 and lists DeepSeek-V4.1-Flash-1017-Free through 31 Dec 2026.
@@ -43,6 +48,7 @@ OpenRouter: official models API lists meta/muse-ember-1.1:free and no longer lis
 NaraRouter: official pricing page still lists a Free plan of 7M tokens per day, with Liquid LFM 3-1.7b, Muse Ember 1.1 Free and SubQ Savant 1.4.
 Openference: official free list still includes Qwen4-35B-A3B-Uncensored-Free through 11 Dec 2026; kept.
 SubQ Savant: official pricing page still says free until December 13; kept.
+Earlier updates (29 days) 8 Dec 2026
 Added AetherComputee .
 Added Inpherio .
 Added Kado .
@@ -50,7 +56,6 @@ Added UncensoredLabs .
 Added SubQ Savant .
 Packet.ai Token Factory: official page still lists $0 per token until 16 Dec 2026; kept.
 OpenRouter: official models API still has no baidu/ernie-5.5-flash-preview:free; no new :free model since the 7 Dec 2026 check.
-Earlier updates (28 days) 7 Dec 2026
 Added Cartesia .
 Added HeyGen Voice Turbo .
 OpenRouter: official models API no longer lists baidu/ernie-5.5-flash-preview:free.

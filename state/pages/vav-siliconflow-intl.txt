@@ -7,8 +7,8 @@ Blog
 About
 Contact
 Get Started
-🎉 MOSS-Image is available on SiliconFlow. Try it NOW.
-🎉 MOSS-Image is available on SiliconFlow. Try it NOW.
+🎉 DeepSeek-V4.1-Flash-1214 is available on SiliconFlow. Try it NOW.
+🎉 DeepSeek-V4.1-Flash-1214 is available on SiliconFlow. Try it NOW.
 Transparent Pricing
 High-performance inference at competitive prices. Pay only for what you use with no hidden fees or commitments.
 Get Started
@@ -77,6 +77,28 @@ Input
 Cached Input
 Output
 Actions
+DeepSeek-V4.1-Flash-1214
+1049K
+0.075
+0.0015
+0.3
+Details
+Model Name
+DeepSeek-V4.1-Flash-1214
+1049K
+Context Length
+Input (/M Tokens)
+0.075
+Cached Input (/M Tokens)
+0.0015
+0.3
+Output (/M Tokens)
+DeepSeek-V4.1-Flash-1214
+1049K
+0.075
+0.0015
+0.3
+Details
 DeepSeek-V4.1-Flash-1017
 1049K
 0.15
@@ -164,28 +186,6 @@ DeepSeek-V4-Pro-0813
 1.32
 0.044
 3.96
-Details
-DeepSeek-V4-Flash-0731
-1049K
-0.22
-0.014
-0.66
-Details
-Model Name
-DeepSeek-V4-Flash-0731
-1049K
-Context Length
-Input (/M Tokens)
-0.22
-Cached Input (/M Tokens)
-0.014
-0.66
-Output (/M Tokens)
-DeepSeek-V4-Flash-0731
-1049K
-0.22
-0.014
-0.66
 Details
 Load More
 Prices shown are per 1 million tokens.

@@ -22,7 +22,7 @@ Pika 2.5
 Pikaframes
 All Video Models
 Image Apps
-Image Studio NEW
+Image Studio Pro NEW
 Edit Image
 Character Studio
 All Image Apps

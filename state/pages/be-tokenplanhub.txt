@@ -2,30 +2,23 @@ Free AI Credits & Deals | TokenPlanHub
 TokenPlanHub AI Plans
 English 中文
 Collected daily · human reviewed 🔥 Free AI Credits & Deals
-This page tracks 97 live AI deals from 63 providers. 62 of them cost nothing to start — 36 free trials and 26 free-forever offers — and those are shown first by default. 35 limited-time discounts are one tap away, while 53 expired entries sit in a collapsed list at the bottom and are not recommendations.
-97
+This page tracks 102 live AI deals from 65 providers. 65 of them cost nothing to start — 38 free trials and 27 free-forever offers — and those are shown first by default. 37 limited-time discounts are one tap away, while 54 expired entries sit in a collapsed list at the bottom and are not recommendations.
+102
 Live deals
-62
+65
 Free to start
-63
 Providers
 14
 Ending soon
 ⏳ Ending soon
 Live deals ending within 10 days, soonest first.
-Free Trial 1 day left
-Qoder International: Ultimate Tier Daily Free Quota + 60% Off, Dec 16-21
-Qoder (Alibaba)
-Discount 1 day left
-Ark Agent/Coding Plan: MiniMax M4 at 20% Off Until Dec 21
-Volcengine (ByteDance)
-Discount 3 days left
-GLM Coding Plan: GLM-5.3-Flash Burns Half the Credits Until Dec 24
-Zhipu AI (Z.ai)
-Discount 10 days left
+Free Trial 3 days left
+TRAE China: Kimi K3.2 Flash Free for New Users Until Dec 25
+ByteDance (TRAE)
+Discount 8 days left
 MaaS Campaign: ¥0.10 First-Order Token Packs (6 Models) + ¥0.10 Old-User 100M Pack
 National Supercomputing Internet
-Free Trial 10 days left
+Free Trial 8 days left
 Unlimited Free API Usage for December: 5 Task-Specific Models at $0
 ScaleDown
 Copilot Fusion: 30% Off Model Costs Through Dec 31
@@ -42,20 +35,25 @@ Hy4 at 50% Off List Price Through Dec 31
 Tencent Cloud (TokenHub)
 Google AI Pro 1-Year Free for Eligible College Students
 TokenHub New User Free Trial Package
+Token Plan: Late-December Credits — GLM-5.3-Flash 60% Off, Kimi K3.1 Pro 45% Off to Dec 31 12:00
+Token Plan: Kimi K2.8 Preview 20% Off & DeepSeek V4.1 Flash-1214 70% Off to Dec 31
 Deals by type
 Deal type Live entries Example providers Best for
-Free Trial 36 Anthropic, Zhipu AI (AutoClaw), ScaleDown Test model quality and quota before paying
-Free Forever 26 Alibaba QwenWork (千问办公), Unisound (Token Hub), Huawei Cloud Light long-term use, usually no card required
-Discount 35 Vercel, UCloud Global, National Supercomputing Internet Provider already chosen, want a cheaper first year
+Free Trial 38 Anthropic, ByteDance (TRAE), Alibaba Cloud (Bailian) Test model quality and quota before paying
+Free Forever 27 Alibaba QwenWork (千问办公), Unisound (Token Hub), Huawei Cloud Light long-term use, usually no card required
+Discount 37 Tencent Cloud (TokenHub), Vercel, UCloud Global Provider already chosen, want a cheaper first year
 Free ways to start
-Free 62 Free Trial 36 Free Forever 26 Discount 35 All deals 97
+Free 65 Free Trial 38 Free Forever 27 Discount 37 All deals 102
 Free Trial NEW ★ Editor’s pick
-Until 01/08
-Claude Duet: $500 Promotional Credit Every Week Through Jan 8, 2027
-Anthropic Help Center (December offer): from Dec 10, 2026 through Jan 8, 2027 at 11:59 PM PT, eligible Claude Duet users in supported countries receive $500 USD in promotional credit each week, applied automatically when they open Claude Duet (shown under Settings > Usage). Eligible: Pro, Max and Ultra personal plans, plus members of paid Team plans billed in a supported country with Claude Duet turned on. Excluded: Enterprise, reseller or invoiced Teams, Team trials, government/public-sector Teams, banned accounts, and users who already hold the Nov 23 offer. The credit is consumed before pla
+Until 01/04
+Claude Holiday 2026: 2x Usage on Pro, Max, Ultra and Team Until Jan 4
+Official Claude Help Center (Holiday 2026 usage promotion): from 2026-12-21 11:00 PT to 2027-01-03 16:00 PT (2026-12-22 03:00 to 2027-01-04 08:00 UTC+8) usage on Pro, Max, Ultra, Team and seat-based Enterprise plans counts at half rate toward the 5-hour and weekly limits, so the same plan goes twice as far. The 2x applies automatically. Accounts (or organizations) created before 2026-12-21 10:00 PT qualify even if they subscribe during the window, including App Store and Google Play subscribers; Free, usage-based Enterprise, HIPAA-enabled Enterprise and government / public-school Enterprise pl
 Anthropic Claim it →
 Free Forever NEW
 Permanent
+Qiniu Cloud: NVIDIA Nemotron 3 Ultra 550B A55B Free Calls
+Qiniu Cloud's model square and model page (checked 2026-12-24) list nvidia/nemotron-3-ultra-550b-a55b0-free as a free model - calls are not billed. The model is NVIDIA's open 550B-total / 55B-active MoE (LatentMoE: interleaved Mamba-2, MoE and attention layers, plus multi-token prediction) with a 1M-token context, up to 128K output, an enable_thinking reasoning switch, tool calling, structured output and ten supported languages. Qiniu exposes both an OpenAI-compatible Completions endpoint (https://api.qnaigc.com/v1) and an Anthropic-style Messages endpoint. Qiniu states the free model carries 
+Qiniu Cloud Claim it →
 Sail Research Free Plan: $5 in Free Credits Every Month
 Sail Research's official pricing docs list a Free (Starter) plan: $0 to start on pay-as-you-go, with $5 per month in free credits once you attach a payment method, up to 4 seats and 200 reserved vCPUs across active Sailboxes. Inference is billed from prepaid credits at usage-based per-token rates, so once the monthly credit is used up the card on file is charged automatically; the docs do not state whether unused credit rolls over, so check the console. The catalogue focuses on open models such as Kimi K3.1 Pro, GLM-5.3, GLM-5.3-Flash and DeepSeek V4.1 Flash 1214, each offered at Default, Bala
 Sail Research Claim it →
@@ -162,10 +160,11 @@ Each card links straight to the provider. We never resell or charge; eligibility
 STEP 3
 Compare long-term cost
 Before your credits run out, use the pricing comparison to see each provider’s cost per million tokens.
-Expired Deals (53) Discount · Qianfan Token Plan: Double 12 — 50% Off First Purchase (from ¥4.9) + Off-Peak 80% Off Ended
+Expired Deals (54) Discount · Ark Agent/Coding Plan: MiniMax M4 at 20% Off Until Dec 21 Ended
+Free Trial · Qoder International: Ultimate Tier Daily Free Quota + 60% Off, Dec 16-21 Ended
+Discount · Token Plan: December Credits — GLM-5.3 60% Off, DeepSeek V4.1 Flash 70% Off Ended
 Discount · Xing4.1-Preview: 80% Off From Dec 16 to Dec 20 Ended
 Free Trial · QBot Launch: 1,000 Free QBot Credits for Every Subscriber Ended
-Discount · Token Plan: December Credits — GLM-5.3 60% Off, DeepSeek V4.1 Flash 70% Off Ended
 Free Trial · TRAE China: New Users Get MiniMax M4 Free for 7 Days (Return Run) Ended
 Free Trial · Orchestrator API: DeepSeek V4.1 Flash and GLM 5.3 Flash at $0 Through Dec 15 Ended
 Free Trial · Xing4.1-Preview Launch: 1 Billion Free Tokens Ended
@@ -217,6 +216,6 @@ Limited Offer · Massive Token Giveaway: 15-Day Free Trial Ended
 Free Trial · 7-Day Pro Free Trial Ended
 Frequently asked questions
 How often are AI deals on TokenPlanHub updated? Deal data is collected automatically once a day and reviewed by hand. Every entry carries the date it was added; when a promotion ends it moves into the collapsed "Expired" section instead of being deleted, so it stays auditable.
-What's the difference between a free trial and a free-forever offer? A free trial is capped by time or credits and requires a paid decision afterwards; free-forever means a standing free tier, usually without a payment method. Of the 97 live deals listed here, 36 are free trials and 26 are free forever.
+What's the difference between a free trial and a free-forever offer? A free trial is capped by time or credits and requires a paid decision afterwards; free-forever means a standing free tier, usually without a payment method. Of the 102 live deals listed here, 38 are free trials and 27 are free forever.
 Why do some deals show an end date and others do not? Entries with an end date are time-limited promotions that move to "Expired" once that date passes. Entries without one are standing free credits or new-user grants, shown as "Permanent".
 Where does this data come from, and does TokenPlanHub charge for it? Every entry comes from the provider's official site or announcement and keeps a link back to the source. TokenPlanHub only compares and organises the offers — it does not resell them and charges nothing for the listing.
