@@ -227,7 +227,7 @@ export interface CollectSummary {
   bypass: { needed: number; read: number; by_rung: Record<string, number>; needs_proxy: string[]; solver_started: boolean; ms: number; excluded?: string[] };
 }
 
-export type Workflow = "radar" | "scout" | "keepalive";
+export type Workflow = "radar" | "scout" | "keepalive" | "radar-hot";
 
 export interface RunRecord {
   workflow: Workflow;

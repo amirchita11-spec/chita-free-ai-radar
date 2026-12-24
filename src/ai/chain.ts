@@ -36,6 +36,9 @@ export interface ChainCfg {
   stored_depth_per_run?: number;
   stored_depth_per_day?: number;
   max_calls_per_run: number;
+  /** س-۱۲۲: the 15-minute hot pass: at most this many Gemini requests (3), only while today's count is under hot_gemini_below (300) */
+  hot_max_calls?: number;
+  hot_gemini_below?: number;
   ai_budget_ms: number;
   call_timeout_ms: number;
   screen_batch_size: number;

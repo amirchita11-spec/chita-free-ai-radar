@@ -1,0 +1,43 @@
+name: hot
+# س-۱۲۲ (Q83, manager 2026-12-24): 15-minute pass over the hot sources at minutes 7, 22, 37, 52 Tehran
+# (Tehran is UTC+3:30, so the same four minutes in UTC). At most 3 Gemini requests, only under 300 a day,
+# no search, no deep read, 3 s between channels, the first 429 drops the pass. Skips while the hourly run is busy.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: radar-hot
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        run: node scripts/busy.mjs hourly
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - if: steps.gate.outputs.busy != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.gate.outputs.busy != 'true'
+        run: npm ci && npm run build
+      - if: steps.gate.outputs.busy != 'true'
+        run: scripts/data-branch.sh checkout
+      - if: steps.gate.outputs.busy != 'true'
+        run: node dist/src/hot-run.js --data data-branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - if: ${{ always() && steps.gate.outputs.busy != 'true' }}
+        run: scripts/data-branch.sh commit "hot run ${{ github.run_id }}"
+        env:
+          RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}

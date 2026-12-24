@@ -11,6 +11,7 @@ on:
         default: ""
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: radar-data
   cancel-in-progress: false
@@ -29,6 +30,10 @@ jobs:
       - run: npm test
         env:
           RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}
+      - name: Wait for a running hot pass (س-۱۲۲)
+        run: node scripts/busy.mjs wait-hot
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: scripts/data-branch.sh checkout
       - name: Browser for the anti-bot ladder (system Chrome, no download when present)
         run: |

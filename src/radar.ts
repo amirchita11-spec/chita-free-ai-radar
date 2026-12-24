@@ -13,7 +13,7 @@ import { join as join2 } from "node:path";
 import { createOfficialSearch } from "./ai/search.js";
 import { tehranDay } from "./ai/offers.js";
 import { EXPIRED_LABEL_FA, EXPIRY_UNKNOWN_FA, expiryUnknown, isExpired, mergePublic, OfferIndex, referralFix, type ReviewOffer } from "./ai/offers.js";
-import type { ChainCfg, HttpPost } from "./ai/chain.js";
+import { quotaDay, type ChainCfg, type HttpPost } from "./ai/chain.js";
 import { prepareBacklog, toAiItem, updateQueue } from "./ai/queue.js";
 import type { AiItem, Candidate } from "./ai/types.js";
 import { hostOf, isPublicUrl } from "./lib/url.js";
@@ -150,7 +150,14 @@ export interface RadarOptions {
   env?: Record<string, string | undefined>;
   aiDisabled?: string[];
   aiPost?: HttpPost;
+  /** س-۱۲۲ (Q83): the 15-minute pass over the hot sources only (see src/hot.ts) */
+  hot?: HotRun;
 }
+
+/** س-۱۲۲ (Q83, manager 2026-12-24): a short pass at minutes 7, 22, 37, 52 over the hot sources only: at most 3 Gemini
+ * requests, only while today's Gemini count is under 300, no search, no deep or terms read, 3 s between channels (per-domain
+ * pause), and the whole pass is dropped at the first 429. Its failures never touch a source's state. */
+export interface HotRun { ids: string[]; aborted: () => boolean; maxCalls: number; geminiBelow: number; listDay?: string }
 
 export interface RadarOutcome { run: RunRecord; status: Status; wrote: boolean }
 
@@ -171,7 +178,14 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
     const ha = await huntAvoid(o.dataDir, secret);
     // س-۱۰۸: the hunt's automatic avoids filter posts only; they never switch an existing source off.
     const sensitive = { ...base, avoid: [...base.avoid, ...ha.avoid], names: [...base.names, ...ha.names], sourceAvoid: base.avoid };
-    const r = await collectAll(o.cfg, o.net, { now: start, seen, groups, prevStates: status.sources ?? {}, breakSource: o.breakSource ?? null, ladder: o.ladder, pages, sensitive });
+    const hot = o.hot;
+    const cfgRun = hot ? { ...o.cfg, sources: o.cfg.sources.filter((x) => hot.ids.includes(x.id)) } : o.cfg;
+    const r = await collectAll(cfgRun, o.net, { now: start, seen, groups, prevStates: status.sources ?? {}, breakSource: o.breakSource ?? null, ladder: hot ? undefined : o.ladder, pages, sensitive });
+    if (hot && hot.aborted()) {
+      // first 429: the pass is dropped whole; nothing is written
+      const run: RunRecord = { workflow: "radar-hot" as RunRecord["workflow"], started_at: start.toISOString(), finished_at: now().toISOString(), trigger: o.trigger ?? process.env.GITHUB_EVENT_NAME ?? "local", run_id: o.runId ?? process.env.GITHUB_RUN_ID ?? null, result: "skipped" as RunRecord["result"] };
+      return { run, status, wrote: false };
+    }
     if (!dry) {
       // Step 4 (condition 1): repo names from the ح lead sources only go to the encrypted inbox.
       await appendHuntInbox(o.dataDir, r.huntRefs, secret);
@@ -181,7 +195,12 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
       await writeJsonSorted(o.dataDir, SEEN_PATH, pruneSeen(r.seen, start, s.seen_retention_days));
       await writeJsonSorted(o.dataDir, GROUPS_PATH, pruneGroups(r.groups, start, s.seen_retention_days) as Record<string, unknown>);
     }
-    status = { ...status, sources: r.states, collect: r.summary };
+    if (hot) {
+      const merged = { ...(status.sources ?? {}) };
+      for (const [id, st] of Object.entries(r.states)) if (st.state === "ok") merged[id] = st; // a hot failure is left to the hourly run
+      status = { ...status, sources: merged };
+      (status as unknown as Record<string, unknown>).hot = { ...((status as unknown as { hot?: Record<string, unknown> }).hot ?? {}), at: start.toISOString(), list_day: hot.listDay ?? null, ids: hot.ids, sources: hot.ids.length, read_ok: r.summary.sources_ok, failed: r.summary.sources_failed, raw_new: r.summary.raw_new };
+    } else status = { ...status, sources: r.states, collect: r.summary };
     if (!dry && o.chain) {
       // Phase 4: every new raw item enters the AI queue; the AI step itself is switched on in config (D-076).
       const srcById = new Map(o.cfg.sources.map((x) => [x.id, x]));
@@ -192,7 +211,7 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
       const bench = hasVaultKey(secret) ? await loadBenchmark(o.dataDir, secret!) : new Set<string>();
       const benchSkipped = queue.filter((i) => bench.has(i.source_id)).length;
       if (benchSkipped) queue = queue.filter((i) => !bench.has(i.source_id));
-      if (bench.size) {
+      if (bench.size && !hot) {
         const rows = await readRaw(o.dataDir, 8, start);
         const lead = leadReport(rows, bench);
         // public status carries counts only; the groups, times and sources stay in the sealed file
@@ -205,7 +224,15 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
       // S-113: per-source count of posts dropped by the 7-day rule (post date), for the source reports
       for (const [id, n] of Object.entries(q.dropped_by_source ?? {})) { const y = ((aiState.yield ??= {})[id] ??= { screened: 0, free: 0, trial: 0, irrelevant: 0, dropped: 0, candidates: 0, duplicates: 0 }); y.too_old = (y.too_old ?? 0) + n; }
       let last = status.ai?.last ?? null;
-      if (o.chain.ai_enabled) {
+      const hourlyLast = last;
+      // س-۱۲۲: the hot pass asks Gemini only while today's count is under the limit, at most 3 requests, Gemini only
+      const gemToday = aiState.usage?.gemini?.[quotaDay(start, "America/Los_Angeles")]?.calls ?? 0;
+      const hotAi = !hot || gemToday < hot.geminiBelow;
+      const chainRun: ChainCfg = hot ? { ...o.chain, max_calls_per_run: hot.maxCalls, depth_cards_per_run: 0, terms_reads_per_run: 0, stored_depth_per_run: 0, stored_depth_per_day: 0, ai_budget_ms: Math.min(o.chain.ai_budget_ms, 180_000) } : o.chain;
+      const hotIds = new Set(hot?.ids ?? []);
+      const hotRest = hot ? queue.filter((i) => !hotIds.has(i.source_id)) : [];
+      if (hot) queue = queue.filter((i) => hotIds.has(i.source_id));
+      if (o.chain.ai_enabled && hotAi) {
         // S-099: newest first; items older than backlog_archive_days are archived without AI.
         // S-100: the first 24 hours after switching on use the shorter limit (manager: 1 day), then the normal one (3).
         aiState.enabled_at ??= start.toISOString();
@@ -225,16 +252,16 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
         const index = hasVaultKey(secret) ? await loadOfferIndex(o.dataDir, secret, start) : new OfferIndex();
         const day = tehranDay(start);
         const storedUsage = ((aiState as { stored_depth_usage?: Record<string, number> }).stored_depth_usage ??= {});
-        const storedLeft = Math.max(0, (o.chain.stored_depth_per_day ?? 0) - (storedUsage[day] ?? 0));
-        const storedMax = Math.min(o.chain.stored_depth_per_run ?? 0, storedLeft);
+        const storedLeft = Math.max(0, (chainRun.stored_depth_per_day ?? 0) - (storedUsage[day] ?? 0));
+        const storedMax = Math.min(chainRun.stored_depth_per_run ?? 0, storedLeft);
         const prevCalm = !(status.ai?.last?.services_log ?? []).length && !status.ai?.last?.stopped_by;
         const storedPick = storedMax > 0 ? pickStoredForDepth(index.offers).slice(0, storedMax).map((x) => ({ key: x.card.item_id, card: x.card })) : [];
-        const res = await runAi({ cfg: o.chain, env: o.env ?? process.env, queue, state: aiState, ctx: { stripParams: s.strip_params, officialHosts, now: start }, persianSources: new Set(), disabled: o.aiDisabled, post: o.aiPost, now,
+        const res = await runAi({ cfg: chainRun, env: o.env ?? process.env, queue, state: aiState, ctx: { stripParams: s.strip_params, officialHosts, now: start }, persianSources: new Set(), disabled: hot ? [...new Set([...(o.aiDisabled ?? []), ...[...chainRun.screen, ...chainRun.extract].map((l) => l.id).filter((id) => id !== "gemini")])] : o.aiDisabled, post: o.aiPost, now,
           onScreen: (item, sc) => countScreen(aiState, item, sc), onItem: (item, _s, out, reason) => countOutcome(aiState, item, out, reason),
           // س-۱۱۴: official terms/FAQ read for new cards, through the same polite net (per-domain pause, rule 7)
-          terms: { max: o.chain.terms_reads_per_run ?? 0, fetch: async (u) => { if (!isPublicUrl(u)) return null; try { const r = await o.net.fetchText(u, { headers: { accept: "text/html" }, maxBytes: 1_000_000 }); return { html: r.text, url: r.url }; } catch { return null; } } },
+          terms: { max: chainRun.terms_reads_per_run ?? 0, fetch: async (u) => { if (!isPublicUrl(u)) return null; try { const r = await o.net.fetchText(u, { headers: { accept: "text/html" }, maxBytes: 1_000_000 }); return { html: r.text, url: r.url }; } catch { return null; } } },
           // س-۱۱۸: deep official reads (browser rung of the ladder for thin pages) and targeted in-domain searches (25/day)
-          ...((o.chain.depth_cards_per_run ?? 0) > 0 ? { depth: { reader: officialReader(o.net, o.ladder), max: o.chain.depth_cards_per_run!, perCard: o.chain.search_per_card ?? 3, maxPages: o.chain.depth_pages ?? 3, manual: index.manual,
+          ...((chainRun.depth_cards_per_run ?? 0) > 0 ? { depth: { reader: officialReader(o.net, o.ladder), max: o.chain.depth_cards_per_run!, perCard: o.chain.search_per_card ?? 3, maxPages: o.chain.depth_pages ?? 3, manual: index.manual,
             search: createOfficialSearch(o.env ?? process.env, (aiState.search_usage ??= {}), tehranDay(start)) } } : {}),
           ...(storedPick.length ? { stored: { cards: storedPick, max: storedMax, prevCalm } } : {}) });
         for (const d of res.stored_deepened ?? []) {
@@ -298,7 +325,13 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
         const ic = index.counts();
         last = { ...last, review: { review_only: reviewOnly, to_review: toReview.length, stored, public: publicCards.length, guard_rejected: Object.values(guardBy).reduce((a, b) => a + b, 0), guard_by_reason: guardBy, duplicates_folded: folded, expired: expiredNow, offers_total: ic.offers, offers_expired: ic.expired, recheck: index.recheck, filtered_total: index.filtered.length, filtered_moved: movedNonAi, manual_picks_week: manualPicks } };
       }
+      if (hot) queue = [...hotRest, ...queue];
       await writeJsonSorted(o.dataDir, AI_QUEUE_PATH, { items: queue } as Record<string, unknown>);
+      if (hot) {
+        const h = (status as unknown as { hot: Record<string, unknown> }).hot;
+        h.ai = hotAi ? (last && last !== hourlyLast ? { calls: last.calls, screened: last.screened, extracted: last.extracted, stopped_by: last.stopped_by ?? null } : null) : `skipped: Gemini ${gemToday} today (limit ${hot.geminiBelow})`;
+        last = hourlyLast; // the hourly summary stays the one the reports and the calm check read
+      }
       status = { ...status, ai: { last, state: aiState } };
     }
     if (r.summary.sources_ok === 0 && r.summary.sources_failed > 0) result = "failure";
@@ -312,7 +345,8 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
     workflow: "radar", started_at: start.toISOString(), finished_at: now().toISOString(),
     trigger: o.trigger ?? process.env.GITHUB_EVENT_NAME ?? "local", run_id: o.runId ?? process.env.GITHUB_RUN_ID ?? null, result,
   };
-  status = applyRun(status, run);
+  if (o.hot) { run.workflow = "radar-hot" as RunRecord["workflow"]; const st2 = status as unknown as { hot?: Record<string, unknown> }; (st2.hot ??= {}).last_run = run; } // never fills the hourly history
+  else status = applyRun(status, run);
   if (!dry) await writeStatus(o.dataDir, status);
   return { run, status, wrote: !dry };
 }

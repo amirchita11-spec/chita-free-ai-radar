@@ -88,3 +88,60 @@ test("S-122: at most 2 manual-test suggestions a week; unclear card or region fi
   assert.equal(weekOf(new Date("2026-12-25T23:00:00+03:30")), "2026-12-19");
   assert.equal(weekOf(new Date("2026-12-26T00:30:00+03:30")), "2026-12-26");
 });
+
+test("Q83: hot list — light hourly sources with the most offers, at most 12, no benchmark channel, no failing source; kept for the day", async () => {
+  const { pickHot, hotListFor } = await import("../src/hot.js");
+  const S = (id: string, p: Partial<SourceConfig> = {}): SourceConfig => ({ id, group: "b", type: "telegram", collector: "telegram", url: "https://t.me/s/" + id, weight: 1, enabled: true, needs_bypass: false, ...p } as SourceConfig);
+  const srcs = [S("a"), S("b"), S("bench"), S("off", { enabled: false }), S("daily", { schedule: "daily" }), S("api", { collector: "arctic_shift" }), S("bad"), ...Array.from({ length: 15 }, (_, i) => S("x" + i))];
+  const y: Record<string, { free?: number; trial?: number; candidates?: number }> = { a: { free: 9 }, b: { free: 1, candidates: 5 }, bench: { free: 99 }, off: { free: 99 }, daily: { free: 99 }, api: { free: 99 }, bad: { free: 50 } };
+  srcs.forEach((s, i) => { if (s.id.startsWith("x")) y[s.id] = { free: i % 4 }; });
+  const ids = pickHot(srcs, y, { bad: { state: "failing" } as SourceState }, new Set(["bench"]));
+  assert.ok(ids.length <= 12);
+  assert.equal(ids[0], "b"); assert.equal(ids[1], "a");
+  for (const no of ["bench", "off", "daily", "api", "bad"]) assert.ok(!ids.includes(no), no);
+  assert.deepEqual(hotListFor("2026-12-24", { list_day: "2026-12-24", ids: ["k"] }, () => ["new"]).ids, ["k"]);
+  assert.deepEqual(hotListFor("2026-12-25", { list_day: "2026-12-24", ids: ["k"] }, () => ["new"]).ids, ["new"]);
+});
+
+test("Q83: the first 429 drops the whole pass", async () => {
+  const { abortingNet, HotAbort } = await import("../src/hot.js");
+  let n = 0;
+  const base = { fetchText: async () => { n++; if (n === 2) throw new HttpError("HTTP 429", 429); return { text: "ok", url: "u", status: 200 } as never; }, resolveFinal: async (u: string) => u } as Net;
+  const a = abortingNet(base);
+  await a.net.fetchText("https://t.me/s/a");
+  await assert.rejects(a.net.fetchText("https://t.me/s/b"));
+  assert.equal(a.aborted(), true);
+  await assert.rejects(a.net.fetchText("https://t.me/s/c"), HotAbort);
+  assert.equal(n, 2);
+});
+
+test("Q83: hot pass — only hot sources read, hot failures keep the state, Gemini only, at most 3 calls, skipped at 300 a day, history untouched", async () => {
+  const { mkdtemp, writeFile, mkdir } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { runRadar } = await import("../src/radar.js");
+  const cfg = JSON.parse(await readFile("config/sources.json", "utf8")) as SourcesFile;
+  const chain = JSON.parse(await readFile("config/ai-chain.json", "utf8"));
+  assert.equal(chain.hot_max_calls, 3); assert.equal(chain.hot_gemini_below, 300);
+  const S = (id: string): SourceConfig => ({ id, group: "b", type: "feed", collector: "feed", url: "https://example.org/" + id + ".xml", weight: 1, enabled: true, needs_bypass: false } as SourceConfig);
+  cfg.sources = [S("hot1"), S("cold1")];
+  const dir = await mkdtemp(join(tmpdir(), "hot-"));
+  const now = new Date("2026-12-24T12:07:00+03:30");
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+  await mkdir(join(dir, "state"), { recursive: true });
+  const prevSt = { state: "ok", fail_count: 0, last_ok: "old" };
+  await writeFile(join(dir, "state/status.json"), JSON.stringify({ schema_version: 1, updated_at: "x", last_run: {}, consecutive_failures: 0, history: [{ workflow: "radar" }], sources: { hot1: prevSt, cold1: prevSt }, ai: { last: { calls: 7 }, state: { usage: { gemini: { [day]: { calls: 300, tokens: 0 } } }, last_used: {}, exhausted: {} } } }));
+  const seen: string[] = [];
+  const net = { fetchText: async (u: string) => { seen.push(u); throw new HttpError("HTTP 500", 500); }, resolveFinal: async (u: string) => u } as Net;
+  let posts = 0;
+  const out = await runRadar({ dataDir: dir, net, cfg, chain: { ...chain, ai_enabled: true }, env: {}, now: () => now, aiPost: (async () => { posts++; throw new Error("no"); }) as never,
+    hot: { ids: ["hot1"], aborted: () => false, maxCalls: 3, geminiBelow: 300 } });
+  assert.deepEqual(seen, ["https://example.org/hot1.xml"]);
+  const st = out.status as unknown as { sources: Record<string, { fail_count: number }>; hot: { ai: string; last_run: { workflow: string } }; history: unknown[]; ai: { last: { calls: number } } };
+  assert.equal(st.sources.hot1!.fail_count, 0); // a hot failure is left to the hourly run
+  assert.match(String(st.hot.ai), /skipped: Gemini 300/);
+  assert.equal(posts, 0);
+  assert.equal(st.hot.last_run.workflow, "radar-hot");
+  assert.equal(st.history.length, 1);
+  assert.equal(st.ai.last.calls, 7);
+});

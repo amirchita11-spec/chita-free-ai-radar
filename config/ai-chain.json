@@ -1,6 +1,9 @@
 {
   "_note": "AI service chain (SPEC §9, D-009, D-027, D-070). Keys are read from GitHub Actions secrets by env name only; never put a key here. Base URLs are not secrets. ai_enabled stays false in the hourly run until the 30-sample evaluation passes (D-076). S-095 (manager answer to question 60): extraction asks Gemini first; the main service (an unverified outside relay, public post text only) only when Gemini fails or hits its cap, with a 20 s wait limit. Gemini free tier: 500 requests a day for the whole project, reset at midnight Pacific; we keep our own cap at 450 (the rest for evaluation and key checks) and space requests 6 s apart (10 a minute). A 429 means wait or fallback, never billing. Model name lives here; after phase 4 passes, a re-test moves it to gemini-3.5-flash-lite (3.1 shuts down 1406-02-17).",
   "max_calls_per_run": 200,
+  "hot_max_calls": 3,
+  "hot_gemini_below": 300,
+  "_note_s122": "س-۱۲۲ (manager 2026-12-24, Q83): 15-minute hot pass at minutes 7, 22, 37, 52 Tehran over about 12 hot sources: at most 3 Gemini requests a pass, only while today's Gemini count is under 300, no search, deep read stays hourly, 3 s between channels, the first 429 drops the pass.",
   "ai_enabled": true,
   "backlog_archive_days": 3,
   "backlog_archive_days_first_day": 1,
