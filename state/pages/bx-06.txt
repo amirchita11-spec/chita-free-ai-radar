@@ -1,6 +1,6 @@
 {"mode":"100644","path":"vendor/channel-pack/src/account-health.ts","sha":"fe474b0f1f8fd7e12e3e1e2590b358bb1c2a45cd","size":5492,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/account-pool.ts","sha":"1dce541aadd4dad90550c18a866227cfb3119fd1","size":64000,"type":"blob","url":"[حذف‌شده]"}
-{"mode":"100644","path":"vendor/channel-pack/src/account-probe.ts","sha":"4009491a66dfe242882b95818fc616bd77c799e3","size":28684,"type":"blob","url":"[حذف‌شده]"}
+{"mode":"100644","path":"vendor/channel-pack/src/account-probe.ts","sha":"a5714d4de81283cb9875fb1f8da22a90dfa9ab92","size":34127,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/auto-checkin.ts","sha":"0291bb5d0097a971889f56ea3fbe6624e9a3bd8d","size":36816,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/backup.ts","sha":"c4999ae2def2cdba5c6d2723376c69f8c65bdb37","size":12363,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/badge-preferences.ts","sha":"487e4743f04a76f15c125a5a956a389d79320362","size":6774,"type":"blob","url":"[حذف‌شده]"}
@@ -12,7 +12,7 @@
 {"mode":"100644","path":"vendor/channel-pack/src/captcha-requirement.ts","sha":"97eabce263fdf25acb98989d883884edf8621941","size":5339,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/captcha-supply.ts","sha":"af3d178e79759ae38a41096b58d841db31c862db","size":11361,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/channel-fetch.ts","sha":"432cdbad68a7a7b5fafb1b424cd7d37f8430d220","size":9024,"type":"blob","url":"[حذف‌شده]"}
-{"mode":"100644","path":"vendor/channel-pack/src/channel-pack-rpc.ts","sha":"e3dfdd3fd63391f149841d4d66db83a5a476435e","size":239359,"type":"blob","url":"[حذف‌شده]"}
+{"mode":"100644","path":"vendor/channel-pack/src/channel-pack-rpc.ts","sha":"ed20c53ecfc4ec6da0848e8f83f00a6518b1dff9","size":239587,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/channel-pack-store.ts","sha":"7888aaeb646184e502722ca5015dd3639b3465b1","size":28227,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/cline-adapter.ts","sha":"bc069f33db14b3e52a2296085b6b828af76dfa42","size":49490,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/cline-auth.ts","sha":"91f645a6b52618cb28354a951c7e53dcd8b40db1","size":26300,"type":"blob","url":"[حذف‌شده]"}
@@ -139,15 +139,15 @@
 {"mode":"100644","path":"vendor/channel-pack/src/subagent-allowlist.ts","sha":"f6f4bcbd1350d4aff54344549dd5f3a238c8a1f7","size":17936,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/token-ledger-store.ts","sha":"f8e825e2629666d935bba81d72da098935c8c250","size":19335,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/token-ledger.ts","sha":"33f1282f68f8a332b7da9ab8ef467f233e49c363","size":35020,"type":"blob","url":"[حذف‌شده]"}
-{"mode":"100644","path":"vendor/channel-pack/src/trae-adapter.ts","sha":"292b40593265014b966fb73efe3d6ca14b29c01c","size":130135,"type":"blob","url":"[حذف‌شده]"}
-{"mode":"100644","path":"vendor/channel-pack/src/trae-auth.ts","sha":"5e07f4b4ed3766c46ba662cfc8233ff3ce62475b","size":45663,"type":"blob","url":"[حذف‌شده]"}
+{"mode":"100644","path":"vendor/channel-pack/src/trae-adapter.ts","sha":"ee7c2787a39da2f4ae71d6fbdc57f7ec604aa40d","size":131555,"type":"blob","url":"[حذف‌شده]"}
+{"mode":"100644","path":"vendor/channel-pack/src/trae-auth.ts","sha":"d9edbff17bcb1cff10508a7d8f2a1def2bf7f135","size":45270,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/trae-billing.ts","sha":"9b6080df9127a322c394425093b5503bf702fac8","size":22666,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/trae-credits.ts","sha":"1150f5e35e254dbc915d07b8547e3346e4615705","size":16184,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/trae-errors.ts","sha":"66a70031f2c661e279fc19a7a1471ac837230988","size":6666,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/trae-max-context.ts","sha":"24844be921314f44874333ac319217c74309473b","size":1643,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/trae-oauth.ts","sha":"0cd5d9cf0910751ebf9ea6937656b6e6637f1129","size":33712,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/trae-product.ts","sha":"1e9fa356a216ba05e526839df9cbe95a85c0e8ae","size":17092,"type":"blob","url":"[حذف‌شده]"}
-{"mode":"100644","path":"vendor/channel-pack/src/trae.ts","sha":"2f414a44fa1a4cddc620a9b5cf498d8ec07ccf3f","size":100197,"type":"blob","url":"[حذف‌شده]"}
+{"mode":"100644","path":"vendor/channel-pack/src/trae.ts","sha":"57630d5a969ee451a8fb20ffcfdd61eebf678e42","size":100974,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/ttl-cache.ts","sha":"136e75ac39f66da44f554232989b7aff5c7200b3","size":5401,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/types.ts","sha":"8af0ac083c7e6a72928c4ed2c2f9983b685a1257","size":63597,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/usage-badge.ts","sha":"94d48d057f5fdb9eed105d35c0ce7c6bdba9b70f","size":13001,"type":"blob","url":"[حذف‌شده]"}
