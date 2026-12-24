@@ -28,6 +28,10 @@ export interface LinkCfg {
   official_daily_limit?: number | null;
 }
 export interface ChainCfg {
+  /** س-۱۲۷: searches the hourly run may use per Tehran day (of the shared 25) */
+  search_hourly_cap?: number;
+  /** س-۱۲۷: completion queue: Gemini requests per day, the day count it must stay under, searches per day, cards per run */
+  complete?: { gemini_per_day: number; gemini_under: number; searches_per_day: number; cards_per_run: number; runs_per_day: number };
   /** س-۱۱۸: cards deepened per run (official pages + searches), pages per card, searches per card */
   depth_cards_per_run?: number;
   depth_pages?: number;

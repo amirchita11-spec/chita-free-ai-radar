@@ -43,11 +43,13 @@ test("Q76: a channel's «card needed» leaves the line «بررسی نشده», 
   const r = recheckRequirements(c);
   assert.equal(r.card.requirements!.intl_card, "unchecked"); assert.equal(r.card.badge, "yellow");
   assert.equal(r.card.evidence.channel_card, "ثبت‌نام نیاز به کارت اعتباری دارد");
+  // س-۱۲۷: a channel's claim is not proof: no warning line and no card line; the card search only for cloud and trial plans
   const rv = reviewConsistency(r.card);
-  assert.ok(rv.warnings.includes(CHANNEL_CARD_WARN_FA));
-  assert.ok(emptyImportant(r.card, true).includes("intl_card"));
+  assert.ok(!rv.warnings.includes(CHANNEL_CARD_WARN_FA));
+  assert.ok(!emptyImportant(r.card, true).includes("intl_card"));
+  assert.ok(emptyImportant({ ...r.card, kind: "cloud_credit", title_fa: "اعتبار ابری" }, true).includes("intl_card"));
   const t = renderCard32(withReview(r.card), applyCardRules(r.card, { title: "", text: "", url: "" }, false).card!);
-  assert.match(t, /کارت بین‌المللی: بررسی نشده/); assert.match(t, /هشدار: به گفته‌ی یک کانال، کارت لازم است/);
+  assert.doesNotMatch(t, /کارت بین‌المللی/); assert.doesNotMatch(t, /به گفته‌ی یک کانال/);
   // a channel saying «no card» gives no warning
   const n = recheckRequirements(base({ requirements: { ...UNCHECKED_REQ, intl_card: "no" }, evidence: { req_intl_card: "کارت نمیخواد", req_src_intl_card: "post" } }));
   assert.equal(n.card.evidence.channel_card, undefined);
@@ -133,7 +135,8 @@ test("reviewer: a key card without «کلید از کجا» or «نشانی ات
 
 test("reviewer: the text says a requirement but its line is «بررسی نشده» (card 8: countries; card 7: partner universities, documents on request)", () => {
   const c8 = base({ kind: "student", what_you_get_fa: "۱۲ ماه رایگان\nاین پلن فقط برای کشورهای خاصه." });
-  assert.ok(reviewConsistency(c8).issues.some((x) => x.includes("فقط کشورهای خاص")));
+  // س-۱۲۷: a missing region quote no longer makes a card «ناتمام»
+  assert.ok(!reviewConsistency(c8).issues.some((x) => x.includes("فقط کشورهای خاص")));
   const c7 = base({ kind: "student", requirements: { ...UNCHECKED_REQ, edu_email: "yes" }, what_you_get_fa: "فقط برای دانشجویان ثبت‌نام شده در دانشگاه‌های مشارکت‌کننده.", guide_fa: ["داشتن ۱۸ سال", "ثبت‌نام در یک دانشگاه عضو برنامه", "ارائه مدارک اثبات وضعیت دانشجویی در صورت درخواست"] });
   const r7 = reviewConsistency(c7).issues;
   assert.ok(r7.some((x) => x.includes("فقط دانشگاه‌های عضو برنامه"))); assert.ok(r7.some((x) => x.includes("آپلود مدرک")));
@@ -145,17 +148,18 @@ test("reviewer: the text says a requirement but its line is «بررسی نشد�
   assert.match(t, /آپلود مدرک یا تأیید دانشگاه: بله \(فقط در صورت درخواست\)/); assert.match(t, /فقط دانشگاه‌های عضو برنامه: بله/);
 });
 
-test("reviewer: a guide step to Billing while the card line is «بررسی نشده» → «ناتمام» and the warning «ممکنه کارت لازم باشه» (card 9)", () => {
+test("س-۱۲۷: a guide step to Billing with an unknown card line is no longer «ناتمام» and shows no card warning", () => {
   const c9 = base({ kind: "api_key", access: ["api"], key_info: { where: "Console", base_url: "https://api.sakana.ai/v1", model: "Fugu", openai_compatible: "yes" }, guide_fa: ["به console.sakana.ai بروید", "ثبت‌نام کنید", "از بخش Billing، طرح مورد نظر خود را انتخاب کنید"] });
   const r = reviewConsistency(c9);
-  assert.ok(r.warnings.includes(MAYBE_CARD_WARN_FA)); assert.ok(r.issues.some((x) => x.includes("پرداخت")));
+  assert.ok(!r.warnings.includes(MAYBE_CARD_WARN_FA)); assert.ok(!r.issues.some((x) => x.includes("پرداخت")));
   assert.equal(reviewConsistency({ ...c9, requirements: { ...UNCHECKED_REQ, intl_card: "no" } }).warnings.length, 0);
 });
 
 test("completeness gate: no what-you-get, no official card yes/no, fewer than 3 official steps, or a key card without address/model → «تکمیل»", () => {
-  const ok = base({ requirements: { ...UNCHECKED_REQ, intl_card: "no" }, guide_fa: ["a", "b", "c"], evidence: { what_you_get_fa: "$10", req_intl_card: "No credit card required", req_src_intl_card: "terms", guide: "Sign up, verify, use" } });
+  const ok = base({ requirements: { ...UNCHECKED_REQ, intl_card: "no" }, guide_fa: ["a", "b", "c"], guide_official: true, evidence: { what_you_get_fa: "$10", req_intl_card: "No credit card required", req_src_intl_card: "terms", guide: "Sign up, verify, use" } });
   assert.deepEqual(gateMissing(ok), []);
-  assert.deepEqual(gateMissing({ ...ok, evidence: { ...ok.evidence, req_src_intl_card: "post" } }), ["کارت بین‌المللی با شاهد رسمی"], "a channel's quote is not official");
+  // س-۱۲۷: the card line is out of the gate
+  assert.deepEqual(gateMissing({ ...ok, requirements: UNCHECKED_REQ, evidence: { ...ok.evidence, req_src_intl_card: "post" } }), []);
   assert.deepEqual(gateMissing({ ...ok, sources: ["vav-acme"], evidence: { ...ok.evidence, req_src_intl_card: "post" } }), [], "the company's own post is official");
   assert.deepEqual(gateMissing({ ...ok, guide_fa: ["a", "b"] }), ["سه قدم راهنمای رسمی"]);
   assert.deepEqual(gateMissing({ ...ok, kind: "api_key", key_info: { where: "Console", base_url: null, model: null, openai_compatible: "unchecked" } }), ["نشانی اتصال", "اسم دقیق مدل"]);
@@ -189,7 +193,7 @@ test("deepenCard: pages → one AI read → searches only for what is still empt
   const q: string[] = [];
   const search = createOfficialSearch({ TINYFISH_API_KEY: "k" }, {}, "d", async (url) => { q.push(new URL(url).searchParams.get("query")!); return { status: 200, json: { results: [{ url: "https://acme.ai/help/cards" }] } }; });
   const sum = emptyDepth();
-  const c = await deepenCard(base({ evidence: { what_you_get_fa: "$10", channel_card: "کارت میخواد" } }), { chain, reader, search, searchPerCard: 3 }, sum);
+  const c = await deepenCard(base({ kind: "cloud_credit", title_fa: "اعتبار ابری", evidence: { what_you_get_fa: "$10", channel_card: "کارت میخواد" } }), { chain, reader, search, searchPerCard: 3 }, sum);
   assert.equal(asked.length, 2); assert.equal(c.requirements!.intl_card, "no"); assert.equal(c.evidence.req_url_intl_card, "https://acme.ai/help/cards");
   assert.equal(q.length, 1, "what-you-get was found on the pages, so only the card was searched"); assert.match(q[0]!, /credit card/);
   assert.equal(sum.searches, 1); assert.equal(sum.search_pages, 1); assert.equal(c.terms_url, "https://acme.ai/pricing");

@@ -415,7 +415,8 @@ export function fillMustCheck(c: Candidate, text: string, from: "post" | "terms"
 export function missingMust(c: Candidate): string[] {
   const req = { ...UNCHECKED_REQ, ...(c.requirements ?? {}) };
   const m = mustCheck(c);
-  const out = m.filter((k) => k === "region_only" && req[k] === "unchecked");
+  // س-۱۲۷: a missing region quote no longer makes a card «ناتمام» (only a proven obstacle is shown)
+  const out: string[] = [];
   if (m.includes("edu_email") && req.edu_email === "unchecked" && req.docs_upload === "unchecked") out.push("edu_email", "docs_upload");
   return out;
 }

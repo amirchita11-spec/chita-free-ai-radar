@@ -84,15 +84,15 @@ test("س-۱۲۱ manual tests of 2 Dey 1405: label with the date, kind, optional 
   assert.equal(h.kind, "tool_app"); assert.equal(h.requirements?.intl_card, "no"); assert.equal(h.evidence?.channel_card, undefined, "never mixed with the channel's claim");
   assert.match(h.guide_fa![2]!, /\(اختیاری\)$/);
   const t = renderCard32(h, applyCardRules(h, { title: "", text: "", url: "" }, false).card!);
-  assert.match(t, /کارت بین‌المللی: نه \(آزموده‌شده توسط ما، ۲ دی ۱۴۰۵\)/);
+  assert.doesNotMatch(t, /کارت بین‌المللی/);
   assert.match(t, /آزموده شده: آزموده‌شده توسط ما، ۲ دی ۱۴۰۵/);
-  assert.match(t, /• راه گرفتن اعتبار: بررسی نشده/); assert.match(t, /• منطقه‌های مسدود: بررسی نشده/);
+  assert.match(t, /• راه گرفتن اعتبار: بررسی نشده/); assert.doesNotMatch(t, /منطقه‌های مسدود/, "س-۱۲۷: only when known");
   const s = withReview(applyManualTests(base({ item_id: "s", kind: "api_key", access: ["api"] }), T));
   assert.equal(s.key_info?.base_url, "https://api.acme.ai/v1", "our test backs the address");
   assert.match(renderCard32(s, applyCardRules(s, { title: "", text: "", url: "" }, false).card!), /فیلترشکن کدام کشور کار می‌کند: آمریکا کار کرد؛ فنلاند نه \(آزموده‌شده توسط ما، ۲ دی ۱۴۰۵\)/);
   const k = withGate(applyManualTests(base({ item_id: "k", kind: "student", searched: ["intl_card"] }), T));
   assert.equal(manualTestDue(k), false); assert.equal(k.manual_test, undefined);
-  assert.ok(gateMissing(k).includes("کارت بین‌المللی: قابل آزمون نیست"));
+  assert.ok(!gateMissing(k).some((x) => x.includes("کارت بین‌المللی")));
   assert.match(renderCard32(k, applyCardRules(k, { title: "", text: "", url: "" }, false).card!), /برچسب: .*قابل آزمون نیست/);
 });
 

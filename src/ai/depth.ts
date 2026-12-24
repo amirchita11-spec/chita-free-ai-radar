@@ -19,6 +19,7 @@ import { cardTextOf, paidContext } from "./details.js";
 import { computeBadge, intlCardWording, isFrontPage, isOwnSource, isTermsUrl, parentPage, mustCheck, quoteSupports, REQ_KEYS, requirementFromSentences, sentencesOf, UNCHECKED_REQ } from "./details.js";
 import { FIELD_QUERY, onDomain, SearchStop, siteDomain, type OfficialSearch } from "./search.js";
 import { isPersianText } from "./better.js";
+import { isTrialPlan, offerType } from "./offertype.js";
 
 export const INCOMPLETE_FA = "تکمیل";
 /** س-۱۲۰ fix 4: private list of cards whose international-card line only our own test can settle */
@@ -52,7 +53,7 @@ export interface PageReader {
   /** browser rung of the radar's ladder: the page as the browser builds it; absent when no browser is available */
   render?(u: string): Promise<{ html: string; url: string } | null>;
 }
-export interface DepthSummary { cards: number; pages_read: number; rendered: number; ai_calls: number; searches: number; search_pages: number; search_engines: Record<string, number>; filled_by_depth: number; filled_by_search: number; stopped?: string; stored?: number }
+export interface DepthSummary { cards: number; pages_read: number; rendered: number; ai_calls: number; searches: number; search_pages: number; search_engines: Record<string, number>; filled_by_depth: number; filled_by_search: number; stopped?: string; stored?: number; search_yield?: Record<string, { asked: number; filled: number }> }
 export const emptyDepth = (): DepthSummary => ({ cards: 0, pages_read: 0, rendered: 0, ai_calls: 0, searches: 0, search_pages: 0, search_engines: {}, filled_by_depth: 0, filled_by_search: 0 });
 
 const PRICING = /(?:^|\/)(?:pricing|plans?|terms|tos|legal|eligibility|conditions|billing|credits?|free[-_]?tier|students?\/terms)(?:[-_/.]|$)/i;
@@ -134,7 +135,7 @@ Fill only what the pages say:
 - what_you_get_fa: the same in one or two short PERSIAN sentences (only what the quote says; product and model names stay as written)
 - requirements: intl_card (credit/debit card or payment method needed to get the free part?), foreign_phone, edu_email, docs_upload (document, student ID, enrolment proof, verification service; also "upon request"), region_only (only some countries), partner_schools (only participating/partner universities) — each "yes" or "no" with a quote that names the requirement and says which way
 - key (API offers only): where (the console/dashboard page or menu where the key is made), base_url (the API address, only if written on the page, starting with https://), model (exact model id as written), openai_compatible ("yes" only if the page says so)
-- info (each only if a page says it, v in short PERSIAN, with the exact English/original quote): claim_route (the exact way the free credit is really given, e.g. "only to accounts that sign in from inside the X app", "enter code Y"), os_required (operating systems the needed app runs on), blocked_regions (countries or regions where the offer is not available), data_training (whether inputs may be used to train models by default)
+- info (each only if a page says it, v in short PERSIAN, with the exact English/original quote): claim_route (the exact way the free credit is really given, e.g. "only to accounts that sign in from inside the X app", "enter code Y"), os_required (operating systems the needed app runs on), blocked_regions (countries or regions where the offer is not available), data_training (whether inputs may be used to train models by default); and by offer type: usage_limit (requests per minute or tokens per day of a free key), free_models (how many or which models are free on a multi-maker gateway), free_model_marker (the mark in a free model's id, e.g. ":free"), daily_cap (free requests per day), needs_topup (a first payment needed to unlock the free models), app_link (the official download page or store link of the app, https), app_does (what the app does, one short sentence), model_name (the model the app or media credit uses), amount (credit amount or free time), unit (images, video seconds, characters, credits), watermark, commercial_use, plan_kind (free, trial, student, education or free subscription), duration (how long the plan or credit lasts), auto_charge (whether the card is charged automatically when a trial ends)
 - guide_fa: 3 to 5 short Persian steps to get the offer, only from one page that describes the steps; [] if none. If the page names a condition for getting the credit (claim_route), the steps MUST follow that exact route, from the page that describes that route. When the credit is given only to accounts that sign in from inside an app or tool, the steps are: install that app or tool (on the systems the page names), sign in from inside it, then see the credit in the account balance or console the page names; never a console-only API-key guide. Write every step in plain words: never a terminal command, a code line or a shell pipe in a step (say «install the command-line tool from the official page» instead).
 - key details may come from code samples on the page (base_url and the model id inside a code block count as quotes)
 Answer with ONE JSON object:
@@ -260,10 +261,11 @@ export function emptyImportant(c: Candidate, channelCard = false): string[] {
   const req = { ...UNCHECKED_REQ, ...(c.requirements ?? {}) };
   const out: string[] = [];
   if (!c.evidence?.what_official) out.push("what_you_get");
-  if (req.intl_card === "unchecked" || channelCard) out.push("intl_card");
+  // س-۱۲۷: the card line is still searched, but only for the two types that need a card most (cloud and trial plans)
+  const ot = c.offer_type ?? offerType(c);
+  if ((req.intl_card === "unchecked" || channelCard) && (ot === "cloud_hosting" || isTrialPlan(c))) out.push("intl_card");
   if (c.kind === "api_key" && !c.key_info?.base_url) out.push("base_url");
   if (c.kind === "api_key" && !c.key_info?.where) out.push("key_where");
-  if (mustCheck(c).includes("region_only") && req.region_only === "unchecked") out.push("region_only");
   if (c.kind === "student" && req.edu_email === "unchecked" && req.docs_upload === "unchecked") out.push("student_verify");
   return [...new Set(out)];
 }
@@ -316,6 +318,10 @@ export async function deepenCard(c0: Candidate, d: DepthDeps, sum: DepthSummary)
       if (r) { const a = applyDeep(c, r, found); c = a.card; sum.filled_by_search += a.filled; }
       else c = fillFromPages(c, found);
     }
+    // س-۱۲۷: yield of each search kind (asked, and filled after the search), so the least useful can be cut later
+    const still = new Set(emptyImportant(c, !!c.evidence?.channel_card));
+    const y = (sum.search_yield ??= {});
+    for (const f of c.searched ?? []) if (wanted.includes(f)) { const e = (y[f] ??= { asked: 0, filled: 0 }); e.asked++; if (!still.has(f)) e.filled++; }
   }
   return c;
 }
@@ -389,6 +395,8 @@ export function reviewConsistency(c: Candidate): Review {
   if (c.kind === "api_key" && !c.key_info?.base_url) issues.push("کارت کلید بدون «نشانی اتصال»");
   // the text, a warning or the guide says a requirement, its own line is still «بررسی نشده» (cards 7 and 8)
   for (const [k, re] of SAYS) {
+    // س-۱۲۷: a missing card, phone or region quote never makes a card «ناتمام»
+    if (k === "intl_card" || k === "foreign_phone" || k === "region_only") continue;
     const v = k === "partner_schools" ? (extra.partner_schools ?? "unchecked") : req[k as keyof Requirements];
     if (v !== "unchecked") continue;
     if (re.test(body) || re.test(guide)) issues.push(`متن یا راهنما «${LINE_FA[k]}» را می‌گوید ولی خانه‌اش «بررسی نشده» است`);
@@ -396,7 +404,8 @@ export function reviewConsistency(c: Candidate): Review {
   // س-۱۲۱ fix 4: the offer names a route for getting the credit and the guide does not follow it (card 9)
   if (c.info?.claim_route && guide && !routeInGuide(c.info.claim_route.v, guide, c.provider)) issues.push("راهنما مسیر «راه گرفتن اعتبار» را دنبال نمی‌کند");
   // a guide step that goes to payment or billing while the card line is «بررسی نشده» (card 9)
-  if (req.intl_card === "unchecked" && PAY_STEP.test(guide)) { issues.push("قدم راهنما به بخش پرداخت می‌رود ولی کارت بین‌المللی «بررسی نشده» است"); warnings.push(MAYBE_CARD_WARN_FA); }
+  // س-۱۲۷: a payment step with an unknown card line is no longer «ناتمام» and shows no card line (only a proven need does)
+  void PAY_STEP;
   // س-۱۲۰ fix 3: an «API address» that is a pricing, FAQ or front page, without the shape of a real API address (card 6)
   if (c.key_info?.base_url && !apiAddressShape(c.key_info.base_url)) issues.push("«نشانی اتصال» صفحه‌ی قیمت، پرسش‌ها یا صفحه‌ی اصلی است، نه نشانی واقعی اتصال");
   // س-۱۲۰ fix 3: kind, category or access changed between two builds without new official evidence (card 4)
@@ -404,7 +413,7 @@ export function reviewConsistency(c: Candidate): Review {
   // س-۱۲۰ fix 3: the text of «what you get» is not Persian (cards 1, 4, 6); an English quote is evidence only
   if (c.what_you_get_fa?.trim() && !isPersianText(c.what_you_get_fa)) issues.push("متن «چه می‌گیری» فارسی نیست");
   // Q76: a channel said a card is needed; the line stays «بررسی نشده» with this warning
-  if (c.evidence?.channel_card && req.intl_card === "unchecked") warnings.push(CHANNEL_CARD_WARN_FA);
+  // س-۱۲۷: a channel's claim that a card is needed is not proof: kept in the evidence, never shown
   return { issues: [...new Set(issues)], warnings: [...new Set(warnings)] };
 }
 const LINE_FA: Record<string, string> = { region_only: "فقط کشورهای خاص", intl_card: "کارت بین‌المللی", foreign_phone: "شماره‌ی خارجی", docs_upload: "آپلود مدرک یا تأیید دانشگاه", edu_email: "ایمیل دانشگاهی", partner_schools: "فقط دانشگاه‌های عضو برنامه" };
@@ -419,21 +428,42 @@ export function withReview(c0: Candidate): Candidate {
 
 // ---------------------------------------------------------------------------------------------------------------
 // 4. Completeness gate for the (future) public list. Missing any → private list «تکمیل». Other fields may stay unchecked.
+/** س-۱۲۷: does the official link belong to the company itself (its name in the site's address)? A forum, a deals
+ * site or a list is never the official page, so a card whose «official» link is one of those never passes the gate. */
+export function officialHostFits(c: Pick<Candidate, "provider" | "official_url">): boolean {
+  let host = "";
+  try { host = new URL(c.official_url ?? "").hostname.toLowerCase().replace(/^www\./, ""); } catch { return false; }
+  const flat = host.replace(/[^a-z0-9]/g, "");
+  const words = (c.provider ?? "").toLowerCase().replace(/\.(?:ai|com|io|dev|net|org|app|co|sh|so|cloud)\b/g, "").split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !["the", "inc", "labs", "lab", "app", "pro", "free"].includes(w));
+  const prov = (c.provider ?? "").toLowerCase().trim();
+  if (prov.includes(".") && (host === prov || host.endsWith(`.${prov}`))) return true;
+  // a few makers whose product site carries another name
+  const ALIAS: Record<string, string[]> = { openai: ["chatgpt", "openai"], anthropic: ["claude", "anthropic"], claude: ["claude", "anthropic"], google: ["google", "gemini", "deepmind", "withgoogle"], gemini: ["google", "gemini"], meta: ["meta", "llama"], xai: ["x.ai", "grok"], grok: ["x.ai", "grok"], alibaba: ["aliyun", "alibabacloud", "qwen"], qwen: ["aliyun", "alibabacloud", "qwen"], microsoft: ["microsoft", "azure", "github"], github: ["github"] };
+  if (words.some((w) => (ALIAS[w] ?? []).some((a) => host.includes(a)))) return true;
+  if (!words.length) return false;
+  const label = host.split(".").slice(-2, -1)[0] ?? "";
+  return words.some((w) => flat.includes(w)) || (label.length >= 3 && words.join("").includes(label));
+}
 export function gateMissing(c: Candidate): string[] {
   const m: string[] = [];
+  if (!officialHostFits(c)) m.push("صفحه‌ی رسمی خود شرکت");
   const req = { ...UNCHECKED_REQ, ...(c.requirements ?? {}) };
   const ev = (c.evidence ?? {}) as Record<string, string>;
   if (!c.what_you_get_fa?.trim() || !ev.what_you_get_fa) m.push("چه می‌گیری");
-  const cardOfficial = (req.intl_card === "yes" || req.intl_card === "no") && officialSrc(c, "intl_card");
-  // س-۱۲۰ fix 4: after the deep read and the targeted search, an unknown card line waits for our manual test instead
-  if (!cardOfficial) m.push(c.untestable ? `کارت بین‌المللی: ${UNTESTABLE_FA}` : manualTestDue(c) ? `کارت بین‌المللی: منتظر «${MANUAL_TEST_FA}»` : "کارت بین‌المللی با شاهد رسمی");
-  if (!((c.guide_fa ?? []).length >= 3 && !!ev.guide)) m.push("سه قدم راهنمای رسمی");
+  // س-۱۲۷ (manager 2026-12-24 20:19): the card, VPN and phone lines are out of the gate; only a proven obstacle is shown
+  void req;
+  // س-۱۲۷: the three steps must come from an official page (a channel's or a list's steps do not count)
+  if (!((c.guide_fa ?? []).length >= 3 && !!ev.guide && !!c.guide_official)) m.push("سه قدم راهنمای رسمی");
   if (c.kind === "api_key") { if (!c.key_info?.base_url) m.push("نشانی اتصال"); if (!c.key_info?.model) m.push("اسم دقیق مدل"); }
   // س-۱۲۱ fix 3: a card marked «ناتمام» never passes the gate
   if (c.consistency_issues?.length || c.missing_required?.length) m.push("رفع «ناتمام»");
   return m;
 }
-export function withGate(c: Candidate): Candidate {
+export function withGate(c0: Candidate): Candidate {
+  // س-۱۲۷: the offer type is set in code on every build (untyped stays absent)
+  const ot = offerType(c0);
+  const c: Candidate = { ...c0, ...(ot ? { offer_type: ot } : {}) };
+  if (!ot) delete c.offer_type;
   const m = gateMissing(c);
   const { gate_missing: _x, manual_test: _y, ...rest } = c;
   const mt = manualTestDue(c) && !((c.requirements?.intl_card === "yes" || c.requirements?.intl_card === "no") && officialSrc(c, "intl_card"));
@@ -600,7 +630,7 @@ export function keepChannelCard(ev: Record<string, string>, k: string, v: Check,
 
 // ---------------------------------------------------------------------------------------------------------------
 // س-۱۲۱ (manager, 2026-12-24 00:29)
-const DEEP_INFO = ["claim_route", "os_required", "blocked_regions", "data_training"] as const;
+const DEEP_INFO = ["claim_route", "os_required", "blocked_regions", "data_training", "usage_limit", "free_models", "free_model_marker", "daily_cap", "needs_topup", "app_link", "app_does", "model_name", "amount", "unit", "watermark", "commercial_use", "plan_kind", "duration", "auto_charge"] as const;
 
 /** The text of every code block of a page (<pre> and <code>), entities decoded. */
 export function codeBlocks(html: string): string[] {

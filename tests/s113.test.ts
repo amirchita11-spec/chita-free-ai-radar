@@ -106,7 +106,7 @@ test("S-113 / Q67: a Reddit link is never the link of a public card", () => {
   const r = routeCards([c], new OfferIndex(), false, new Date("2026-12-21T10:00:00Z"), () => null);
   assert.equal(r.publicCards.length, 0); assert.equal(r.toReview.length, 1);
   // س-۱۱۸: a card that passes the completeness gate
-  const ok = routeCards([{ ...c, official_url: "https://acme.example/pricing", what_you_get_fa: "x", requirements: { intl_card: "no", foreign_phone: "unchecked", edu_email: "unchecked", docs_upload: "unchecked", region_only: "unchecked" }, guide_fa: ["a", "b", "c"], evidence: { what_you_get_fa: "x", req_intl_card: "No credit card required", req_src_intl_card: "terms", guide: "g" } } as Candidate], new OfferIndex(), false, new Date("2026-12-21T10:00:00Z"), () => null);
+  const ok = routeCards([{ ...c, official_url: "https://acme.example/pricing", what_you_get_fa: "x", requirements: { intl_card: "no", foreign_phone: "unchecked", edu_email: "unchecked", docs_upload: "unchecked", region_only: "unchecked" }, guide_fa: ["a", "b", "c"], guide_official: true, evidence: { what_you_get_fa: "x", req_intl_card: "No credit card required", req_src_intl_card: "terms", guide: "g" } } as Candidate], new OfferIndex(), false, new Date("2026-12-21T10:00:00Z"), () => null);
   assert.equal(ok.publicCards.length, 1);
 });
 

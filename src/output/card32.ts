@@ -5,8 +5,13 @@ import { apiAccessFor, ACCESS_FA, BADGE_FA, CHECK_FA, KIND_FA, REQ_FA, REQ_KEYS,
 import type { CardView } from "./cards.js";
 import { hasRealTest, INCOMPLETE_FA, MANUAL_TEST_FA, OFFICIAL_CHECKED_FA, officialLabel, TESTED_BY_US_FA, testedLabel, UNTESTABLE_FA } from "../ai/depth.js";
 import type { InfoKey } from "../ai/types.js";
-const INFO_FA: Record<InfoKey, string> = { claim_route: "راه گرفتن اعتبار", os_required: "سیستم‌عامل لازم", blocked_regions: "منطقه‌های مسدود", vpn_works: "فیلترشکن کدام کشور کار می‌کند", data_training: "استفاده از ورودی‌ها برای آموزش مدل", credit_test: "دریافت اعتبار" };
-const INFO_ALWAYS: InfoKey[] = ["claim_route", "os_required", "blocked_regions", "vpn_works"];
+import { AUTO_CHARGE_WARN_FA, isTrialPlan, OFFER_TYPE_FA, offerType, TYPE_FIELDS } from "../ai/offertype.js";
+import { officialSrc } from "../ai/depth.js";
+const INFO_FA: Record<InfoKey, string> = { claim_route: "راه گرفتن اعتبار", os_required: "سیستم‌عامل لازم", blocked_regions: "منطقه‌های مسدود", vpn_works: "فیلترشکن کدام کشور کار می‌کند", data_training: "استفاده از ورودی‌ها برای آموزش مدل", credit_test: "دریافت اعتبار",
+  usage_limit: "سقف استفاده", free_models: "مدل‌های رایگان", free_model_marker: "نشانه‌ی مدل رایگان", daily_cap: "سقف روزانه", needs_topup: "شارژ اولیه برای باز شدن مدل‌های رایگان", app_link: "لینک دانلود برنامه", app_does: "برنامه چه کار می‌کند", model_name: "مدل", amount: "مقدار اعتبار یا زمان", unit: "واحد", watermark: "واترمارک", commercial_use: "استفاده‌ی تجاری", plan_kind: "نوع پلن", duration: "مدت", auto_charge: "برداشت خودکار پول", relay_of: "واسطه‌ی کدام سرویس" };
+// س-۱۲۷ (manager 2026-12-24 20:19): region and VPN lines only when an official page or our test says so (a proven obstacle)
+const INFO_ALWAYS: InfoKey[] = ["claim_route"];
+const INFO_IF_KNOWN: InfoKey[] = ["blocked_regions", "vpn_works", "data_training", "credit_test"];
 
 const LABEL_FA = { free: "رایگان", trial: "آزمایشی" } as const;
 const CAT_FA: Record<string, string> = { always_free: "همیشه رایگان", monthly_credit: "اعتبار ماهانه", temporary_or_conditional: "موقت یا مشروط", unknown: "نامعلوم" };
@@ -20,21 +25,28 @@ export function faDate(iso: string): string {
 }
 
 /** Plain text of one card in the 3.2 layout (no secrets, no avoid-list content: the caller runs the guard on it). */
-export function renderCard32(c: Candidate, v: CardView): string {
+export function renderCard32(c0: Candidate, v: CardView): string {
+  const ot0 = c0.offer_type ?? offerType(c0);
+  const c: Candidate = ot0 ? { ...c0, offer_type: ot0 } : c0;
   const req = c.requirements ?? UNCHECKED_REQ;
   const badge = c.badge ?? "yellow";
-  const tags = [LABEL_FA[c.screen_label], ...v.labels, ...(c.terms_read ? [TERMS_READ_FA] : []), ...(c.missing_required?.length || c.consistency_issues?.length ? ["ناتمام"] : []), ...(c.gate_missing?.length ? [INCOMPLETE_FA] : []), ...(c.provisional ? ["موقت"] : []), ...(c.manual_test ? [MANUAL_TEST_FA] : []), ...(hasRealTest(c) ? [TESTED_BY_US_FA] : c.official_read_at ? [OFFICIAL_CHECKED_FA] : []), ...(c.untestable ? [UNTESTABLE_FA] : [])];
+  const tags = [LABEL_FA[c.screen_label], ...v.labels, ...(c.terms_read ? [TERMS_READ_FA] : []), ...(c.missing_required?.length || c.consistency_issues?.length ? ["ناتمام"] : []), ...(c.gate_missing?.length ? [INCOMPLETE_FA] : []), ...(c.provisional ? ["موقت"] : []), CAT_FA[c.category] ?? "نامعلوم", ...(hasRealTest(c) ? [TESTED_BY_US_FA] : c.official_read_at ? [OFFICIAL_CHECKED_FA] : []), ...(c.untestable ? [UNTESTABLE_FA] : [])];
   const L: string[] = [v.title, `نشان کاربر ایرانی: ${BADGE_DOT[badge]} ${BADGE_FA[badge]}`, `برچسب: ${tags.join("، ")}`, `بخش: ${v.section === "warning" ? "هشدار" : "اصلی"}`,
-    `دسته: ${KIND_FA[c.kind ?? "unknown"]}`, `روش استفاده: ${(c.kind === "api_key" ? apiAccessFor("api_key", c.access) : c.access ?? []).length ? (c.kind === "api_key" ? apiAccessFor("api_key", c.access) : c.access!).map((a) => ACCESS_FA[a]).join("، ") : "بررسی نشده"}`, `نوع: ${CAT_FA[c.category] ?? "نامعلوم"}${c.category_note ? ` (${c.category_note})` : ""}`, ...(c.kind_note ? [`توضیح دسته: ${c.kind_note}`] : []), "", ...v.body, ""];
+    `نوع آفر: ${c.offer_type ? OFFER_TYPE_FA[c.offer_type] : "بی‌نوع (فقط زیر «همه»)"}`, `روش استفاده: ${(c.kind === "api_key" ? apiAccessFor("api_key", c.access) : c.access ?? []).length ? (c.kind === "api_key" ? apiAccessFor("api_key", c.access) : c.access!).map((a) => ACCESS_FA[a]).join("، ") : "بررسی نشده"}`, ...(c.category_note ? [`توضیح مدت: ${c.category_note}`] : []), ...(c.kind_note ? [`توضیح نوع: ${c.kind_note}`] : []), "", ...v.body, ""];
   if (c.kind === "api_key") {
     const k = c.key_info;
     L.push("برای کلید:", `• کلید از کجا: ${k?.where ?? "بررسی نشده"}`, `• نشانی اتصال: ${k?.base_url ?? "بررسی نشده"}${(c.evidence as Record<string, string> | undefined)?.key_src_base_url === "manual" ? ` (${manualAt(c, "base_url")})` : ""}`, `• اسم دقیق مدل: ${k?.model ?? `بررسی نشده${(c.evidence as Record<string, string> | undefined)?.key_model_display ? ` (اسم نمایشی «${(c.evidence as Record<string, string>).key_model_display}» شناسه‌ی درخواست نیست)` : ""}`}${(c.evidence as Record<string, string> | undefined)?.key_src_model === "manual" ? ` (${manualAt(c, "model")})` : ""}`, `• سازگار با قالب اوپن‌ای‌آی: ${CHECK_FA[k?.openai_compatible ?? "unchecked"]}`, "");
   }
   const ev = (c.evidence ?? {}) as Record<string, string>;
   // س-۱۱۸: a document asked only on request says so
-  L.push("شرایط دریافت:", ...REQ_KEYS.map((x) => `• ${REQ_FA[x]}: ${CHECK_FA[req[x]]}${x === "docs_upload" && req[x] === "yes" && ev.req_docs_upload_on_request ? " (فقط در صورت درخواست)" : ""}${ev[`req_src_${x}`] === "manual" ? ` (${manualAt(c, x)})` : ""}`));
-  // س-۱۲۱ fixes 4–5: the claim route, the system needed, blocked regions, which VPN country works (and more when known)
-  for (const k of [...INFO_ALWAYS, ...(["data_training", "credit_test"] as InfoKey[]).filter((x) => c.info?.[x])]) {
+  // س-۱۲۷: card, phone and region lines appear only when an official page or our test proves the obstacle («بله»);
+  // student lines stay for student plans or when known
+  const shown = REQ_KEYS.filter((x) => (x === "intl_card" || x === "foreign_phone" || x === "region_only") ? req[x] === "yes" && officialSrc(c, x) : (c.kind === "student" || req[x] !== "unchecked"));
+  L.push("شرایط دریافت:", ...shown.map((x) => `• ${REQ_FA[x]}: ${CHECK_FA[req[x]]}${x === "docs_upload" && req[x] === "yes" && ev.req_docs_upload_on_request ? " (فقط در صورت درخواست)" : ""}${ev[`req_src_${x}`] === "manual" ? ` (${manualAt(c, x)})` : ""}`));
+  // س-۱۲۱ fixes 4–5 and س-۱۲۷: the claim route, the type's own fields, and region/VPN/training lines only when known
+  const typeKeys = (c.offer_type ? TYPE_FIELDS[c.offer_type] : []) as InfoKey[];
+  const osKey: InfoKey[] = c.offer_type === "app_or_site" || c.info?.os_required ? ["os_required"] : [];
+  for (const k of [...new Set([...INFO_ALWAYS, ...osKey, ...typeKeys, ...INFO_IF_KNOWN.filter((x) => c.info?.[x])])]) {
     const x = c.info?.[k];
     L.push(`• ${INFO_FA[k]}: ${x ? x.v : "بررسی نشده"}${x?.src === "manual" ? ` (${testedLabel(x.at ?? c.first_seen)})` : ""}`);
   }
@@ -43,11 +55,12 @@ export function renderCard32(c: Candidate, v: CardView): string {
   // س-۱۱۷ fix 5: a student plan says how student status is checked
   if (c.kind === "student") L.push(`• راه تأیید دانشجو: ${req.edu_email === "yes" && req.docs_upload === "yes" ? "ایمیل دانشگاهی و آپلود مدرک" : req.edu_email === "yes" ? "ایمیل دانشگاهی" : req.docs_upload === "yes" ? "آپلود مدرک یا تأیید دانشگاه" : "بررسی نشده"}`);
   if (c.missing_required?.length) L.push(`ناتمام: ${c.missing_required.map((x) => REQ_FA[x as keyof typeof REQ_FA] ?? x).join("، ")} در متن رسمی پیدا نشد؛ فقط فهرست خصوصی بررسی.`);
+  // س-۱۲۷ (answer 86): a trial plan always carries the automatic-charge warning
+  if (isTrialPlan(c)) L.push(`هشدار: ${AUTO_CHARGE_WARN_FA}`);
   for (const w of c.review_warnings ?? []) L.push(`هشدار: ${w}`);
   for (const x of c.consistency_issues ?? []) L.push(`ناتمام: ${x}`);
   if (c.gate_missing?.length) L.push(`${INCOMPLETE_FA}: ${c.gate_missing.join("، ")} کم است؛ فقط فهرست خصوصی «${INCOMPLETE_FA}».`);
   if (c.provisional) L.push("موقت: این کارت را سرویس پشتیبان سوم ساخت؛ اجرای بعدی با جمنای دوباره ساخته می‌شود.");
-  if (c.manual_test) L.push(`${MANUAL_TEST_FA}: کارت بین‌المللی بعد از خواندن عمیق و جستجو هنوز معلوم نیست؛ با آزمون دستی ما پر می‌شود.`);
   L.push("");
   if (c.guide_fa?.length) L.push("راهنما (از صفحه‌ی رسمی):", ...c.guide_fa.map((s, i) => `${(i + 1).toLocaleString("fa-IR")}. ${s}`), ...(c.guide_notes ?? []).map((n) => `نکته (${manualAt(c, "guide_note")}): ${n}`), ...(c.guide_tip_fa ? [`نکته‌ی اختیاری: ${c.guide_tip_fa}`] : []), "");
   else L.push("راهنما: بررسی نشده (صفحه‌ی رسمی هنوز خوانده نشده یا قدم‌ها را نگفته)", "");

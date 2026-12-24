@@ -262,7 +262,8 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
           terms: { max: chainRun.terms_reads_per_run ?? 0, fetch: async (u) => { if (!isPublicUrl(u)) return null; try { const r = await o.net.fetchText(u, { headers: { accept: "text/html" }, maxBytes: 1_000_000 }); return { html: r.text, url: r.url }; } catch { return null; } } },
           // س-۱۱۸: deep official reads (browser rung of the ladder for thin pages) and targeted in-domain searches (25/day)
           ...((chainRun.depth_cards_per_run ?? 0) > 0 ? { depth: { reader: officialReader(o.net, o.ladder), max: o.chain.depth_cards_per_run!, perCard: o.chain.search_per_card ?? 3, maxPages: o.chain.depth_pages ?? 3, manual: index.manual,
-            search: createOfficialSearch(o.env ?? process.env, (aiState.search_usage ??= {}), tehranDay(start)) } } : {}),
+            // س-۱۲۷ (answer 89): the hourly run may use 15 of the 25 daily searches; the completion queue keeps 10
+            search: createOfficialSearch(o.env ?? process.env, (aiState.search_usage ??= {}), tehranDay(start), undefined, o.chain.search_hourly_cap ?? 15) } } : {}),
           ...(storedPick.length ? { stored: { cards: storedPick, max: storedMax, prevCalm } } : {}) });
         for (const d of res.stored_deepened ?? []) {
           const off = index.offers.find((x) => x.card.item_id === d.key);

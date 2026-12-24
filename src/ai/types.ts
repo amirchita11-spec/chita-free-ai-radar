@@ -63,6 +63,8 @@ export interface Candidate {
   kind?: OfferKind;
   access?: Access[];
   key_info?: KeyInfo | null;
+  /** س-۱۲۷: offer type (code); absent = untyped, shown only under «همه» */
+  offer_type?: OfferType | null;
   requirements?: Requirements;
   /** computed in code from requirements and needs_vpn: green only email, yellow VPN or unchecked, red card/docs/foreign phone */
   badge?: Badge;
@@ -122,6 +124,8 @@ export interface Candidate {
   category_note?: string;
   /** س-۱۲۰ (Q78): when the stored card was last deep-read */
   deep_at?: string;
+  /** س-۱۲۷: completion-queue tries (after 2 without passing the gate, the card is set aside) */
+  complete_tries?: number;
   /** س-۱۲۲: when an official page of this offer was last read (fills «بررسی‌شده از منبع رسمی، تاریخ») */
   official_read_at?: string;
   sources: string[];
@@ -132,7 +136,12 @@ export interface Candidate {
 
 export type OfferKind = "api_key" | "tool_app" | "cloud_credit" | "student" | "course" | "unknown";
 export type Access = "api" | "web" | "mobile" | "extension";
-export type InfoKey = "claim_route" | "os_required" | "blocked_regions" | "vpn_works" | "data_training" | "credit_test";
+export type InfoKey = "claim_route" | "os_required" | "blocked_regions" | "vpn_works" | "data_training" | "credit_test"
+  // س-۱۲۷ (manager 2026-12-24, answer 86): the fields of each offer type, each only with an official quote
+  | "usage_limit" | "free_models" | "free_model_marker" | "daily_cap" | "needs_topup" | "app_link" | "app_does" | "model_name"
+  | "amount" | "unit" | "watermark" | "commercial_use" | "plan_kind" | "duration" | "auto_charge" | "relay_of";
+/** س-۱۲۷ (answer 86): the main filter of the site. Key = models of one maker; gateway = models of several makers on one key. */
+export type OfferType = "key" | "gateway" | "app_or_site" | "media" | "plan" | "cloud_hosting" | "warning";
 export type Check = "yes" | "no" | "unchecked";
 export interface KeyInfo { where: string | null; base_url: string | null; model: string | null; openai_compatible: Check }
 export interface Requirements { intl_card: Check; foreign_phone: Check; edu_email: Check; docs_upload: Check; region_only: Check }

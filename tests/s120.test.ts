@@ -123,13 +123,16 @@ test("fix 2: a card from the third service is «موقت» and goes back to the 
 test("fix 4: an unknown card line after the deep read and the search goes to «آزمون دستی»; our test result fills it with the label and date", () => {
   const c = withGate(base({ kind: "api_key", terms_read: true, searched: ["intl_card"] }));
   assert.equal(c.manual_test, true);
-  assert.ok(c.gate_missing!.some((x) => x.includes("آزمون دستی")));
+  // س-۱۲۷: still a manual-test candidate, but no longer in the gate
+  assert.ok(!(c.gate_missing ?? []).some((x) => x.includes("کارت بین‌المللی")));
   assert.equal(withGate(base({ terms_read: true })).manual_test, undefined, "no search run yet: not in the list");
   const tested = withGate(applyManualTests(c, [{ at: "2026-12-24T08:00:00.000Z", item_id: "x", field: "intl_card", v: "no", note: "signed up with a Gmail account, no card asked" }]));
   assert.equal(tested.requirements!.intl_card, "no"); assert.equal(tested.manual_test, undefined); assert.equal(tested.tested, true);
-  assert.ok(!tested.gate_missing!.some((x) => x.includes("کارت بین‌المللی")));
+  assert.ok(!(tested.gate_missing ?? []).some((x) => x.includes("کارت بین‌المللی")));
   const t = renderCard32(tested, applyCardRules(tested, { title: "", text: "", url: "" }, false).card!);
-  assert.match(t, /آزموده شده: آزموده‌شده توسط ما، ۳ دی ۱۴۰۵/); assert.match(t, /کارت بین‌المللی: نه \(آزموده‌شده توسط ما، ۳ دی ۱۴۰۵\)/);
+  assert.match(t, /آزموده شده: آزموده‌شده توسط ما، ۳ دی ۱۴۰۵/); assert.doesNotMatch(t, /کارت بین‌المللی/, "a «no» is not an obstacle: not shown");
+  const need = withGate(applyManualTests(c, [{ at: "Thu 2026-12-24 11:30 AM (UTC+03:30)", item_id: "x", field: "intl_card", v: "yes" }]));
+  assert.match(renderCard32(need, applyCardRules(need, { title: "", text: "", url: "" }, false).card!), /کارت بین‌المللی: بله \(آزموده‌شده توسط ما، ۳ دی ۱۴۰۵\)/);
   // value order: a key card with dollars above a course; a red badge below
   assert.ok(manualValue(base({ kind: "api_key", what_you_get_fa: "۲۰ دلار اعتبار $20" })) > manualValue(base({ kind: "course" })));
   assert.ok(manualValue(base({ kind: "api_key", badge: "red" })) < manualValue(base({ kind: "api_key" })));

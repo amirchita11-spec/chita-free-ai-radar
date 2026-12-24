@@ -111,7 +111,9 @@ test("S-114: the 3.2 card shows every field, unknown as «بررسی نشده»,
     screen_label: "trial", category: "temporary_or_conditional", kind: "api_key", access: ["api"], key_info: { where: null, base_url: null, model: "acme-1", openai_compatible: "unchecked" },
     requirements: UNCHECKED_REQ, badge: "yellow", first_seen: "2026-12-21T09:00:00Z", expires_at: null } as unknown as Candidate;
   const t = renderCard32(c, applyCardRules(c, { title: "", text: "", url: "" }, false).card!);
-  for (const s of ["نشان کاربر ایرانی: 🟡", "دسته: کلید ای‌پی‌آی برای مدل", "روش استفاده: ای‌پی‌آی", "اسم دقیق مدل: acme-1", "نشانی اتصال: بررسی نشده", "• کارت بین‌المللی: بررسی نشده", "آزموده شده: هنوز نه", "https://acme.example/pricing"]) assert.ok(t.includes(s), s);
+  for (const s of ["نشان کاربر ایرانی: 🟡", "نوع آفر: کلید رایگان", "روش استفاده: ای‌پی‌آی", "اسم دقیق مدل: acme-1", "نشانی اتصال: بررسی نشده", "آزموده شده: هنوز نه", "https://acme.example/pricing"]) assert.ok(t.includes(s), s);
+  // س-۱۲۷: no card line unless a card is proven needed
+  assert.ok(!t.includes("کارت بین‌المللی"));
 });
 
 test("S-114: config — terms reads small and inside the daily cap; review-only kept", async () => {
