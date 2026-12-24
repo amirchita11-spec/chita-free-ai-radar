@@ -111,6 +111,10 @@ export interface Candidate {
   info?: Partial<Record<InfoKey, { v: string; src: "terms" | "manual"; quote?: string; url?: string; at?: string }>>;
   /** س-۱۲۱: notes under the guide from our manual test (required form fields, optional steps) */
   guide_notes?: string[];
+  /** س-۱۲۵: an optional tip under a locked guide (not a step, not a test) */
+  guide_tip_fa?: string;
+  /** س-۱۲۵: the guide was locked by the manager's manual correction; no rebuild replaces it */
+  guide_locked?: boolean;
   /** س-۱۲۱: cannot be tested by us (current students only, or a region we cannot reach): out of the manual-test list */
   untestable?: string;
   /** س-۱۲۱ fixes 1 and 3: why the code changed the kind or the category (no external API address; limited stock) */

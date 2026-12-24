@@ -496,7 +496,7 @@ export function weeklyPicks(prev: WeeklyPicks | null, cards: { card: Candidate; 
 /** س-۱۲۰ fix 4: one result of our own manual test (sealed list state/review/manual-tests.enc). */
 export interface ManualTest { at: string; item_id?: string; provider?: string; field: ManualField; v: string; note?: string; /** an official quote the builder read (not a test): the line keeps its official source */ quote?: string; url?: string }
 /** requirement lines (yes/no), the kind, key details, the info lines, guide notes and «cannot be tested» */
-export type ManualField = keyof Requirements | "kind" | "base_url" | "model" | InfoKey | "guide_optional_step" | "guide_note" | "untestable" | "offer_url";
+export type ManualField = keyof Requirements | "kind" | "base_url" | "model" | InfoKey | "guide_optional_step" | "guide_note" | "untestable" | "offer_url" | "guide_lock";
 /** Applies our manual tests to a card: the line becomes yes/no with the label «آزموده‌شده توسط ما» and its date. */
 export function applyManualTests(c0: Candidate, tests: ManualTest[]): Candidate {
   const mine = tests.filter((t) => (t.item_id && t.item_id === c0.item_id) || (!t.item_id && t.provider && t.provider.toLowerCase() === (c0.provider ?? "").toLowerCase()));
@@ -531,6 +531,18 @@ export function applyManualTests(c0: Candidate, tests: ManualTest[]): Candidate 
       if (!notes.includes(t.v)) notes.push(t.v);
     } else if (t.field === "untestable") {
       c.untestable = t.v;
+    } else if (t.field === "guide_lock") {
+      // س-۱۲۵ (manager 2026-12-24 19:12): a manual correction, not a test. v is JSON {steps, tip?}; the guide is set from
+      // it on every build (AI or backup service), with its official quote; it never counts as «آزموده‌شده توسط ما»
+      try {
+        const g = JSON.parse(t.v) as { steps?: unknown; tip?: unknown };
+        const steps = Array.isArray(g.steps) ? g.steps.filter((x): x is string => typeof x === "string" && !!x.trim()) : [];
+        if (steps.length >= 3 && t.quote && t.url) {
+          guide = steps; c.guide_official = true; c.guide_url = t.url; c.guide_locked = true; ev.guide = t.quote; ev.guide_src = "manual_lock";
+          if (typeof g.tip === "string" && g.tip.trim()) c.guide_tip_fa = g.tip.trim(); else delete c.guide_tip_fa;
+        }
+      } catch { /* malformed line: ignored */ }
+      continue;
     } else if (t.field === "offer_url") {
       // the manager pointed to the offer's own official page: the deep read and the guide start from it
       if (c.official_url !== t.v) { c.official_url = t.v; ev.offer_url_src = "manual"; }

@@ -49,7 +49,7 @@ export function renderCard32(c: Candidate, v: CardView): string {
   if (c.provisional) L.push("موقت: این کارت را سرویس پشتیبان سوم ساخت؛ اجرای بعدی با جمنای دوباره ساخته می‌شود.");
   if (c.manual_test) L.push(`${MANUAL_TEST_FA}: کارت بین‌المللی بعد از خواندن عمیق و جستجو هنوز معلوم نیست؛ با آزمون دستی ما پر می‌شود.`);
   L.push("");
-  if (c.guide_fa?.length) L.push("راهنما (از صفحه‌ی رسمی):", ...c.guide_fa.map((s, i) => `${(i + 1).toLocaleString("fa-IR")}. ${s}`), ...(c.guide_notes ?? []).map((n) => `نکته (${manualAt(c, "guide_note")}): ${n}`), "");
+  if (c.guide_fa?.length) L.push("راهنما (از صفحه‌ی رسمی):", ...c.guide_fa.map((s, i) => `${(i + 1).toLocaleString("fa-IR")}. ${s}`), ...(c.guide_notes ?? []).map((n) => `نکته (${manualAt(c, "guide_note")}): ${n}`), ...(c.guide_tip_fa ? [`نکته‌ی اختیاری: ${c.guide_tip_fa}`] : []), "");
   else L.push("راهنما: بررسی نشده (صفحه‌ی رسمی هنوز خوانده نشده یا قدم‌ها را نگفته)", "");
   L.push(`پیدا شده: ${faDate(c.first_seen)}`, `انقضا: ${c.expires_at ? faDate(c.expires_at) : "اعلام نشده"}`, `وضعیت: تأییدنشده`, cardCheckLine(c));
   L.push("منبع رسمی:", v.link ?? "ندارد");
