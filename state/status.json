@@ -15601,6 +15601,12 @@
             "not_found": 45
           }
         }
+      },
+      "audit_usage": {
+        "2026-12-26": {
+          "gemini": 0,
+          "runs": 1
+        }
       }
     }
   },
@@ -15818,5 +15824,39 @@
     "search_yield": {},
     "pages_read": 0,
     "ai_calls": 0
+  },
+  "audit": {
+    "day": "2026-12-26",
+    "at": "2026-12-25T21:31:00.952Z",
+    "inspectors": {
+      "bench": 1,
+      "extra": 0,
+      "own": false
+    },
+    "posts": 2,
+    "offers": 1,
+    "had": 1,
+    "late": 0,
+    "missed": 0,
+    "miss_reasons": {
+      "no_source": 0,
+      "x_only": 0
+    },
+    "late_read": 0,
+    "coverage_pct": 100,
+    "median_lead_h": 16.6,
+    "gemini": 0,
+    "unclassified": 0,
+    "suggestions": 0,
+    "web_pages": 0,
+    "web_stopped": null,
+    "history": [
+      {
+        "day": "2026-12-26",
+        "offers": 1,
+        "coverage_pct": 100,
+        "median_lead_h": 16.6
+      }
+    ]
   }
 }
