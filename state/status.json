@@ -15605,7 +15605,7 @@
       "audit_usage": {
         "2026-12-26": {
           "gemini": 0,
-          "runs": 1
+          "runs": 2
         }
       }
     }
@@ -15827,35 +15827,35 @@
   },
   "audit": {
     "day": "2026-12-26",
-    "at": "2026-12-25T21:31:00.952Z",
+    "at": "2026-12-25T22:31:55.940Z",
     "inspectors": {
       "bench": 1,
-      "extra": 0,
+      "extra": 6,
       "own": false
     },
-    "posts": 2,
-    "offers": 1,
-    "had": 1,
+    "posts": 25,
+    "offers": 10,
+    "had": 5,
     "late": 0,
-    "missed": 0,
+    "missed": 5,
     "miss_reasons": {
-      "no_source": 0,
+      "no_source": 5,
       "x_only": 0
     },
     "late_read": 0,
-    "coverage_pct": 100,
-    "median_lead_h": 16.6,
+    "coverage_pct": 50,
+    "median_lead_h": 161.1,
     "gemini": 0,
-    "unclassified": 0,
-    "suggestions": 0,
-    "web_pages": 0,
+    "unclassified": 5,
+    "suggestions": 5,
+    "web_pages": 6,
     "web_stopped": null,
     "history": [
       {
         "day": "2026-12-26",
-        "offers": 1,
-        "coverage_pct": 100,
-        "median_lead_h": 16.6
+        "offers": 10,
+        "coverage_pct": 50,
+        "median_lead_h": 161.1
       }
     ]
   }
