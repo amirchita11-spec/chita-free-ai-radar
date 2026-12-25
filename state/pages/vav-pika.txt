@@ -50,19 +50,21 @@ MiniMax Music 3.0
 All Audio Models
 Company
 Contact Us
+Referral Program
 Learn
 Blog
 Academy
+Experiments
 Help Center
 Support
-API
 Explore
-Pika MCP
-Pika for ChatGPT
-Experiments
 Mobile App
 Use Cases
-Pricing
+Integrations
+Pika MCP
+ChatGPT
+Claude
+API
 Pricing
 We’re committed to bringing you the best price in the market.
 Monthly Yearly Save 20%
@@ -87,7 +89,7 @@ $10 /mo
 Billed monthly
 60 credits / $1
 Subscribe to Starter
-Free until Jan 1
+Free until Dec 31
 Fish Audio S3 Pro
 Included: All models
 Included: 2 video · 8 image + audio in parallel
@@ -105,7 +107,7 @@ $43 $35 /mo
 Billed monthly
 74 credits / $1 19% off vs Starter
 Subscribe to Creator
-Free until Jan 1
+Free until Dec 31
 Fish Audio S3 Pro
 Included: All models
 Included: 8 video · 32 image + audio in parallel
@@ -124,7 +126,7 @@ $143 $95 /mo
 Billed monthly
 90 credits / $1 33% off vs Starter
 Subscribe to Fancy
-Free until Jan 1
+Free until Dec 31
 Fish Audio S3 Pro
 Included: All models
 Included: Unlimited parallel generations
@@ -225,7 +227,7 @@ Buy now — $100 credit pack Top-up credits are only for Pika Create on pika.art
 FAQ
 How much does Pika cost? Pika has a Free plan. Starter is $8/month billed annually or $10/month billed monthly; Creator is $28/month billed annually or $35/month billed monthly; Fancy is from $76/month billed annually or from $95/month billed monthly. Enterprise pricing is custom. Every plan includes all models.
 Does Pika’s Free plan have a watermark? No. Free plan exports have no watermark.
-What is the Fish Audio S3 Pro offer? Fish Audio is free until Dec 31. It ends Jan 1 .
+What is the Fish Audio S3 Pro offer? Fish Audio is free until Dec 31.
 How much does a Seedance 2.5 video cost on Pika? Seedance 2.5 is included on every paid Pika plan from $10/month. A 5-second 720p clip costs about 116 credits, around $1.93 on Starter.
 Which Pika plans include commercial use? Starter, Creator, Fancy include a commercial license.
 How do I cancel? Cancel any time from the Subscription page. Your plan stays active until the end of the current billing period, then you move to the Free plan. Payments are non-refundable, so there is no refund for the rest of the period.

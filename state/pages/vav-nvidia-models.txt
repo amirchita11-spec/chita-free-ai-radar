@@ -118,36 +118,36 @@ of 4 pages
 Search ⌘K Ctrl+K
 ? Login
 image-to-3d
-6K 6K downloads in the last 30 days
-7d Last updated on December 16, 2026
+7K 7K downloads in the last 30 days
+8d Last updated on December 16, 2026
 Classification
 + 2 Routing
 Scoring
 7K 7K downloads in the last 30 days
 2M 2M API calls in the last 30 days
-8d Last updated on December 15, 2026
-31M 31M API calls in the last 30 days
 9d Last updated on December 15, 2026
+35M 35M API calls in the last 30 days
+10d Last updated on December 15, 2026
 moe
 + 2 conversational
 image-text-to-text
-10M 10M API calls in the last 30 days
-14d Last updated on December 9, 2026
+11M 11M API calls in the last 30 days
+15d Last updated on December 9, 2026
 Classification
 + 2 Routing
 Scoring
 4M 4M API calls in the last 30 days
-14d Last updated on December 9, 2026
+15d Last updated on December 9, 2026
 moe
 + 2 conversational
 image-text-to-text
-13M 13M API calls in the last 30 days
-21d Last updated on December 2, 2026
+14M 14M API calls in the last 30 days
+22d Last updated on December 2, 2026
 Nemotron Retriever
 + 2 reranking
 Retrieval Augmented Generation
 980K 980K API calls in the last 30 days
-22d Last updated on December 1, 2026
+23d Last updated on December 1, 2026
 ASR
 + 8 Automatic Speech Recognition
 Automatic Speech Translation
@@ -157,7 +157,7 @@ Transcription
 Speech-to-Text
 NVIDIA NIM
 multilingual
-30K 30K downloads in the last 30 days
+31K 31K downloads in the last 30 days
 8K 8K API calls in the last 30 days
 1mo Last updated on November 23, 2026
 Entity Extraction
@@ -172,12 +172,12 @@ Agentic Coding
 1mo Last updated on November 4, 2026
 text and table extraction
 + 1 document parsing
-7M 7M API calls in the last 30 days
+6M 6M API calls in the last 30 days
 2mo Last updated on October 23, 2026
 Agent
 + 2 Reasoning
 Long Context
-50M 50M API calls in the last 30 days
+47M 47M API calls in the last 30 days
 2mo Last updated on October 22, 2026
 Nemotron Retriever
 + 2 reranking
@@ -188,7 +188,7 @@ Nemotron Retriever
 + 3 Agentic Retrieval
 Text-to-Embedding
 Retrieval Augmented Generation
-58M 58M API calls in the last 30 days
+57M 57M API calls in the last 30 days
 2mo Last updated on October 20, 2026
 Nemotron Retriever
 + 3 Agentic Retrieval
@@ -199,7 +199,7 @@ Retrieval Augmented Generation
 coding
 + 2 text-to-text
 reasoning
-90M 90M API calls in the last 30 days
+86M 86M API calls in the last 30 days
 2mo Last updated on October 20, 2026
 biology
 + 4 BioNemo
@@ -207,13 +207,13 @@ Protein Generation
 nim
 Drug Discovery
 27K 27K downloads in the last 30 days
-86K 86K API calls in the last 30 days
+84K 84K API calls in the last 30 days
 2mo Last updated on October 20, 2026
 image editing
 + 2 Text-to-Image
 Image Generation
 12K 12K downloads in the last 30 days
-506K 506K API calls in the last 30 days
+513K 513K API calls in the last 30 days
 2mo Last updated on October 15, 2026
 Agent
 + 4 MoE
@@ -221,7 +221,7 @@ Multimodal
 Reasoning
 Long Context
 39K 39K downloads in the last 30 days
-491M 491M API calls in the last 30 days
+501M 501M API calls in the last 30 days
 2mo Last updated on October 15, 2026
 Multimodal
 + 6 Reasoning
@@ -230,7 +230,7 @@ Text-to-Text
 Image-to-Text
 Large Language Models
 Tool Use
-59M 59M API calls in the last 30 days
+58M 58M API calls in the last 30 days
 2mo Last updated on October 15, 2026
 Prediction
 + 3 Structured Data
@@ -243,7 +243,7 @@ skeleton
 + 2 body pose
 nvidia ai for media
 12K 12K downloads in the last 30 days
-90K 90K API calls in the last 30 days
+85K 85K API calls in the last 30 days
 2mo Last updated on September 30, 2026
 Prediction
 + 3 Structured Data
@@ -259,5 +259,5 @@ Chat
 Text-to-Text
 Large Language Models
 Tool Use
-78M 78M API calls in the last 30 days
+80M 80M API calls in the last 30 days
 3mo Last updated on September 15, 2026

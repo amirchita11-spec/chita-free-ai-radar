@@ -2,11 +2,11 @@ Gemini for Students — your AI study buddy from Google
 Skip to main content
 Subscriptions
 What's New
-Try Gemini
+Claim Free Student Plan
 Google Gemini:
-The study help you need for Finals
-Work smarter with unlimited chats, unlimited image uploads, and personalized study guides, reliably grounded in materials you upload and backed by Google Search with sources and citations.
-Try Gemini
+Free student plan for 1 year
+Study with Gemini and get unlimited uploads of your own class materials, study notebooks, interactive visualizations, and Gemini Live. And with the free student plan, you can even unlock 4x higher usage limits in Gemini, more storage (5 TB), Gemini Spark, and Gemini Omni for 1 year.
+Claim Free Student Plan
 Visualizations
 Notebooks
 Tools
@@ -74,12 +74,19 @@ Try prompt
 Recommend different professions based on my resume.
 Recommend different professions based on my resume.
 Try prompt
-Switching to Gemini is easy
-Import your chat history from other AI apps and let Gemini quickly turn past notes into personalized study prep.
-Learn more
+Ready to level up your learning?
+Claim your free 1-year Google AI Pro student plan today.
+Claim Free Student Plan
 Frequently asked questions
-Is this free? What are the membership options?
-You can get everyday help from Google AI for free that’s perfect for tackling school, work, or home tasks. Want more power for finals? Check out our membership options here: https://gemini.google/subscriptions/
-What happened to the previous student offer?
-Our previous student offer ended on March 11, 2026 and is no longer available in your region. You can still try Gemini for free: https://gemini.google.com/
-Google AI Pro plan, internet, and compatible account required for select features. Available in select countries, languages, and to users 18+. Create responsibly .
+Who is eligible for the free student offer?
+The free Google AI Pro student offer is available to eligible U.S. college students ages 18+. Both new users and students whose 2025 AI Pro trial has expired can qualify. Eligibility must be verified each year to maintain access.
+What is included in the free Google AI Pro student plan?
+Achieve more flexibility for researching, creating, and studying throughout the semester.
+The free Google AI Pro student plan includes 4x higher usage limits in Gemini, more storage (5 TB), Gemini Spark, access to Gemini Omni for 1 year,
+How is Gemini different from other AI tools for school?
+Gemini is designed to help you study more effectively, not just generate answers.
+Study notebooks can turn your uploaded syllabi, lecture notes, and course materials into personalized tools. Think study guides, quizzes, and summaries that adapt to what you're learning right now.
+With unlimited uploads and responses grounded in your own materials, Gemini helps you study with context that's relevant to your coursework.
+What should I do if I'm having trouble redeeming my student offer?
+If you meet the general eligibility requirements but have trouble redeeming the offer, please check out the detailed troubleshooting steps found on our Help Center .
+Eligible students only. Offer Terms apply. Redeem until December 31, 2026. Valid form of payment required at sign-up. Unless cancelled earlier, Google AI Pro will automatically charge $19.99/month after the trial ends. Cancel anytime.

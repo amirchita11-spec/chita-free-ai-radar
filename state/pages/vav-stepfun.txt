@@ -24,11 +24,14 @@ Copy page Copy page
 Pricing Details
 StepAudio 3 is now generally available. The December 18, 2026 release notice lists Chat pricing and replacements for the four preview IDs that retire on December 31, 2026 (UTC+8).
 Pricing for Multimodal Reasoning Models
-Model Billing unit Input (cache miss) Input (cache hit) Output
-step-5 1M tokens $1.00 $0.10 $2.70
-step-5-preview 1M tokens $1.00 $0.10 $2.70
-step-3.7-flash 1M tokens $0.20 $0.04 $1.15
+Model Billing period Billing unit Input (cache miss) Input (cache hit) Output
+step-5 All day 1M tokens $1.00 $0.10 $2.70
+step-5-preview All day 1M tokens $1.00 $0.10 $2.70
+step-3.7-flash All day 1M tokens $0.20 $0.04 $1.15
+deepseek-v4.1-flash Off-peak 1M tokens $0.15 $0.003 $0.60
+deepseek-v4.1-flash Peak 1M tokens $0.30 $0.006 $1.20
 For step-5 and step-5-preview , the cache-miss input price includes writing new content to the cache. Output tokens include both the model’s reasoning process and final answer. See Prompt caching for details.
+deepseek-v4.1-flash is billed at separate off-peak and peak rates. All other models use one all-day rate. Peak hours are Monday to Friday, 01:00–04:00 and 06:00–10:00 UTC, excluding Chinese public holidays. All other times are off-peak.
 Pricing for Reasoning Models
 Model Billing unit Input (cache miss) Input (cache hit) Output
 step-3.5-flash 1M tokens $0.10 $0.02 $0.30

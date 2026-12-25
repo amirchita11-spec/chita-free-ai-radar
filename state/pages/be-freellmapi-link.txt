@@ -4,6 +4,16 @@ Free LLM API Tokens
 What’s new
 This page lists providers added, changed or removed on the tracker, grouped by date. Later entries are computed from the git history of data.json . We never invent a date or an entry.
 Subscribe: RSS feed . Machine-readable copy: changes.json .
+Added CLōD .
+Added Munito AI .
+Added Mixlayer .
+Added Opper AI .
+Added hackrouter .
+Added KRAFTON Raon .
+Added Architect Inference .
+Added VLM Run Gateway .
+Openference: official free list no longer includes Inkling-2-Mini-Uncensored-Free; 3 free models remain listed.
+OpenRouter: official models API on 23 Dec 2026 lists scaledown/toolcall:free and no longer lists scaledown/toolcall-fast:free; still 14 :free model ids.
 Added AblitLLM .
 Added deAPI .
 Added HiAPI .
@@ -42,13 +52,13 @@ OpenRouter: official models API on 14 Dec 2026 does not list particle-ai/particl
 NaraRouter: official pricing page lists GLM 5.3 Flash Free and Mistral Medium Free on the Free plan, and still lists SubQ Savant 1.4.
 SubQ Savant: official models docs still list SubQ Savant 1.4 pricing as Free; the pricing page promo end is 2026-12-14T08:00:00Z. Kept.
 Added an Uncensored filter. Tagged entries whose official pages describe uncensored, unfiltered or abliterated models.
+Earlier updates (30 days) 9 Dec 2026
 Added BF16 .
 Added Fortytwo .
 OpenRouter: official models API lists meta/muse-ember-1.1:free and no longer lists stealth/tinsel-alpha.
 NaraRouter: official pricing page still lists a Free plan of 7M tokens per day, with Liquid LFM 3-1.7b, Muse Ember 1.1 Free and SubQ Savant 1.4.
 Openference: official free list still includes Qwen4-35B-A3B-Uncensored-Free through 11 Dec 2026; kept.
 SubQ Savant: official pricing page still says free until December 13; kept.
-Earlier updates (29 days) 8 Dec 2026
 Added AetherComputee .
 Added Inpherio .
 Added Kado .

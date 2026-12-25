@@ -11,7 +11,7 @@ Batch inference is available at an introductory 50% discount on input and output
 All LLM Image Audio Video AI Search Cache
 All
 DeepSeek
-Modelos de IA avanzados de DeepSeek, que ofrecen capacidades de razonamiento de vanguardia y precios competitivos para aplicaciones empresariales y de investigación.
+Advanced AI models from DeepSeek, offering cutting-edge reasoning capabilities and competitive pricing for enterprise and research applications.
 Model Tier Context Input(/Mt) Cache Write(/Mt) Cache Read(/Mt) Output(/Mt) Actions
 DeepSeek V4.1 Flash 1214 - 1M $0.3
 - $0.006
@@ -38,7 +38,7 @@ DeepSeek V4 Pro - 1M $1.6
 $3.2
 Estimate More
 Z.ai
-Modelos de la serie GLM de la Universidad de Tsinghua, con capacidades avanzadas de comprensión y generación del idioma chino.
+GLM series models from Tsinghua University, featuring advanced Chinese language understanding and generation capabilities.
 Model Tier Context Input(/Mt) Cache Write(/Mt) Cache Read(/Mt) Output(/Mt) Actions
 GLM 5.4 - 1M $1.4
 - $0.26
@@ -102,7 +102,7 @@ Kimi K2.6 - 262K $0.8
 $3.4
 Estimate More
 Qwen
-Modelos de la serie Qwen que ofrecen procesamiento de lenguaje eficiente con varios tamaños de parámetros, desde soluciones ligeras hasta soluciones de nivel empresarial.
+Qwen series models offering efficient language processing with various parameter sizes, from lightweight to enterprise-grade solutions.
 Model Tier Context Input(/Mt) Cache Write(/Mt) Cache Read(/Mt) Output(/Mt) Actions
 Qwen3.8 Flash - 1M $0.15
 $0.2(5m)
