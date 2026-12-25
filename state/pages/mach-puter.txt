@@ -679,6 +679,7 @@
 "openrouter:moonshotai/kimi-k3"
 "openrouter:moonshotai/kimi-k3.1-pro"
 "openrouter:moonshotai/kimi-k3.1-pro:tee"
+"openrouter:moonshotai/kimi-k3.2-flash"
 "openrouter:moonshotai/kimi-k3:tee"
 "openrouter:morph/morph-v3-fast"
 "openrouter:morph/morph-v3-large"
