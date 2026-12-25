@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T01:26:23.316Z",
+  "updated_at": "2026-12-25T02:04:40.295Z",
   "last_run": {
     "radar": {
       "workflow": "radar",
@@ -12,10 +12,10 @@
     },
     "scout": {
       "workflow": "scout",
-      "started_at": "2026-12-24T01:56:42.796Z",
-      "finished_at": "2026-12-24T02:06:33.335Z",
+      "started_at": "2026-12-25T01:55:40.573Z",
+      "finished_at": "2026-12-25T02:04:40.295Z",
       "trigger": "schedule",
-      "run_id": "51486705505",
+      "run_id": "51705183383",
       "result": "success"
     },
     "keepalive": {
@@ -29,6 +29,14 @@
   },
   "consecutive_failures": 0,
   "history": [
+    {
+      "workflow": "scout",
+      "started_at": "2026-12-25T01:55:40.573Z",
+      "finished_at": "2026-12-25T02:04:40.295Z",
+      "trigger": "schedule",
+      "run_id": "51705183383",
+      "result": "success"
+    },
     {
       "workflow": "radar",
       "started_at": "2026-12-25T01:24:16.745Z",
@@ -1619,14 +1627,6 @@
       "finished_at": "2026-12-16T22:43:14.051Z",
       "trigger": "workflow_dispatch",
       "run_id": "49923530899",
-      "result": "success"
-    },
-    {
-      "workflow": "radar",
-      "started_at": "2026-12-16T21:51:30.338Z",
-      "finished_at": "2026-12-16T21:52:04.062Z",
-      "trigger": "schedule",
-      "run_id": "49913762268",
       "result": "success"
     }
   ],
@@ -15493,7 +15493,7 @@
     }
   },
   "hunt": {
-    "at": "2026-12-24T01:56:42.799Z",
+    "at": "2026-12-25T01:55:40.577Z",
     "secret": true,
     "secret_ready": true,
     "state_readable": true,
@@ -15501,7 +15501,7 @@
       {
         "id": "hunt-search-free-llm",
         "ok": true,
-        "found": 11
+        "found": 10
       },
       {
         "id": "hunt-search-llm-gateway",
@@ -15511,7 +15511,7 @@
       {
         "id": "hunt-search-openai-proxy",
         "ok": true,
-        "found": 11
+        "found": 14
       },
       {
         "id": "hunt-search-free-api",
@@ -15531,28 +15531,33 @@
       {
         "id": "hunt-github-trending-zh",
         "ok": true,
-        "found": 22
+        "found": 19
+      },
+      {
+        "id": "hunt-inbox",
+        "ok": true,
+        "found": 1
       }
     ],
     "searches": 4,
-    "inbox_refs": 0,
-    "candidates_new": 46,
+    "inbox_refs": 1,
+    "candidates_new": 54,
     "known_skipped": 0,
-    "checked": 24,
-    "check_failed": 1,
-    "pending_left": 182,
+    "checked": 22,
+    "check_failed": 3,
+    "pending_left": 214,
     "verdicts": {
       "avoid": 0,
       "suspicious": 1,
-      "clean": 23
+      "clean": 21
     },
     "signals": {
-      "no_code": 1,
+      "no_code": 0,
       "fake_fork": 0,
       "official_has_it": 0,
       "stars_mismatch": 0,
       "windows_clones": 0,
-      "readme_dates": 0
+      "readme_dates": 1
     },
     "auto_avoid_total": 1,
     "can_card": 0,
@@ -15566,9 +15571,9 @@
           ]
         }
       ],
-      "suspicious": 18,
-      "clean": 142,
-      "checked": 161,
+      "suspicious": 19,
+      "clean": 163,
+      "checked": 183,
       "restored": 0,
       "owner_has_source": 0,
       "warn_third": false
