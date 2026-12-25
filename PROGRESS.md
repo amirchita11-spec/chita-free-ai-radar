@@ -825,3 +825,5 @@ Tech: commit e3e300a
 Tech: commits 2c62801, c4a4a76, 1799deb · scheduled a5eabfd1 (26 Dec 21:00)
 - ۲۰۲۶-۱۲-۲۵ ۰۰:۰۷ تا ۰۰:۴۰ (س-۱۲۸): جواب ۹۰ و ۹۱. قدم «پیدا کردن صفحه‌ی رسمی» پیش از صف کامل شدن ساخته شد: اول پیوند بیرونی به سایت خود شرکت از همان صفحه، فقط اگر نبود یک جستجو با اسم شرکت (حداکثر روزی ۵ از سهم ۱۰ صف)؛ رسمی فقط با دامنه‌ی هم‌اسم و آفر روی صفحه؛ هشدارها هیچ. هدف ۲۰ فقط کارت اصلی. تا ۲۶ دسامبر ۲۱:۰۰ فقط اندازه‌گیری. آزمون‌ها ۲۱۷ از ۲۱۷.
 Tech: commit e084f27 · status.complete.find_run, complete_usage[day].find
+
+- 2026-12-26 01:30 Tehran · S-132: daily completeness audit (audit.yml 23:30 Tehran, inspectors yardstick only, no search, Gemini ≤15 under 300, sealed detail, counts in status.audit); test run 51850859431 ok (1 inspector, 1 offer). Tests 225/225.
