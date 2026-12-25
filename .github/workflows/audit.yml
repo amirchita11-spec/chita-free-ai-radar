@@ -1,0 +1,44 @@
+name: audit
+# س-۱۳۲ (answer 94, step 2): the daily completeness audit at 23:30 Tehran. Inspector channels are a yardstick only,
+# never a source. No search; Gemini at most 15 a day and only while the day's count is under 300. Output: the sealed
+# day detail plus counts in status.json. Channel names never leave the sealed file (the leak check guards the commit).
+on:
+  schedule:
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: radar-data
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Wait for a running hot pass
+        run: node scripts/busy.mjs wait-hot
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: scripts/data-branch.sh checkout
+      - run: node dist/src/audit-run.js
+        env:
+          RADAR_DATA_DIR: data-branch
+          RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          MAIN_API_KEY: ${{ secrets.MAIN_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      - if: always()
+        run: scripts/data-branch.sh commit "audit run ${{ github.run_id }}"
+        env:
+          RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}

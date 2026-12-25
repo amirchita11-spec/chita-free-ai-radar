@@ -5,6 +5,7 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { leaksSensitive, parseSensitive, type Sensitive } from "./lib/sensitive.js";
+import { extraHandles, ownHandle } from "./audit.js";
 
 export async function scanDir(root: string, s: Sensitive): Promise<{ files: number; hits: string[] }> {
   const hits: string[] = [];
@@ -23,9 +24,17 @@ export async function scanDir(root: string, s: Sensitive): Promise<{ files: numb
   return { files, hits };
 }
 
+/** س-۱۳۲: inspector channel names that must never appear unsealed. */
+export function auditNames(secret: string | undefined, channel: string | undefined): string[] {
+  const own = ownHandle(channel);
+  return [...extraHandles(secret), ...(own ? [own] : [])].filter((n) => n.length >= 4);
+}
+
 if (process.argv[1]?.endsWith("leakcheck.js")) {
   const dir = process.argv[2] ?? "data-branch";
-  const s = parseSensitive(process.env.RADAR_SENSITIVE);
+  const s0 = parseSensitive(process.env.RADAR_SENSITIVE);
+  // س-۱۳۲: the audit's inspector channels (secret "audit_channels" and the manager's own channel) are guarded too
+  const s: Sensitive = { ...s0, names: [...s0.names, ...auditNames(process.env.RADAR_SENSITIVE, process.env.TELEGRAM_CHANNEL_ID)] };
   if (!s.names.length) { console.log("data leak check: RADAR_SENSITIVE not set, skipped"); process.exit(0); }
   const r = await scanDir(dir, s);
   console.log(`data leak check: files ${r.files} hits ${r.hits.length}${r.hits.length ? ` (${r.hits.join(", ")})` : ""}`);
