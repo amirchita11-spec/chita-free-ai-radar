@@ -19,6 +19,9 @@ import { isAvoided, opaqueUrl, parseSensitive, scrub, type Sensitive } from "../
 import type { Schedule } from "../lib/types.js";
 import { repoRefs, stripRepoRefs } from "../hunt/refs.js";
 import { BypassBudgetError, NeedsProxyError, type Ladder, type Rung } from "../bypass/index.js";
+import { bskyFeedToDrafts } from "./bsky.js";
+import { isSilent, judgeBridgeRead, switchOff } from "../bridge.js";
+import type { BridgeOffCode } from "../lib/types.js";
 
 export const sha = (s: string, n = 20) => createHash("sha1").update(s).digest("hex").slice(0, n);
 const DAY = 86_400_000;
@@ -56,7 +59,7 @@ function sourceNet(base: Net, src: SourceConfig, st: SourceState, conditional: b
         if (st.http_etag) headers["if-none-match"] = st.http_etag;
         if (st.http_last_modified) headers["if-modified-since"] = st.http_last_modified;
       }
-      const r = await base.fetchText(url, { ...opts, headers, maxBytes: own && src.max_bytes ? src.max_bytes : opts.maxBytes });
+      const r = await base.fetchText(url, { ...opts, headers, maxBytes: own && src.max_bytes ? src.max_bytes : opts.maxBytes, ...(own && src.truncate_ok ? { truncate: true } : {}) });
       if (own) { got.etag = r.etag ?? null; got.lm = r.lastModified ?? null; if (r.status !== 304) st.last_bytes = r.text.length; }
       if (r.status === 304) throw new NotModified();
       return r;
@@ -105,6 +108,8 @@ export async function runCollector(src: SourceConfig, s: CollectSettings, net: N
     case "official_page":
     case "data_diff":
       throw new Error(`${src.collector} is read by collectAll (needs the stored snapshot)`);
+    case "bsky_feed":
+      return bskyFeedToDrafts((await net.fetchText(src.url, { headers: { accept: "application/json" } })).text);
     case "models_dev":
       return modelsDevFree((await net.fetchText(src.url, { headers: { accept: "application/json" } })).text, s.models_dev_exclude_provider_patterns, s.models_dev_exclude_providers);
   }
@@ -128,6 +133,7 @@ function freshState(src: SourceConfig, prev?: SourceState): SourceState {
     retry_after: prev?.retry_after ?? null, last_error: prev?.last_error ?? null, last_count: 0, last_new: 0, duration_ms: 0,
     http_etag: prev?.http_etag ?? null, http_last_modified: prev?.http_last_modified ?? null, gate_last: prev?.gate_last ?? null, last_bytes: prev?.last_bytes, not_modified: false,
     ...(prev?.day_requests ? { day_requests: prev.day_requests } : {}), ...(prev?.off_for_good ? { off_for_good: true } : {}),
+    ...(prev?.bridge_off ? { bridge_off: prev.bridge_off } : {}), ...(prev?.newest_post ? { newest_post: prev.newest_post } : {}),
   };
 }
 
@@ -219,7 +225,13 @@ export interface CollectOptions {
   probe?: boolean;
   /** S-098: sensitive groups (from the repo secret); default: RADAR_SENSITIVE from the environment. */
   sensitive?: Sensitive;
+  /** س-۱۳۴: the uneven pause of the paced pass (tests pass a fake clock) */
+  sleep?: (ms: number) => Promise<void>;
+  random?: () => number;
 }
+
+/** س-۱۳۴: uneven pause between two paced requests, inside [min, max] ms. */
+export const pacedPause = (min: number, max: number, rnd: () => number = Math.random): number => Math.round(min + (max - min) * Math.min(1, Math.max(0, rnd())));
 
 export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOptions): Promise<CollectResult> {
   const s = cfg.settings;
@@ -254,13 +266,17 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
   // Step 4: keyed short code per repo (HMAC with the secret's key): unreadable without the secret.
   const hsec = process.env.RADAR_SENSITIVE;
   const huntTag = hsec?.trim() ? (r: string) => createHmac("sha256", vaultKey(hsec)).update(r.toLowerCase()).digest("hex").slice(0, 8) : undefined;
-  const readOne = async (src: SourceConfig, gateNewest?: string | null) => {
+  const pacedSent = new Map<string, number>();
+  const newOff: { id: string; code: BridgeOffCode; at: string }[] = [];
+  const readOne = async (src: SourceConfig, gateNewest?: string | null, baseNet?: Net) => {
     const st = freshState(src, opts.prevStates[src.id]);
     states[src.id] = st;
     if (!src.enabled) {
       st.state = "disabled_manual"; st.disabled_reason = src.disabled_reason ?? "disabled in config"; return;
     }
     if ((sens.sourceAvoid ?? sens.avoid).some((re) => re.test(src.url))) { st.state = "disabled_manual"; st.disabled_reason = "avoid list: never read (S-098)"; return; }
+    // س-۱۳۴ (answer 95): a bridge that switched itself off stays off until the config is changed by hand
+    if (src.bridge && st.bridge_off) { st.state = "disabled_auto"; st.disabled_reason = `bridge off: ${st.bridge_off.code} (answer 95)`; st.skip_reason = st.disabled_reason; return; }
     const wasWaiting = st.state === "needs_bypass";
     // Q84: a source whose final try failed stays off for good; a held source is not read before hold_until.
     const hold = holdCheck(src, st, now);
@@ -277,12 +293,12 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
     }
     const t0 = Date.now();
     st.last_attempt = iso;
-    const ladderOk = useLadder && src.collector !== "arctic_shift"; // an API with a 429 rule: never the browser
+    const ladderOk = useLadder && src.collector !== "arctic_shift" && !src.paced; // an API with a 429 rule, or a paced source: never the browser
     const from = ladderOk ? startRung(st, now, s) : 1;
     const lad = ladderOk ? opts.ladder!.forSource(from) : null;
     const got: { etag?: string | null; lm?: string | null } = {};
     const conditional = !opts.probe && (src.collector === "feed" || (src.collector === "data_diff" && opts.pages?.[src.id] !== undefined));
-    const srcNet = sourceNet(lad?.net ?? net, src, st, conditional, got);
+    const srcNet = sourceNet(lad?.net ?? baseNet ?? net, src, st, conditional, got);
     try {
       const target = src.collector === "github_list" ? "https://api.github.com/" : src.url;
       st.not_modified = false;
@@ -304,6 +320,9 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
         drafts = await withTimeout(runCollector(src, s, srcNet, src.collector === "arctic_shift" ? arcticLeft : undefined), limit);
       }
       if (src.keyword_filter) { const re = new RegExp(src.keyword_filter, "i"); drafts = drafts.filter((d) => re.test(`${d.title}\n${d.text}`)); }
+      // س-۱۳۴ (answer 95): a bridge read: suspicious link or 14 days silent → off; else every post is an early warning only
+      let bridgeOff: BridgeOffCode | null = null;
+      if (src.bridge) { const j = judgeBridgeRead(src, st, drafts, now); drafts = j.drafts; bridgeOff = j.off; }
       if (scheduleOf(src) !== "hourly") st.page_checked_on = tehranParts(now).date;
       if (src.gate_source) st.gate_last = gateNewest ?? st.gate_last ?? null;
       if (got.etag !== undefined) { st.http_etag = got.etag; st.http_last_modified = got.lm ?? null; }
@@ -311,6 +330,7 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
       perSource.push({ src, drafts });
       st.state = "ok"; st.last_ok = iso; st.fail_count = 0; st.retry_after = null; st.last_error = null;
       st.needs_bypass = false; st.disabled_reason = null; st.last_count = drafts.length;
+      if (bridgeOff) { switchOff(st, bridgeOff, iso); newOff.push({ id: src.id, code: bridgeOff, at: iso }); }
       if (lad) {
         const used = lad.usedRung() ?? from;
         st.rung = used;
@@ -323,6 +343,7 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
         perSource.push({ src, drafts: [] });
         st.state = "ok"; st.last_ok = iso; st.fail_count = 0; st.retry_after = null; st.last_error = null; st.not_modified = true; st.last_count = 0;
         if (scheduleOf(src) !== "hourly") st.page_checked_on = tehranParts(now).date;
+        if (src.bridge && isSilent(st.newest_post, now)) { switchOff(st, "silent_14d", iso); newOff.push({ id: src.id, code: "silent_14d", at: iso }); }
         return;
       }
       const msg = scrub(mask(err instanceof Error ? `${err.name}: ${err.message}` : String(err)), sens).slice(0, 300);
@@ -367,10 +388,49 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
           st.disabled_reason = `final try on ${d} failed; off for good (Q84)`;
         }
       }
+      if (src.paced) {
+        const d = tehranParts(now).date;
+        st.day_requests = { date: d, n: (st.day_requests?.date === d ? st.day_requests.n : 0) + (pacedSent.get(src.id) ?? 0) };
+      }
       if (src.watch_instability) checkInstability(st, s, now);
     }
   };
-  await Promise.all(sources.filter((x) => !x.gate_source).map((x) => readOne(x)));
+  // س-۱۳۴ (answer 92, limits of س-۱۲۹): official feeds, official Bluesky accounts and bridges are read one after another
+  // with an uneven 2-9 s pause, at most daily_cap requests a Tehran day (every request counted), and the pass stops at
+  // the first 429 or challenge page; where and why it stopped is kept in the run summary (status.collect.paced).
+  const pc = s.paced ?? { min_pause_ms: 2000, max_pause_ms: 9000, daily_cap: 1500 };
+  const pacedList = sources.filter((x) => x.paced && !x.gate_source);
+  const today0 = tehranParts(now).date;
+  let pacedUsed = pacedList.reduce((a, x) => a + (opts.prevStates[x.id]?.day_requests?.date === today0 ? opts.prevStates[x.id]!.day_requests!.n : 0), 0);
+  let pacedStop: NonNullable<CollectSummary["paced"]>["stopped"] = null;
+  let pacedRead = 0, pacedSkipped = 0;
+  const sleep = opts.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
+  const pacedPass = async () => {
+    let first = true;
+    for (const src of pacedList) {
+      if (pacedStop || (!opts.probe && pacedUsed >= pc.daily_cap)) {
+        pacedStop ??= { source_id: src.id, reason: "daily_cap", at: iso };
+        const st = freshState(src, opts.prevStates[src.id]); states[src.id] = st;
+        if (src.bridge && st.bridge_off) { st.state = "disabled_auto"; st.disabled_reason = `bridge off: ${st.bridge_off.code} (answer 95)`; }
+        st.skip_reason = pacedStop.reason === "daily_cap" ? `daily request cap used (${pacedUsed} of ${pc.daily_cap}) (S-134)` : `paced pass stopped at the first ${pacedStop.reason} (S-134)`;
+        pacedSkipped++; continue;
+      }
+      let wall: "429" | "challenge" | null = null;
+      const pn: Net = {
+        resolveFinal: (u) => net.resolveFinal(u),
+        async fetchText(u, o) {
+          if (!first) await sleep(pacedPause(pc.min_pause_ms, pc.max_pause_ms, opts.random));
+          first = false; pacedUsed++; pacedSent.set(src.id, (pacedSent.get(src.id) ?? 0) + 1);
+          try { return await net.fetchText(u, o); }
+          catch (e) { if (e instanceof AntiBotError) wall = e.status === 429 ? "429" : "challenge"; else if ((e as { status?: number }).status === 429) wall = "429"; throw e; }
+        },
+      };
+      await readOne(src, undefined, pn);
+      if (states[src.id]?.last_attempt === iso) pacedRead++;
+      if (wall) pacedStop = { source_id: src.id, reason: wall, at: iso };
+    }
+  };
+  await Promise.all([...sources.filter((x) => !x.gate_source && !x.paced).map((x) => readOne(x)), pacedPass()]);
   // S-097: gated big files after their commit feeds.
   for (const src of sources.filter((x) => x.gate_source)) {
     const g = perSource.find((p) => p.src.id === src.gate_source);
@@ -503,6 +563,12 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
     duplicates: dup, by_group: byGroup, change_events: ce,
     groups_touched: touched.size, short_links_expanded: expansions,
     bypass: { ...bypass, solver_started: opts.ladder?.solverStarted ?? false, ms: opts.ladder?.spentMs ?? 0 },
+    ...(pacedList.length ? { paced: { day: today0, requests_today: pacedUsed, cap: pc.daily_cap, read: pacedRead, skipped: pacedSkipped, stopped: pacedStop } } : {}),
+    ...(sources.some((x) => x.bridge) ? { bridges: (() => {
+      const ids = sources.filter((x) => x.bridge).map((x) => x.id);
+      const off = ids.filter((id) => states[id]?.bridge_off).map((id) => ({ id, code: states[id]!.bridge_off!.code, at: states[id]!.bridge_off!.at }));
+      return { total: ids.length, active: ids.length - off.length, off, new_off: newOff };
+    })() } : {}),
   };
   return { items, states, summary, seen, groups, pages, huntRefs };
 }

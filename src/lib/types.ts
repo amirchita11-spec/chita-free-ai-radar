@@ -34,6 +34,7 @@ export type SourceType =
   | "web_page"
   | "telegram_channel"
   | "x_account"
+  | "bsky_account"
   | "official_page";
 
 export interface Source {
@@ -49,7 +50,7 @@ export interface Source {
 }
 
 /** How a source is read in phase 2. */
-export type CollectorKind = "github_list" | "web_list" | "telegram" | "feed" | "change_feed" | "openrouter_models" | "models_dev" | "official_page" | "relay_cards" | "data_diff" | "arctic_shift";
+export type CollectorKind = "github_list" | "web_list" | "telegram" | "feed" | "change_feed" | "openrouter_models" | "models_dev" | "official_page" | "relay_cards" | "data_diff" | "arctic_shift" | "bsky_feed";
 
 /** S-097 (SPEC §6 load rule): how often a source is read. official_page is always daily. */
 export type Schedule = "hourly" | "daily" | "weekly";
@@ -93,6 +94,12 @@ export interface SourceConfig {
   max_daily_requests?: number; // arctic_shift: requests per Tehran day across every attempt and retry (default = max_requests) (Q84)
   hold_until?: string; // ISO time: the source is not read before it (Q84: off until the final try)
   final_try_on?: string; // Tehran date YYYY-MM-DD: a failure on or after it turns the source off for good (Q84)
+  // س-۱۳۴ (step 3a, answers 92 and 95):
+  official_feed?: boolean; // label «منبع رسمی»: the company's own blog / changelog / release feed or official Bluesky account
+  paced?: boolean; // read one after another with an uneven 2-9 s pause, a daily request cap, the pass stops at the first 429 or challenge
+  truncate_ok?: boolean; // a feed bigger than max_bytes is cut at max_bytes (newest entries first) instead of failing
+  /** unofficial bridge (sealed list only, never in this public file): early warning only, never evidence */
+  bridge?: { brand: string[]; official_hosts: string[] };
 }
 
 export interface EventPrefixes {
@@ -116,6 +123,8 @@ export interface CollectSettings {
   rung_recheck_days: number; // retry from rung 1 after this many days
   official_page_hour_tehran: number; // D-061
   official_page_max_chars: number;
+  /** س-۱۳۴: paced official feeds, official Bluesky and bridges: uneven pause, daily cap, stop at the first 429 or challenge */
+  paced?: { min_pause_ms: number; max_pause_ms: number; daily_cap: number };
   baseline_recent_hours?: number; // S-098: first read of a trial source: only items of the last N hours (48) go on
   max_short_link_expansions: number;
   strip_params: string[]; // regexes, whole-name match
@@ -199,7 +208,12 @@ export interface SourceState {
   last_429?: number; // arctic_shift: 429 answers of the last read (stops the read)
   day_requests?: { date: string; n: number }; // arctic_shift: requests sent on this Tehran day, every attempt counted (Q84)
   off_for_good?: boolean; // Q84: the final try failed; never read again until the config is changed by hand
+  /** س-۱۳۴ (answer 95): an unofficial bridge switched off by itself (silent 14 days, unconfirmed claim, suspicious link) */
+  bridge_off?: { code: BridgeOffCode; at: string } | null;
+  newest_post?: string | null; // س-۱۳۴: newest post time seen from this source (the 14-day rule)
 }
+
+export type BridgeOffCode = "silent_14d" | "unconfirmed" | "suspicious_link";
 
 export interface CollectSummary {
   at: string;
@@ -225,6 +239,10 @@ export interface CollectSummary {
   groups_touched: number;
   short_links_expanded: number;
   bypass: { needed: number; read: number; by_rung: Record<string, number>; needs_proxy: string[]; solver_started: boolean; ms: number; excluded?: string[] };
+  /** س-۱۳۴: the paced pass (requests today against the daily cap; where it stopped and why) */
+  paced?: { day: string; requests_today: number; cap: number; read: number; skipped: number; stopped: { source_id: string; reason: "429" | "challenge" | "daily_cap"; at: string } | null };
+  /** س-۱۳۴: unofficial bridges, opaque ids only */
+  bridges?: { total: number; active: number; off: { id: string; code: BridgeOffCode; at: string }[]; new_off: { id: string; code: BridgeOffCode; at: string }[] };
 }
 
 export type Workflow = "radar" | "scout" | "keepalive" | "radar-hot";

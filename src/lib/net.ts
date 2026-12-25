@@ -14,7 +14,7 @@ export class BlockedUrlError extends Error {
   constructor(message: string) { super(message); this.name = "BlockedUrlError"; }
 }
 
-export interface FetchOpts { headers?: Record<string, string>; timeoutMs?: number; maxBytes?: number }
+export interface FetchOpts { headers?: Record<string, string>; timeoutMs?: number; maxBytes?: number; /** س-۱۳۴: cut at maxBytes instead of failing */ truncate?: boolean }
 export interface FetchResult { status: number; url: string; text: string; etag?: string | null; lastModified?: string | null }
 
 /** The network surface collectors use; tests pass a fake. */
@@ -97,7 +97,7 @@ export function createNet(minIntervalMs = 3000): Net {
     throw new HttpError("too many redirects", 310);
   }
 
-  async function readLimited(res: Response, maxBytes: number): Promise<string> {
+  async function readLimited(res: Response, maxBytes: number, truncate = false): Promise<string> {
     const reader = res.body?.getReader();
     if (!reader) return "";
     const chunks: Uint8Array[] = [];
@@ -106,7 +106,12 @@ export function createNet(minIntervalMs = 3000): Net {
       const { done, value } = await reader.read();
       if (done) break;
       size += value.byteLength;
-      if (size > maxBytes) { await reader.cancel(); throw new HttpError(`response larger than ${maxBytes} bytes`, 413); }
+      if (size > maxBytes) {
+        await reader.cancel();
+        if (!truncate) throw new HttpError(`response larger than ${maxBytes} bytes`, 413);
+        chunks.push(value.subarray(0, value.byteLength - (size - maxBytes)));
+        break;
+      }
       chunks.push(value);
     }
     return Buffer.concat(chunks).toString("utf8");
@@ -117,7 +122,7 @@ export function createNet(minIntervalMs = 3000): Net {
       const { res, url: finalUrl } = await follow(url, "GET", opts);
       // S-097: conditional request answered "not changed".
       if (res.status === 304) { await res.body?.cancel(); return { status: 304, url: finalUrl, text: "", etag: res.headers.get("etag"), lastModified: res.headers.get("last-modified") }; }
-      const text = await readLimited(res, opts.maxBytes ?? 20_000_000);
+      const text = await readLimited(res, opts.maxBytes ?? 20_000_000, !!opts.truncate);
       if (looksLikeAntiBot(res.status, text, res.headers)) throw new AntiBotError(`anti-bot wall (HTTP ${res.status})`, res.status);
       if (res.status < 200 || res.status >= 300) throw new HttpError(`HTTP ${res.status}`, res.status);
       return { status: res.status, url: finalUrl, text, etag: res.headers.get("etag"), lastModified: res.headers.get("last-modified") };

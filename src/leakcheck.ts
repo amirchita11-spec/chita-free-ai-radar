@@ -7,6 +7,7 @@ import { join, relative } from "node:path";
 import { leaksSensitive, parseSensitive, type Sensitive } from "./lib/sensitive.js";
 import { AUDIT_LIST_PATH, extraHandles, listHandles, ownHandle, type AuditList } from "./audit.js";
 import { hasVaultKey, unseal } from "./lib/vault.js";
+import { bridgeNames, loadBridgeList } from "./bridge.js";
 
 export async function scanDir(root: string, s: Sensitive): Promise<{ files: number; hits: string[] }> {
   const hits: string[] = [];
@@ -40,7 +41,10 @@ if (process.argv[1]?.endsWith("leakcheck.js")) {
   if (hasVaultKey(process.env.RADAR_SENSITIVE)) {
     try { const l = listHandles(unseal<AuditList>((await readFile(join(dir, AUDIT_LIST_PATH), "utf8")).trim(), process.env.RADAR_SENSITIVE)); listed = [...(l.own ? [l.own] : []), ...l.channels]; } catch { /* no list */ }
   }
-  const s: Sensitive = { ...s0, names: [...s0.names, ...auditNames(process.env.RADAR_SENSITIVE, process.env.TELEGRAM_CHANNEL_ID), ...listed] };
+  // س-۱۳۴: and the unofficial bridges' names from the sealed bridge list
+  let bridges: string[] = [];
+  try { bridges = bridgeNames(await loadBridgeList(process.env.RADAR_SENSITIVE)); } catch { /* no list */ }
+  const s: Sensitive = { ...s0, names: [...s0.names, ...auditNames(process.env.RADAR_SENSITIVE, process.env.TELEGRAM_CHANNEL_ID), ...listed, ...bridges] };
   if (!s.names.length) { console.log("data leak check: RADAR_SENSITIVE not set, skipped"); process.exit(0); }
   const r = await scanDir(dir, s);
   console.log(`data leak check: files ${r.files} hits ${r.hits.length}${r.hits.length ? ` (${r.hits.join(", ")})` : ""}`);

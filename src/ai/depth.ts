@@ -8,6 +8,7 @@
 // 4. A completeness gate for the future public list: a card that misses one of the must-haves stays in the private list
 //    «تکمیل»; every other field may stay «بررسی نشده».
 // 5. A fill-rate count: how many of the card's fields are filled with an official quote.
+import { bridgeGateMissing } from "../bridge.js";
 import type { Chain } from "./chain.js";
 import { ChainExhausted, parseJsonAnswer } from "./chain.js";
 import { BudgetReached, CallCapReached, DailyStop } from "./chain.js";
@@ -461,6 +462,8 @@ export function gateMissing(c: Candidate): string[] {
   if (c.kind === "api_key" && c.key_info?.base_url && !sameSite(c.key_info.base_url, c.official_url) && !officialHostFits({ provider: c.provider, official_url: c.key_info.base_url })) m.push("نشانی اتصال روی سایت دیگری است");
   // س-۱۲۱ fix 3: a card marked «ناتمام» never passes the gate
   if (c.consistency_issues?.length || c.missing_required?.length) m.push("رفع «ناتمام»");
+  // س-۱۳۴ (answer 95): a card that came only from unofficial bridges is complete only with an official read
+  m.push(...bridgeGateMissing(c));
   return m;
 }
 export function withGate(c0: Candidate): Candidate {

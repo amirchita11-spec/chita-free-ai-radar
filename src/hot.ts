@@ -12,7 +12,7 @@ export interface HotYield { free?: number; trial?: number; candidates?: number }
 /** The hot list: enabled, hourly, light collectors, read fine last time, not a benchmark channel; most offers first. */
 export function pickHot(sources: SourceConfig[], yields: Record<string, HotYield>, states: Record<string, SourceState>, bench: Set<string>, max = HOT_MAX): string[] {
   return sources
-    .filter((s) => s.enabled && (s.schedule ?? "hourly") === "hourly" && HOT_COLLECTORS.has(s.collector ?? "") && !bench.has(s.id) && !s.gate_source && (states[s.id]?.state ?? "ok") === "ok")
+    .filter((s) => s.enabled && !s.paced && (s.schedule ?? "hourly") === "hourly" && HOT_COLLECTORS.has(s.collector ?? "") && !bench.has(s.id) && !s.gate_source && (states[s.id]?.state ?? "ok") === "ok") // س-۱۳۴: paced sources stay hourly
     .map((s) => { const y = yields[s.id] ?? {}; return { id: s.id, score: (y.free ?? 0) + (y.trial ?? 0) + 2 * (y.candidates ?? 0) }; })
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id))

@@ -27,7 +27,7 @@ test("S-097: every added source is trial with a date; hourly only feeds, preview
     assert.match(s.trial_since ?? "", /^\d{4}-\d{2}-\d{2}$/, s.id);
     const sched = s.collector === "official_page" ? "daily" : s.schedule ?? "hourly";
     if (sched === "hourly") {
-      assert.ok(["feed", "telegram", "data_diff"].includes(s.collector), `${s.id} hourly but ${s.collector}`);
+      assert.ok(["feed", "telegram", "data_diff", "bsky_feed"].includes(s.collector), `${s.id} hourly but ${s.collector}`);
       if (s.collector !== "telegram") assert.equal(s.max_bytes, 500000, `${s.id} hourly without the 500 KB limit`);
     }
     if (s.collector === "github_list") assert.notEqual(sched, "hourly", s.id);

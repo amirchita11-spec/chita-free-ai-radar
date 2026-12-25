@@ -22,6 +22,7 @@ import { applyCardRules, cardText } from "./output/cards.js";
 import { guardReason, type GuardReason } from "./output/review.js";
 import { hasVaultKey, seal, unseal } from "./lib/vault.js";
 import { LEAD_PATH, leadReport, loadBenchmark, readRaw, sourceLatency } from "./lead.js";
+import { bridgeNames, bridgeSources, loadBridgeList, switchOff, unconfirmedBridges } from "./bridge.js";
 
 export const AI_QUEUE_PATH = "state/ai-queue.json";
 export const OFFERS_PATH = "state/offers.json";
@@ -177,9 +178,13 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
     const base = parseSensitive(secret);
     const ha = await huntAvoid(o.dataDir, secret);
     // س-۱۰۸: the hunt's automatic avoids filter posts only; they never switch an existing source off.
-    const sensitive = { ...base, avoid: [...base.avoid, ...ha.avoid], names: [...base.names, ...ha.names], sourceAvoid: base.avoid };
     const hot = o.hot;
-    const cfgRun = hot ? { ...o.cfg, sources: o.cfg.sources.filter((x) => hot.ids.includes(x.id)) } : o.cfg;
+    // س-۱۳۴ (answer 95): unofficial bridges come only from the sealed list (hourly run only); their names join the scrub list
+    let bridgeList: Awaited<ReturnType<typeof loadBridgeList>> = null;
+    if (!hot) { try { bridgeList = await loadBridgeList(secret); } catch { console.error("bridge list: could not be opened (S-134)"); } }
+    const sensitive = { ...base, avoid: [...base.avoid, ...ha.avoid], names: [...base.names, ...ha.names, ...bridgeNames(bridgeList)], sourceAvoid: base.avoid };
+    const cfgAll = bridgeList ? { ...o.cfg, sources: [...o.cfg.sources, ...bridgeSources(bridgeList)] } : o.cfg;
+    const cfgRun = hot ? { ...o.cfg, sources: o.cfg.sources.filter((x) => hot.ids.includes(x.id)) } : cfgAll;
     const r = await collectAll(cfgRun, o.net, { now: start, seen, groups, prevStates: status.sources ?? {}, breakSource: o.breakSource ?? null, ladder: hot ? undefined : o.ladder, pages, sensitive });
     if (hot && hot.aborted()) {
       // first 429: the pass is dropped whole; nothing is written
@@ -203,7 +208,7 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
     } else status = { ...status, sources: r.states, collect: r.summary };
     if (!dry && o.chain) {
       // Phase 4: every new raw item enters the AI queue; the AI step itself is switched on in config (D-076).
-      const srcById = new Map(o.cfg.sources.map((x) => [x.id, x]));
+      const srcById = new Map(cfgAll.sources.map((x) => [x.id, x]));
       const prevQ = await readJson<{ items: AiItem[] }>(o.dataDir, AI_QUEUE_PATH, { items: [] });
       const q = updateQueue(prevQ.items, r.items.map((i) => toAiItem(i, srcById)), start);
       let queue = q.queue;
@@ -284,7 +289,7 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
         const publicCards: Candidate[] = [];
         const routed = routeCards(res.candidates, index, reviewOnly, start, (c) => {
           const it = itemById.get(c.item_id);
-          const rc = applyCardRules(c, it ?? { text: "", title: "", url: "" }, /^(lx|bx)-/.test(it?.source_id ?? ""));
+          const rc = applyCardRules(c, it ?? { text: "", title: "", url: "" }, /^(lx|bx|ub)-/.test(it?.source_id ?? ""));
           const text = [rc.card ? cardText(rc.card) : "", c.title_fa, c.what_you_get_fa, ...c.conditions_fa, ...c.steps_fa, c.official_url ?? ""].join("\n");
           const g = guardReason(text, sensitive);
           if (g) guardBy[g]++;
@@ -304,6 +309,11 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
           if (res.unfinished.length) await appendFile(join(o.dataDir, AI_UNFINISHED_PATH), seal({ at, label: UNFINISHED_FA, items: res.unfinished }, secret) + "\n", "utf8");
           if (res.review.length) await appendFile(join(o.dataDir, AI_NO_EVIDENCE_PATH), seal({ at, label: "بررسی", items: res.review }, secret) + "\n", "utf8");
           index.relabelAll(start);
+          // س-۱۳۴ (answer 95): a bridge whose claim the official page did not confirm switches itself off (named in the next report)
+          if (!hot) for (const id of unconfirmedBridges(index.offers, gateMissing)) {
+            const bst = status.sources?.[id];
+            if (bst && !bst.bridge_off) { switchOff(bst, "unconfirmed", at); status.collect?.bridges?.new_off.push({ id, code: "unconfirmed", at }); const b = status.collect?.bridges; if (b) { b.off.push({ id, code: "unconfirmed", at }); b.active = b.total - b.off.length; } }
+          }
           // س-۱۱۷ fix 2: stored offers that are not AI move to the private «filtered» list (never deleted); new ones join it
           movedNonAi = index.moveNonAi(at);
           for (const f of res.filtered) index.filtered.push({ key: { pk: "", names: [], nums: [], page: null }, card: { item_id: f.item_id, title_fa: f.title, sources: [f.source_id] } as unknown as Candidate, copies: 0, sources: [f.source_id], first_seen: at, last_seen: at, filtered_as: f.kind ?? "", filtered_at: at });
