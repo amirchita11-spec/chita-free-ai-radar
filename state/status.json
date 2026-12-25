@@ -15475,18 +15475,18 @@
           }
         },
         "2026-12-25": {
-          "runs": 1,
+          "runs": 2,
           "tried": 0,
           "completed": 0,
           "gemini": 0,
           "searches": 5,
           "by_type": {},
           "find": {
-            "tried": 25,
-            "by_link": 16,
+            "tried": 50,
+            "by_link": 25,
             "by_search": 3,
             "searches": 5,
-            "not_found": 6
+            "not_found": 22
           }
         }
       }
@@ -15616,40 +15616,40 @@
     }
   },
   "complete": {
-    "at": "2026-12-25T01:02:14.026Z",
+    "at": "2026-12-25T01:03:24.036Z",
     "tried": 0,
     "find_run": {
       "tried": 25,
-      "by_link": 16,
-      "by_search": 3,
-      "searches": 5,
-      "not_found": 6
+      "by_link": 9,
+      "by_search": 0,
+      "searches": 0,
+      "not_found": 16
     },
     "find_stopped": null,
     "stopped": "gemini day count 360 ≥ 320",
     "today": {
-      "runs": 1,
+      "runs": 2,
       "tried": 0,
       "completed": 0,
       "gemini": 0,
       "searches": 5,
       "by_type": {},
       "find": {
-        "tried": 25,
-        "by_link": 16,
+        "tried": 50,
+        "by_link": 25,
         "by_search": 3,
         "searches": 5,
-        "not_found": 6
+        "not_found": 22
       }
     },
     "gate_before": {
-      "passed": 10,
-      "one_missing": 154
+      "passed": 26,
+      "one_missing": 139
     },
     "gate_after": {
       "live": 905,
       "passed": 26,
-      "one_missing": 139,
+      "one_missing": 147,
       "by_type": {
         "media": {
           "live": 78,
