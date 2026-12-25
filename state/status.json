@@ -15453,7 +15453,7 @@
       "search_usage": {
         "2026-12-23": 25,
         "2026-12-24": 25,
-        "2026-12-25": 4
+        "2026-12-25": 9
       },
       "stored_depth_usage": {
         "2026-12-23": 3,
@@ -15472,6 +15472,21 @@
               "tried": 8,
               "completed": 1
             }
+          }
+        },
+        "2026-12-25": {
+          "runs": 1,
+          "tried": 0,
+          "completed": 0,
+          "gemini": 0,
+          "searches": 5,
+          "by_type": {},
+          "find": {
+            "tried": 25,
+            "by_link": 16,
+            "by_search": 3,
+            "searches": 5,
+            "not_found": 6
           }
         }
       }
@@ -15601,67 +15616,77 @@
     }
   },
   "complete": {
-    "at": "2026-12-24T17:18:39.524Z",
-    "tried": 8,
-    "stopped": null,
+    "at": "2026-12-25T01:02:14.026Z",
+    "tried": 0,
+    "find_run": {
+      "tried": 25,
+      "by_link": 16,
+      "by_search": 3,
+      "searches": 5,
+      "not_found": 6
+    },
+    "find_stopped": null,
+    "stopped": "gemini day count 360 ≥ 320",
     "today": {
       "runs": 1,
-      "tried": 8,
-      "completed": 1,
-      "gemini": 5,
-      "searches": 0,
-      "by_type": {
-        "app_or_site": {
-          "tried": 8,
-          "completed": 1
-        }
+      "tried": 0,
+      "completed": 0,
+      "gemini": 0,
+      "searches": 5,
+      "by_type": {},
+      "find": {
+        "tried": 25,
+        "by_link": 16,
+        "by_search": 3,
+        "searches": 5,
+        "not_found": 6
       }
     },
     "gate_before": {
       "passed": 10,
-      "one_missing": 150
+      "one_missing": 154
     },
     "gate_after": {
-      "live": 893,
-      "passed": 11,
-      "one_missing": 149,
+      "live": 905,
+      "passed": 26,
+      "one_missing": 139,
       "by_type": {
         "media": {
-          "live": 76,
-          "passed": 1
+          "live": 78,
+          "passed": 2
         },
         "app_or_site": {
-          "live": 260,
-          "passed": 3
+          "live": 268,
+          "passed": 13
         },
         "warning": {
-          "live": 251,
+          "live": 253,
           "passed": 5
         },
         "plan": {
           "live": 71,
-          "passed": 1
+          "passed": 3
         },
         "cloud_hosting": {
           "live": 68,
-          "passed": 0
+          "passed": 3
         },
         "untyped": {
           "live": 50,
           "passed": 0
         },
         "key": {
-          "live": 104,
-          "passed": 1
+          "live": 103,
+          "passed": 0
         },
         "gateway": {
-          "live": 13,
+          "live": 14,
           "passed": 0
         }
       }
     },
     "search_yield": {},
-    "pages_read": 21,
-    "ai_calls": 5
+    "pages_read": 0,
+    "ai_calls": 0
   }
 }
