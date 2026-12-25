@@ -15529,7 +15529,7 @@
           }
         },
         "2026-12-25": {
-          "runs": 3,
+          "runs": 4,
           "tried": 8,
           "completed": 4,
           "gemini": 7,
@@ -15549,11 +15549,11 @@
             }
           },
           "find": {
-            "tried": 75,
-            "by_link": 38,
+            "tried": 100,
+            "by_link": 52,
             "by_search": 3,
             "searches": 5,
-            "not_found": 34
+            "not_found": 45
           }
         }
       }
@@ -15688,19 +15688,19 @@
     }
   },
   "complete": {
-    "at": "2026-12-25T08:54:50.308Z",
-    "tried": 8,
+    "at": "2026-12-25T16:46:51.562Z",
+    "tried": 0,
     "find_run": {
       "tried": 25,
-      "by_link": 13,
+      "by_link": 14,
       "by_search": 0,
       "searches": 0,
-      "not_found": 12
+      "not_found": 11
     },
     "find_stopped": null,
-    "stopped": null,
+    "stopped": "gemini day count 360 ≥ 320",
     "today": {
-      "runs": 3,
+      "runs": 4,
       "tried": 8,
       "completed": 4,
       "gemini": 7,
@@ -15720,63 +15720,58 @@
         }
       },
       "find": {
-        "tried": 75,
-        "by_link": 38,
+        "tried": 100,
+        "by_link": 52,
         "by_search": 3,
         "searches": 5,
-        "not_found": 34
+        "not_found": 45
       }
     },
     "gate_before": {
-      "passed": 26,
-      "one_missing": 147
+      "passed": 31,
+      "one_missing": 184
     },
     "gate_after": {
-      "live": 908,
-      "passed": 30,
-      "one_missing": 151,
+      "live": 1096,
+      "passed": 32,
+      "one_missing": 189,
       "by_type": {
         "media": {
-          "live": 79,
+          "live": 91,
           "passed": 2
         },
         "app_or_site": {
-          "live": 267,
-          "passed": 16
+          "live": 315,
+          "passed": 18
         },
         "warning": {
-          "live": 253,
-          "passed": 5
+          "live": 316,
+          "passed": 4
         },
         "plan": {
-          "live": 72,
+          "live": 86,
           "passed": 3
         },
         "cloud_hosting": {
-          "live": 70,
-          "passed": 4
+          "live": 81,
+          "passed": 5
         },
         "untyped": {
-          "live": 50,
+          "live": 60,
           "passed": 0
         },
         "key": {
-          "live": 103,
+          "live": 127,
           "passed": 0
         },
         "gateway": {
-          "live": 14,
+          "live": 20,
           "passed": 0
         }
       }
     },
-    "search_yield": {
-      "what_you_get": {
-        "asked": 1,
-        "filled": 0
-      }
-    },
-    "pages_read": 25,
-    "ai_calls": 7
+    "search_yield": {},
+    "pages_read": 0,
+    "ai_calls": 0
   }
 }
