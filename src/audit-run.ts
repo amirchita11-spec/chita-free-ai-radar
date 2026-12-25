@@ -15,8 +15,8 @@ import { Chain, parseJsonAnswer } from "./ai/chain.js";
 import { emptyAiState, type AiState } from "./ai/index.js";
 import { siteDomain } from "./ai/search.js";
 import { parseTelegramPreview } from "./collectors/telegram.js";
-import { opaqueUrl } from "./lib/sensitive.js";
-import { AUDIT_PATH, extraHandles, ownHandle, runAudit, sightings, summarize, type AuditDay, type AuditRow, type InspectorPost } from "./audit.js";
+import { isAvoided, opaqueUrl, parseSensitive } from "./lib/sensitive.js";
+import { AUDIT_LIST_PATH, AUDIT_PATH, extraHandles, listHandles, ownHandle, type AuditList, runAudit, sightings, summarize, type AuditDay, type AuditRow, type InspectorPost } from "./audit.js";
 
 const dataDir = process.env.RADAR_DATA_DIR ?? "data-branch";
 const secret = process.env.RADAR_SENSITIVE;
@@ -39,8 +39,14 @@ for (const r of rows as (typeof rows[number] & { text?: string; title?: string }
   if (!bench.has(r.source_id) || Date.parse(at(r)) < from) continue;
   posts.push({ inspector: r.source_id, url: r.id, at: at(r), text: `${r.title ?? ""}\n${r.text ?? ""}`, links: r.links ?? [] });
 }
-const own = ownHandle(process.env.TELEGRAM_CHANNEL_ID);
-const extra = extraHandles(secret).filter((h) => h.toLowerCase() !== own?.toLowerCase());
+// س-۱۳۳: the sealed inspector list (state/review/audit-list.enc) first; the secret's field and a public
+// TELEGRAM_CHANNEL_ID are kept as fallbacks. A channel on the avoid list is never read.
+let sealedList: AuditList | null = null;
+try { const l = (await readFile(join(dataDir, AUDIT_LIST_PATH), "utf8")).trim(); if (l) sealedList = unseal<AuditList>(l, secret!); } catch { /* none */ }
+const lh = listHandles(sealedList);
+const sens = parseSensitive(secret);
+const own = lh.own ?? ownHandle(process.env.TELEGRAM_CHANNEL_ID);
+const extra = [...new Set([...lh.channels, ...extraHandles(secret)])].filter((h) => h.toLowerCase() !== own?.toLowerCase() && !isAvoided(`https://t.me/${h}`, sens)).slice(0, 8);
 const handles: { id: string; h: string }[] = [...(own ? [{ id: "ax-own", h: own }] : []), ...extra.map((h, i) => ({ id: `ax-${String(i + 1).padStart(2, "0")}`, h }))];
 const cfg = await loadSources();
 const net = createNet(cfg.settings.min_domain_interval_ms);

@@ -36,6 +36,8 @@ export function offerDomains(links: string[]): string[] {
   for (const u of links) { const d = siteDomain(u); if (d && !GENERIC.has(d)) out.add(d); }
   return [...out];
 }
+/** links written as plain text in a post (many channels do not make them clickable) */
+export const textUrls = (t: string): string[] => (t.match(/https?:\/\/[^\s"'<>)\]]+/g) ?? []).map((u) => u.replace(/[.,;:!?»]+$/, ""));
 export const looksLikeOffer = (text: string) => OFFER_WORDS.test(text);
 
 /** The radar's first sighting per domain from any source that is not an inspector, plus stored cards' first_seen. */
@@ -62,8 +64,9 @@ export async function runAudit(posts: InspectorPost[], seen: Map<string, Sightin
   let unclassified = 0;
   const done = new Set<string>(); // one row per inspector+domain
   for (const p of [...posts].sort((a, b) => ms(a.at) - ms(b.at))) {
-    const ds = offerDomains(p.links);
-    const xOnly = !ds.length && p.links.some(isXStatus);
+    const all = [...p.links, ...textUrls(p.text)];
+    const ds = offerDomains(all);
+    const xOnly = !ds.length && all.some(isXStatus);
     if (!ds.length && !xOnly) continue;
     if (!looksLikeOffer(p.text)) continue;
     if (xOnly) {
@@ -110,4 +113,13 @@ export function ownHandle(v: string | undefined): string | null {
 /** Extra inspectors from the secret: {"audit_channels": ["name", ...]} (at most 8). */
 export function extraHandles(secret: string | undefined): string[] {
   try { const j = JSON.parse(secret ?? "") as { audit_channels?: unknown }; return Array.isArray(j.audit_channels) ? j.audit_channels.filter((x): x is string => typeof x === "string" && /^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(x)).slice(0, 8) : []; } catch { return []; }
+}
+
+export const AUDIT_LIST_PATH = "state/review/audit-list.enc";
+export interface AuditList { own?: string | null; channels?: string[] }
+const HANDLE = /^[A-Za-z][A-Za-z0-9_]{3,31}$/;
+/** The sealed inspector list (the manager's own channel first, then up to 8 others), valid usernames only. */
+export function listHandles(l: AuditList | null): { own: string | null; channels: string[] } {
+  const own = l?.own && HANDLE.test(l.own) ? l.own : null;
+  return { own, channels: (l?.channels ?? []).filter((x) => HANDLE.test(x) && x.toLowerCase() !== own?.toLowerCase()).slice(0, 8) };
 }

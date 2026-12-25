@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { extraHandles, looksLikeOffer, offerDomains, ownHandle, runAudit, sightings, summarize, type InspectorPost } from "../src/audit.js";
+import { extraHandles, listHandles, textUrls, looksLikeOffer, offerDomains, ownHandle, runAudit, sightings, summarize, type InspectorPost } from "../src/audit.js";
 import { auditNames } from "../src/leakcheck.js";
 import { scanDir } from "../src/leakcheck.js";
 import { mkdtemp, writeFile } from "node:fs/promises";
@@ -68,4 +68,12 @@ test("inspector channel names: own channel only as public @username; secret list
   const dir = await mkdtemp(join(tmpdir(), "s132-")); await writeFile(join(dir, "status.json"), '{"audit":{"note":"seen on t.me/alpha_chan"}}');
   const r = await scanDir(dir, { sources: [], avoid: [], names });
   assert.equal(r.hits.length, 1);
+});
+
+test("س-۱۳۳: sealed list keeps valid usernames, own first, at most 8 others; plain-text links count", async () => {
+  const l = listHandles({ own: "my_channel", channels: ["my_channel", "bad name", ...Array.from({ length: 10 }, (_, i) => `chan_${i}xx`)] });
+  assert.equal(l.own, "my_channel"); assert.equal(l.channels.length, 8); assert.ok(!l.channels.includes("my_channel"));
+  assert.deepEqual(textUrls("see https://acme.ai/free. now"), ["https://acme.ai/free"]);
+  const { rows } = await runAudit([post({ text: "Free credits https://acme.ai/free", links: [] })], sightings([], new Set()), async () => "offer");
+  assert.equal(rows[0]!.domain, "acme.ai");
 });

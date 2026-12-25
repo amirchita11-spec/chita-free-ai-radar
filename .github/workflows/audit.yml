@@ -1,10 +1,10 @@
 name: audit
-# س-۱۳۲ (answer 94, step 2): the daily completeness audit at 23:30 Tehran. Inspector channels are a yardstick only,
+# س-۱۳۲ (answer 94, step 2): the daily completeness audit; س-۱۳۳ (answer 96): at 12:15 Tehran, after the Gemini day starts. Inspector channels are a yardstick only,
 # never a source. No search; Gemini at most 15 a day and only while the day's count is under 300. Output: the sealed
 # day detail plus counts in status.json. Channel names never leave the sealed file (the leak check guards the commit).
 on:
   schedule:
-    - cron: "0 20 * * *"
+    - cron: "45 8 * * *"
   workflow_dispatch:
 permissions:
   contents: write
