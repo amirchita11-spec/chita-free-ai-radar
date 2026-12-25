@@ -239,7 +239,6 @@
 "infron:inclusionai/ling-3.2-flash"
 "infron:inference-net/schematron-v2-small"
 "infron:inference-net/schematron-v2-turbo"
-"infron:liquid/lfm-2.5-24b-a2b"
 "infron:liquid/lfm3-1.7b"
 "infron:liquid/lfm3-vl-2b"
 "infron:meituan/longcat-2.0"
