@@ -213,6 +213,19 @@ test("S-134: bridge posts are early warnings only: opaque address, flagged, name
   assert.equal(r.states["ub-01"]!.url_hash, undefined, "no address hash of a bridge in public status");
 });
 
+test("S-134: a Bluesky bridge post leaves no bridge name anywhere stored (items, keys, groups, states, summary)", async () => {
+  const b = bridgeSrc({ collector: "bsky_feed", type: "bsky_account", url: bskyFeedUrl("acme.mirror.example") });
+  const feed = JSON.stringify({ feed: [{ post: { uri: "at://did:plc:m/app.bsky.feed.post/3kb1", author: { did: "did:plc:m", handle: "acme.mirror.example" }, record: { text: "Free credits for everyone https://acmeai.com/free (via acme.mirror.example)", createdAt: "2026-12-25T22:00:00Z" } } },
+    { post: { uri: "at://did:plc:m/app.bsky.feed.post/3kb2", author: { did: "did:plc:m", handle: "acme.mirror.example" }, record: { text: "see https://bsky.app/profile/acme.mirror.example/post/3kb1", createdAt: "2026-12-25T22:05:00Z" } } }] });
+  const net = fakeNet({ [b.url]: feed });
+  const sens: Sensitive = { sources: [], avoid: [], names: ["acme.mirror.example", "mirror.example"] };
+  const r = await collectAll(await cfgWith([b]), net, { now: NOW, seen: {}, groups: {}, prevStates: { "ub-01": okState({ group: "he" }) }, sensitive: sens, sleep: async () => {} });
+  assert.equal(r.items.length, 2);
+  for (const part of [r.items, r.groups, r.states, r.summary, r.seen]) assert.ok(!leaksSensitive(JSON.stringify(part), sens), "a bridge name leaked");
+  assert.equal(r.items[0]!.official_key, "acmeai.com/free");
+  assert.equal(r.items[1]!.official_key, null);
+});
+
 test("S-134: a card only bridges reported needs an official read; a bridge whose claim the official side did not confirm is named", () => {
   const card = (p: Partial<Candidate>) => ({ provider: "AcmeAI", official_url: "https://acmeai.com/free", what_you_get_fa: "x", evidence: { what_you_get_fa: "x" }, sources: ["ub-01"], ...p }) as unknown as Candidate;
   assert.deepEqual(bridgeGateMissing(card({})), [BRIDGE_GATE_FA]);

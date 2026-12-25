@@ -452,7 +452,8 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
 
   async function officialKey(src: SourceConfig, d: Draft): Promise<string | null> {
     const srcHost = hostOf(src.url);
-    const cands = d.official_url ? [d.official_url] : [d.url, ...d.links];
+    // س-۱۳۴: a sensitive source's own post address is never a key, and no address that holds a sensitive name is
+    const cands = (d.official_url ? [d.official_url] : src.sensitive ? d.links : [d.url, ...d.links]).filter((u) => !src.sensitive || scrub(u, sens) === u);
     for (const raw of cands) {
       let u = cleanUrl(raw, s.strip_params);
       if (!u || !isPublicUrl(u)) continue; // rule 7: never use or request internal addresses
