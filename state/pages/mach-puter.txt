@@ -829,6 +829,7 @@
 "openrouter:tencent/hy4"
 "openrouter:tencent/hy4-flash"
 "openrouter:tencent/hy4.1-flash"
+"openrouter:tencent/hy4.1-flash:tee"
 "openrouter:thedrummer/cydonia-24b-v4.1"
 "openrouter:thedrummer/skyfall-36b-v2"
 "openrouter:thedrummer/unslopnemo-12b"
