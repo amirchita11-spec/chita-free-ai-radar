@@ -21,7 +21,7 @@ import { AUDIT_LIST_PATH, AUDIT_PATH, extraHandles, listHandles, ownHandle, type
 const dataDir = process.env.RADAR_DATA_DIR ?? "data-branch";
 const secret = process.env.RADAR_SENSITIVE;
 if (!hasVaultKey(secret)) throw new Error("vault key missing: nothing can be stored privately");
-const cfgAll = JSON.parse(await readFile(new URL("../../config/audit.json", import.meta.url), "utf8")) as { enabled: boolean; gemini_per_day: number; gemini_under: number; window_hours: number; pages_per_channel: number; pause_ms: [number, number]; keep_days: number };
+const cfgAll = JSON.parse(await readFile(new URL("../../config/audit.json", import.meta.url), "utf8")) as { enabled: boolean; gemini_per_day: number; gemini_under: number; window_hours: number; pages_per_channel: number; pause_ms: [number, number]; keep_days: number; own_channel?: boolean };
 if (!cfgAll.enabled) { console.log("audit: switched off in config"); process.exit(0); }
 const now = new Date();
 const day = tehranDay(now);
@@ -45,7 +45,8 @@ let sealedList: AuditList | null = null;
 try { const l = (await readFile(join(dataDir, AUDIT_LIST_PATH), "utf8")).trim(); if (l) sealedList = unseal<AuditList>(l, secret!); } catch { /* none */ }
 const lh = listHandles(sealedList);
 const sens = parseSensitive(secret);
-const own = lh.own ?? ownHandle(process.env.TELEGRAM_CHANNEL_ID);
+// س-۱۳۷ (answer 97): the manager has no channel yet, so reading his own channel is off until he gives one
+const own = cfgAll.own_channel === false ? null : (lh.own ?? ownHandle(process.env.TELEGRAM_CHANNEL_ID));
 const extra = [...new Set([...lh.channels, ...extraHandles(secret)])].filter((h) => h.toLowerCase() !== own?.toLowerCase() && !isAvoided(`https://t.me/${h}`, sens)).slice(0, 8);
 const handles: { id: string; h: string }[] = [...(own ? [{ id: "ax-own", h: own }] : []), ...extra.map((h, i) => ({ id: `ax-${String(i + 1).padStart(2, "0")}`, h }))];
 const cfg = await loadSources();

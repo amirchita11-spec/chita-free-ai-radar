@@ -4,6 +4,11 @@
   "gemini_under": 300,
   "window_hours": 24,
   "pages_per_channel": 3,
-  "pause_ms": [3000, 12000],
-  "keep_days": 14
+  "pause_ms": [
+    3000,
+    12000
+  ],
+  "keep_days": 14,
+  "own_channel": false,
+  "_note_own": "س-۱۳۷ (answer 97, manager 2026-12-27 00:28): the manager has no channel yet; reading his own channel is off (sealed own field and TELEGRAM_CHANNEL_ID fallback both skipped). He gives the name when he makes one."
 }
