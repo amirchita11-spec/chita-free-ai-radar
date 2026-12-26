@@ -14,7 +14,7 @@
 {"mode":"100644","path":"vendor/channel-pack/src/channel-fetch.ts","sha":"432cdbad68a7a7b5fafb1b424cd7d37f8430d220","size":9024,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/channel-pack-rpc.ts","sha":"29fa7151f9ceab0f9a550002004916cc37c5b58c","size":240572,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/channel-pack-store.ts","sha":"7888aaeb646184e502722ca5015dd3639b3465b1","size":28227,"type":"blob","url":"[حذف‌شده]"}
-{"mode":"100644","path":"vendor/channel-pack/src/cline-adapter.ts","sha":"bc069f33db14b3e52a2296085b6b828af76dfa42","size":49490,"type":"blob","url":"[حذف‌شده]"}
+{"mode":"100644","path":"vendor/channel-pack/src/cline-adapter.ts","sha":"682460217b54e4278a0e341dd41d9fee70971efe","size":49517,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/cline-auth.ts","sha":"91f645a6b52618cb28354a951c7e53dcd8b40db1","size":26300,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/cline-credits.ts","sha":"19855141b502696aa6de87fce9fa1613c11849e8","size":8967,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/cline-models-dev.ts","sha":"33ba74d5cdfac6c762213d336011110246051261","size":11738,"type":"blob","url":"[حذف‌شده]"}
@@ -32,7 +32,7 @@
 {"mode":"100644","path":"vendor/channel-pack/src/credits.ts","sha":"4488304e362ff7db218f8059c5c041078fe0893b","size":16937,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/dead-model-store.ts","sha":"ac41d50116fe2b562517e2e543098f73a12950eb","size":32139,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/expiry-sync.ts","sha":"306c14685d0f2fb5a8af0db86cd5df2e137f0126","size":9036,"type":"blob","url":"[حذف‌شده]"}
-{"mode":"100644","path":"vendor/channel-pack/src/gemini-adapter.ts","sha":"8ee788d3f828db43be8a4e1054f0f6a3acfc7878","size":39088,"type":"blob","url":"[حذف‌شده]"}
+{"mode":"100644","path":"vendor/channel-pack/src/gemini-adapter.ts","sha":"2f91f80319fd86accd51ef3d01539b58180628a8","size":39115,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/gemini-auth.ts","sha":"cfaa1b77aae46c49649f24085676c095babb1ce9","size":20126,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/gemini-credits.ts","sha":"945b88cd5d12f09183fab23a224ce57509bcce59","size":20179,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/gemini-gate.ts","sha":"6b749717b1a2e2c74f4f4c57a8d156e72fc7c5a0","size":1981,"type":"blob","url":"[حذف‌شده]"}
@@ -46,8 +46,8 @@
 {"mode":"100644","path":"vendor/channel-pack/src/harness-identity.ts","sha":"9fed3fc4d121fc660ce863be2a41ef35569452f9","size":1240,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/image-budget.ts","sha":"35fbdafac412892de8214c94281e53e0642b7a74","size":8347,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/index.ts","sha":"9eedf30363887d6a3927e4a0fed2a8805fccb523","size":104185,"type":"blob","url":"[حذف‌شده]"}
-{"mode":"100644","path":"vendor/channel-pack/src/llm-register-compat.ts","sha":"fdbcdc2a96ca6bc88c5b05d49d00f3a29c9821ec","size":21854,"type":"blob","url":"[حذف‌شده]"}
-{"mode":"100644","path":"vendor/channel-pack/src/lobsterai-adapter.ts","sha":"d292aa3543461d3522f4dd76367f529fd596afb2","size":88277,"type":"blob","url":"[حذف‌شده]"}
+{"mode":"100644","path":"vendor/channel-pack/src/llm-register-compat.ts","sha":"99f24b1816ad654dfdddf85644f66de75e4a3be2","size":27242,"type":"blob","url":"[حذف‌شده]"}
+{"mode":"100644","path":"vendor/channel-pack/src/lobsterai-adapter.ts","sha":"26d591c0294cad25739fad57d03f7ced76c6a62f","size":88304,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/lobsterai-auth.ts","sha":"62038bb116e9f104be7cc2bc22249d649cb3655b","size":31013,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/lobsterai-credits.ts","sha":"81e8a22b2feaa0e19a19a9d825b86deab42d7f69","size":21545,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/lobsterai-errors.ts","sha":"d14880b8f2559efb0d4e40c45b3de664d53a6856","size":17960,"type":"blob","url":"[حذف‌شده]"}
@@ -55,7 +55,7 @@
 {"mode":"100644","path":"vendor/channel-pack/src/lobsterai-oauth.ts","sha":"66b9982f068af53492dc75e2b37ea81f63560e3b","size":14637,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/lobsterai-product.ts","sha":"85408c6e3283c5fc933764abd36ed9651343877f","size":8915,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/lobsterai.ts","sha":"bcc4aede1b2cd407f2983baf07456b79fa54c12c","size":27119,"type":"blob","url":"[حذف‌شده]"}
-{"mode":"100644","path":"vendor/channel-pack/src/loomy-adapter.ts","sha":"5b212bea01a0b6ae17d4a83b8075397d8746c66a","size":31060,"type":"blob","url":"[حذف‌شده]"}
+{"mode":"100644","path":"vendor/channel-pack/src/loomy-adapter.ts","sha":"57335b12fb9a7d69c2fbc868991ed9fb466befc5","size":31087,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/loomy-auth.ts","sha":"f395c9bc3625fbf98d3ddccf8c466601d3570d0b","size":29845,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/loomy-balance-rank.ts","sha":"fc536e9df12c1841a98a72dd5ed38a0869b9ce05","size":5484,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/loomy-balance-selector.ts","sha":"931cc9573ddabea66a40f2878d5c1987dc5eca8c","size":9518,"type":"blob","url":"[حذف‌شده]"}
@@ -70,7 +70,7 @@
 {"mode":"100644","path":"vendor/channel-pack/src/loomy.ts","sha":"0999cee066872483d6b49483cf91b65a694f7568","size":9350,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/loop-recovery.ts","sha":"8bf60157212d52f6d508aefc638d7d6ca5523342","size":19691,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/message-shape.ts","sha":"4dcf3f8afdd152f266ef518883a6fc99d1d26c10","size":7232,"type":"blob","url":"[حذف‌شده]"}
-{"mode":"100644","path":"vendor/channel-pack/src/minimax-adapter.ts","sha":"319bc521eb8de7d4e9ed6477868988264dd79c9e","size":25103,"type":"blob","url":"[حذف‌شده]"}
+{"mode":"100644","path":"vendor/channel-pack/src/minimax-adapter.ts","sha":"03db652472b6bf5ce0e56f05806b8e0e5287b161","size":28148,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/minimax-auth.ts","sha":"68265fcee461baa58d5fe116b583877f9e495978","size":25744,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/minimax-credits.ts","sha":"a9052461d75a0bf2c46095f62cf547ca0e59a04d","size":27605,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/minimax-messages.ts","sha":"798e18f46a37b811b2dd59c4b2117dc0217ab7fb","size":31142,"type":"blob","url":"[حذف‌شده]"}
@@ -97,7 +97,7 @@
 {"mode":"100644","path":"vendor/channel-pack/src/openai-gateway/server.ts","sha":"2f52afcd76e55c78e811d2b39a2ccc370230a6bd","size":24117,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/openai-gateway/stream.ts","sha":"7e462b051c53cb78aaa025eee15bccf68d16b3af","size":13179,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/openai-gateway/usage.ts","sha":"600d91be2cc04d7ec53c8a3bbbbb48d8dfab6225","size":5965,"type":"blob","url":"[حذف‌شده]"}
-{"mode":"100644","path":"vendor/channel-pack/src/opencode-adapter.ts","sha":"d214e6942ca3a6867992b0aab39a458775fb69c7","size":35321,"type":"blob","url":"[حذف‌شده]"}
+{"mode":"100644","path":"vendor/channel-pack/src/opencode-adapter.ts","sha":"a9039f9558ff5732b82e0fb68228979d2e2cd7d4","size":35348,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/opencode-auth.ts","sha":"6bbbc545208bf1e4829cd72a2024886094d069ff","size":8652,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/opencode-capability.ts","sha":"8ca48a53ae29dd910c500c9c6961164bfaa9b1c4","size":19505,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/opencode-messages.ts","sha":"24bc02c2dad36250e986d20d184a4d8e18870acc","size":18721,"type":"blob","url":"[حذف‌شده]"}
@@ -106,7 +106,7 @@
 {"mode":"100644","path":"vendor/channel-pack/src/opencode-rpc.ts","sha":"92a88b173b01347285c5b83557077803d2f4fe76","size":13408,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/opencode.ts","sha":"e5a63852d079f026c1206adf27323f521c9dc952","size":11259,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/permanent-lock-store.ts","sha":"e2c7d6d9e8a0b37fdd5e34a6eba912014e1b3e83","size":5895,"type":"blob","url":"[حذف‌شده]"}
-{"mode":"100644","path":"vendor/channel-pack/src/qoder-adapter.ts","sha":"589341df924f5f4377909db3e5afd6087499f900","size":73003,"type":"blob","url":"[حذف‌شده]"}
+{"mode":"100644","path":"vendor/channel-pack/src/qoder-adapter.ts","sha":"04749d39a631b034ca59be0ae21f594b6fc8d9d7","size":73030,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/qoder-auth-wasm.wasm","sha":"6b7c8deeb0295a418533aee9c693338bb0b4d450","size":298606,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/qoder-auth.ts","sha":"403ec7bcd9dc75de6f8a6ea73281b5baef8e9dae","size":22841,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/qoder-catalog.ts","sha":"bf663be978dc9033aa51157a7cbb2e4ff0d082aa","size":6919,"type":"blob","url":"[حذف‌شده]"}
@@ -119,7 +119,7 @@
 {"mode":"100644","path":"vendor/channel-pack/src/qoder-wasm.ts","sha":"ecaf46c214fe9cfbc0e13c12a53225340d41b513","size":32994,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/qoder.ts","sha":"46038430870483e36e1dc2a486be0b908deb6ff7","size":15844,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/queue-rotation.ts","sha":"d4a49857fb3e9077fcc3f1a5f55858d5007cdef2","size":12597,"type":"blob","url":"[حذف‌شده]"}
-{"mode":"100644","path":"vendor/channel-pack/src/raccoon-adapter.ts","sha":"678e1fe1845ae766ff2c95740e510ff38e6b87fa","size":27675,"type":"blob","url":"[حذف‌شده]"}
+{"mode":"100644","path":"vendor/channel-pack/src/raccoon-adapter.ts","sha":"a02ccab1f7b8283a44b4cb1f0b9ce09ef37b196a","size":27702,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/raccoon-auth.ts","sha":"43fdae703527b9e9f26f4219f10b3744c7a7adee","size":31909,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/raccoon-credits.ts","sha":"5f8ed675aa51fa499bb914678df8b05153a70b65","size":10445,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/raccoon-login-page.ts","sha":"bde19470c43a45ad310c086c430c4274f9641ca6","size":22459,"type":"blob","url":"[حذف‌شده]"}
@@ -139,7 +139,8 @@
 {"mode":"100644","path":"vendor/channel-pack/src/subagent-allowlist.ts","sha":"f6f4bcbd1350d4aff54344549dd5f3a238c8a1f7","size":17936,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/token-ledger-store.ts","sha":"f8e825e2629666d935bba81d72da098935c8c250","size":19335,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/token-ledger.ts","sha":"33f1282f68f8a332b7da9ab8ef467f233e49c363","size":35020,"type":"blob","url":"[حذف‌شده]"}
-{"mode":"100644","path":"vendor/channel-pack/src/trae-adapter.ts","sha":"ee7c2787a39da2f4ae71d6fbdc57f7ec604aa40d","size":131555,"type":"blob","url":"[حذف‌شده]"}
+{"mode":"100644","path":"vendor/channel-pack/src/trae-adapter.ts","sha":"a168e6432361aa753c6aac2385740a91900193ac","size":140223,"type":"blob","url":"[حذف‌شده]"}
+{"mode":"100644","path":"vendor/channel-pack/src/trae-agent-v3.ts","sha":"ce94f7e1dd7562251b0b83b635d832662ee4234e","size":32937,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/trae-auth.ts","sha":"d9edbff17bcb1cff10508a7d8f2a1def2bf7f135","size":45270,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/trae-billing.ts","sha":"9b6080df9127a322c394425093b5503bf702fac8","size":22666,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/trae-credits.ts","sha":"1150f5e35e254dbc915d07b8547e3346e4615705","size":16184,"type":"blob","url":"[حذف‌شده]"}
@@ -151,7 +152,7 @@
 {"mode":"100644","path":"vendor/channel-pack/src/ttl-cache.ts","sha":"136e75ac39f66da44f554232989b7aff5c7200b3","size":5401,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/types.ts","sha":"8af0ac083c7e6a72928c4ed2c2f9983b685a1257","size":63597,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/usage-badge.ts","sha":"94d48d057f5fdb9eed105d35c0ce7c6bdba9b70f","size":13001,"type":"blob","url":"[حذف‌شده]"}
-{"mode":"100644","path":"vendor/channel-pack/src/zcode-adapter.ts","sha":"400808605604c62f70ff3e76fb5763829aafce37","size":88793,"type":"blob","url":"[حذف‌شده]"}
+{"mode":"100644","path":"vendor/channel-pack/src/zcode-adapter.ts","sha":"0ef5dfc2cd17d42af1a2aa5e4a982f04e1a55236","size":88820,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/zcode-anthropic.ts","sha":"c2fa672325be96c652748cb528794d7fdd24bce6","size":35977,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/zcode-auth.ts","sha":"bd9b3d7e8f22913b36819d7cdaccf3b3ef5e626c","size":109517,"type":"blob","url":"[حذف‌شده]"}
 {"mode":"100644","path":"vendor/channel-pack/src/zcode-captcha.ts","sha":"04503701a9ff20b70ea631748e9184eb98c20bef","size":102450,"type":"blob","url":"[حذف‌شده]"}

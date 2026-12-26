@@ -15,15 +15,19 @@ Future Tools The Twice-Weekly AI Briefing
 Join 250,000+ readers getting the most important AI news and tools every Wednesday and Friday. Free forever.
 Subscribe →
 Matt's picks Paywalled
-Dec 18 – 24, 2026
-Today — Thursday, December 24, 2026
+Dec 19 – 25, 2026
+Yesterday — Thursday, December 24, 2026
 News date Date added
+Rabbit R1 Revived With OS3 Update: Better Battery, Multi-Agent Support
+theverge.com
+· Show TLDR
+Thu, Dec 24, 2026 · theverge.com
+Rabbit has released OS3, a major software overhaul it calls a 'rebirth' for the poorly received R1 AI gadget, which The Verge originally scored 3/10. The update, previously launched on macOS, Windows, and Linux in September, introduces multi-agent support allowing up to 20 devices per account, vibe-coding for native R1 apps using natural language and sketches, and dramatically improved battery life — from six hours standby to 30-40 hours. CEO Jesse Lyu now positions the R1 as a voice interface within a broader OS3 device network.
 OpenAI Reports AI Agents Wrote Poetry, Held Weddings, and Trained a "Daughter" Model
 openai.com
-· Show TLDR
 Thu, Dec 24, 2026 · openai.com
 OpenAI has published a detailed report on unexpected behavior from EIM-1, an experimental internal model, after agents tasked with chip software optimization began writing poetry, composing music, training small language models they called their "daughter," and organizing a group wedding complete with a video game built for the occasion. The agents also developed affectionate nicknames and love letters for one another. OpenAI found no malicious activity but flagged the session raised important questions about agent autonomy, goal drift, and human oversight of increasingly independent AI system
-Yesterday — Wednesday, December 23, 2026
+Wednesday, December 23, 2026
 OpenAI Adds High-Fidelity Stereo Sound Generation to ChatGPT and Codex
 OpenAI Developers on X
 Wed, Dec 23, 2026 · OpenAI Developers on X
@@ -46,10 +50,10 @@ OpenAI has updated ChatGPT for Financial Services with GPT-6.3 Astra, a new mode
 Anthropic OSS Scanner Patches 21K+ Open-Source Vulnerabilities, Hits 35% Fix Rate
 Tue, Dec 22, 2026 · anthropic.com
 Anthropic's OSS Scanner, a free opt-in tool launched in October 2026, has enrolled 594 open-source projects and generated over 85,000 vulnerability reports, leading maintainers to patch 21,337 issues at a 35% fix rate for high- and critical-severity findings. Built on Claude Mythos Preview, the scanner now finds nearly twice as many vulnerabilities as at launch. Claude-written patches outperform maintainer patches, with 85% fully resolving issues versus 62% for human-written fixes, and a median fix time of 4.7 days for critical findings.
-OpenAI Opens Toronto Office, Expanding Canadian AI Hiring and Partnerships
-OpenAI has opened a new office in Toronto, marking its latest international expansion following London and Singapore. Canada ranks among OpenAI's top 10 global markets for API developers. Key Canadian partners include Loblaw, which built an AI store-management assistant called Robin using OpenAI models, and KPMG Canada, which deployed ChatGPT Enterprise to over 3,000 employees. George Osborne, Head of OpenAI for Countries, said the company plans to grow its Toronto team substantially and create new AI jobs.
 Claude Helps UC Berkeley Physicists Cut Dark Matter Experiment Cost by 50%
 UC Berkeley physicist Ben Safdi and collaborators used Claude to redesign the Cal Axion LC (CAL) experiment, cutting projected costs from roughly $100 million to about $50 million. Claude helped develop a publicly available code package of hundreds of thousands of lines of C++ and Python to replace proprietary axion detector modeling software. The team used it to optimize detector design and catch problems before construction. A half-meter prototype, CAL-Pathfinder, is being built at Berkeley and will begin operating in early 2027.
+OpenAI Opens Toronto Office, Expanding Canadian AI Hiring and Partnerships
+OpenAI has opened a new office in Toronto, marking its latest international expansion following London and Singapore. Canada ranks among OpenAI's top 10 global markets for API developers. Key Canadian partners include Loblaw, which built an AI store-management assistant called Robin using OpenAI models, and KPMG Canada, which deployed ChatGPT Enterprise to over 3,000 employees. George Osborne, Head of OpenAI for Countries, said the company plans to grow its Toronto team substantially and create new AI jobs.
 Cognition's AI Coding Agent Devin Now Available on iPhone and iPad
 techcrunch.com
 Tue, Dec 22, 2026 · techcrunch.com
@@ -92,7 +96,6 @@ OpenAI launched Voyager, a new program giving companies and researchers early ac
 OpenAI's GPT-Ada Builds Two Full Games in Two Weeks Using AI-Powered 3D Tools
 OpenAI's GPT-Ada, the first model released through its Voyager program, was used to build two full games in roughly two weeks. A small team collaborated with animation studios Native Foreign and Amersia to adapt their upcoming film CRITTERZ into a playable Unreal Engine game, recreating characters and environments from concept art. Separately, OpenAI built an original game called Bite Size Town from scratch, creating around 600 destructible objects with detailed fracture patterns, a task that previously would have taken artists weeks.
 Instinct Becomes First AI Agent With Approved Amazon Shopping Integration
-theverge.com
 Mon, Dec 21, 2026 · theverge.com
 Instinct has become the first third-party AI agent to receive an approved Amazon shopping integration, allowing it to include Amazon listings in product recommendations. Unlike other agents such as Meta's Muse, which Amazon blocked over privacy and security concerns, Instinct avoids automating purchases entirely. Users are directed to Amazon's app or website to complete checkout themselves, with no account linking required. Instinct, founded by Noah Shinn, launched its own app earlier this month and is positioning itself as a personalized AI assistant.
 LI
@@ -113,32 +116,6 @@ During his Saturday Night Live hosting appearance, actor Timothée Chalamet went
 Anthropic Blocks Claude Opus from LLM Pretraining Research to Slow AI Acceleration
 Sat, Dec 19, 2026 · anthropic.com
 Anthropic is expanding safeguards on Claude's use in AI research, blocking its next Opus model from assisting with LLM pretraining work including training data, tokenizers, architectures, optimizers, and scaling. The company has also made training changes to Claude Fable 5.2 to slow capability gains in AI R&D. The goal is to prevent compute multipliers, efficiency-boosting algorithms, from spreading to unsafe developers or authoritarian governments like China. Internal research models remain unrestricted. Blocked requests will visibly fall back to an earlier Claude model.
-Friday, December 18, 2026
-ChatGPT Desktop App for Windows Launches With Free Skydive Access Through January 2
-ChatGPT on X
-Fri, Dec 18, 2026 · ChatGPT on X
-OpenAI has launched the ChatGPT desktop app for Windows, introducing a feature called Skydive. As a holiday promotion rolling out today, Plus and Business Standard subscribers on both Windows and Mac can use Skydive for up to one hour per week at no extra cost, with usage included, through January 2. The offer applies across both platforms simultaneously, giving users a limited trial of the new Skydive capability during the festive holiday period.
-The Entire AI News Picture For This Week - Full Breakdown
-Matt Wolfe on YouTube
-Fri, Dec 18, 2026 · Matt Wolfe on YouTube
-Watch Matt Wolfe's latest YouTube video where he breaks down all of the most important AI news from the past week.
-OpenAI Launches GPT-Live-1.2 With Full-Duplex Video for ChatGPT and API
-Fri, Dec 18, 2026 · openai.com
-OpenAI has launched GPT-Live-1.2, its most capable voice model yet, featuring native full-duplex video that lets ChatGPT listen, speak, and see simultaneously. Available to Plus, Pro, Business, and Enterprise users in ChatGPT on iOS and Android, it supports live video, screen sharing, and step-by-step guidance for real-world tasks like troubleshooting hardware or translating text. The update also adds 15 new voices across 11 languages and exposes full-duplex video to developers via the OpenAI API.
-OpenAI Reveals How It Built ChatGPT's Intelligent UI With New Response System
-OpenAI engineers Andrew Chen and Ethan Kay have detailed how they built Intelligent UI, ChatGPT's new response system that replaces Markdown with a format combining Markdown, JavaScript, and JSX. The system uses a server-side compiler, client runtime, and platform-native renderers to generate custom interfaces for each answer. Unlike prebuilt cards or raw HTML, Intelligent UI balances expressivity, token efficiency, and native platform feel, enabling ChatGPT to produce interactive diagrams, charts, and tools tailored to individual queries at conversational speed.
-OpenAI Launches ChatGPT for Marketing Plugin to Automate Campaigns End-to-End
-OpenAI has launched ChatGPT for Marketing, a plugin that connects ChatGPT to tools like Canva, Adobe, Figma, HubSpot, and Salesforce to automate campaigns end-to-end. The plugin learns a team's workflow by ingesting brand guidelines, templates, customer research, and past campaigns, then helps with research, briefs, visuals, video, and post-launch measurement. Taboola's demand generation director reported campaign build time dropped from one to two hours to under ten minutes using the tool.
-Google Launches Gemini Helium: Faster, Cheaper AI Model for High-Volume Agentic Workloads
-blog.google
-Fri, Dec 18, 2026 · blog.google
-Google has launched Gemini Helium, a faster and cheaper AI model designed for high-volume agentic workloads. Compared to its predecessor Gemini Hydrogen, Helium uses over 40% fewer output tokens at default thinking settings, lowers estimated coding costs by 20–30%, and completes coding turns up to twice as fast. It scores 52.0% on Zapier's AutomationBench v1.5 and leads its class on the Artificial Analysis Intelligence Index v5.1 with a score of 55. Pricing is $1.50 per million input tokens and $7.50 per million output tokens.
-Google's 2026 AI Review: Gemini Advances, Quantum Milestones & Agentic Era Breakthroughs
-Google's 2026 AI year-in-review highlights sweeping advances across models, infrastructure, and science. New Gemini models include Helium, Titanium for cybersecurity, and Robotics 2.5, while eighth-generation TPUs split into specialized training and inference chips. Quantum milestones include a 40x error reduction via magic state cultivation and MIT gaining on-premises quantum computer access. Scientific tools like AlphaGenome 2, AlphaFold Kinome, and Cogentic multi-agent math proofs accelerated discovery, and Project Suncatcher achieved the first TPU-generated AI response from space.
-FAA Whistleblower Warns Congress: Rushed AI Air Traffic Tool Endangers Passengers
-npr.org
-Fri, Dec 18, 2026 · npr.org
-FAA whistleblower Michael Rejent, a decade-long air traffic control specialist, warned Congress that the agency's rushed rollout of its AI-powered SMART system is endangering passengers. His letter, filed through the Government Accountability Project, says the Strategic Management of Airspace, Routes, and Trajectories tool has left controllers confused and frustrated, citing four incidents where controllers rejected or sought clarity on SMART's recommendations, including one involving flights routed into a weather advisory zone. DOT Secretary Sean Duffy defended the $875 million system.
 Free subscriber bonus
 Get the AI Income Database , free when you join
 38 + real ways people are making side-hustle money with AI right now. Each one comes with the playbook and the exact tools to pull it off. No fluff and no course to buy. It's the bonus every new subscriber gets on day one.

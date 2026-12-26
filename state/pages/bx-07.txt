@@ -2,8 +2,8 @@ $schema "https://raw.githubusercontent.com/Yan-Zero/dsh-std/3df054302468d2091859
 manifestVersion "0.15"
 id "dev.[حذف‌شده].[حذف‌شده]"
 name "[حذف‌شده]"
-version "3.2.6"
+version "3.2.7"
 facets {"host":{"apiVersion":"v1alpha1","entry":"index.js"}}
 license "MIT"
-source {"repository":"[حذف‌شده]","revision":"ca4a6ac4c705c9413bb4f77417aff52686626e20"}
+source {"repository":"[حذف‌شده]","revision":"7a36507e7b3ddf866ebd9cee123dfd7f297583fb"}
 x-ecosystem-packaging {"adapterIsolation":"adapter/kernel.js is the only module that may import @deepseek-ai/*; enforced by scripts/catalog-test.mjs","integrityRecord":"catalog/integrity.json, generated with feed/manifest.json by scripts/build-manifest.mjs","managedInstallation":"set distribution=managed (bundle config or settings.json) to stand down the self-updater, the announcement feed and the hot reload","provenance":"catalog/provenance.json"}

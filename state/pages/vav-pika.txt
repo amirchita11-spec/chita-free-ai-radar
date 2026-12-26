@@ -64,6 +64,7 @@ Integrations
 Pika MCP
 ChatGPT
 Claude
+Codex
 API
 Pricing
 We’re committed to bringing you the best price in the market.

@@ -8,17 +8,17 @@ Live deals
 65
 Free to start
 Providers
-14
+16
 Ending soon
 ⏳ Ending soon
 Live deals ending within 10 days, soonest first.
-Free Trial 3 days left
+Free Trial 1 day left
 TRAE China: Kimi K3.2 Flash Free for New Users Until Dec 25
 ByteDance (TRAE)
-Discount 8 days left
+Discount 6 days left
 MaaS Campaign: ¥0.10 First-Order Token Packs (6 Models) + ¥0.10 Old-User 100M Pack
 National Supercomputing Internet
-Free Trial 8 days left
+Free Trial 6 days left
 Unlimited Free API Usage for December: 5 Task-Specific Models at $0
 ScaleDown
 Copilot Fusion: 30% Off Model Costs Through Dec 31
@@ -37,6 +37,12 @@ Google AI Pro 1-Year Free for Eligible College Students
 TokenHub New User Free Trial Package
 Token Plan: Late-December Credits — GLM-5.3-Flash 60% Off, Kimi K3.1 Pro 45% Off to Dec 31 12:00
 Token Plan: Kimi K2.8 Preview 20% Off & DeepSeek V4.1 Flash-1214 70% Off to Dec 31
+Discount 9 days left
+Holiday Bundle: First Month of Vercel Pro + Token Pass for $10 (Up to $100 AI Usage)
+Vercel
+Free Trial 10 days left
+Claude Holiday 2026: 2x Usage on Pro, Max, Ultra and Team Until Jan 4
+Anthropic
 Deals by type
 Deal type Live entries Example providers Best for
 Free Trial 38 Anthropic, ByteDance (TRAE), Alibaba Cloud (Bailian) Test model quality and quota before paying
@@ -46,7 +52,6 @@ Free ways to start
 Free 65 Free Trial 38 Free Forever 27 Discount 37 All deals 102
 Free Trial NEW ★ Editor’s pick
 Until 01/04
-Claude Holiday 2026: 2x Usage on Pro, Max, Ultra and Team Until Jan 4
 Official Claude Help Center (Holiday 2026 usage promotion): from 2026-12-21 11:00 PT to 2027-01-03 16:00 PT (2026-12-22 03:00 to 2027-01-04 08:00 UTC+8) usage on Pro, Max, Ultra, Team and seat-based Enterprise plans counts at half rate toward the 5-hour and weekly limits, so the same plan goes twice as far. The 2x applies automatically. Accounts (or organizations) created before 2026-12-21 10:00 PT qualify even if they subscribe during the window, including App Store and Google Play subscribers; Free, usage-based Enterprise, HIPAA-enabled Enterprise and government / public-school Enterprise pl
 Anthropic Claim it →
 Free Forever NEW
@@ -57,11 +62,10 @@ Qiniu Cloud Claim it →
 Sail Research Free Plan: $5 in Free Credits Every Month
 Sail Research's official pricing docs list a Free (Starter) plan: $0 to start on pay-as-you-go, with $5 per month in free credits once you attach a payment method, up to 4 seats and 200 reserved vCPUs across active Sailboxes. Inference is billed from prepaid credits at usage-based per-token rates, so once the monthly credit is used up the card on file is charged automatically; the docs do not state whether unused credit rolls over, so check the console. The catalogue focuses on open models such as Kimi K3.1 Pro, GLM-5.3, GLM-5.3-Flash and DeepSeek V4.1 Flash 1214, each offered at Default, Bala
 Sail Research Claim it →
-Free Trial NEW
+Free Trial
 ModelBest Platform: MiniCPM-V 4.7 Vision & MiniCPM-OCR (4 Models) Free for a Limited Time
 ModelBest's official platform price list marks four models 'Free for a limited time' at zero credits per million tokens for both input and output: MiniCPM-V-4.7-1B and MiniCPM-V-4.7-35B-A3B (multimodal understanding - image Q&A, chart understanding and video understanding; text, image and video input; 256K context), plus MiniCPM-OCR-1.0 and MiniCPM-OCR-Jev (document parsing, key-information extraction and OCR candidate scoring). The docs page was last updated 2026-11-12 and states that model and pricing changes are announced one week in advance; no end date is published. Access is OpenAI-compa
 ModelBest Claim it →
-Free Trial
 GLM Coding Plan: Free 7-Day Trial Card With 2,000 Credits
 Zhipu hands out a free 7-day GLM Coding Plan trial card carrying 2,000 credits to anyone who has never subscribed to GLM Coding Plan - one card per user, valid until the seventh day after claiming, with unused credits expiring at that point and no top-up or transfer. Claim it on the BigModel activity page (also listed in Alipay's AI Wallet / Huabei compute marketplace as a ¥0 card), then create a Coding-Plan-type API key under Personal Plan > Plan Overview; Coding Plan keys, team keys and standard API keys are managed separately and cannot be mixed. The credits cover GLM-5.4, GLM-5.3 and GLM-5
 Zhipu AI (BigModel) Claim it →

@@ -4,6 +4,21 @@ Free LLM API Tokens
 What’s new
 This page lists providers added, changed or removed on the tracker, grouped by date. Later entries are computed from the git history of data.json . We never invent a date or an entry.
 Subscribe: RSS feed . Machine-readable copy: changes.json .
+Added dl.new .
+Added OriginCoder .
+Added SuperToken .
+Added Ant Digital DTMaaS .
+Added AssemblyAI .
+Added LiveKit Inference .
+Added OakLM .
+Added 60dB .
+Added Kenari .
+Added Poixe AI .
+Added Mancer .
+Added ZeroLimitAI .
+Added Nutrient AI Gateway .
+Added Magic Hour .
+Openference: official free page now lists DeepSeek-V4.1-Flash-1017-Free as ended after 22 Dec 2026; 2 free models remain listed.
 Added CLōD .
 Added Munito AI .
 Added Mixlayer .
@@ -26,6 +41,7 @@ NaraRouter: official pricing page no longer lists Muse Ember 1.1 Free on the Fre
 OpenRouter: official models API on 19 Dec 2026 lists prime-intellect/intellect-4:free.
 OrcaRouter: official free-package endpoint still lists deepseek/deepseek-v4.1-flash-1214-free and z-ai/glm-5.3-flash-free.
 SubQ Savant: official pricing page still says free for a limited time; kept.
+Earlier updates (33 days) 16 Dec 2026
 Added Abliterator .
 Packet.ai Token Factory: official page states the free period ended on December 16; marked as ended.
 Vercel AI Gateway: official changelog update dated 16 Dec 2026 lists December 15, 2026 as the final free day for Meta Muse Ember 1.1; the promo note was removed.
@@ -52,7 +68,6 @@ OpenRouter: official models API on 14 Dec 2026 does not list particle-ai/particl
 NaraRouter: official pricing page lists GLM 5.3 Flash Free and Mistral Medium Free on the Free plan, and still lists SubQ Savant 1.4.
 SubQ Savant: official models docs still list SubQ Savant 1.4 pricing as Free; the pricing page promo end is 2026-12-14T08:00:00Z. Kept.
 Added an Uncensored filter. Tagged entries whose official pages describe uncensored, unfiltered or abliterated models.
-Earlier updates (30 days) 9 Dec 2026
 Added BF16 .
 Added Fortytwo .
 OpenRouter: official models API lists meta/muse-ember-1.1:free and no longer lists stealth/tinsel-alpha.

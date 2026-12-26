@@ -66,7 +66,7 @@ Up to 20,000 minutes of generation
 10 team seats included
 15 professional voice slots
 And everything in Pro
-Looking for API pricing?
+Looking for API pricing? ElevenLabs pricing, explained · ElevenLabs vs Fish Audio
 Frequently Asked Questions
 How many credits does each minute of generation cost? Each minute of generation costs about 1,250 credits: speech uses 1 credit per UTF-8 byte of text, and a minute of English speech is about 1,250 bytes.
 What's the difference between Free and Premium plans? Free plan gives you free generations per month while Premium provides credits for up to 200 minutes of highest quality speech generation.
@@ -75,4 +75,4 @@ What payment methods do you accept? We accept all major credit cards (Visa, Mast
 When do my credits reset? Credits get replenished and reset each month. See your remaining credits at text to speech page.
 What happens to my unused minutes? Monthly quotas reset at the beginning of each billing cycle. Unused minutes do not roll over to the next month. We recommend using your allocated minutes within your billing period.
 Do you offer API access? Yes, and you don't need a subscription for it. The API is billed separately from subscription plans, with pay-as-you-go API credit. You can find documentation and pricing on our developers page .
-Can I use generated voices for commercial purposes? Yes, on a paid plan, if you have the rights to the voice. Every paid plan includes a commercial license for the audio you make. A plan doesn't give you rights to a voice someone else made: use your own voices, or make sure the voice's owner allows it. Audio made on the free plan is for personal, non-commercial projects only. See our terms of service for details.
+Can I use generated voices for commercial purposes? Yes, on a paid plan, if you have the rights to the voice. Every paid plan includes a commercial license for the audio you make. You don't need to credit Fish Audio for audio you make during your paid subscription, and that audio stays licensed after you cancel. A plan doesn't give you rights to a voice someone else made: use your own voices, voices marked "Safe to use", or voices whose owner allows it. Audio made on the free plan is for personal, non-commercial projects only. See our terms of service for details.

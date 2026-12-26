@@ -1,5 +1,5 @@
 Explore Free Azure Services | Microsoft Azure
-This is the Trace Id: 5c59fe07b9706b374b06d896c9ec38ff
+This is the Trace Id: ba16e9f482a87b98d7e8a20d963a5f9c
 Skip to main content
 Azure
 Get to know Azure

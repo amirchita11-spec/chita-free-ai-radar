@@ -1,3 +1,3 @@
 appkey: "CF_APP_WAF", // 应用标识var AC_Opt = {userUserId: requestInfo.userUserId
-TraceID: 0a0f6d0017981677984963818e5c2c
---> var requestInfo = {"data":"","region":"sgp","sceneId":"19x5u7lo","token":"3e8d30ad85d75aa90233f0e936396412","traceid":"0a0f6d0017981677984963818e5c2c","type":"GET","userId":"HpadJlQnz2zSKcSmjXBaqQvjYUvP4jMJIk/ZwGNDNiM=","userUserId":"6sNSZ9cy+cFEbzJiKPvXSG53ghFCw4ns80ka2HHzYes="}; {"_waf_3d7faf79":"1-Ov3JoAcWv9wR+7lMR4IXA5OKOTBZy3YENcSZtkjMN0Ig9fKfS+6qxX/qZD+NUJS2wdUcKCCvgRvM8mysztsLrvfKlMjjHf7VX5u0zXexrps=","_waf_698b2709":0}
+TraceID: 0a0f6c9717982540135164178e7b9f
+--> var requestInfo = {"data":"","region":"sgp","sceneId":"19x5u7lo","token":"92ea0ce1c28ccf6a6265195701ec03f0","traceid":"0a0f6c9717982540135164178e7b9f","type":"GET","userId":"HpadJlQnz2zSKcSmjXBaqQvjYUvP4jMJIk/ZwGNDNiM=","userUserId":"6sNSZ9cy+cFEbzJiKPvXSG53ghFCw4ns80ka2HHzYes="}; {"_waf_3d7faf79":"1-tiDiypXNq0yfZOFt6yS3ooh+K8maNkJL5xgocnipJhItQz47Hch44g3xBoGLE8AC9w6wGjTXrWTS2NVsWC+O/zXcluWBw4+DdYu9hyJnBjY=","_waf_698b2709":0}
