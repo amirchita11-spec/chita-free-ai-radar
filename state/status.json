@@ -12383,8 +12383,8 @@
             "calls": 360
           },
           "2026-12-26": {
-            "tokens": 244275,
-            "calls": 75
+            "tokens": 244859,
+            "calls": 77
           }
         },
         "groq": {
@@ -16397,8 +16397,8 @@
       },
       "audit_usage": {
         "2026-12-26": {
-          "gemini": 0,
-          "runs": 2
+          "gemini": 2,
+          "runs": 3
         }
       }
     }
@@ -16621,35 +16621,35 @@
   },
   "audit": {
     "day": "2026-12-26",
-    "at": "2026-12-25T22:31:55.940Z",
+    "at": "2026-12-26T09:15:49.425Z",
     "inspectors": {
       "bench": 1,
       "extra": 6,
       "own": false
     },
     "posts": 25,
-    "offers": 10,
-    "had": 5,
-    "late": 0,
-    "missed": 5,
+    "offers": 9,
+    "had": 8,
+    "late": 1,
+    "missed": 1,
     "miss_reasons": {
-      "no_source": 5,
+      "no_source": 1,
       "x_only": 0
     },
-    "late_read": 0,
-    "coverage_pct": 50,
-    "median_lead_h": 161.1,
-    "gemini": 0,
-    "unclassified": 5,
-    "suggestions": 5,
+    "late_read": 1,
+    "coverage_pct": 88.9,
+    "median_lead_h": 117.5,
+    "gemini": 2,
+    "unclassified": 0,
+    "suggestions": 1,
     "web_pages": 6,
     "web_stopped": null,
     "history": [
       {
         "day": "2026-12-26",
-        "offers": 10,
-        "coverage_pct": 50,
-        "median_lead_h": 161.1
+        "offers": 9,
+        "coverage_pct": 88.9,
+        "median_lead_h": 117.5
       }
     ]
   }
