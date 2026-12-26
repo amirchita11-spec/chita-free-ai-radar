@@ -8,6 +8,8 @@ import { createNet } from "./lib/net.js";
 import { AI_OFFERS_PATH, loadChain, loadOfferIndex, loadSources, officialReader } from "./radar.js";
 import { createBrowserRung, createLadder, createSolverRung, dockerSolverDeps } from "./bypass/index.js";
 import { createOfficialSearch } from "./ai/search.js";
+import { countQueueGemini } from "./ai/reserve.js";
+import { quotaDay } from "./ai/chain.js";
 import { applyManualTests, deepenCard, emptyDepth, withGate, withReview } from "./ai/depth.js";
 import { tehranDay } from "./ai/offers.js";
 import { Chain, ChainExhausted, DailyStop, CallCapReached, BudgetReached } from "./ai/chain.js";
@@ -67,12 +69,15 @@ for (const o of pickForFinding(index.offers)) {
 }
 fst.tried += runFind.tried; fst.searches += runFind.searches; fst.by_link += runFind.by_link; fst.by_search += runFind.by_search; fst.not_found += runFind.not_found;
 const picks = pickForCompletion(index.offers, now);
+const qg0 = state.queue_gemini?.[quotaDay(now, "America/Los_Angeles")]?.gemini ?? 0;
+const gStart = gem();
 let stopped = "";
 let tried = 0;
 for (const o of picks) {
   if (tried >= cc.cards_per_run) break;
-  if (gem() >= cc.gemini_under) { stopped = `gemini day count ${gem()} ≥ ${cc.gemini_under}`; break; }
-  if (cu.gemini >= cc.gemini_per_day) { stopped = `queue share ${cc.gemini_per_day} used`; break; }
+  // س-۱۳۸ (answer 99): the queue works while its own share of this Gemini day is under 40; the chain's day stop (360)
+  // still holds over everything (it throws DailyStop). The old «under 320» rule is gone: the hourly run now leaves the share.
+  if ((qg0 + gem() - gStart) >= cc.gemini_per_day) { stopped = `queue share ${cc.gemini_per_day} used (Gemini day)`; break; }
   const g0 = gem();
   const t = o.card.offer_type ?? "untyped";
   try {
@@ -91,6 +96,7 @@ for (const o of picks) {
   cu.tried++; if (done) cu.completed++;
 }
 await ladder.close();
+countQueueGemini(state, gem() - gStart, now);
 cu.runs++;
 cu.searches += (state.search_usage?.[day] ?? 0) - searchUsedAtStart;
 for (const k of Object.keys(cuAll)) if (k < tehranDay(new Date(now.getTime() - 14 * 86_400_000))) delete cuAll[k];
@@ -98,7 +104,7 @@ const after = gateCounts(index.offers);
 await writeFile(join(dataDir, AI_OFFERS_PATH), seal({ at: now.toISOString(), offers: index.offers }, secret!) + "\n", "utf8");
 // the shared caps hold across runs: usage, searches, the queue's own counts; plus a counts-only summary
 const st = JSON.parse(await readFile(statusPath, "utf8")) as Record<string, unknown> & { ai?: { state?: AiState } };
-if (st.ai?.state) { st.ai.state.usage = state.usage; st.ai.state.search_usage = state.search_usage; (st.ai.state as { complete_usage?: unknown }).complete_usage = cuAll; }
+if (st.ai?.state) { st.ai.state.usage = state.usage; st.ai.state.search_usage = state.search_usage; st.ai.state.queue_gemini = state.queue_gemini; (st.ai.state as { complete_usage?: unknown }).complete_usage = cuAll; }
 st.complete = { at: now.toISOString(), tried, find_run: runFind, find_stopped: findStopped || null, stopped: stopped || null, today: cu, gate_before: { passed: before.passed, one_missing: before.one_missing }, gate_after: { live: after.live, passed: after.passed, one_missing: after.one_missing, by_type: after.by_type }, search_yield: ds.search_yield ?? {}, pages_read: ds.pages_read, ai_calls: ds.ai_calls };
 await writeFile(statusPath, JSON.stringify(st, null, 2) + "\n", "utf8");
 console.log(`find official: tried ${runFind.tried}, by link ${runFind.by_link}, by search ${runFind.by_search}, searches ${runFind.searches} (today ${fst.searches}/${fc.searches_per_day}), not found ${runFind.not_found}${findStopped ? `, stopped ${findStopped}` : ""}`);

@@ -89,6 +89,9 @@ export class CallCapReached extends Error { constructor() { super("AI call cap f
 /** س-۱۰۹: a free service reached daily_stop_ratio of its lower daily cap; the AI step stops for the day. */
 export class DailyStop extends Error { constructor(public service: string, public used: number, public limit: number) { super(`daily stop: ${service} at ${used}/${limit} requests (80% rule)`); this.name = "DailyStop"; } }
 /** س-۱۰۹: the request count at which the AI step stops: ratio × the lower of the official free limit and our own cap. */
+/** س-۱۳۸ (answer 99, manager 2026-12-27): the hourly run stopped early because the rest of the day is kept for the
+ * completion queue's own share; the total day stop (360) is unchanged. */
+export class ReserveStop extends DailyStop { constructor(service: string, used: number, limit: number, public reserved: number) { super(service, used, limit); this.message = `reserve stop: ${service} at ${used}/${limit} requests (${reserved} kept for the completion queue)`; this.name = "ReserveStop"; } }
 export function stopAt(l: LinkCfg, ratio: number | undefined): number | null {
   const caps = [l.daily_request_cap, l.official_daily_limit].filter((x): x is number => typeof x === "number" && x > 0);
   if (!caps.length || !ratio || ratio >= 1) return null;
@@ -103,6 +106,8 @@ export interface ChainOptions {
   sleep?: (ms: number) => Promise<void>;
   disabled?: string[]; // workflow input disable_service (acceptance test 4)
   state: AiStatusUsage;
+  /** س-۱۳۸: requests per service kept for the completion queue; this chain stops that many below the day stop */
+  reserve?: Record<string, number>;
 }
 
 export interface ChatResult { text: string; service: string; model: string; tokens: number }
@@ -164,6 +169,8 @@ export class Chain {
       if (seen.has(l.id)) continue; seen.add(l.id);
       const at = stopAt(l, this.cfg.daily_stop_ratio);
       if (at !== null && this.callsToday(l) >= at) throw new DailyStop(l.id, this.callsToday(l), at);
+      const keep = Math.max(0, this.o.reserve?.[l.id] ?? 0);
+      if (at !== null && keep > 0 && this.callsToday(l) >= at - keep) throw new ReserveStop(l.id, this.callsToday(l), at - keep, keep);
     }
   }
   /** س-۱۰۹: requests sent today to a service (its own quota day). */

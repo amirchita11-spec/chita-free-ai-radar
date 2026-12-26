@@ -12,6 +12,8 @@ import { gateMissing, INCOMPLETE_FA, manualValue, MANUAL_TEST_FA, weeklyPicks, t
 import { join as join2 } from "node:path";
 import { createOfficialSearch, SEARCH_DAILY_CAP } from "./ai/search.js";
 import { hourlySearchLane } from "./ai/search-lane.js";
+import { countReserveStop, queueReserve } from "./ai/reserve.js";
+import { pickForCompletion } from "./ai/complete.js";
 import { tehranDay } from "./ai/offers.js";
 import { EXPIRED_LABEL_FA, EXPIRY_UNKNOWN_FA, expiryUnknown, isExpired, mergePublic, OfferIndex, referralFix, type ReviewOffer } from "./ai/offers.js";
 import { quotaDay, type ChainCfg, type HttpPost } from "./ai/chain.js";
@@ -262,7 +264,9 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
         const storedMax = Math.min(chainRun.stored_depth_per_run ?? 0, storedLeft);
         const prevCalm = !(status.ai?.last?.services_log ?? []).length && !status.ai?.last?.stopped_by;
         const storedPick = storedMax > 0 ? pickStoredForDepth(index.offers).slice(0, storedMax).map((x) => ({ key: x.card.item_id, card: x.card })) : [];
-        const res = await runAi({ cfg: chainRun, env: o.env ?? process.env, queue, state: aiState, ctx: { stripParams: s.strip_params, officialHosts, now: start }, persianSources: new Set(), disabled: hot ? [...new Set([...(o.aiDisabled ?? []), ...[...chainRun.screen, ...chainRun.extract].map((l) => l.id).filter((id) => id !== "gemini")])] : o.aiDisabled, post: o.aiPost, now,
+        // س-۱۳۸ (answer 99): keep the completion queue's Gemini share unless it has nothing to do (hot pass keeps none)
+        const reserve = hot ? 0 : queueReserve(aiState, o.chain.complete, index.offers.length > 0 && pickForCompletion(index.offers, start).length > 0, start);
+        const res = await runAi({ cfg: chainRun, env: o.env ?? process.env, queue, state: aiState, reserve: reserve > 0 ? { gemini: reserve } : undefined, ctx: { stripParams: s.strip_params, officialHosts, now: start }, persianSources: new Set(), disabled: hot ? [...new Set([...(o.aiDisabled ?? []), ...[...chainRun.screen, ...chainRun.extract].map((l) => l.id).filter((id) => id !== "gemini")])] : o.aiDisabled, post: o.aiPost, now,
           onScreen: (item, sc) => countScreen(aiState, item, sc), onItem: (item, _s, out, reason) => countOutcome(aiState, item, out, reason),
           // س-۱۱۴: official terms/FAQ read for new cards, through the same polite net (per-domain pause, rule 7)
           terms: { max: chainRun.terms_reads_per_run ?? 0, fetch: async (u) => { if (!isPublicUrl(u)) return null; try { const r = await o.net.fetchText(u, { headers: { accept: "text/html" }, maxBytes: 1_000_000 }); return { html: r.text, url: r.url }; } catch { return null; } } },
@@ -278,6 +282,7 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
           storedUsage[day] = (storedUsage[day] ?? 0) + 1;
         }
         for (const k of Object.keys(storedUsage)) if (k < tehranDay(new Date(start.getTime() - 7 * 86_400_000))) delete storedUsage[k];
+        if (res.summary.reserve_stop) countReserveStop(aiState, res.summary.reserve_stop.left_in_queue, start);
         queue = res.queue;
         last = { ...res.summary, dropped_old: q.dropped_old, archived_old: b.archived.length };
         // س-۱۰۹ (manager, 2026-12-20): the first review_only_hours (24) after switching on, every card goes only to the

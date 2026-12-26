@@ -1,6 +1,6 @@
 // Phase 4 pipeline: queue → screen (batched) → extract → safety → candidates (all "unverified", D-076).
 import { hostOf } from "../lib/url.js";
-import { BudgetReached, CallCapReached, Chain, ChainExhausted, DailyStop, parseJsonAnswer, type AiStatusUsage, type CallAudit, type ChainCfg, type HttpPost } from "./chain.js";
+import { BudgetReached, CallCapReached, Chain, ChainExhausted, DailyStop, ReserveStop, parseJsonAnswer, type AiStatusUsage, type CallAudit, type ChainCfg, type HttpPost } from "./chain.js";
 import { type EvidenceDetail, extractMany, extractOne, type ExtractCtx, type ExtractOutcome } from "./extract.js";
 import { clusterDuplicates } from "./dedupe.js";
 import { applyTerms, COMMON_TERMS_PATHS, findDocsLink, findTermsLink, isFrontPage, isTermsUrl, missingMust, needsTermsRead, parentPage, TERMS_SYSTEM } from "./details.js";
@@ -35,6 +35,8 @@ export interface AiRunSummary {
   keepalive: string | null;
   /** س-۱۰۹: the 80 % daily stop was reached in this run (the AI step stopped for the day). */
   daily_stop?: string | null;
+  /** س-۱۳۸: this run stopped at the queue reserve; left_in_queue = items still waiting when it stopped */
+  reserve_stop?: { kept: number; left_in_queue: number };
   /** Q73: kept in the queue because the first service was busy / retried this run / sent to review as «ناتمام» */
   retry?: { requeued: number; retried: number; unfinished: number };
   /** س-۱۱۷: not-AI offers moved to the private «filtered» list; no-quote answers moved to private review */
@@ -62,6 +64,10 @@ export interface AiState extends AiStatusUsage {
   search_usage?: Record<string, number>;
   /** س-۱۳۶ (answer 98-b): the hourly run's own searches per Tehran day (cap 15, beside the shared 25) */
   search_hourly_usage?: Record<string, number>;
+  /** س-۱۳۸ (answer 99): the completion queue's Gemini use and runs per Gemini quota day (Pacific) */
+  queue_gemini?: Record<string, { gemini: number; runs: number }>;
+  /** س-۱۳۸: hourly runs that stopped at the queue reserve per Tehran day, and the most items left waiting */
+  reserve_stops?: Record<string, { runs: number; left_max: number; left_sum: number }>;
   /** س-۱۲۰ (Q78): stored cards read deeply per Tehran day (cap 30) */
   stored_depth_usage?: Record<string, number>;
 }
@@ -90,6 +96,8 @@ export interface RunAiOptions {
   ctx: Omit<ExtractCtx, "persianSource">;
   persianSources: Set<string>;
   disabled?: string[];
+  /** س-۱۳۸: Gemini requests kept for the completion queue (the hourly run stops that many below the day stop) */
+  reserve?: Record<string, number>;
   post?: HttpPost;
   now?: () => Date;
   sleep?: (ms: number) => Promise<void>;
@@ -147,7 +155,7 @@ const REJECT_KEEP = 300;
 export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
   const now = o.now ?? (() => new Date());
   const t0 = now().getTime();
-  const chain = new Chain(o.cfg, { env: o.env, post: o.post, now, sleep: o.sleep, disabled: o.disabled, state: o.state });
+  const chain = new Chain(o.cfg, { env: o.env, post: o.post, now, sleep: o.sleep, disabled: o.disabled, state: o.state, reserve: o.reserve });
   const sum: AiRunSummary = {
     at: now().toISOString(), enabled: o.cfg.ai_enabled !== false, queue_before: o.queue.length, queue_after: o.queue.length, dropped_old: 0, screened: 0,
     labels: { free: 0, trial: 0, irrelevant: 0 }, dropped: { fake_card: 0, gmail_2fa: 0, forged_docs: 0 }, extracted: 0, rejected: 0, multi_converted: 0, relay_warned: 0,
@@ -282,12 +290,14 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
   } catch (err) {
     if (err instanceof CallCapReached) sum.stopped_by = "call cap reached (left in queue)";
     else if (err instanceof BudgetReached) sum.stopped_by = "time budget used up (left in queue)";
+    else if (err instanceof ReserveStop) { sum.stopped_by = `reserve stop (left in queue): ${err.service} ${err.used}/${err.limit}, ${err.reserved} kept for the completion queue`; sum.reserve_stop = { kept: err.reserved, left_in_queue: 0 }; }
     else if (err instanceof DailyStop) { sum.stopped_by = `daily 80% stop (left in queue): ${err.service} ${err.used}/${err.limit}`; sum.daily_stop = err.service; }
     else if (!(err instanceof Stop)) throw err;
   }
   for (const [rep, copies] of dupMembers) if (done.has(rep)) for (const c of copies) { done.add(c.id); o.onItem?.(c, null, null, `duplicate of ${rep} (S-100)`); }
   const rest = o.queue.filter((i) => !done.has(i.id));
   sum.queue_after = rest.length;
+  if (sum.reserve_stop) sum.reserve_stop.left_in_queue = rest.length;
   sum.calls = chain.calls;
   sum.requests_today = Object.fromEntries([...new Set([...o.cfg.screen, ...o.cfg.extract].map((l) => l.id))].map((id) => [id, chain.requestsToday(id)]));
   sum.ms = now().getTime() - t0;

@@ -122,5 +122,6 @@
   "retry_per_run": 10,
   "stored_depth_per_run": 3,
   "stored_depth_per_day": 30,
-  "_note_s120": "س-۱۲۰ (manager, 2026-12-23 19:07): extraction batch 3 (was 5, a batch of five ran past the wait limit); a card made by the third service is «موقت» and made again with Gemini in the next run; new builds merge field by field («only better»); Q78: stored cards read deeply, 3 a run and at most 30 a Tehran day, live AI cards only, key cards first then the newest, only after a calm run and inside the 360 stop."
+  "_note_s120": "س-۱۲۰ (manager, 2026-12-23 19:07): extraction batch 3 (was 5, a batch of five ran past the wait limit); a card made by the third service is «موقت» and made again with Gemini in the next run; new builds merge field by field («only better»); Q78: stored cards read deeply, 3 a run and at most 30 a Tehran day, live AI cards only, key cards first then the newest, only after a calm run and inside the 360 stop.",
+  "_note_s138": "س-۱۳۸ (answer 99, manager 2026-12-27 00:29): the completion queue's 40 Gemini requests per Gemini day are kept for it. The hourly run stops at 360 minus what the queue has not used (ReserveStop), freed when the queue has nothing to do or its runs of the Gemini day are over (or 01:00-08:00 UTC). The queue works while its own share is under 40; complete.gemini_under is no longer used. Day stop 360, cap 450 and cron unchanged. Every hourly stop at the reserve is counted in ai.state.reserve_stops for the next report (new items keep priority)."
 }
