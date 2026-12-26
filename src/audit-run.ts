@@ -16,7 +16,7 @@ import { emptyAiState, type AiState } from "./ai/index.js";
 import { siteDomain } from "./ai/search.js";
 import { parseTelegramPreview } from "./collectors/telegram.js";
 import { isAvoided, opaqueUrl, parseSensitive } from "./lib/sensitive.js";
-import { AUDIT_LIST_PATH, AUDIT_PATH, extraHandles, listHandles, ownHandle, type AuditList, runAudit, sightings, summarize, type AuditDay, type AuditRow, type InspectorPost } from "./audit.js";
+import { AUDIT_LIST_PATH, AUDIT_PATH, extraHandles, listHandles, type AuditList, runAudit, sightings, summarize, type AuditDay, type AuditRow, type InspectorPost } from "./audit.js";
 
 const dataDir = process.env.RADAR_DATA_DIR ?? "data-branch";
 const secret = process.env.RADAR_SENSITIVE;
@@ -46,7 +46,8 @@ try { const l = (await readFile(join(dataDir, AUDIT_LIST_PATH), "utf8")).trim();
 const lh = listHandles(sealedList);
 const sens = parseSensitive(secret);
 // س-۱۳۷ (answer 97): the manager has no channel yet, so reading his own channel is off until he gives one
-const own = cfgAll.own_channel === false ? null : (lh.own ?? ownHandle(process.env.TELEGRAM_CHANNEL_ID));
+// س-۱۳۹ (manager 2026-12-27 01:49): TELEGRAM_CHANNEL_ID is the publishing channel, never an inspector; it is not read here
+const own = cfgAll.own_channel === false ? null : lh.own;
 const extra = [...new Set([...lh.channels, ...extraHandles(secret)])].filter((h) => h.toLowerCase() !== own?.toLowerCase() && !isAvoided(`https://t.me/${h}`, sens)).slice(0, 8);
 const handles: { id: string; h: string }[] = [...(own ? [{ id: "ax-own", h: own }] : []), ...extra.map((h, i) => ({ id: `ax-${String(i + 1).padStart(2, "0")}`, h }))];
 const cfg = await loadSources();
