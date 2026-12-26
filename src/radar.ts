@@ -10,7 +10,8 @@ import { collectAll, pruneGroups, pruneSeen, type GroupIndex, type SeenIndex } f
 import { countOutcome, countScreen, emptyAiState, runAi, UNFINISHED_FA } from "./ai/index.js";
 import { gateMissing, INCOMPLETE_FA, manualValue, MANUAL_TEST_FA, weeklyPicks, type ManualTest, type PageReader, type WeeklyPicks } from "./ai/depth.js";
 import { join as join2 } from "node:path";
-import { createOfficialSearch } from "./ai/search.js";
+import { createOfficialSearch, SEARCH_DAILY_CAP } from "./ai/search.js";
+import { hourlySearchLane } from "./ai/search-lane.js";
 import { tehranDay } from "./ai/offers.js";
 import { EXPIRED_LABEL_FA, EXPIRY_UNKNOWN_FA, expiryUnknown, isExpired, mergePublic, OfferIndex, referralFix, type ReviewOffer } from "./ai/offers.js";
 import { quotaDay, type ChainCfg, type HttpPost } from "./ai/chain.js";
@@ -268,7 +269,8 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
           // س-۱۱۸: deep official reads (browser rung of the ladder for thin pages) and targeted in-domain searches (25/day)
           ...((chainRun.depth_cards_per_run ?? 0) > 0 ? { depth: { reader: officialReader(o.net, o.ladder), max: o.chain.depth_cards_per_run!, perCard: o.chain.search_per_card ?? 3, maxPages: o.chain.depth_pages ?? 3, manual: index.manual,
             // س-۱۲۷ (answer 89): the hourly run may use 15 of the 25 daily searches; the completion queue keeps 10
-            search: createOfficialSearch(o.env ?? process.env, (aiState.search_usage ??= {}), tehranDay(start), undefined, o.chain.search_hourly_cap ?? 15) } } : {}),
+            // س-۱۳۶ (answer 98-b): the 15 counts only the hourly run's own searches; the shared day total stays 25
+            search: createOfficialSearch(o.env ?? process.env, (aiState.search_usage ??= {}), day, undefined, SEARCH_DAILY_CAP, { usage: hourlySearchLane(aiState, day, start), cap: o.chain.search_hourly_cap ?? 15 }) } } : {}),
           ...(storedPick.length ? { stored: { cards: storedPick, max: storedMax, prevCalm } } : {}) });
         for (const d of res.stored_deepened ?? []) {
           const off = index.offers.find((x) => x.card.item_id === d.key);

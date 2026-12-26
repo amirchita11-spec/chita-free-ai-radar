@@ -60,6 +60,8 @@ export interface AiState extends AiStatusUsage {
   yield?: Record<string, SourceYield>;
   /** س-۱۱۸: targeted searches per Tehran day (fixed cap 25 for the whole radar) */
   search_usage?: Record<string, number>;
+  /** س-۱۳۶ (answer 98-b): the hourly run's own searches per Tehran day (cap 15, beside the shared 25) */
+  search_hourly_usage?: Record<string, number>;
   /** س-۱۲۰ (Q78): stored cards read deeply per Tehran day (cap 30) */
   stored_depth_usage?: Record<string, number>;
 }

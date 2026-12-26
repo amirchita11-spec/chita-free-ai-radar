@@ -39,22 +39,31 @@ export class SearchStop extends Error {}
 /** Day counter (Tehran day) kept in the AI state; the cap holds across runs and the rework run. */
 export interface SearchUsage { [day: string]: number }
 
-export function createOfficialSearch(env: Record<string, string | undefined>, usage: SearchUsage, day: string, http: HttpGetJson = realHttp, cap = SEARCH_DAILY_CAP) {
+/** س-۱۳۶ (answer 98-b, manager 2026-12-27): an optional own counter for one part of the radar (the hourly run: 15),
+ * checked beside the shared day total (25), so one part can no longer use up another part's share. */
+export interface SearchLane { usage: SearchUsage; cap: number }
+
+export function createOfficialSearch(env: Record<string, string | undefined>, usage: SearchUsage, day: string, http: HttpGetJson = realHttp, cap = SEARCH_DAILY_CAP, lane?: SearchLane) {
   const tf = env.TINYFISH_API_KEY?.trim();
   const tv = env.TAVILY_API_KEY?.trim();
   let tfDown = false, tvDown = false;
   const log: string[] = [];
+  const stopIfFull = () => {
+    if ((usage[day] ?? 0) >= cap) throw new SearchStop(`daily search cap ${cap} reached`);
+    if (lane && (lane.usage[day] ?? 0) >= lane.cap) throw new SearchStop(`own search cap ${lane.cap} reached`);
+  };
+  const count = () => { usage[day] = (usage[day] ?? 0) + 1; if (lane) lane.usage[day] = (lane.usage[day] ?? 0) + 1; };
   return {
     keys: { tinyfish: tf ? "present" : "missing", tavily: tv ? "present" : "missing" } as const,
     log,
     used: () => usage[day] ?? 0,
-    left: () => Math.max(0, cap - (usage[day] ?? 0)),
+    left: () => Math.max(0, Math.min(cap - (usage[day] ?? 0), lane ? lane.cap - (lane.usage[day] ?? 0) : Infinity)),
     /** One search restricted to the official domain; null when no engine answered or the cap is reached. */
     async search(query: string, domain: string, purpose: string): Promise<SearchAnswer | null> {
-      if ((usage[day] ?? 0) >= cap) throw new SearchStop(`daily search cap ${cap} reached`);
+      stopIfFull();
       const keep = (hits: SearchHit[]) => hits.filter((h) => onDomain(h.url, domain)).slice(0, 5);
       if (tf && !tfDown) {
-        usage[day] = (usage[day] ?? 0) + 1;
+        count();
         try {
           const q = new URLSearchParams({ query, include_domains: domain, purpose: purpose.slice(0, 300) });
           const r = await http(`${TINYFISH}?${q}`, { method: "GET", headers: { "X-API-Key": tf, accept: "application/json" } });
@@ -69,7 +78,7 @@ export function createOfficialSearch(env: Record<string, string | undefined>, us
         if ((usage[day] ?? 0) >= cap) return null;
       }
       if (tv && !tvDown) {
-        usage[day] = (usage[day] ?? 0) + 1;
+        count();
         try {
           const r = await http(TAVILY, { method: "POST", headers: { authorization: `Bearer ${tv}`, "content-type": "application/json" }, body: JSON.stringify({ query, include_domains: [domain], max_results: 5, search_depth: "basic", topic: "general" }) });
           if (r.status === 402 || r.status === 429 || r.status === 432 || r.status === 433) { tvDown = true; log.push(`tavily ${r.status}`); return null; }
@@ -86,10 +95,10 @@ export function createOfficialSearch(env: Record<string, string | undefined>, us
     /** س-۱۲۸ (answer 90): one search with no domain limit, only to find a company's own site; every hit is checked in
      * code by the caller (the domain must fit the company and the offer must be on the page). Same cap and counter. */
     async searchOpen(query: string, purpose: string): Promise<SearchAnswer | null> {
-      if ((usage[day] ?? 0) >= cap) throw new SearchStop(`daily search cap ${cap} reached`);
+      stopIfFull();
       const keep = (hits: SearchHit[]) => hits.filter((h) => { try { return new URL(h.url).protocol === "https:" && isPublicUrl(h.url); } catch { return false; } }).slice(0, 5);
       if (tf && !tfDown) {
-        usage[day] = (usage[day] ?? 0) + 1;
+        count();
         try {
           const q = new URLSearchParams({ query, purpose: purpose.slice(0, 300) });
           const r = await http(`${TINYFISH}?${q}`, { method: "GET", headers: { "X-API-Key": tf, accept: "application/json" } });
@@ -104,7 +113,7 @@ export function createOfficialSearch(env: Record<string, string | undefined>, us
         return null;
       }
       if (tv && !tvDown) {
-        usage[day] = (usage[day] ?? 0) + 1;
+        count();
         try {
           const r = await http(TAVILY, { method: "POST", headers: { authorization: `Bearer ${tv}`, "content-type": "application/json" }, body: JSON.stringify({ query, max_results: 5, search_depth: "basic", topic: "general" }) });
           if (r.status === 402 || r.status === 429 || r.status === 432 || r.status === 433) { tvDown = true; log.push(`tavily ${r.status}`); return null; }
