@@ -26,7 +26,7 @@ jobs:
           node-version: 22
           cache: npm
       - if: steps.on.outputs.enabled == 'true'
-        run: npm ci && npm run build && (cd tg-reader && npm install --no-audit --no-fund)
+        run: npm ci && npm run build && (cd tg-reader && npm install --ignore-scripts --no-audit --no-fund)
       - if: steps.on.outputs.enabled == 'true'
         run: scripts/data-branch.sh checkout
       - if: steps.on.outputs.enabled == 'true'
