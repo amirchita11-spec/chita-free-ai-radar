@@ -50,7 +50,7 @@ export interface Source {
 }
 
 /** How a source is read in phase 2. */
-export type CollectorKind = "github_list" | "web_list" | "telegram" | "feed" | "change_feed" | "openrouter_models" | "models_dev" | "official_page" | "relay_cards" | "data_diff" | "arctic_shift" | "bsky_feed";
+export type CollectorKind = "github_list" | "web_list" | "telegram" | "feed" | "change_feed" | "openrouter_models" | "models_dev" | "official_page" | "relay_cards" | "data_diff" | "arctic_shift" | "bsky_feed" | "tg_inbox";
 
 /** S-097 (SPEC §6 load rule): how often a source is read. official_page is always daily. */
 export type Schedule = "hourly" | "daily" | "weekly";

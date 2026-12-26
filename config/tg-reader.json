@@ -1,0 +1,7 @@
+{
+  "enabled": false,
+  "max_channels": 8,
+  "messages_per_channel": 30,
+  "pause_ms": [3000, 9000],
+  "_note": "س-۱۳۹ (Q93, manager 2026-12-25 23:57 and 2026-12-27 01:49): Telegram reader with a separate account, read-only, at most 8 channels. OFF until the manager's own order. It never sends, never joins, never marks anything read, never reads the publishing channel or an inspector or an avoid-list channel. Secrets TG_READER_API_ID, TG_READER_API_HASH, TG_READER_SESSION (reports say only present / missing). Channel list only in the sealed config/tg-reader-list.enc with opaque ids tr-NN."
+}

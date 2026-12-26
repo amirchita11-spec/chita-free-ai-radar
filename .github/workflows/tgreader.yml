@@ -1,0 +1,43 @@
+name: tgreader
+# س-۱۳۹ (Q93): read-only Telegram reader with a separate account. OFF: while config/tg-reader.json has
+# "enabled": false the job stops at the first step and installs nothing. Never sends, never joins, never marks read.
+on:
+  schedule:
+    - cron: "52 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: radar-data
+  cancel-in-progress: false
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - id: on
+        run: echo "enabled=$(node -e 'console.log(require("./config/tg-reader.json").enabled===true)')" >> "$GITHUB_OUTPUT"
+      - if: steps.on.outputs.enabled != 'true'
+        run: echo "tg reader is off (config/tg-reader.json enabled false)"
+      - if: steps.on.outputs.enabled == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.on.outputs.enabled == 'true'
+        run: npm ci && npm run build && (cd tg-reader && npm install --no-audit --no-fund)
+      - if: steps.on.outputs.enabled == 'true'
+        run: scripts/data-branch.sh checkout
+      - if: steps.on.outputs.enabled == 'true'
+        run: node tg-reader/read.mjs
+        env:
+          RADAR_DATA_DIR: data-branch
+          RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}
+          TG_READER_API_ID: ${{ secrets.TG_READER_API_ID }}
+          TG_READER_API_HASH: ${{ secrets.TG_READER_API_HASH }}
+          TG_READER_SESSION: ${{ secrets.TG_READER_SESSION }}
+      - if: always() && steps.on.outputs.enabled == 'true'
+        run: scripts/data-branch.sh commit "tg reader run ${{ github.run_id }}"
+        env:
+          RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}

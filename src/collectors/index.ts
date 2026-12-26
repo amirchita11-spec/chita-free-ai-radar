@@ -20,6 +20,7 @@ import type { Schedule } from "../lib/types.js";
 import { repoRefs, stripRepoRefs } from "../hunt/refs.js";
 import { BypassBudgetError, NeedsProxyError, type Ladder, type Rung } from "../bypass/index.js";
 import { bskyFeedToDrafts } from "./bsky.js";
+import { tgInboxDrafts } from "../tg-inbox.js";
 import { isSilent, judgeBridgeRead, switchOff } from "../bridge.js";
 import type { BridgeOffCode } from "../lib/types.js";
 
@@ -108,6 +109,8 @@ export async function runCollector(src: SourceConfig, s: CollectSettings, net: N
     case "official_page":
     case "data_diff":
       throw new Error(`${src.collector} is read by collectAll (needs the stored snapshot)`);
+    case "tg_inbox":
+      return tgInboxDrafts(src.id); // س-۱۳۹: posts the read-only reader left in the sealed inbox
     case "bsky_feed":
       return bskyFeedToDrafts((await net.fetchText(src.url, { headers: { accept: "application/json" } })).text);
     case "models_dev":

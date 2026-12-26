@@ -25,6 +25,7 @@ import { applyCardRules, cardText } from "./output/cards.js";
 import { guardReason, type GuardReason } from "./output/review.js";
 import { hasVaultKey, seal, unseal } from "./lib/vault.js";
 import { LEAD_PATH, leadReport, loadBenchmark, readRaw, sourceLatency } from "./lead.js";
+import { emptyTgInbox, loadTgInbox, loadTgReaderList, tgReaderEnabled, tgReaderNames, tgReaderSources, type TgInbox, type TgReaderList } from "./tg-inbox.js";
 import { bridgeNames, bridgeSources, loadBridgeList, switchOff, unconfirmedBridges } from "./bridge.js";
 
 export const AI_QUEUE_PATH = "state/ai-queue.json";
@@ -185,10 +186,15 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
     // س-۱۳۴ (answer 95): unofficial bridges come only from the sealed list (hourly run only); their names join the scrub list
     let bridgeList: Awaited<ReturnType<typeof loadBridgeList>> = null;
     if (!hot) { try { bridgeList = await loadBridgeList(secret); } catch { console.error("bridge list: could not be opened (S-134)"); } }
-    const sensitive = { ...base, avoid: [...base.avoid, ...ha.avoid], names: [...base.names, ...ha.names, ...bridgeNames(bridgeList)], sourceAvoid: base.avoid };
-    const cfgAll = bridgeList ? { ...o.cfg, sources: [...o.cfg.sources, ...bridgeSources(bridgeList)] } : o.cfg;
+    // س-۱۳۹ (Q93): the read-only Telegram reader's channels, only when it is switched on (hourly run only)
+    let tgList: TgReaderList | null = null, tgInbox: TgInbox | null = null;
+    if (!hot && hasVaultKey(secret) && await tgReaderEnabled()) { tgList = await loadTgReaderList(secret); if (tgList) tgInbox = await loadTgInbox(o.dataDir, secret); }
+    const sensitive = { ...base, avoid: [...base.avoid, ...ha.avoid], names: [...base.names, ...ha.names, ...bridgeNames(bridgeList), ...tgReaderNames(tgList)], sourceAvoid: base.avoid };
+    const extraSources = [...bridgeSources(bridgeList), ...(tgInbox ? tgReaderSources(tgList) : [])];
+    const cfgAll = extraSources.length ? { ...o.cfg, sources: [...o.cfg.sources, ...extraSources] } : o.cfg;
     const cfgRun = hot ? { ...o.cfg, sources: o.cfg.sources.filter((x) => hot.ids.includes(x.id)) } : cfgAll;
     const r = await collectAll(cfgRun, o.net, { now: start, seen, groups, prevStates: status.sources ?? {}, breakSource: o.breakSource ?? null, ladder: hot ? undefined : o.ladder, pages, sensitive });
+    if (tgInbox && hasVaultKey(secret)) await emptyTgInbox(o.dataDir, secret, tgInbox, tgReaderSources(tgList).map((x) => x.id).filter((id) => r.states?.[id]?.state !== "failing"));
     if (hot && hot.aborted()) {
       // first 429: the pass is dropped whole; nothing is written
       const run: RunRecord = { workflow: "radar-hot" as RunRecord["workflow"], started_at: start.toISOString(), finished_at: now().toISOString(), trigger: o.trigger ?? process.env.GITHUB_EVENT_NAME ?? "local", run_id: o.runId ?? process.env.GITHUB_RUN_ID ?? null, result: "skipped" as RunRecord["result"] };

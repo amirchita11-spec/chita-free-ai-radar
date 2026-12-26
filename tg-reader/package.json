@@ -1,0 +1,7 @@
+{
+  "name": "chita-tg-reader",
+  "private": true,
+  "type": "module",
+  "description": "س-۱۳۹: read-only Telegram reader (separate account). Kept outside the main package so the hourly radar never depends on it.",
+  "dependencies": { "telegram": "2.26.22" }
+}
