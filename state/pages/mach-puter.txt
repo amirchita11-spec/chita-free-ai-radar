@@ -777,6 +777,7 @@
 "openrouter:qwen/qwen3-coder-30b-a3b-instruct"
 "openrouter:qwen/qwen3-coder-flash"
 "openrouter:qwen/qwen3-coder-next"
+"openrouter:qwen/qwen3-coder-next:tee"
 "openrouter:qwen/qwen3-next-80b-a3b-instruct"
 "openrouter:qwen/qwen3-vl-235b-a22b-instruct"
 "openrouter:qwen/qwen3-vl-30b-a3b-instruct"
