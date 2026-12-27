@@ -282,6 +282,10 @@ test("S-134 leak guard: the data-branch check catches a bridge name; the public 
   const names: Sensitive = { ...parseSensitive(undefined), names: bridgeNames(real) };
   assert.ok(names.names.length >= 5);
   for (const f of await repoTextFiles()) assert.ok(!leaksSensitive(await readFile(join(fileURLToPath(root), f), "utf8"), names), `${f} holds a bridge name`);
-  assert.equal(real.bridges.length, 5);
+  // count comes from the sealed list itself (S-142): ids unique and numbered ub-01..ub-N with no gap, so adding a bridge never breaks this check
+  const ids = real.bridges.map((b) => b.id).sort();
+  assert.ok(ids.length >= 1);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.deepEqual(ids, ids.map((_, i) => `ub-${String(i + 1).padStart(2, "0")}`));
   assert.ok(real.bridges.every((b) => BRIDGE_ID.test(b.id)));
 });
