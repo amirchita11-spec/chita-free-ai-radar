@@ -23,7 +23,7 @@ export interface BridgeEntry {
   id: string; // ub-NN
   company: string;
   provider: string; // the company's own main domain
-  collector: "bsky_feed" | "feed";
+  collector: "bsky_feed" | "feed" | "telegram"; // س-۱۴۱: a public Telegram channel as an alarm (web preview), many companies: brand/official_hosts empty
   url: string;
   names: string[]; // every name or address part that must never appear unsealed
   brand: string[]; // brand words: a link host carrying one of them must be on official_hosts
@@ -36,7 +36,7 @@ export function bridgeSources(list: BridgeList | null): SourceConfig[] {
   return list.bridges.map((b) => {
     if (!BRIDGE_ID.test(b.id)) throw new Error("bridge ids must be opaque (ub-NN)");
     return {
-      id: b.id, group: "he", type: b.collector === "bsky_feed" ? "bsky_account" : "feed", collector: b.collector, url: b.url, weight: 1,
+      id: b.id, group: "he", type: b.collector === "bsky_feed" ? "bsky_account" : b.collector === "telegram" ? "telegram_channel" : "feed", collector: b.collector, url: b.url, weight: 1,
       enabled: true, needs_bypass: false, provider: b.provider, schedule: "hourly", trial: true, trial_since: list.at.slice(0, 10),
       max_bytes: 500000, sensitive: true, lead_only: true, low_trust: true, paced: true,
       bridge: { brand: b.brand, official_hosts: b.official_hosts },
