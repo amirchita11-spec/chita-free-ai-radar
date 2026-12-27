@@ -9,6 +9,13 @@
     12000
   ],
   "keep_days": 14,
-  "own_channel": false,
-  "_note_own": "س-۱۳۷ (answer 97, manager 2026-12-27 00:28): the manager has no channel yet; reading his own channel is off (sealed own field and TELEGRAM_CHANNEL_ID fallback both skipped). He gives the name when he makes one."
+  "own_channel": true,
+  "_note_own": "س-۱۴۲ (manager 2026-12-28 00:01): the manager's own offers channel (name only in the sealed inspector list) is read daily: its own line in the report, never in the inspectors' coverage; it is an alarm (queue item, official page required), never evidence. Its X and Instagram links are read without sign-in, 2–9 s apart, stopping at the first limit or challenge. Replaces the old channel.",
+  "own_window_hours": 26,
+  "own_pages": 5,
+  "social_pause_ms": [
+    2000,
+    9000
+  ],
+  "social_max": 60
 }

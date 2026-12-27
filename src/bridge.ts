@@ -98,7 +98,9 @@ export const onlyFromBridges = (c: Pick<Candidate, "sources">): boolean => !!c.s
 
 /** Gate rule: a card that came only from bridges needs an official read on the company's own site. */
 export function bridgeGateMissing(c: Pick<Candidate, "sources" | "official_read_at">): string[] {
-  return onlyFromBridges(c) && !c.official_read_at ? [BRIDGE_GATE_FA] : [];
+  // س-۱۴۲: the manager's own offers channel ("ax-own") is an alarm too: never enough on its own
+  const alarmsOnly = !!c.sources?.length && c.sources.every((s) => BRIDGE_ID.test(s) || s === "ax-own");
+  return alarmsOnly && !c.official_read_at ? [BRIDGE_GATE_FA] : [];
 }
 
 /** Bridges whose claim the official page did not confirm: a card only bridges reported, read deeply on the official

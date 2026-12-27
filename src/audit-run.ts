@@ -16,12 +16,16 @@ import { emptyAiState, type AiState } from "./ai/index.js";
 import { siteDomain } from "./ai/search.js";
 import { parseTelegramPreview } from "./collectors/telegram.js";
 import { isAvoided, opaqueUrl, parseSensitive } from "./lib/sensitive.js";
+import { OWN_ID, enrich, ownQueueItems, readSocial, socialRefs, type OwnPost } from "./own-channel.js";
+import { updateQueue } from "./ai/queue.js";
+import { AI_QUEUE_PATH } from "./radar.js";
+import { readJson, writeJsonSorted } from "./lib/store.js";
 import { AUDIT_LIST_PATH, AUDIT_PATH, extraHandles, listHandles, type AuditList, runAudit, sightings, summarize, type AuditDay, type AuditRow, type InspectorPost } from "./audit.js";
 
 const dataDir = process.env.RADAR_DATA_DIR ?? "data-branch";
 const secret = process.env.RADAR_SENSITIVE;
 if (!hasVaultKey(secret)) throw new Error("vault key missing: nothing can be stored privately");
-const cfgAll = JSON.parse(await readFile(new URL("../../config/audit.json", import.meta.url), "utf8")) as { enabled: boolean; gemini_per_day: number; gemini_under: number; window_hours: number; pages_per_channel: number; pause_ms: [number, number]; keep_days: number; own_channel?: boolean };
+const cfgAll = JSON.parse(await readFile(new URL("../../config/audit.json", import.meta.url), "utf8")) as { enabled: boolean; gemini_per_day: number; gemini_under: number; window_hours: number; pages_per_channel: number; pause_ms: [number, number]; keep_days: number; own_channel?: boolean; own_window_hours?: number; own_pages?: number; social_pause_ms?: [number, number]; social_max?: number };
 if (!cfgAll.enabled) { console.log("audit: switched off in config"); process.exit(0); }
 const now = new Date();
 const day = tehranDay(now);
@@ -49,34 +53,41 @@ const sens = parseSensitive(secret);
 // س-۱۳۹ (manager 2026-12-27 01:49): TELEGRAM_CHANNEL_ID is the publishing channel, never an inspector; it is not read here
 const own = cfgAll.own_channel === false ? null : lh.own;
 const extra = [...new Set([...lh.channels, ...extraHandles(secret)])].filter((h) => h.toLowerCase() !== own?.toLowerCase() && !isAvoided(`https://t.me/${h}`, sens)).slice(0, 8);
-const handles: { id: string; h: string }[] = [...(own ? [{ id: "ax-own", h: own }] : []), ...extra.map((h, i) => ({ id: `ax-${String(i + 1).padStart(2, "0")}`, h }))];
+const handles: { id: string; h: string }[] = [...(own ? [{ id: OWN_ID, h: own }] : []), ...extra.map((h, i) => ({ id: `ax-${String(i + 1).padStart(2, "0")}`, h }))];
 const cfg = await loadSources();
 const net = createNet(cfg.settings.min_domain_interval_ms);
 let webStopped = "";
 let webRead = 0;
-const sleep = (n: number) => new Promise((r) => setTimeout(r, n));
+const sleep = (n: number) => new Promise<void>((r) => setTimeout(r, n));
 for (const { id, h } of handles) {
   if (webStopped) break;
   let before = "";
-  for (let p = 0; p < cfgAll.pages_per_channel; p++) {
+  // س-۱۴۲: the manager's own channel is read over a slightly longer window (posts already queued are skipped)
+  const winFrom = id === OWN_ID ? now.getTime() - (cfgAll.own_window_hours ?? 26) * 3_600_000 : from;
+  for (let p = 0; p < (id === OWN_ID ? (cfgAll.own_pages ?? 5) : cfgAll.pages_per_channel); p++) {
     let html = "";
     try { html = (await net.fetchText(`https://t.me/s/${h}${before ? `?before=${before}` : ""}`, { timeoutMs: 20_000 })).text; webRead++; }
     catch (e) { if (e instanceof AntiBotError || (e as { status?: number }).status === 429) webStopped = "429 or anti-bot page"; break; }
     const got = parseTelegramPreview(html);
     if (!got.length) break;
-    for (const d of got) if (d.published_at && Date.parse(d.published_at) >= from) posts.push({ inspector: id, url: opaqueUrl(d.url), at: d.published_at, text: `${d.title}\n${d.text}`, links: d.links });
+    for (const d of got) if (d.published_at && Date.parse(d.published_at) >= winFrom) posts.push({ inspector: id, url: opaqueUrl(d.url), at: d.published_at, text: `${d.title}\n${d.text}`, links: d.links });
     const ids = got.map((d) => Number(d.url.split("/").pop())).filter(Number.isFinite);
     const oldest = got.map((d) => Date.parse(d.published_at ?? "")).filter(Number.isFinite).sort((a, b) => a - b)[0];
-    if (!ids.length || oldest === undefined || oldest < from) break;
+    if (!ids.length || oldest === undefined || oldest < winFrom) break;
     before = String(Math.min(...ids));
     await sleep(cfgAll.pause_ms[0] + Math.random() * (cfgAll.pause_ms[1] - cfgAll.pause_ms[0]));
   }
   await sleep(cfgAll.pause_ms[0] + Math.random() * (cfgAll.pause_ms[1] - cfgAll.pause_ms[0]));
 }
 
+// س-۱۴۲: the manager's own channel is kept apart: its own line in the report, never in the six inspectors' coverage
+const ownAll: OwnPost[] = posts.filter((p) => p.inspector === OWN_ID).map((p) => ({ url: p.url, at: p.at, text: p.text, links: p.links }));
+for (let i = posts.length - 1; i >= 0; i--) if (posts[i]!.inspector === OWN_ID) posts.splice(i, 1);
+
 // what the radar saw: raw posts of every other source (8 days) and stored cards
 const index = await loadOfferIndex(dataDir, secret!, now);
-const cards = index.offers.map((o) => ({ domain: siteDomain(o.card.official_url), first_seen: o.first_seen }));
+// س-۱۴۲: a card that only the manager's own channel brought is not the radar's own sighting
+const cards = index.offers.filter((o) => !(o.card.sources?.length && o.card.sources.every((x) => x === OWN_ID))).map((o) => ({ domain: siteDomain(o.card.official_url), first_seen: o.first_seen }));
 const inspectorIds = new Set([...bench, ...handles.map((x) => x.id)]);
 const seen = sightings(rows, inspectorIds, cards);
 
@@ -99,14 +110,47 @@ const classify = async (p: InspectorPost): Promise<"offer" | "not_offer" | null>
   } catch { return null; }
 };
 const res = await runAudit(posts, seen, classify);
+
+// own channel: only posts not handled before; X/Instagram links read without sign-in, then audited and queued
+type OwnSeen = Record<string, string>;
+let sealedPrev: { own_seen?: OwnSeen } = {};
+try { const l = (await readFile(join(dataDir, AUDIT_PATH), "utf8")).trim(); if (l) sealedPrev = unseal<{ own_seen?: OwnSeen }>(l, secret!); } catch { /* first run */ }
+const ownSeen: OwnSeen = { ...(sealedPrev.own_seen ?? {}) };
+const ownNew = ownAll.filter((p) => !ownSeen[p.url]);
+const refs = [...new Map(ownNew.flatMap((p) => socialRefs(p.text, p.links)).map((r) => [`${r.kind}:${r.id}`, r])).values()];
+const socialFetch = async (url: string) => {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 25_000);
+  try { const r = await fetch(url, { signal: ctl.signal, headers: { "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36" } }); return { status: r.status, body: await r.text() }; }
+  finally { clearTimeout(t); }
+};
+const social = refs.length ? await readSocial(refs, socialFetch, { pause: cfgAll.social_pause_ms ?? [2000, 9000], max: cfgAll.social_max ?? 60, sleep }) : { reads: [], stopped: null, x: 0, ig: 0 };
+const ownPosts = enrich(ownNew, social.reads);
+const ownRes = await runAudit(ownPosts.map((p) => ({ inspector: OWN_ID, ...p })), seen, classify);
+const hadPosts = new Set(ownRes.rows.filter((r) => r.had).map((r) => r.post));
+const toQueue = ownPosts.filter((p) => !hadPosts.has(p.url));
+let queued = 0;
+if (toQueue.length) {
+  const prevQ = await readJson<{ items: import("./ai/types.js").AiItem[] }>(dataDir, AI_QUEUE_PATH, { items: [] });
+  const before = new Set(prevQ.items.map((i) => i.id));
+  const q = updateQueue(prevQ.items, ownQueueItems(toQueue, now.toISOString()), now);
+  queued = q.queue.filter((i) => !before.has(i.id)).length;
+  await writeJsonSorted(dataDir, AI_QUEUE_PATH, { items: q.queue } as Record<string, unknown>);
+}
+for (const p of ownNew) ownSeen[p.url] = now.toISOString();
+const ownSum = own ? {
+  posts: ownAll.length, new_posts: ownNew.length, offers: ownRes.rows.length, had: ownRes.rows.filter((r) => r.had).length, missed: ownRes.rows.filter((r) => !r.had).length,
+  x_links: refs.filter((r) => r.kind === "x").length, x_read: social.x, ig_links: refs.filter((r) => r.kind === "ig").length, ig_read: social.ig, social_stopped: social.stopped, queued,
+} : null;
 au.runs++;
 const sum: AuditDay = summarize(day, now.toISOString(), res.rows, posts.length, { bench: bench.size, extra: extra.length, own: !!own }, gemini, res.unclassified);
 
 // sealed detail (names, posts, sources) for the 31 December report; public status gets counts only
-type Sealed = { days: Record<string, { summary: AuditDay; rows: AuditRow[]; web: { read: number; stopped: string | null } }> };
+type Sealed = { days: Record<string, { summary: AuditDay; rows: AuditRow[]; web: { read: number; stopped: string | null }; own?: { summary: typeof ownSum; rows: AuditRow[] } }>; own_seen?: OwnSeen };
 let sealed: Sealed = { days: {} };
 try { const l = (await readFile(join(dataDir, AUDIT_PATH), "utf8")).trim(); if (l) sealed = unseal<Sealed>(l, secret!); } catch { /* first run */ }
-sealed.days[day] = { summary: sum, rows: res.rows, web: { read: webRead, stopped: webStopped || null } };
+sealed.days[day] = { summary: sum, rows: res.rows, web: { read: webRead, stopped: webStopped || null }, ...(ownSum ? { own: { summary: ownSum, rows: ownRes.rows } } : {}) };
+const seenFrom = new Date(now.getTime() - cfgAll.keep_days * 86_400_000).toISOString();
+sealed.own_seen = Object.fromEntries(Object.entries(ownSeen).filter(([, t]) => t >= seenFrom));
 const keepFrom = tehranDay(new Date(now.getTime() - cfgAll.keep_days * 86_400_000));
 for (const k of Object.keys(sealed.days)) if (k < keepFrom) delete sealed.days[k];
 for (const k of Object.keys(auAll)) if (k < keepFrom) delete auAll[k];
@@ -115,6 +159,7 @@ await writeFile(join(dataDir, AUDIT_PATH), seal(sealed, secret!) + "\n", "utf8")
 const st = JSON.parse(await readFile(statusPath, "utf8")) as Record<string, unknown> & { ai?: { state?: AiState } };
 if (st.ai?.state) { st.ai.state.usage = state.usage; (st.ai.state as { audit_usage?: unknown }).audit_usage = auAll; }
 const hist = Object.values(sealed.days).map((d) => ({ day: d.summary.day, offers: d.summary.offers, coverage_pct: d.summary.coverage_pct, median_lead_h: d.summary.median_lead_h })).sort((a, b) => a.day.localeCompare(b.day));
-st.audit = { ...sum, web_pages: webRead, web_stopped: webStopped || null, history: hist };
+st.audit = { ...sum, web_pages: webRead, web_stopped: webStopped || null, history: hist, own_channel: ownSum };
 await writeFile(statusPath, JSON.stringify(st, null, 2) + "\n", "utf8");
 console.log(`audit: inspectors bench ${bench.size} + own ${own ? "yes" : "no"} + extra ${extra.length}; posts ${posts.length}; offers ${sum.offers}; had ${sum.had} (late ${sum.late}); missed ${sum.missed} (no source ${sum.miss_reasons.no_source}, x only ${sum.miss_reasons.x_only}); coverage ${sum.coverage_pct ?? "-"}%; median lead ${sum.median_lead_h ?? "-"} h; gemini ${gemini} (day ${chain.requestsToday("gemini")}); unclassified ${sum.unclassified}; web pages ${webRead}${webStopped ? `, stopped: ${webStopped}` : ""}`);
+if (ownSum) console.log(`audit own channel (apart from coverage): posts ${ownSum.posts} (new ${ownSum.new_posts}); offers ${ownSum.offers}; had ${ownSum.had}; missed ${ownSum.missed}; x ${ownSum.x_read}/${ownSum.x_links}; instagram ${ownSum.ig_read}/${ownSum.ig_links}${ownSum.social_stopped ? ` (stopped: ${ownSum.social_stopped})` : ""}; queued ${ownSum.queued}`);

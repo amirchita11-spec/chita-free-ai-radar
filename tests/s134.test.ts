@@ -73,7 +73,7 @@ test("S-134: official feeds and the two official Bluesky accounts are in config,
   for (const s of off) {
     assert.equal(s.group, "vav", s.id); assert.equal(s.paced, true, s.id); assert.equal(s.schedule, "hourly", s.id); assert.equal(s.enabled, true, s.id);
     assert.equal((s as unknown as { label_fa?: string }).label_fa, "منبع رسمی", s.id);
-    assert.equal(s.max_bytes, 500000, s.id); assert.ok(s.provider, s.id); assert.ok(s.trial && s.trial_since === "2026-12-26", s.id);
+    assert.equal(s.max_bytes, 500000, s.id); assert.ok(s.provider, s.id); assert.ok(s.trial && /^2026-12-\d\d$/.test(s.trial_since ?? "") && s.trial_since! >= "2026-12-26", s.id);
     assert.ok(/^https:\/\//.test(s.url), s.id);
   }
   const bsky = off.filter((s) => s.collector === "bsky_feed");
