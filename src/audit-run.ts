@@ -144,10 +144,10 @@ au.runs++;
 const sum: AuditDay = summarize(day, now.toISOString(), res.rows, posts.length, { bench: bench.size, extra: extra.length, own: !!own }, gemini, res.unclassified);
 
 // sealed detail (names, posts, sources) for the 31 December report; public status gets counts only
-type Sealed = { days: Record<string, { summary: AuditDay; rows: AuditRow[]; web: { read: number; stopped: string | null }; own?: { summary: typeof ownSum; rows: AuditRow[] } }>; own_seen?: OwnSeen };
+type Sealed = { days: Record<string, { summary: AuditDay; rows: AuditRow[]; web: { read: number; stopped: string | null }; own?: { summary: typeof ownSum; rows: AuditRow[]; social_read?: string[] } }>; own_seen?: OwnSeen };
 let sealed: Sealed = { days: {} };
 try { const l = (await readFile(join(dataDir, AUDIT_PATH), "utf8")).trim(); if (l) sealed = unseal<Sealed>(l, secret!); } catch { /* first run */ }
-sealed.days[day] = { summary: sum, rows: res.rows, web: { read: webRead, stopped: webStopped || null }, ...(ownSum ? { own: { summary: ownSum, rows: ownRes.rows } } : {}) };
+sealed.days[day] = { summary: sum, rows: res.rows, web: { read: webRead, stopped: webStopped || null }, ...(ownSum ? { own: { summary: ownSum, rows: ownRes.rows, social_read: social.reads.filter((r) => r.text).map((r) => `${r.ref.kind}:${r.ref.id}`) } } : {}) }; // س-۱۴۵: which X/Instagram links had their text read, for the scorecard
 const seenFrom = new Date(now.getTime() - cfgAll.keep_days * 86_400_000).toISOString();
 sealed.own_seen = Object.fromEntries(Object.entries(ownSeen).filter(([, t]) => t >= seenFrom));
 const keepFrom = tehranDay(new Date(now.getTime() - cfgAll.keep_days * 86_400_000));
