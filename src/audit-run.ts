@@ -13,14 +13,13 @@ import { loadChain, loadOfferIndex, loadSources } from "./radar.js";
 import { tehranDay } from "./ai/offers.js";
 import { Chain, parseJsonAnswer } from "./ai/chain.js";
 import { emptyAiState, type AiState } from "./ai/index.js";
-import { siteDomain } from "./ai/search.js";
 import { parseTelegramPreview } from "./collectors/telegram.js";
 import { isAvoided, opaqueUrl, parseSensitive } from "./lib/sensitive.js";
 import { OWN_ID, enrich, ownQueueItems, readSocial, socialRefs, type OwnPost } from "./own-channel.js";
 import { updateQueue } from "./ai/queue.js";
 import { AI_QUEUE_PATH } from "./radar.js";
 import { readJson, writeJsonSorted } from "./lib/store.js";
-import { AUDIT_LIST_PATH, AUDIT_PATH, extraHandles, listHandles, type AuditList, runAudit, sightings, summarize, type AuditDay, type AuditRow, type InspectorPost } from "./audit.js";
+import { AUDIT_LIST_PATH, AUDIT_PATH, auditDomain, extraHandles, listHandles, type AuditList, runAudit, sightings, summarize, type AuditDay, type AuditRow, type InspectorPost } from "./audit.js";
 
 const dataDir = process.env.RADAR_DATA_DIR ?? "data-branch";
 const secret = process.env.RADAR_SENSITIVE;
@@ -87,7 +86,7 @@ for (let i = posts.length - 1; i >= 0; i--) if (posts[i]!.inspector === OWN_ID) 
 // what the radar saw: raw posts of every other source (8 days) and stored cards
 const index = await loadOfferIndex(dataDir, secret!, now);
 // س-۱۴۲: a card that only the manager's own channel brought is not the radar's own sighting
-const cards = index.offers.filter((o) => !(o.card.sources?.length && o.card.sources.every((x) => x === OWN_ID))).map((o) => ({ domain: siteDomain(o.card.official_url), first_seen: o.first_seen }));
+const cards = index.offers.filter((o) => !(o.card.sources?.length && o.card.sources.every((x) => x === OWN_ID))).map((o) => ({ domain: auditDomain(o.card.official_url), first_seen: o.first_seen, name: o.card.provider, official: [(o.card.evidence as unknown as { what_src_official?: string } | undefined)?.what_src_official ?? null] }));
 const inspectorIds = new Set([...bench, ...handles.map((x) => x.id)]);
 const seen = sightings(rows, inspectorIds, cards);
 

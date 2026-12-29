@@ -31,9 +31,37 @@ const ms = (s: string | null | undefined) => (s ? Date.parse(s) : NaN);
 export function median(xs: number[]): number | null { if (!xs.length) return null; const a = [...xs].sort((x, y) => x - y); const m = a.length >> 1; return a.length % 2 ? a[m]! : (a[m - 1]! + a[m]!) / 2; }
 const isXStatus = (u: string) => /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/\w+\/status\/\d+/i.test(u);
 
+// س-۱۴۴ (manager 2026-12-29 19:29, item 4): matching fix. (a) On shared hosting (github.io, pages.dev, …) the
+// whole host is the offer, not the host company's domain, so two unrelated pages never match. (b) A card whose link
+// points to a list site is also found by the tool's name and its official domain, so a post on the tool's own domain
+// matches the card. Names shorter than 5 letters are never used.
+export const SHARED_HOSTS = new Set(["github.io", "pages.dev", "vercel.app", "netlify.app", "web.app", "firebaseapp.com", "onrender.com", "herokuapp.com", "hf.space", "streamlit.app", "replit.app", "repl.co", "fly.dev", "workers.dev", "notion.site", "gitbook.io", "substack.com", "blogspot.com", "wordpress.com", "framer.website", "framer.app", "carrd.co", "glitch.me", "surge.sh", "deno.dev", "railway.app", "readthedocs.io", "webflow.io", "wixsite.com", "beehiiv.com", "mintlify.app"]);
+export function auditDomain(u: string | null | undefined): string | null {
+  const d = siteDomain(u);
+  if (!d || !SHARED_HOSTS.has(d)) return d;
+  try { const h = new URL(u!).hostname.toLowerCase().replace(/^www\./, ""); return h === d ? d : h; } catch { return d; }
+}
+const norm = (s: string) => s.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]/g, "");
+const NAME_MIN = 5;
+/** name keys of a domain: the whole domain without dots, and its first label without hyphens (pc.place → pcplace) */
+export function domainNameKeys(d: string): string[] {
+  const out = new Set<string>();
+  const whole = norm(d); if (whole.length >= NAME_MIN) out.add(`name:${whole}`);
+  const first = norm(d.split(".")[0] ?? ""); if (first.length >= NAME_MIN) out.add(`name:${first}`);
+  return [...out];
+}
+/** name keys of a tool's name as the card writes it (PC Place → pcplace); a name written as a domain gives its domain keys too */
+export function toolNameKeys(name: string | null | undefined): string[] {
+  if (!name) return [];
+  const out = new Set<string>();
+  const n = norm(name); if (n.length >= NAME_MIN) out.add(`name:${n}`);
+  if (/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(name.trim())) for (const k of domainNameKeys(name.trim().toLowerCase())) out.add(k);
+  return [...out];
+}
+
 export function offerDomains(links: string[]): string[] {
   const out = new Set<string>();
-  for (const u of links) { const d = siteDomain(u); if (d && !GENERIC.has(d)) out.add(d); }
+  for (const u of links) { const d = auditDomain(u); if (d && !GENERIC.has(d)) out.add(d); }
   return [...out];
 }
 /** links written as plain text in a post (many channels do not make them clickable) */
@@ -41,17 +69,25 @@ export const textUrls = (t: string): string[] => (t.match(/https?:\/\/[^\s"'<>)\
 export const looksLikeOffer = (text: string) => OFFER_WORDS.test(text);
 
 /** The radar's first sighting per domain from any source that is not an inspector, plus stored cards' first_seen. */
-export function sightings(rows: RawRow[], inspectors: Set<string>, cards: { domain: string | null; first_seen: string }[] = []): Map<string, Sighting> {
+export interface CardSight { domain: string | null; first_seen: string; name?: string | null; official?: (string | null)[] }
+export function sightings(rows: RawRow[], inspectors: Set<string>, cards: CardSight[] = []): Map<string, Sighting> {
   const m = new Map<string, Sighting>();
   const put = (d: string, s: Sighting) => { const p = m.get(d); if (!p || ms(s.at) < ms(p.at)) m.set(d, s); };
   for (const r of rows) {
     if (inspectors.has(r.source_id) || !Number.isFinite(ms(r.collected_at))) continue;
     const ds = new Set<string>();
-    const h = r.group_key?.split("|")[0]; if (h) { const d = siteDomain(`https://${h}`); if (d) ds.add(d); }
+    const h = r.group_key?.split("|")[0]; if (h) { const d = auditDomain(`https://${h}`); if (d) ds.add(d); }
     for (const d of offerDomains(r.links ?? [])) ds.add(d);
     for (const d of ds) if (!GENERIC.has(d)) put(d, { source_id: r.source_id, at: r.collected_at });
   }
-  for (const c of cards) if (c.domain && !GENERIC.has(c.domain) && Number.isFinite(ms(c.first_seen))) put(c.domain, { source_id: "card", at: c.first_seen });
+  for (const c of cards) {
+    if (!Number.isFinite(ms(c.first_seen))) continue;
+    const s = { source_id: "card", at: c.first_seen };
+    const ds = new Set<string>([c.domain, ...(c.official ?? []).map((u) => auditDomain(u))].filter((d): d is string => !!d && !GENERIC.has(d)));
+    for (const d of ds) put(d, s);
+    for (const k of toolNameKeys(c.name)) put(k, s);
+    for (const d of ds) if (d !== c.domain) for (const k of domainNameKeys(d)) put(k, s);
+  }
   return m;
 }
 
@@ -74,7 +110,9 @@ export async function runAudit(posts: InspectorPost[], seen: Map<string, Sightin
       rows.push({ inspector: p.inspector, post: p.url, at: p.at, domain: null, had: false, late: false, lead_h: null, ours: null, reason: "x_only", suggest: null, ai: null });
       continue;
     }
-    const hit = ds.map((d) => ({ d, s: seen.get(d) })).filter((x) => x.s).sort((a, b) => ms(a.s!.at) - ms(b.s!.at))[0];
+    let hit = ds.map((d) => ({ d, s: seen.get(d) })).filter((x) => x.s).sort((a, b) => ms(a.s!.at) - ms(b.s!.at))[0];
+    // س-۱۴۴: no domain match, so try the tool's name (a card that links to a list site)
+    hit ??= ds.flatMap((d) => domainNameKeys(d).map((k) => ({ d, s: seen.get(k) }))).filter((x) => x.s).sort((a, b) => ms(a.s!.at) - ms(b.s!.at))[0];
     const domain = hit?.d ?? ds[0]!;
     const k = `${p.inspector}|${domain}`; if (done.has(k)) continue; done.add(k);
     if (hit) {
