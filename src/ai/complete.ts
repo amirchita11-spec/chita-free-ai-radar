@@ -45,6 +45,10 @@ export function pickForCompletion(offers: ReviewOffer[], now: Date): ReviewOffer
   return live.map((o) => ({ o, t: completeTier(o, now, top5), s: completeScore(o, now) }))
     .sort((a, b) => a.t - b.t || b.s - a.s || (b.o.first_seen ?? "").localeCompare(a.o.first_seen ?? "")).map((x) => x.o);
 }
+/** س-۱۴۳: the manager's named cards, in the order given: live, with an official link of the company, still missing something. */
+export function onlyPicks(offers: ReviewOffer[], ids: string[]): ReviewOffer[] {
+  return ids.map((id) => offers.find((o) => o.card.id === id)).filter((o): o is ReviewOffer => !!o && !o.label && !!o.card.official_url && officialHostFits(o.card) && (o.card.gate_missing ?? []).length > 0);
+}
 /** Counts by type and how many pass the gate (status and reports; counts only). */
 export function gateCounts(offers: ReviewOffer[]): { live: number; passed: number; one_missing: number; by_type: Record<string, { live: number; passed: number }> } {
   const by: Record<string, { live: number; passed: number }> = {};

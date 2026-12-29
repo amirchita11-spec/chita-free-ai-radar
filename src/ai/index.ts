@@ -8,6 +8,7 @@ import { htmlToText } from "../collectors/text.js";
 import { fencePost } from "./safety.js";
 import { preDrop } from "./safety.js";
 import { screenBatch, type ScreenOut } from "./screen.js";
+import { addPageContext, keepUnfinished } from "./screen-context.js";
 import type { AiItem, Candidate, Reject } from "./types.js";
 import { applyManualTests, deepenCard, emptyDepth, withGate, withReview, type DepthSummary, type ManualTest, type PageReader } from "./depth.js";
 import type { OfficialSearch } from "./search.js";
@@ -19,6 +20,9 @@ export interface AiRunSummary {
   queue_before: number;
   queue_after: number;
   dropped_old: number;
+  /** س-۱۴۳: official pages read for short items before the screen; short items kept «ناتمام» instead of rejected */
+  screen_pages?: number;
+  short_unfinished?: number;
   deduped?: number; // S-100: copies of one offer not sent to the AI
   archived_old?: number; // S-099: archived without AI (older than backlog_archive_days)
   screened: number;
@@ -114,6 +118,8 @@ export interface RunAiOptions {
   depth?: { reader: PageReader; search?: OfficialSearch | null; max: number; perCard: number; maxPages?: number; /** س-۱۲۱: our manual facts (e.g. the offer's own page) applied before the deep read */ manual?: ManualTest[] };
   /** س-۱۲۰ (Q78): stored cards read deeply, a few a run, only when the previous and this run were calm */
   stored?: { cards: { key: string; card: Candidate }[]; max: number; prevCalm: boolean };
+  /** س-۱۴۳ fix 2: page fetch for short items with an official link (defaults to the depth reader), at most `max` a run */
+  screenPage?: { fetch?: (url: string) => Promise<{ html: string; url: string } | null>; max: number };
   /** S-094: receives the chain's per-request audit at the end of the run. */
   onAudit?: (audit: CallAudit[]) => void;
 }
@@ -172,6 +178,7 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
   const retryCap = o.cfg.retry_per_run ?? 10;
   const firstExtract = o.cfg.extract[0]?.id ?? "gemini";
   const pre0 = new Map<string, ScreenOut>(o.prescreened ?? []);
+  let pageLeft = o.screenPage?.max ?? 15;
   let retryIn = 0;
   const queueIn = o.queue.filter((i) => { if (!i.ai_retry && !i.provisional_rebuild) return true; if (retryIn >= retryCap) return false; retryIn++; if (i.retry_screen) pre0.set(i.id, i.retry_screen as ScreenOut); return true; });
   sum.retry = { requeued: 0, retried: retryIn, unfinished: 0 };
@@ -196,6 +203,9 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
     for (let k = 0; k < work.length; k += n) {
       const batch = work.slice(k, k + n);
       const pre = pre0;
+      // س-۱۴۳ fix 2: short items with an official link get that page's text before the screen (one fetch each, capped)
+      const pf = o.screenPage?.fetch ?? o.depth?.reader.fetch.bind(o.depth.reader) ?? o.terms?.fetch;
+      if (pf && pageLeft > 0) { const got = await addPageContext(batch.filter((i) => !pre.has(i.id)), pf, pageLeft); pageLeft -= got; sum.screen_pages = (sum.screen_pages ?? 0) + got; }
       const need = batch.filter((i) => !pre.has(i.id));
       let fresh: ScreenOut[] = [];
       // S-095: the audit tag names only items really sent to a model; keyword-layer drops never reach one.
@@ -215,6 +225,8 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
         }
         sum.labels[s.label]++;
         if (s.label === "irrelevant" && s.review_no_evidence) { review.push(priv(item, s.reason)); sum.no_evidence_review = (sum.no_evidence_review ?? 0) + 1; done.add(item.id); o.onItem?.(item, s, null, s.reason); continue; }
+        // س-۱۴۳ fix 3: a short item with an official link is «ناتمام» (private review), never rejected as «بی‌ربط»
+        if (s.label === "irrelevant" && keepUnfinished(item)) { const r = `${s.reason}; short text, official page not readable → ${UNFINISHED_FA} (س-۱۴۳)`; unfinished.push({ item_id: item.id, source_id: item.source_id, url: item.url, title: item.title.slice(0, 200), reason: r, at: sum.at }); sum.short_unfinished = (sum.short_unfinished ?? 0) + 1; done.add(item.id); o.onItem?.(item, s, null, r); continue; }
         if (s.label === "irrelevant") { reject(item, s.reason); done.add(item.id); o.onItem?.(item, s, null, s.reason); continue; }
         toExtract.push({ item, s });
       }

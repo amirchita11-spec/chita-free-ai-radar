@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "10 0,8,16 * * *"
   workflow_dispatch:
+    inputs:
+      only:
+        description: "س-۱۴۳: card ids to read in this run (comma separated); empty = usual picks"
+        required: false
+        default: ""
 permissions:
   contents: write
   actions: read
@@ -37,6 +42,7 @@ jobs:
       - run: node dist/src/complete.js
         env:
           RADAR_AI_BUDGET_MS: "900000"
+          COMPLETE_ONLY: ${{ github.event.inputs.only }}
           RADAR_DATA_DIR: data-branch
           RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}
           MAIN_API_KEY: ${{ secrets.MAIN_API_KEY }}

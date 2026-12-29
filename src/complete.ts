@@ -16,7 +16,7 @@ import { Chain, ChainExhausted, DailyStop, CallCapReached, BudgetReached } from 
 import { emptyAiState, type AiState } from "./ai/index.js";
 import { mergeBetter } from "./ai/better.js";
 import { recheckRequirements } from "./ai/details.js";
-import { gateCounts, pickForCompletion } from "./ai/complete.js";
+import { gateCounts, onlyPicks, pickForCompletion } from "./ai/complete.js";
 import { emptyFindStats, findOfficial, pickForFinding, type FindStats } from "./ai/findofficial.js";
 import { SearchStop } from "./ai/search.js";
 import { hasVaultKey, seal } from "./lib/vault.js";
@@ -68,7 +68,13 @@ for (const o of pickForFinding(index.offers)) {
   }
 }
 fst.tried += runFind.tried; fst.searches += runFind.searches; fst.by_link += runFind.by_link; fst.by_search += runFind.by_search; fst.not_found += runFind.not_found;
-const picks = pickForCompletion(index.offers, now);
+// س-۱۴۳ (manager 2026-12-29): a manager-named list of cards (COMPLETE_ONLY, card ids) is read in this run instead of the
+// usual picks; same caps and the same gate (three steps only from the company's official page). A card whose maker is
+// «نامعلوم» takes the offer key's maker name, so the gate can see whether its link is the company's own.
+const only = (process.env.COMPLETE_ONLY ?? "").split(",").map((x) => x.trim()).filter(Boolean);
+if (only.length) for (const o of index.offers) if (only.includes(o.card.id) && (!o.card.provider || o.card.provider === "نامعلوم") && o.key?.pk) o.card = withGate({ ...o.card, provider: o.key.pk });
+const picks = only.length ? onlyPicks(index.offers, only) : pickForCompletion(index.offers, now);
+if (only.length) (cc as { cards_per_run: number }).cards_per_run = Math.max(cc.cards_per_run, picks.length);
 const qg0 = state.queue_gemini?.[quotaDay(now, "America/Los_Angeles")]?.gemini ?? 0;
 const gStart = gem();
 let stopped = "";

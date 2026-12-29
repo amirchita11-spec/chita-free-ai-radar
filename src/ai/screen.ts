@@ -2,6 +2,7 @@
 import { type Chain, parseJsonAnswer } from "./chain.js";
 import { fencePost, hasConcreteThing, preDrop, quoteInSource, type DropReason } from "./safety.js";
 import type { AiItem } from "./types.js";
+import { focusExcerpt } from "./screen-context.js";
 
 export type ScreenLabel = "free" | "trial" | "irrelevant";
 export interface ScreenOut {
@@ -47,7 +48,7 @@ Add them to each object: "regional":false,"forged_docs":false,"shared_key":"none
 export const SCREEN_SYSTEM = SCREEN_SYSTEM_RUN5 + SCREEN_RULES_7_11;
 
 export function screenPrompt(items: AiItem[]): string {
-  return items.map((i) => `<post id="${i.id}" source="${i.source_kind}">\n${fencePost(`${i.title}\n${i.text}`, 1800)}\n</post>`).join("\n");
+  return items.map((i) => `<post id="${i.id}" source="${i.source_kind}">\n${fencePost(focusExcerpt(`${i.title}\n${i.text}`), 1800)}\n</post>`).join("\n");
 }
 
 interface RawScreen { id?: unknown; label?: unknown; fake_card?: unknown; gmail_2fa?: unknown; multi_account?: unknown; relay_station?: unknown; evidence?: unknown; regional?: unknown; forged_docs?: unknown; shared_key?: unknown }
