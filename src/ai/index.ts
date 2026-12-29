@@ -220,7 +220,8 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
         const item = batch[j]!, s = screened[j]!;
         sum.screened++;
         if (s.drop) {
-          sum.dropped[s.drop] = (sum.dropped[s.drop] ?? 0) + 1; done.add(item.id); o.onItem?.(item, s, null, s.reason);
+          // س-۱۴۵: a dropped item leaves a line (id, source, reason; no text) so a wrong drop can be found and restored
+          sum.dropped[s.drop] = (sum.dropped[s.drop] ?? 0) + 1; reject(item, s.reason); done.add(item.id); o.onItem?.(item, s, null, s.reason);
           continue; // rule 1 / rule 2: removed completely, nothing published, no warning
         }
         sum.labels[s.label]++;
