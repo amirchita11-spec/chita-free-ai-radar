@@ -7,7 +7,7 @@ import { applyRun, readStatus, writeStatus } from "./lib/status.js";
 import { appendRaw, GROUPS_PATH, pruneRaw, readJson, readPages, SEEN_PATH, writeJsonSorted, writePages } from "./lib/store.js";
 import type { Ladder } from "./bypass/index.js";
 import { collectAll, pruneGroups, pruneSeen, type GroupIndex, type SeenIndex } from "./collectors/index.js";
-import { countOutcome, countScreen, emptyAiState, runAi, UNFINISHED_FA } from "./ai/index.js";
+import { countOutcome, countScreen, emptyAiState, QUARANTINE_DAYS, runAi, UNFINISHED_FA, type Quarantined } from "./ai/index.js";
 import { gateMissing, INCOMPLETE_FA, manualValue, MANUAL_TEST_FA, weeklyPicks, type ManualTest, type PageReader, type WeeklyPicks } from "./ai/depth.js";
 import { join as join2 } from "node:path";
 import { createOfficialSearch, SEARCH_DAILY_CAP } from "./ai/search.js";
@@ -43,6 +43,8 @@ export const AI_UNFINISHED_PATH = "state/review/ai-unfinished.enc";
 export const AI_FILTERED_PATH = "state/review/ai-filtered.enc";
 /** س-۱۱۷ fix 3: the AI answered but gave no quote for what you get, even after one more ask; sealed, one line per run */
 export const AI_NO_EVIDENCE_PATH = "state/review/ai-no-evidence.enc";
+/** س-۱۴۶ (3-b): sealed quarantine list — every post a layer would drop, whole text (keys masked), source, reason; kept QUARANTINE_DAYS */
+export const AI_QUARANTINE_PATH = "state/review/quarantine.enc";
 /** س-۱۲۰ fix 4: our own manual test results (one sealed line per result, added by the builder on the manager's word) */
 export const AI_MANUAL_TESTS_PATH = "state/review/manual-tests.enc";
 /** س-۱۲۰ fix 4: the private list «آزمون دستی», in value order; one sealed line, rewritten every run */
@@ -321,6 +323,7 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
           if (toReview.length) { await appendFile(file, seal({ at, review_only: reviewOnly, cards: toReview }, secret) + "\n", "utf8"); stored = true; }
           if (res.unfinished.length) await appendFile(join(o.dataDir, AI_UNFINISHED_PATH), seal({ at, label: UNFINISHED_FA, items: res.unfinished }, secret) + "\n", "utf8");
           if (res.review.length) await appendFile(join(o.dataDir, AI_NO_EVIDENCE_PATH), seal({ at, label: "بررسی", items: res.review }, secret) + "\n", "utf8");
+          await keepQuarantine(o.dataDir, res.quarantine, secret, start);
           index.relabelAll(start);
           // س-۱۳۴ (answer 95): a bridge whose claim the official page did not confirm switches itself off (named in the next report)
           if (!hot) for (const id of unconfirmedBridges(index.offers, gateMissing)) {
@@ -373,4 +376,20 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
   else status = applyRun(status, run);
   if (!dry) await writeStatus(o.dataDir, status);
   return { run, status, wrote: !dry };
+}
+
+/** س-۱۴۶ (3-b): adds this run's quarantined posts to the sealed list and lets go of those older than QUARANTINE_DAYS. */
+export async function keepQuarantine(dataDir: string, add: Quarantined[], secret: string, now: Date): Promise<{ kept: number; expired: number }> {
+  const { readFile, writeFile, mkdir } = await import("node:fs/promises");
+  const { dirname, join } = await import("node:path");
+  const file = join(dataDir, AI_QUARANTINE_PATH);
+  let items: Quarantined[] = [];
+  try { const l = (await readFile(file, "utf8")).trim(); if (l) items = unseal<{ items: Quarantined[] }>(l, secret).items ?? []; } catch { /* first time */ }
+  const cut = now.getTime() - QUARANTINE_DAYS * 86_400_000;
+  const keep = items.filter((q) => Date.parse(q.at) >= cut);
+  const expired = items.length - keep.length;
+  const have = new Set(keep.map((q) => q.item_id));
+  for (const q of add) if (!have.has(q.item_id)) { keep.push(q); have.add(q.item_id); }
+  if (add.length || expired) { await mkdir(dirname(file), { recursive: true }); await writeFile(file, seal({ at: now.toISOString(), days: QUARANTINE_DAYS, items: keep }, secret) + "\n", "utf8"); }
+  return { kept: keep.length, expired };
 }

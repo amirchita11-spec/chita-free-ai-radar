@@ -1,5 +1,6 @@
 // Phase 4 pipeline: queue → screen (batched) → extract → safety → candidates (all "unverified", D-076).
 import { hostOf } from "../lib/url.js";
+import { mask } from "../lib/mask.js";
 import { BudgetReached, CallCapReached, Chain, ChainExhausted, DailyStop, ReserveStop, parseJsonAnswer, type AiStatusUsage, type CallAudit, type ChainCfg, type HttpPost } from "./chain.js";
 import { type EvidenceDetail, extractMany, extractOne, type ExtractCtx, type ExtractOutcome } from "./extract.js";
 import { clusterDuplicates } from "./dedupe.js";
@@ -45,6 +46,8 @@ export interface AiRunSummary {
   retry?: { requeued: number; retried: number; unfinished: number };
   /** س-۱۱۷: not-AI offers moved to the private «filtered» list; no-quote answers moved to private review */
   filtered?: number;
+  /** س-۱۴۶: posts kept in the sealed quarantine list instead of an immediate removal */
+  quarantined?: number;
   no_evidence_review?: number;
   /** س-۱۱۴: official terms/FAQ pages read this run */
   terms_read?: number;
@@ -129,7 +132,12 @@ export interface Unfinished { item_id: string; source_id: string; url: string; t
 /** س-۱۱۷: private lists — «filtered» (not an AI offer; never deleted without the manager's yes) and «review» (the AI
  * answered but gave no quote for what you get, even after one more ask). */
 export interface PrivateItem { item_id: string; source_id: string; url: string; title: string; reason: string; at: string; kind?: string }
-export interface RunAiResult { candidates: Candidate[]; queue: AiItem[]; summary: AiRunSummary; unfinished: Unfinished[]; filtered: PrivateItem[]; review: PrivateItem[]; stored_deepened?: { key: string; card: Candidate }[] }
+/** س-۱۴۶ (manager 2026-12-30 16:25, 3-b): no removal is immediate. A post either layer would drop is kept with its
+ * whole text (keys masked), source and reason in a sealed private list for QUARANTINE_DAYS, listed every week. */
+export interface Quarantined { item_id: string; source_id: string; url: string; title: string; text: string; drop: string; layer: "keyword" | "ai"; reason: string; at: string }
+export const QUARANTINE_DAYS = 8; // ۷ روز به‌اضافه‌ی یک روز حاشیه تا فهرست هفتگی چیزی را جا نیندازد
+export const QUARANTINE_FA = "قرنطینه";
+export interface RunAiResult { candidates: Candidate[]; queue: AiItem[]; summary: AiRunSummary; unfinished: Unfinished[]; filtered: PrivateItem[]; review: PrivateItem[]; quarantine: Quarantined[]; stored_deepened?: { key: string; card: Candidate }[] }
 /** س-۱۲۰ fix 2: label of a card made by the third (fallback) service */
 export const PROVISIONAL_FA = "موقت";
 /** س-۱۲۰ fix 2: marks a card made by a later service than the first as «موقت»; true = keep the item in the queue so the
@@ -172,6 +180,7 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
   const unfinished: Unfinished[] = [];
   const filtered: PrivateItem[] = [];
   const review: PrivateItem[] = [];
+  const quarantine: Quarantined[] = [];
   const priv = (i: AiItem, reason: string, kind?: string): PrivateItem => ({ item_id: i.id, source_id: i.source_id, url: i.url, title: i.title.slice(0, 200), reason, at: sum.at, ...(kind ? { kind } : {}) });
   const done = new Set<string>();
   // Q73: items kept for a retry enter at most retry_per_run per run (the rest wait); their screening answer is reused.
@@ -221,8 +230,11 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
         sum.screened++;
         if (s.drop) {
           // س-۱۴۵: a dropped item leaves a line (id, source, reason; no text) so a wrong drop can be found and restored
-          sum.dropped[s.drop] = (sum.dropped[s.drop] ?? 0) + 1; reject(item, s.reason); done.add(item.id); o.onItem?.(item, s, null, s.reason);
-          continue; // rule 1 / rule 2: removed completely, nothing published, no warning
+          // س-۱۴۶ (3-b): never removed at once — the whole post (keys masked) waits in the sealed quarantine list
+          sum.dropped[s.drop] = (sum.dropped[s.drop] ?? 0) + 1; reject(item, `${QUARANTINE_FA}: ${s.reason}`); done.add(item.id); o.onItem?.(item, s, null, `${QUARANTINE_FA}: ${s.reason}`);
+          quarantine.push({ item_id: item.id, source_id: item.source_id, url: item.url, title: mask(item.title).slice(0, 300), text: mask(item.text).slice(0, 6000), drop: s.drop, layer: /keyword layer/.test(s.reason) ? "keyword" : "ai", reason: s.reason, at: sum.at });
+          sum.quarantined = (sum.quarantined ?? 0) + 1;
+          continue; // rule 1 / rule 2: nothing published, no warning; the manager reviews the quarantine list weekly
         }
         sum.labels[s.label]++;
         if (s.label === "irrelevant" && s.review_no_evidence) { review.push(priv(item, s.reason)); sum.no_evidence_review = (sum.no_evidence_review ?? 0) + 1; done.add(item.id); o.onItem?.(item, s, null, s.reason); continue; }
@@ -316,7 +328,7 @@ export async function runAi(o: RunAiOptions): Promise<RunAiResult> {
   sum.ms = now().getTime() - t0;
   sum.services_log = chain.log.slice(-20);
   o.onAudit?.(chain.audit);
-  return { candidates, queue: rest, summary: sum, unfinished, filtered, review, ...(stored ? { stored_deepened: stored } : {}) };
+  return { candidates, queue: rest, summary: sum, unfinished, filtered, review, quarantine, ...(stored ? { stored_deepened: stored } : {}) };
 }
 
 class Stop extends Error {}

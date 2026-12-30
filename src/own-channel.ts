@@ -92,13 +92,63 @@ export function enrich(posts: OwnPost[], reads: SocialRead[]): OwnPost[] {
 }
 
 /** Alarm items for the AI queue: the normal gate decides; the official page alone completes a card. */
-export function ownQueueItems(posts: OwnPost[], nowIso: string): AiItem[] {
+export function ownQueueItems(posts: (OwnPost & { flag?: string })[], nowIso: string): AiItem[] {
   return posts.map((p) => {
     const lines = p.text.split("\n").map((l) => l.trim()).filter(Boolean);
     return {
       id: `own-${createHash("sha1").update(p.url).digest("hex").slice(0, 14)}`, source_id: OWN_ID, source_group: "he", source_kind: "channel",
       url: p.url, title: (lines[0] ?? "").slice(0, 160), text: p.text.slice(0, 6000), links: p.links.filter((l) => !/^https?:\/\/(?:t\.me|telegram\.me)\//i.test(l)).slice(0, 20),
-      flags: ["own_channel_alarm"], provider: null, published_at: p.at, collected_at: nowIso, official_key: null,
+      flags: ["own_channel_alarm", ...(p.flag ? [p.flag] : [])], provider: null, published_at: p.at, collected_at: nowIso, official_key: null,
     } satisfies AiItem;
   });
+}
+
+// س-۱۴۶ (manager 2026-12-30 16:25, 3-a): a post whose X or Instagram link was not read today (the 60 a day cap, a stop,
+// a network error) never goes to the gate with an empty text. It waits in the sealed audit file and is read first
+// on the next days, oldest first, inside the same cap. A link that is gone for good (404, 410, an answer with no
+// post) counts as finally unreadable; after SOCIAL_TRIES failed tries a link counts so too.
+export interface PendingPost extends OwnPost { first: string; tries: number; flag?: string }
+export const SOCIAL_TRIES = 3;
+const refKey = (r: SocialRef) => `${r.kind}:${r.id}`;
+
+/** The links to read this run: waiting posts first (oldest first), then today's new posts; each link once. */
+export function socialQueue(pending: PendingPost[], fresh: OwnPost[]): SocialRef[] {
+  const out = new Map<string, SocialRef>();
+  for (const p of [...pending].sort((a, b) => a.first.localeCompare(b.first) || a.at.localeCompare(b.at))) for (const r of socialRefs(p.text, p.links)) if (!out.has(refKey(r))) out.set(refKey(r), r);
+  for (const p of fresh) for (const r of socialRefs(p.text, p.links)) if (!out.has(refKey(r))) out.set(refKey(r), r);
+  return [...out.values()];
+}
+
+/** True when the post says nothing but its links (under 15 letters once links are taken out). */
+export function bareLinkPost(text: string): boolean {
+  return text.replace(/https?:\/\/\S+/g, "").replace(/(?:x|twitter|instagram)\.com\/\S+/gi, "").replace(/\s+/g, "").length < 15;
+}
+
+type LinkState = "read" | "gone" | "wait" | "failed";
+function linkState(r: SocialRead | undefined): LinkState {
+  if (!r) return "wait"; // not tried this run: the cap or a stop came first
+  if (r.text) return "read";
+  if (r.status === 404 || r.status === 410 || r.status === 200) return "gone";
+  return "failed"; // network error or a server error: tried again on the next days
+}
+
+/** After the reads: ready posts (every link read or gone for good) go on to the audit and the gate; the rest wait.
+ * A bare post whose every link is gone (or failed SOCIAL_TRIES times) is given up: never sent to the gate empty. */
+export function settleSocial(posts: (OwnPost & Partial<PendingPost>)[], reads: SocialRead[], nowIso: string): { ready: (OwnPost & { flag?: string })[]; waiting: PendingPost[]; given_up: PendingPost[] } {
+  const byKey = new Map(reads.map((r) => [refKey(r.ref), r]));
+  const ready: (OwnPost & { flag?: string })[] = [], waiting: PendingPost[] = [], given_up: PendingPost[] = [];
+  for (const p of posts) {
+    const refs = socialRefs(p.text, p.links);
+    const base: PendingPost = { url: p.url, at: p.at, text: p.text, links: p.links, first: p.first ?? nowIso, tries: p.tries ?? 0, ...(p.flag ? { flag: p.flag } : {}) };
+    if (!refs.length) { ready.push(p); continue; }
+    const st = refs.map((r) => linkState(byKey.get(refKey(r))));
+    const failed = st.includes("failed");
+    const tries = base.tries + (failed ? 1 : 0);
+    const open = st.some((s) => s === "wait") || (failed && tries < SOCIAL_TRIES);
+    if (open) { waiting.push({ ...base, tries }); continue; }
+    const anyRead = st.includes("read");
+    if (!anyRead && bareLinkPost(p.text)) { given_up.push({ ...base, tries }); continue; }
+    ready.push({ url: p.url, at: p.at, text: p.text, links: p.links, ...(p.flag ? { flag: p.flag } : {}) });
+  }
+  return { ready, waiting, given_up };
 }

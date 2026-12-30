@@ -15,9 +15,10 @@ import { Chain, parseJsonAnswer } from "./ai/chain.js";
 import { emptyAiState, type AiState } from "./ai/index.js";
 import { parseTelegramPreview } from "./collectors/telegram.js";
 import { isAvoided, opaqueUrl, parseSensitive } from "./lib/sensitive.js";
-import { OWN_ID, enrich, ownQueueItems, readSocial, socialRefs, type OwnPost } from "./own-channel.js";
+import { OWN_ID, enrich, ownQueueItems, readSocial, settleSocial, socialQueue, socialRefs, type OwnPost, type PendingPost } from "./own-channel.js";
 import { updateQueue } from "./ai/queue.js";
-import { AI_QUEUE_PATH } from "./radar.js";
+import { AI_QUEUE_PATH, AI_UNFINISHED_PATH } from "./radar.js";
+import { appendFile } from "node:fs/promises";
 import { readJson, writeJsonSorted } from "./lib/store.js";
 import { AUDIT_LIST_PATH, AUDIT_PATH, auditDomain, extraHandles, listHandles, type AuditList, runAudit, sightings, summarize, type AuditDay, type AuditRow, type InspectorPost } from "./audit.js";
 
@@ -112,18 +113,26 @@ const res = await runAudit(posts, seen, classify);
 
 // own channel: only posts not handled before; X/Instagram links read without sign-in, then audited and queued
 type OwnSeen = Record<string, string>;
-let sealedPrev: { own_seen?: OwnSeen } = {};
-try { const l = (await readFile(join(dataDir, AUDIT_PATH), "utf8")).trim(); if (l) sealedPrev = unseal<{ own_seen?: OwnSeen }>(l, secret!); } catch { /* first run */ }
+let sealedPrev: { own_seen?: OwnSeen; own_pending?: PendingPost[] } = {};
+try { const l = (await readFile(join(dataDir, AUDIT_PATH), "utf8")).trim(); if (l) sealedPrev = unseal<{ own_seen?: OwnSeen; own_pending?: PendingPost[] }>(l, secret!); } catch { /* first run */ }
 const ownSeen: OwnSeen = { ...(sealedPrev.own_seen ?? {}) };
 const ownNew = ownAll.filter((p) => !ownSeen[p.url]);
-const refs = [...new Map(ownNew.flatMap((p) => socialRefs(p.text, p.links)).map((r) => [`${r.kind}:${r.id}`, r])).values()];
+// س-۱۴۶ (3-a): posts whose X/Instagram link was not read before wait here and are read first, oldest first
+const pendingPrev: PendingPost[] = (sealedPrev.own_pending ?? []).filter((p) => !ownNew.some((n) => n.url === p.url));
+const refs = socialQueue(pendingPrev, ownNew);
 const socialFetch = async (url: string) => {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 25_000);
   try { const r = await fetch(url, { signal: ctl.signal, headers: { "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36" } }); return { status: r.status, body: await r.text() }; }
   finally { clearTimeout(t); }
 };
 const social = refs.length ? await readSocial(refs, socialFetch, { pause: cfgAll.social_pause_ms ?? [2000, 9000], max: cfgAll.social_max ?? 60, sleep }) : { reads: [], stopped: null, x: 0, ig: 0 };
-const ownPosts = enrich(ownNew, social.reads);
+const settled = settleSocial([...pendingPrev, ...ownNew], social.reads, now.toISOString());
+// a waiting post older than keep_days is given up too (never sent to the gate empty)
+const tooOld = now.getTime() - cfgAll.keep_days * 86_400_000;
+const waiting = settled.waiting.filter((p) => Date.parse(p.at) >= tooOld);
+const givenUp = [...settled.given_up, ...settled.waiting.filter((p) => Date.parse(p.at) < tooOld)];
+const fromWaiting = settled.ready.filter((p) => pendingPrev.some((w) => w.url === p.url)).length;
+const ownPosts = enrich(settled.ready, social.reads);
 const ownRes = await runAudit(ownPosts.map((p) => ({ inspector: OWN_ID, ...p })), seen, classify);
 const hadPosts = new Set(ownRes.rows.filter((r) => r.had).map((r) => r.post));
 const toQueue = ownPosts.filter((p) => !hadPosts.has(p.url));
@@ -135,21 +144,28 @@ if (toQueue.length) {
   queued = q.queue.filter((i) => !before.has(i.id)).length;
   await writeJsonSorted(dataDir, AI_QUEUE_PATH, { items: q.queue } as Record<string, unknown>);
 }
+// a bare post whose link could not be read at all goes to the private «ناتمام» list, never to the gate
+if (givenUp.length && hasVaultKey(secret)) {
+  await mkdir(join(dataDir, "state/review"), { recursive: true });
+  await appendFile(join(dataDir, AI_UNFINISHED_PATH), seal({ at: now.toISOString(), label: "ناتمام", items: givenUp.map((p) => ({ item_id: ownQueueItems([p], now.toISOString())[0]!.id, source_id: OWN_ID, url: p.url, title: p.text.split("\n")[0]!.slice(0, 200), reason: "متن پست ایکس یا اینستاگرام خوانده نشد (س-۱۴۶)", at: now.toISOString() })) }, secret!) + "\n", "utf8");
+}
 for (const p of ownNew) ownSeen[p.url] = now.toISOString();
 const ownSum = own ? {
   posts: ownAll.length, new_posts: ownNew.length, offers: ownRes.rows.length, had: ownRes.rows.filter((r) => r.had).length, missed: ownRes.rows.filter((r) => !r.had).length,
   x_links: refs.filter((r) => r.kind === "x").length, x_read: social.x, ig_links: refs.filter((r) => r.kind === "ig").length, ig_read: social.ig, social_stopped: social.stopped, queued,
+  waiting: waiting.length, from_waiting: fromWaiting, given_up: givenUp.length,
 } : null;
 au.runs++;
 const sum: AuditDay = summarize(day, now.toISOString(), res.rows, posts.length, { bench: bench.size, extra: extra.length, own: !!own }, gemini, res.unclassified);
 
 // sealed detail (names, posts, sources) for the 31 December report; public status gets counts only
-type Sealed = { days: Record<string, { summary: AuditDay; rows: AuditRow[]; web: { read: number; stopped: string | null }; own?: { summary: typeof ownSum; rows: AuditRow[]; social_read?: string[] } }>; own_seen?: OwnSeen };
+type Sealed = { days: Record<string, { summary: AuditDay; rows: AuditRow[]; web: { read: number; stopped: string | null }; own?: { summary: typeof ownSum; rows: AuditRow[]; social_read?: string[] } }>; own_seen?: OwnSeen; own_pending?: PendingPost[] };
 let sealed: Sealed = { days: {} };
 try { const l = (await readFile(join(dataDir, AUDIT_PATH), "utf8")).trim(); if (l) sealed = unseal<Sealed>(l, secret!); } catch { /* first run */ }
 sealed.days[day] = { summary: sum, rows: res.rows, web: { read: webRead, stopped: webStopped || null }, ...(ownSum ? { own: { summary: ownSum, rows: ownRes.rows, social_read: social.reads.filter((r) => r.text).map((r) => `${r.ref.kind}:${r.ref.id}`) } } : {}) }; // س-۱۴۵: which X/Instagram links had their text read, for the scorecard
 const seenFrom = new Date(now.getTime() - cfgAll.keep_days * 86_400_000).toISOString();
 sealed.own_seen = Object.fromEntries(Object.entries(ownSeen).filter(([, t]) => t >= seenFrom));
+sealed.own_pending = waiting; // س-۱۴۶ (3-a)
 const keepFrom = tehranDay(new Date(now.getTime() - cfgAll.keep_days * 86_400_000));
 for (const k of Object.keys(sealed.days)) if (k < keepFrom) delete sealed.days[k];
 for (const k of Object.keys(auAll)) if (k < keepFrom) delete auAll[k];
@@ -161,4 +177,4 @@ const hist = Object.values(sealed.days).map((d) => ({ day: d.summary.day, offers
 st.audit = { ...sum, web_pages: webRead, web_stopped: webStopped || null, history: hist, own_channel: ownSum };
 await writeFile(statusPath, JSON.stringify(st, null, 2) + "\n", "utf8");
 console.log(`audit: inspectors bench ${bench.size} + own ${own ? "yes" : "no"} + extra ${extra.length}; posts ${posts.length}; offers ${sum.offers}; had ${sum.had} (late ${sum.late}); missed ${sum.missed} (no source ${sum.miss_reasons.no_source}, x only ${sum.miss_reasons.x_only}); coverage ${sum.coverage_pct ?? "-"}%; median lead ${sum.median_lead_h ?? "-"} h; gemini ${gemini} (day ${chain.requestsToday("gemini")}); unclassified ${sum.unclassified}; web pages ${webRead}${webStopped ? `, stopped: ${webStopped}` : ""}`);
-if (ownSum) console.log(`audit own channel (apart from coverage): posts ${ownSum.posts} (new ${ownSum.new_posts}); offers ${ownSum.offers}; had ${ownSum.had}; missed ${ownSum.missed}; x ${ownSum.x_read}/${ownSum.x_links}; instagram ${ownSum.ig_read}/${ownSum.ig_links}${ownSum.social_stopped ? ` (stopped: ${ownSum.social_stopped})` : ""}; queued ${ownSum.queued}`);
+if (ownSum) console.log(`audit own channel (apart from coverage): posts ${ownSum.posts} (new ${ownSum.new_posts}); offers ${ownSum.offers}; had ${ownSum.had}; missed ${ownSum.missed}; x ${ownSum.x_read}/${ownSum.x_links}; instagram ${ownSum.ig_read}/${ownSum.ig_links}${ownSum.social_stopped ? ` (stopped: ${ownSum.social_stopped})` : ""}; queued ${ownSum.queued}; waiting ${ownSum.waiting} (from waiting ${ownSum.from_waiting}, given up ${ownSum.given_up})`);

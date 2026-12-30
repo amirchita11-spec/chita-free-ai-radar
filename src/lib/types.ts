@@ -70,6 +70,8 @@ export interface SourceConfig {
   exclude_from_bypass_ratio?: boolean; // D-069: needs-proxy source kept out of the 70% denominator, still retried weekly
   watch_instability?: boolean; // D-058: >half failed runs in 24 h → needs_bypass
   relay_hub?: boolean; // group ج: items flagged so relay stations only reach the warning section (D-022)
+  /** س-۱۴۶ (3-c): a mixed forum or deal site (relay posts beside ordinary offers): each post is judged on its own (flag relay_forum), never all marked relay */
+  relay_scope?: "per_post";
   provider?: string; // group و: the company the official page belongs to
   max_items?: number;
   link_patterns?: string[]; // web_list: regexes on absolute URL, or "external"

@@ -212,3 +212,11 @@ export function hasConcreteThing(quote: string): boolean {
   const q = norm(quote);
   return /\d/.test(q) || /\b(?:api\s*key|key|ключ|model|модел|[a-z]+-?\d+(?:\.\d+)?[a-z-]*)\b|密钥|模型|کلید|مدل/i.test(q);
 }
+
+/** س-۱۴۶ (3-c): words that mark a post as an unofficial relay station (API resold or passed through by a third party). */
+export const RELAY_TEXT = /中转|公益站|公益\s*(?:api|接口)|new-?api|one-?api|api\s*站|号池|反代|分发站|镜像站|relay\s*station|api\s*relay|reverse\s*proxy|proxy\s*api|ایستگاه\s*واسط|واسط\s*api/i;
+/** Relay label: a relay directory (relay_hub) always; a mixed forum (relay_forum) only when the AI or the post's own words say relay. */
+export function isRelayItem(flags: string[], text: string, aiSays: boolean): boolean {
+  if (flags.includes("relay_hub")) return true;
+  return aiSays || (flags.includes("relay_forum") && RELAY_TEXT.test(text));
+}

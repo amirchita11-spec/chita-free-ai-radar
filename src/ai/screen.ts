@@ -1,6 +1,6 @@
 // Screening (SPEC §9 stage 1): each item → free | trial | irrelevant, plus safety flags. Batched.
 import { type Chain, parseJsonAnswer } from "./chain.js";
-import { fencePost, hasConcreteThing, preDrop, quoteInSource, type DropReason } from "./safety.js";
+import { fencePost, hasConcreteThing, isRelayItem, preDrop, quoteInSource, type DropReason } from "./safety.js";
 import type { AiItem } from "./types.js";
 import { focusExcerpt } from "./screen-context.js";
 
@@ -11,7 +11,7 @@ export interface ScreenOut {
   fake_card: boolean;
   gmail_2fa: boolean;
   multi_account: boolean;
-  relay_station: boolean; // rule 4: an unofficial relay / reseller station (also set for every group ج item)
+  relay_station: boolean; // rule 4: an unofficial relay / reseller station (every relay directory item; a mixed forum post only when the AI or its words say relay, س-۱۴۶)
   evidence: string | null;
   drop: DropReason | null; // set when either layer says fake card or Gmail password / 2FA (or forged documents)
   /** S-099 (rules 7 and 11, AI layer): a plan only for some countries; a shared API key and what kind. */
@@ -44,7 +44,8 @@ Extra flags (rules 7 and 11):
 regional = the free plan is only for some countries or regions (e.g. "only in India", "US only", "available in 30 countries"); a worldwide offer is false;
 forged_docs = tells people to use a fake or generated student card, .edu address, ID, address or phone number to qualify (this is NOT a normal student plan);
 shared_key = "leaked" when the post spreads someone else's API key (found on GitHub, "still works"), "donated" when the key's OWNER announces they share their own key with a limit or an end, "unsure" when a key is shared and you cannot tell which, "none" when no API key is shared in the post.
-Add them to each object: "regional":false,"forged_docs":false,"shared_key":"none".`;
+Add them to each object: "regional":false,"forged_docs":false,"shared_key":"none".
+relay_station (S-146): a forum post that only shares an official offer (a company's own trial, plan, credits or student pack, or a phone carrier bundling an official plan such as a regional Google AI Pro offer) is NOT a relay station; a country-only plan is regional, not relay.`;
 export const SCREEN_SYSTEM = SCREEN_SYSTEM_RUN5 + SCREEN_RULES_7_11;
 
 export function screenPrompt(items: AiItem[]): string {
@@ -64,7 +65,7 @@ export function finishScreen(item: AiItem, r: RawScreen | undefined): ScreenOut 
   const sk = r?.shared_key;
   const shared_key: ScreenOut["shared_key"] = sk === "leaked" || sk === "donated" || sk === "unsure" ? sk : "none";
   const ev = typeof r?.evidence === "string" ? r.evidence : null;
-  const out: ScreenOut = { id: item.id, label, fake_card: fake, gmail_2fa: gmail, multi_account: r?.multi_account === true, relay_station: r?.relay_station === true || item.flags.includes("relay_hub"), evidence: ev, drop: fake ? "fake_card" : gmail ? "gmail_2fa" : forged ? "forged_docs" : null, regional: r?.regional === true, shared_key, reason: "" };
+  const out: ScreenOut = { id: item.id, label, fake_card: fake, gmail_2fa: gmail, multi_account: r?.multi_account === true, relay_station: isRelayItem(item.flags, text, r?.relay_station === true) /* س-۱۴۶ (3-c) */, evidence: ev, drop: fake ? "fake_card" : gmail ? "gmail_2fa" : forged ? "forged_docs" : null, regional: r?.regional === true, shared_key, reason: "" };
   if (!r) { out.reason = "no screening answer for this item"; return out; }
   if (out.drop) { out.reason = `dropped: ${out.drop}${kw === out.drop ? " (keyword layer)" : " (AI layer)"}`; return out; }
   if (label !== "irrelevant") {

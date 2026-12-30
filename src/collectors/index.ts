@@ -538,7 +538,7 @@ export async function collectAll(cfg: SourcesFile, net: Net, opts: CollectOption
         id, key: opaque ? shownUrl : key, source_id: src.id, source_group: src.group, url: shownUrl, title: scrub(mask(title0), sens), text: scrub(text0, sens),
         published_at: d.published_at, collected_at: iso, links, event_id: d.event_id ?? null, event_kind: d.event_kind ?? null,
         provider, official_key: ok, group_key,
-        flags: [...new Set([...(src.relay_hub ? ["relay_hub"] : []), ...(d.flags ?? [])])],
+        flags: [...new Set([...(src.relay_hub ? [src.relay_scope === "per_post" ? "relay_forum" : "relay_hub"] : []), ...(d.flags ?? [])])], // س-۱۴۶ (3-c)
       });
       st.last_new++; g.new++;
       if (group_key) {

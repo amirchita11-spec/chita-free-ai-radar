@@ -139,7 +139,7 @@ export function finishExtract(item: AiItem, s: ScreenOut, r0: RawExtract, ctx: E
   const rawSteps = Array.isArray(r.steps_fa) ? (r.steps_fa as unknown[]).filter((x): x is string => typeof x === "string") : [];
   const st = safeSteps(rawSteps.slice(0, 8));
   const domains = Array.isArray(r.domains) ? [...new Set((r.domains as unknown[]).filter((d): d is Domain => DOMS.includes(d as Domain)))] : [];
-  const relay = item.flags.includes("relay_hub") || s.relay_station;
+  const relay = item.flags.includes("relay_hub") || s.relay_station; // س-۱۴۶: s.relay_station already weighs relay_forum per post
   // S-091 (reviewer): a relay station is shown only in the warning section and its final category is conditional.
   const finalCategory: Category | "unknown" = relay ? "temporary_or_conditional" : category;
   const title = lat(r.title_fa) ?? prov;

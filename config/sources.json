@@ -332,7 +332,8 @@
       "weight": 3,
       "enabled": true,
       "needs_bypass": false,
-      "relay_hub": true
+      "relay_hub": true,
+      "relay_scope": "per_post"
     },
     {
       "id": "jim-v2ex",
@@ -343,7 +344,8 @@
       "weight": 3,
       "enabled": true,
       "needs_bypass": false,
-      "relay_hub": true
+      "relay_hub": true,
+      "relay_scope": "per_post"
     },
     {
       "id": "jim-nodeloc",
@@ -354,7 +356,8 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "relay_hub": true
+      "relay_hub": true,
+      "relay_scope": "per_post"
     },
     {
       "id": "jim-mozhenzhen",
@@ -3819,7 +3822,8 @@
       "trial": true,
       "trial_since": "2026-12-19",
       "lead_only": true,
-      "hunt": true
+      "hunt": true,
+      "relay_scope": "per_post"
     },
     {
       "id": "vav-amd-rocm-blog",
@@ -3918,7 +3922,8 @@
       "link_patterns": [
         "^https://aiyangmaozhan\\.com/offer/[^/?#]+$"
       ],
-      "added": "س-۱۲۱: gathers posts from official and community accounts (2026-12-24)"
+      "added": "س-۱۲۱: gathers posts from official and community accounts (2026-12-24)",
+      "relay_scope": "per_post"
     },
     {
       "id": "off-feed-google-gemini-blog",
