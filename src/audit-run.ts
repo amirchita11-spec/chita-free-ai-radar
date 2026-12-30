@@ -19,6 +19,8 @@ import { OWN_ID, enrich, ownQueueItems, readSocial, settleSocial, socialQueue, s
 import { updateQueue } from "./ai/queue.js";
 import { AI_QUEUE_PATH, AI_UNFINISHED_PATH } from "./radar.js";
 import { appendFile } from "node:fs/promises";
+import { fullSensitive } from "./leakcheck.js";
+import { leaksSensitive, scrub } from "./lib/sensitive.js";
 import { readJson, writeJsonSorted } from "./lib/store.js";
 import { AUDIT_LIST_PATH, AUDIT_PATH, auditDomain, extraHandles, listHandles, type AuditList, runAudit, sightings, summarize, type AuditDay, type AuditRow, type InspectorPost } from "./audit.js";
 
@@ -135,7 +137,17 @@ const fromWaiting = settled.ready.filter((p) => pendingPrev.some((w) => w.url ==
 const ownPosts = enrich(settled.ready, social.reads);
 const ownRes = await runAudit(ownPosts.map((p) => ({ inspector: OWN_ID, ...p })), seen, classify);
 const hadPosts = new Set(ownRes.rows.filter((r) => r.had).map((r) => r.post));
-const toQueue = ownPosts.filter((p) => !hadPosts.has(p.url));
+// س-۱۴۶ fix: the 30 Dec audit wrote a guarded name (from a post's text) into the public queue and the leak test
+// refused the whole commit. Posts are cleaned first; a post that links an avoid-list address is not queued.
+const guard = await fullSensitive(dataDir, secret, undefined); // the publishing channel is never given to the audit (س-۱۳۹)
+let guardedOut = 0;
+const toQueue = ownPosts.filter((p) => !hadPosts.has(p.url)).flatMap((p) => {
+  const urls = [...p.links, ...(p.text.match(/https?:\/\/[^\s"'<>)\]]+|(?:t\.me|github\.com)\/[^\s"'<>)\]]+/g) ?? [])];
+  if (urls.some((u) => isAvoided(u, guard))) { guardedOut++; return []; }
+  const c = { ...p, text: scrub(p.text, guard), links: p.links.filter((l) => !leaksSensitive(l, guard)) };
+  if (leaksSensitive(`${c.text}\n${c.links.join("\n")}`, guard)) { guardedOut++; return []; }
+  return [c];
+});
 let queued = 0;
 if (toQueue.length) {
   const prevQ = await readJson<{ items: import("./ai/types.js").AiItem[] }>(dataDir, AI_QUEUE_PATH, { items: [] });
@@ -153,7 +165,7 @@ for (const p of ownNew) ownSeen[p.url] = now.toISOString();
 const ownSum = own ? {
   posts: ownAll.length, new_posts: ownNew.length, offers: ownRes.rows.length, had: ownRes.rows.filter((r) => r.had).length, missed: ownRes.rows.filter((r) => !r.had).length,
   x_links: refs.filter((r) => r.kind === "x").length, x_read: social.x, ig_links: refs.filter((r) => r.kind === "ig").length, ig_read: social.ig, social_stopped: social.stopped, queued,
-  waiting: waiting.length, from_waiting: fromWaiting, given_up: givenUp.length,
+  waiting: waiting.length, from_waiting: fromWaiting, given_up: givenUp.length, guarded_out: guardedOut,
 } : null;
 au.runs++;
 const sum: AuditDay = summarize(day, now.toISOString(), res.rows, posts.length, { bench: bench.size, extra: extra.length, own: !!own }, gemini, res.unclassified);

@@ -11,11 +11,12 @@
   "keep_days": 14,
   "own_channel": true,
   "_note_own": "س-۱۴۲ (manager 2026-12-28 00:01): the manager's own offers channel (name only in the sealed inspector list) is read daily: its own line in the report, never in the inspectors' coverage; it is an alarm (queue item, official page required), never evidence. Its X and Instagram links are read without sign-in, 2–9 s apart, stopping at the first limit or challenge. Replaces the old channel.",
-  "own_window_hours": 26,
-  "own_pages": 5,
+  "own_window_hours": 50,
+  "own_pages": 8,
   "social_pause_ms": [
     2000,
     9000
   ],
-  "social_max": 60
+  "social_max": 60,
+  "_note_s146": "س-۱۴۶: the manager's channel is read over 50 hours (8 pages) so one failed day loses nothing (posts already handled are skipped by own_seen). X/Instagram links not read wait in own_pending and are read first the next days (cap social_max stays 60)."
 }

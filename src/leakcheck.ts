@@ -32,19 +32,22 @@ export function auditNames(secret: string | undefined, channel: string | undefin
   return [...extraHandles(secret), ...(own ? [own] : [])].filter((n) => n.length >= 4);
 }
 
+/** س-۱۴۶: the full guarded list (sensitive names, inspector channels, sealed inspector list, bridge names), used by
+ * the data leak test and by the audit before it writes the manager's channel posts to the public queue. */
+export async function fullSensitive(dir: string, secret: string | undefined, channel: string | undefined): Promise<Sensitive> {
+  const s0 = parseSensitive(secret);
+  let listed: string[] = [];
+  if (hasVaultKey(secret)) {
+    try { const l = listHandles(unseal<AuditList>((await readFile(join(dir, AUDIT_LIST_PATH), "utf8")).trim(), secret)); listed = [...(l.own ? [l.own] : []), ...l.channels]; } catch { /* no list */ }
+  }
+  let bridges: string[] = [];
+  try { bridges = bridgeNames(await loadBridgeList(secret)); } catch { /* no list */ }
+  return { ...s0, names: [...s0.names, ...auditNames(secret, channel), ...listed, ...bridges] };
+}
+
 if (process.argv[1]?.endsWith("leakcheck.js")) {
   const dir = process.argv[2] ?? "data-branch";
-  const s0 = parseSensitive(process.env.RADAR_SENSITIVE);
-  // س-۱۳۲: the audit's inspector channels (secret "audit_channels" and the manager's own channel) are guarded too
-  // س-۱۳۳: and the names in the sealed inspector list
-  let listed: string[] = [];
-  if (hasVaultKey(process.env.RADAR_SENSITIVE)) {
-    try { const l = listHandles(unseal<AuditList>((await readFile(join(dir, AUDIT_LIST_PATH), "utf8")).trim(), process.env.RADAR_SENSITIVE)); listed = [...(l.own ? [l.own] : []), ...l.channels]; } catch { /* no list */ }
-  }
-  // س-۱۳۴: and the unofficial bridges' names from the sealed bridge list
-  let bridges: string[] = [];
-  try { bridges = bridgeNames(await loadBridgeList(process.env.RADAR_SENSITIVE)); } catch { /* no list */ }
-  const s: Sensitive = { ...s0, names: [...s0.names, ...auditNames(process.env.RADAR_SENSITIVE, process.env.TELEGRAM_CHANNEL_ID), ...listed, ...bridges] };
+  const s = await fullSensitive(dir, process.env.RADAR_SENSITIVE, process.env.TELEGRAM_CHANNEL_ID);
   if (!s.names.length) { console.log("data leak check: RADAR_SENSITIVE not set, skipped"); process.exit(0); }
   const r = await scanDir(dir, s);
   console.log(`data leak check: files ${r.files} hits ${r.hits.length}${r.hits.length ? ` (${r.hits.join(", ")})` : ""}`);
