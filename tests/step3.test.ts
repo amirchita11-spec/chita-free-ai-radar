@@ -85,13 +85,13 @@ test("S-098: rule samples — multi-account, regional plan, leaked key, donated 
   // leaked key → warning, no link, no key, no name of who spread it
   const leakedText = mask("Found this key on GitHub, still works: sk-abcdefghijklmnopqrstuvwxyz123456");
   const leaked = applyCardRules(cand({ provider: "OpenAI" }), { title: "", text: leakedText, url: "https://t.me/someone/1" }, false);
-  assert.ok(leaked.card && leaked.card.section === "warning" && leaked.card.link === null);
-  assert.ok(!/sk-abcd/.test(cardText(leaked.card!)) && /OpenAI/.test(cardText(leaked.card!)));
+  // س-۱۴۷: held for manual review while HOLD_KEY_CARDS is on (both layers agree, still no card)
+  assert.ok(!leaked.card && /held for manual review/.test((leaked as { reason: string }).reason) && /\(leaked\)/.test((leaked as { reason: string }).reason));
   // donated key → label «اهدایی», the owner's announcement link, never the key
   const donatedText = mask("I'm sharing my API key for the community: sk-zyxwvutsrqponmlkjihgfedcba654321, limit 100 requests per day until Friday");
   const donated = applyCardRules(cand({}), { title: "", text: donatedText, url: "https://owner.example.com/announce" }, false);
-  assert.ok(donated.card && donated.card.labels.includes(DONATED_LABEL_FA) && donated.card.link === "https://owner.example.com/announce");
-  assert.ok(!/sk-zyxw/.test(cardText(donated.card!)));
+  assert.ok(!donated.card && /\(donated\)/.test((donated as { reason: string }).reason));
+  void DONATED_LABEL_FA;
   // suspicious: a key with no sign of leak or donation → no card
   const sus = applyCardRules(cand({}), { title: "", text: mask("api key: sk-qwertyuiopasdfghjklzxcvbnm987654 enjoy"), url: "https://t.me/x/2" }, false);
   assert.equal(sus.card, null);
@@ -135,4 +135,16 @@ test("S-098: the public repository holds no name or address from the sensitive g
     for (const l of lists) if (l !== sens) assert.ok(!leaksSensitive(t, l), `${f} holds a sensitive name`);
   }
   if (!real.names.length) console.log("RADAR_SENSITIVE not set: the real-name check runs in CI only");
+});
+
+test("S-147: code layer — Base64 key masked, Chinese/Russian donation and leak words, Base64 key is a key post", async () => {
+  const { extraRules } = await import("../src/output/rules.js");
+  const b64 = mask("gpt2.6 生图2000次 https://x.example/v1 base64 key:c2stZmFrZTAwMDBmYWtlMDAwMGZha2UwMDAwZmFrZTAwMDBmYWtl");
+  assert.ok(/c2st…\[masked\]/.test(b64) && !/c2stNmJm/.test(b64));
+  assert.equal(extraRules(b64).key, "suspicious");
+  assert.equal(extraRules(mask("放一个公共 Key 给大家免费体验，总额度 $2000，用完即止 sk-abcdefghijklmnopqrstuvwxyz12")).key, "donated");
+  assert.equal(extraRules(mask("Ключ утёк, ещё работает: sk-abcdefghijklmnopqrstuvwxyz12")).key, "leaked");
+  assert.equal(extraRules(mask("user@mail.example Passw0rd!x shared account")).key, "suspicious");
+  assert.ok(/Pa…\[masked\]/.test(mask("user@mail.example Passw0rd!x")));
+  assert.equal(mask("contact me@x.com today https://github.com/foo/barbazquxquux"), "contact me@x.com today https://github.com/foo/barbazquxquux");
 });

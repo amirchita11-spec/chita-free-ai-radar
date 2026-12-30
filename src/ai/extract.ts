@@ -179,7 +179,7 @@ export function finishExtract(item: AiItem, s: ScreenOut, r0: RawExtract, ctx: E
       what_you_get_fa: intlCardWording(what), expires_at: exr2.date, ...(exr2.unknown ? { expiry_unknown: true } : {}), posted_at, ...(ref.changed && ref.url ? { referral_replaced: true } : {}), conditions_fa: conds.map(intlCardWording), activity_rule_fa: activity, needs_vpn, phone, phone_country: null, card_needed, steps_fa: st.steps,
       status: "unverified", warning_level: relay ? "unofficial" : "none", warning_text_fa: relay ? RELAY_WARNING_FA : null, section: relay ? "warning" : "main",
       screen_label: s.label === "trial" ? "trial" : "free", multi_account_converted: multi || st.removed_multi > 0,
-      ai_rules: { regional: s.regional === true, shared_key: s.shared_key ?? "none" },
+      ai_rules: { regional: s.regional === true, shared_key: s.shared_key ?? "none", ...(s.key_why ? { key_why: s.key_why } : {}) },
       kind: kind2, access, key_info, requirements: rq.req, badge: computeBadge(rq.req, needs_vpn), guide_fa: [], terms_url: null, terms_read: false, tested: false,
       evidence: ev, sources: [item.source_id], first_seen: item.collected_at, last_verified: null, ai: { screen: "", extract: "" },
       ...(numbersRemoved ? { numbers_removed: numbersRemoved } : {}),

@@ -35,12 +35,20 @@ const REGIONAL: RegExp[] = [
   /только\s+(?:для|в)\s+(?:США|Индии|Индонезии|Бразилии|некоторых\s+стран)/i,
 ];
 // Rule 11: donated key = the owner announces it, with a limit and a time.
+// س-۱۴۷ (manager 2026-12-30 17:53, item 1-b): the code layer never agreed with the AI layer. Causes found on the 41 cards:
+// (1) keys written in Base64 were never masked, so the code saw no key (fixed in mask.ts); (2) the leak words used \b,
+// which never matches next to Chinese, Russian or Persian letters; (3) the donation words knew almost none of the
+// forum phrasing (送/分享/公益/公开/用完即止/蹬完为止, дарю/делюсь). Fixed here; card behaviour is NOT changed: every
+// key post is held for manual review (cards.ts) until the manager decides after the review.
 const DONATION: RegExp[] = [
   /\b(?:i'?m|we'?re|i\s+am)\s+(?:sharing|giving\s+away|donating)\s+(?:my|our|a)\s+(?:api\s+)?keys?\b/i,
-  /\b(?:public|shared|donated|community)\s+(?:api\s+)?key\b[^.\n]{0,60}\b(?:limit|quota|until|expires?|per\s+day|rpm)\b/i,
-  /(?:公益|捐赠|分享)[^。\n]{0,6}(?:key|密钥|令牌)/i,
+  /\b(?:public|shared|donated|community|free)\s+(?:api\s+)?keys?\b[^.\n]{0,60}\b(?:limit|quota|until|expires?|per\s+day|rpm|concurren\w*)\b/i,
+  /(?:公益|捐赠|分享|送|放|公开|白送|福利)[^。\n]{0,12}(?:key|Key|KEY|密钥|令牌|子key|额度|token)/i,
+  /(?:用完即止|蹬完为止|用完就下|随时拉闸|起床后会关闭|过期时间|后天到期|低峰期福利|[0-9一二三四五六七八九十]+\s*并发|并发\s*[0-9一二三四五六七八九十]|送(?:一个|点|个|给)|分享(?:一个|一些|个))/,
+  /(?:дарю|раздаю|делюсь|бесплатн\w*)[^.\n]{0,30}(?:ключ|key|токен)/i,
   /(?:کلید|api\s*key)[^.\n]{0,20}(?:اهدایی|رایگان\s+برای\s+همه)/i,
 ];
+const LEAK = /(?:^|[^A-Za-z])(?:leak(?:ed)?|found\s+(?:in|on)\s+github|still\s+works?)(?![A-Za-z])|خودت\s+امتحان|هنوز\s+کار|泄露|还能用|утек|утёк|ещё\s+работает|еще\s+работает/i;
 const MASKED_KEY = /…\[masked\]/;
 
 export type KeyKind = "leaked" | "donated" | "suspicious" | null;
@@ -53,9 +61,10 @@ export function extraRules(text: string): ExtraRules {
   let key: KeyKind = null;
   const hasKey = MASKED_KEY.test(text);
   const donation = DONATION.some((re) => re.test(text));
-  if (hasKey && donation) key = "donated";
-  else if (hasKey) key = /\b(?:leak|leaked|found\s+(?:in|on)\s+github|still\s+works?|خودت\s+امتحان|هنوز\s+کار|泄露|还能用|утек|утёк|ещё\s+работает)\b/i.test(text) ? "leaked" : "suspicious";
-  else if (donation) key = "suspicious"; // a donation claim without the key or the owner's own announcement: no card
+  if (hasKey && LEAK.test(text)) key = "leaked";
+  else if (hasKey && donation) key = "donated";
+  else if (hasKey) key = "suspicious";
+  else if (donation) key = "suspicious"; // a donation claim without the key in the text (key on a linked page): no card
   return { forged_docs: forged, regional, key };
 }
 

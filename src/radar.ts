@@ -21,7 +21,9 @@ import { prepareBacklog, toAiItem, updateQueue } from "./ai/queue.js";
 import type { AiItem, Candidate } from "./ai/types.js";
 import { hostOf, isPublicUrl } from "./lib/url.js";
 import { appendHuntInbox, huntAvoid } from "./hunt/index.js";
-import { applyCardRules, cardText } from "./output/cards.js";
+import { applyCardRules, cardText, combineRules } from "./output/cards.js";
+import { extraRules } from "./output/rules.js";
+import { mask } from "./lib/mask.js";
 import { guardReason, type GuardReason } from "./output/review.js";
 import { hasVaultKey, seal, unseal } from "./lib/vault.js";
 import { LEAD_PATH, leadReport, loadBenchmark, readRaw, sourceLatency } from "./lead.js";
@@ -43,6 +45,22 @@ export const AI_UNFINISHED_PATH = "state/review/ai-unfinished.enc";
 export const AI_FILTERED_PATH = "state/review/ai-filtered.enc";
 /** س-۱۱۷ fix 3: the AI answered but gave no quote for what you get, even after one more ask; sealed, one line per run */
 export const AI_NO_EVIDENCE_PATH = "state/review/ai-no-evidence.enc";
+/** س-۱۴۷ (manager 2026-12-30 17:53, item 1): every shared-key post (either layer) goes here, sealed, for manual review. */
+export const KEYS_REVIEW_PATH = "state/review/keys-review.enc";
+
+/** س-۱۴۷: the shared-key posts of one run, with both layers' verdicts; the post text masked again with today's mask. */
+export function keyReviewRows(cands: Candidate[], itemById: Map<string, AiItem>): { item_id: string; source_id: string | null; url: string | null; provider: string; title_fa: string; ai_shared_key: string; ai_key_why: string | null; ai_evidence: unknown; code_key: string; combined: string | null; post_text: string }[] {
+  const out: ReturnType<typeof keyReviewRows> = [];
+  for (const c of cands) {
+    const it = itemById.get(c.item_id);
+    const text = mask(`${it?.title ?? ""}\n${it?.text ?? ""}`);
+    const code = extraRules(text);
+    const ai = c.ai_rules?.shared_key ?? "none";
+    if (ai === "none" && !code.key) continue;
+    out.push({ item_id: c.item_id, source_id: it?.source_id ?? null, url: it?.url ?? null, provider: c.provider, title_fa: c.title_fa, ai_shared_key: ai, ai_key_why: c.ai_rules?.key_why ?? null, ai_evidence: c.evidence ?? null, code_key: code.key ?? "none", combined: combineRules(code, c.ai_rules).key, post_text: text });
+  }
+  return out;
+}
 /** س-۱۴۶ (3-b): sealed quarantine list — every post a layer would drop, whole text (keys masked), source, reason; kept QUARANTINE_DAYS */
 export const AI_QUARANTINE_PATH = "state/review/quarantine.enc";
 /** س-۱۲۰ fix 4: our own manual test results (one sealed line per result, added by the builder on the manager's word) */
@@ -323,6 +341,7 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
           if (toReview.length) { await appendFile(file, seal({ at, review_only: reviewOnly, cards: toReview }, secret) + "\n", "utf8"); stored = true; }
           if (res.unfinished.length) await appendFile(join(o.dataDir, AI_UNFINISHED_PATH), seal({ at, label: UNFINISHED_FA, items: res.unfinished }, secret) + "\n", "utf8");
           if (res.review.length) await appendFile(join(o.dataDir, AI_NO_EVIDENCE_PATH), seal({ at, label: "بررسی", items: res.review }, secret) + "\n", "utf8");
+          { const kr = keyReviewRows(res.candidates, itemById); if (kr.length) await appendFile(join(o.dataDir, KEYS_REVIEW_PATH), seal({ at, label: "بررسی دستی کلید", items: kr }, secret) + "\n", "utf8"); }
           await keepQuarantine(o.dataDir, res.quarantine, secret, start);
           index.relabelAll(start);
           // س-۱۳۴ (answer 95): a bridge whose claim the official page did not confirm switches itself off (named in the next report)

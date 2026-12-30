@@ -9,7 +9,7 @@ const active = async (wf) => { let n = 0; for (const s of ["in_progress", "queue
 const mode = process.argv[2];
 if (mode === "hourly") {
   let busy = false;
-  try { for (const wf of ["radar.yml", "rework.yml", "scout.yml", "keepalive.yml"]) if (await active(wf)) { busy = true; break; } } catch (e) { console.log(`check failed (${e.message}); skipping to be safe`); busy = true; }
+  try { for (const wf of ["radar.yml", "rework.yml", "scout.yml", "keepalive.yml", "rescreen.yml"]) if (await active(wf)) { busy = true; break; } } catch (e) { console.log(`check failed (${e.message}); skipping to be safe`); busy = true; }
   console.log(`busy=${busy}`);
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `busy=${busy}\n`);
 } else if (mode === "wait-hot") {

@@ -1,0 +1,41 @@
+name: rescreen-relay
+# س-۱۴۷ (manager 2026-12-30 17:53, item 2): the stored «ایستگاه غیررسمی» cards screened again, a few a day, in quiet
+# hours (02:10 and 04:10 Tehran), only from the free Gemini room above the hourly stop (own lane, 40 a Gemini day,
+# never counted in the hourly 360). First 429/503 stops it for the day. Output only sealed; the log shows counts only.
+on:
+  schedule:
+    - cron: "40 22 * * *"
+    - cron: "40 0 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: radar-data
+  cancel-in-progress: false
+jobs:
+  rescreen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Wait for a running hot pass (س-۱۲۲)
+        run: node scripts/busy.mjs wait-hot
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: scripts/data-branch.sh checkout
+      - run: node dist/src/rescreen.js
+        env:
+          RADAR_DATA_DIR: data-branch
+          RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - if: always()
+        run: scripts/data-branch.sh commit "rescreen relay run ${{ github.run_id }}"
+        env:
+          RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}

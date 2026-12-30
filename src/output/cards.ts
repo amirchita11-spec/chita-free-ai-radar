@@ -9,6 +9,9 @@ import { AGENTROUTER_TEXT_FA, AGENTROUTER_URL, DONATED_LABEL_FA, DONATED_WARNING
 import type { AiItem } from "../ai/types.js";
 import { dedupeLines, intlCardWording } from "../ai/details.js";
 
+/** س-۱۴۷: true until the manager approves the key rule after the manual review. */
+export const HOLD_KEY_CARDS = true;
+
 export interface CardView { section: "main" | "warning"; labels: string[]; title: string; body: string[]; link: string | null }
 export type RuleOutcome = { card: CardView } | { card: null; reason: string };
 
@@ -17,6 +20,9 @@ export function applyCardRules(c: Candidate, item: Pick<AiItem, "text" | "title"
   const x = combineRules(extraRules(`${item.title}\n${item.text}`), c.ai_rules);
   if (x.forged_docs) return { card: null, reason: "forged documents (rule 7 border → rule 1): removed" };
   if (x.key === "suspicious") return { card: null, reason: "shared key, not sure whether leaked or donated (rule 11): no card" };
+  // س-۱۴۷ (manager 2026-12-30 17:53, item 1): until the manual review of the shared-key posts is decided, no key post
+  // becomes a card, even when both layers agree; every one goes to the sealed manual key list (radar.ts).
+  if (x.key && HOLD_KEY_CARDS) return { card: null, reason: `shared key (${x.key}), held for manual review (س-۱۴۷): no card` };
   if (x.key === "leaked") {
     return { card: { section: "warning", labels: ["هشدار"], title: `کلید پخش‌شده‌ی ${c.provider}`, body: [LEAKED_KEY_TEMPLATE_FA.replace("{service}", c.provider)], link: null } };
   }
