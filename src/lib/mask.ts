@@ -39,3 +39,20 @@ export function mask(text: string): string {
 
 /** س-۱۴۷: true when a text still holds something mask() would hide. */
 export function holdsKey(text: string): boolean { return mask(text) !== text; }
+
+/** س-۱۴۸ (manager 2026-12-31, item 1-f): the key gate for source code and config. The generic "secret = …" pattern is
+ * skipped when its value is a program name (process.env.X, a.b.c), so code that only reads a secret by name passes. */
+export function keysInCode(text: string): string[] {
+  const hits: string[] = [];
+  const generic = PATTERNS[PATTERNS.length - 2]!;
+  for (const re of PATTERNS) {
+    re.lastIndex = 0;
+    for (const m of text.matchAll(new RegExp(re.source, re.flags.includes("g") ? re.flags : re.flags + "g"))) {
+      if (re === generic && /[:=]\s*["']?(?:process\.env|[A-Za-z_$][\w$]*\.[\w$.]+|[A-Za-z_$][\w$]*\()/.test(m[0])) continue;
+      if (re === generic && /^[A-Za-z_$][\w$]*$/.test(m[0].replace(/^.*[:=]\s*["']?/, "")) && !/\d/.test(m[0].replace(/^.*[:=]/, ""))) continue;
+      hits.push(m[0]);
+    }
+  }
+  for (const m of text.matchAll(B64)) if (decodes(m[0])) hits.push(m[0]);
+  return hits;
+}

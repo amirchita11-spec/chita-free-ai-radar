@@ -140,11 +140,26 @@ test("S-098: the public repository holds no name or address from the sensitive g
 test("S-147: code layer — Base64 key masked, Chinese/Russian donation and leak words, Base64 key is a key post", async () => {
   const { extraRules } = await import("../src/output/rules.js");
   const b64 = mask("gpt2.6 生图2000次 https://x.example/v1 base64 key:c2stZmFrZTAwMDBmYWtlMDAwMGZha2UwMDAwZmFrZTAwMDBmYWtl");
-  assert.ok(/c2st…\[masked\]/.test(b64) && !/c2stNmJm/.test(b64));
+  assert.ok(/c2st…\[masked\]/.test(b64) && !/c2stZmFr/.test(b64));
   assert.equal(extraRules(b64).key, "suspicious");
   assert.equal(extraRules(mask("放一个公共 Key 给大家免费体验，总额度 $2000，用完即止 sk-abcdefghijklmnopqrstuvwxyz12")).key, "donated");
   assert.equal(extraRules(mask("Ключ утёк, ещё работает: sk-abcdefghijklmnopqrstuvwxyz12")).key, "leaked");
   assert.equal(extraRules(mask("user@mail.example Passw0rd!x shared account")).key, "suspicious");
   assert.ok(/Pa…\[masked\]/.test(mask("user@mail.example Passw0rd!x")));
   assert.equal(mask("contact me@x.com today https://github.com/foo/barbazquxquux"), "contact me@x.com today https://github.com/foo/barbazquxquux");
+});
+
+test("S-148: key gate — code reading a secret by name passes; a real key or a Base64 key in code fails; data files are masked in place", async () => {
+  const { keysInCode } = await import("../src/lib/mask.js");
+  assert.equal(keysInCode("const secret = process.env.RADAR_SENSITIVE;\nconst token = cfg.telegram.token;").length, 0);
+  assert.equal(keysInCode('const k = "sk-abcdefghijklmnopqrstuvwxyz123456";').length, 1);
+  assert.equal(keysInCode("key: c2stZmFrZTAwMDBmYWtlMDAwMGZha2UwMDAwZmFrZTAwMDBmYWtl").length, 1);
+  const { mkdtemp, writeFile, readFile } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os"); const { join } = await import("node:path");
+  const d = await mkdtemp(join(tmpdir(), "kg-"));
+  await writeFile(join(d, "a.jsonl"), JSON.stringify({ id: "x", text: "base64 key: c2stZmFrZTAwMDBmYWtlMDAwMGZha2UwMDAwZmFrZTAwMDBmYWtl" }) + "\n");
+  const { keyGate } = await import("../src/leakcheck.js");
+  const r = await keyGate(d);
+  assert.equal(r.fixed.length, 1); assert.equal(r.left.length, 0);
+  assert.ok(!/c2stZmFr/.test(await readFile(join(d, "a.jsonl"), "utf8")));
 });

@@ -1,0 +1,22 @@
+name: key-gate
+# س-۱۴۸ (manager 2026-12-31, item 1-f): any push to main with an unmasked key or password fails here (file path and
+# four characters only in the log). The data branch is gated in scripts/data-branch.sh (leakcheck.js) before each commit.
+on:
+  push:
+    branches: [main]
+  pull_request: {}
+permissions:
+  contents: read
+jobs:
+  keys:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/keyguard.mjs
