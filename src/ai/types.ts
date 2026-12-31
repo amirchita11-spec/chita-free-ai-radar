@@ -56,6 +56,8 @@ export interface Candidate {
   warning_text_fa: string | null;
   /** S-091: relay stations go only to the warning section, never the main tabs or Telegram. */
   section: "main" | "warning";
+  /** س-۱۵۲: unofficial relay with free tokens or credit confirmed on its own page: full card with the relay label */
+  relay_credit?: boolean;
   screen_label: "free" | "trial";
   multi_account_converted: boolean;
   /** S-099: the AI layer's view for rules 7 and 11 (combined with the code layer when the card is made). */

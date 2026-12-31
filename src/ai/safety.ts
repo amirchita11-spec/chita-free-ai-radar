@@ -1,11 +1,21 @@
 // Phase 4 safety rules (SPEC §10, D-074, D-078). Pure functions, no network.
 import { mask } from "../lib/mask.js";
+import type { Candidate } from "./types.js";
 import { extraRules } from "../output/rules.js";
 import { cleanUrl, hostMatches, isPublicUrl } from "../lib/url.js";
 
 /** SPEC §10 rule 4: the fixed warning text for unofficial relay stations. */
 export const RELAY_WARNING_FA = "غیررسمی؛ منبع مدل معلوم نیست؛ اطلاعات شخصی و کد خصوصی نفرستید.";
 export const UNKNOWN_FA = "نامعلوم";
+/** س-۱۵۲ (manager 2026-12-31 23:05): an unofficial relay that gives free tokens or credit, confirmed on its own page, is a full card with this label. */
+export const RELAY_CREDIT_LABEL_FA = "واسط غیررسمی";
+export const RELAY_CREDIT_WARNING_FA = "واسط غیررسمی؛ اطلاعات حساس نفرستید، ممکن است ناگهان تمام شود.";
+/** س-۱۵۲: words of a relay that sells stolen or leaked keys or cracked accounts: never a full card. */
+export const RELAY_BANNED = /stolen|leaked\s*keys?|cracked|盗|泄露|破解|لو\s*رفته|لورفته|دزدی/i;
+/** س-۱۵۲: forums, relay directories and general hosts are never a relay's own page */
+export const RELAY_NOT_OWN = ["v2ex.com", "linux.do", "nodeloc.com", "nodeseek.com", "hostloc.com", "52pojie.cn", "aiyangmaozhan.com", "gongyizhan.com", "mozhenzhen.com", "zhongzhuancha.com", "105117.xyz", "github.com", "github.io", "t.me", "telegram.me", "x.com", "twitter.com", "reddit.com", "youtube.com", "medium.com", "huggingface.co", "google.com", "bsky.app", "instagram.com", "linkedin.com", "producthunt.com", "zhihu.com", "juejin.cn", "csdn.net", "bilibili.com"];
+const notOwnHost = (u: string | null | undefined): boolean => { try { const h = new URL(u ?? "").hostname.toLowerCase(); return RELAY_NOT_OWN.some((x) => h === x || h.endsWith(`.${x}`)); } catch { return true; } };
+const RELAY_CREDIT_TEXT = /token|credit|توکن|اعتبار|额度|积分|免费\s*额|free\s*(?:usage|quota)/i;
 
 // Rule 1: fake or generated card numbers. A real, paid virtual-card service or "no card needed" is not this.
 const FAKE_CARD: RegExp[] = [
@@ -219,4 +229,21 @@ export const RELAY_TEXT = /中转|公益站|公益\s*(?:api|接口)|new-?api|one
 export function isRelayItem(flags: string[], text: string, aiSays: boolean): boolean {
   if (flags.includes("relay_hub")) return true;
   return aiSays || (flags.includes("relay_forum") && RELAY_TEXT.test(text));
+}
+
+/** س-۱۵۲ (manager 2026-12-31 23:05, item 1): an unofficial relay becomes a full card (main section, relay label) only
+ * when it gives free tokens or credit and the offer was read on the relay's own official page. A relay that sells
+ * stolen or leaked keys stays out (forged documents and Gmail passwords are removed earlier by rules 1, 2 and 7). */
+export function relayCreditOk(c: Pick<Candidate, "warning_level" | "kind" | "title_fa" | "what_you_get_fa" | "conditions_fa" | "official_read_at" | "evidence" | "official_url">, hostFits: boolean): boolean {
+  if (c.warning_level !== "unofficial" || !hostFits || !c.official_read_at || notOwnHost(c.official_url)) return false;
+  const t = `${c.title_fa}\n${c.what_you_get_fa}\n${(c.conditions_fa ?? []).join("\n")}\n${(c.evidence as Record<string, string> | undefined)?.what_official ?? ""}`;
+  if (RELAY_BANNED.test(t)) return false;
+  return c.kind === "api_key" || c.kind === "cloud_credit" || RELAY_CREDIT_TEXT.test(t);
+}
+/** Sets section, warning text and the flag of an unofficial relay card from relayCreditOk; other cards unchanged. */
+export function applyRelayCredit<T extends Candidate>(c: T, hostFits: boolean): T {
+  if (c.warning_level !== "unofficial") return c;
+  const ok = relayCreditOk(c, hostFits);
+  const { relay_credit: _r, ...rest } = c;
+  return { ...(rest as T), section: ok ? "main" : "warning", warning_text_fa: ok ? RELAY_CREDIT_WARNING_FA : RELAY_WARNING_FA, ...(ok ? { relay_credit: true } : {}) };
 }

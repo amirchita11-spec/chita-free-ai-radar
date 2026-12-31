@@ -42,7 +42,7 @@ export function postText(c: Candidate): string {
 export function enqueue(st: TgState, cards: Candidate[], at: string): number {
   let n = 0;
   for (const c of cards) {
-    if (c.offer_type === "warning" || c.section === "warning" || (c.gate_missing ?? []).length) continue;
+    if (c.offer_type === "warning" || c.section === "warning" || c.relay_credit || (c.gate_missing ?? []).length) continue;
     if (st.posts.some((p) => p.id === c.item_id)) continue;
     st.posts.push({ id: c.item_id, text: postText(c), status: "new", tries: 0, created_at: at }); n++;
   }

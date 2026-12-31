@@ -2,7 +2,7 @@
 // Phase 7 (site) and phase 8 (Telegram) render from these; every output passes the guard: no name or address
 // from the sensitive groups, no key, no referral parameter.
 import type { Candidate } from "../ai/types.js";
-import { RELAY_WARNING_FA } from "../ai/safety.js";
+import { RELAY_CREDIT_LABEL_FA, RELAY_CREDIT_WARNING_FA, RELAY_WARNING_FA } from "../ai/safety.js";
 import type { Sensitive } from "../lib/sensitive.js";
 import { guardReason } from "./review.js";
 import { AGENTROUTER_TEXT_FA, AGENTROUTER_URL, DONATED_LABEL_FA, DONATED_WARNING_FA, extraRules, type ExtraRules, type KeyKind, LEAKED_KEY_TEMPLATE_FA, REGIONAL_LABEL_FA, REGIONAL_WARNING_FA, RELAY_LABEL_FA, SINGLE_ACCOUNT_LINE_FA } from "./rules.js";
@@ -35,7 +35,8 @@ export function applyCardRules(c: Candidate, item: Pick<AiItem, "text" | "title"
   const labels: string[] = [];
   const body = [c.what_you_get_fa, ...c.conditions_fa];
   let section = c.section;
-  if (c.warning_level === "unofficial") { labels.push(RELAY_LABEL_FA); body.push(RELAY_WARNING_FA); section = "warning"; }
+  if (c.warning_level === "unofficial" && c.relay_credit) { labels.push(RELAY_CREDIT_LABEL_FA); body.push(RELAY_CREDIT_WARNING_FA); section = "main"; } // س-۱۵۲
+  else if (c.warning_level === "unofficial") { labels.push(RELAY_LABEL_FA); body.push(RELAY_WARNING_FA); section = "warning"; }
   if (x.regional) { labels.push(REGIONAL_LABEL_FA); body.push(REGIONAL_WARNING_FA); section = "warning"; }
   if (c.multi_account_converted) body.push(SINGLE_ACCOUNT_LINE_FA);
   // س-۱۱۴: no line that only repeats another; a card rule is always «کارت بین‌المللی».
@@ -69,7 +70,7 @@ export function cardText(v: CardView): string {
 
 /** Telegram draft (phase 8 sends it): only main-section cards; the warning section never goes to Telegram (D-022). */
 export function telegramDraft(v: CardView, pageUrl: string): string | null {
-  if (v.section !== "main") return null;
+  if (v.section !== "main" || v.labels.includes(RELAY_CREDIT_LABEL_FA)) return null; // س-۱۵۲: relay cards never go to Telegram (D-022 unchanged)
   return [v.title, ...v.body, pageUrl].join("\n");
 }
 

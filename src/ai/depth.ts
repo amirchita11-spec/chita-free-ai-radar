@@ -12,7 +12,7 @@ import { bridgeGateMissing } from "../bridge.js";
 import type { Chain } from "./chain.js";
 import { ChainExhausted, parseJsonAnswer } from "./chain.js";
 import { BudgetReached, CallCapReached, DailyStop } from "./chain.js";
-import { fencePost, quoteInSource, safeSteps } from "./safety.js";
+import { applyRelayCredit, fencePost, quoteInSource, safeSteps } from "./safety.js";
 import { htmlToText } from "../collectors/text.js";
 import type { Candidate, Check, InfoKey, KeyInfo, OfferKind, Requirements } from "./types.js";
 import { decodeEntities } from "../collectors/text.js";
@@ -466,7 +466,9 @@ export function gateMissing(c: Candidate): string[] {
   m.push(...bridgeGateMissing(c));
   return m;
 }
-export function withGate(c0: Candidate): Candidate {
+export function withGate(c00: Candidate): Candidate {
+  // س-۱۵۲: an unofficial relay with free tokens or credit read on its own page is a full card (main section, relay label)
+  const c0 = applyRelayCredit(c00, officialHostFits(c00));
   // س-۱۲۷: the offer type is set in code on every build (untyped stays absent)
   const ot = offerType(c0);
   const c: Candidate = { ...c0, ...(ot ? { offer_type: ot } : {}) };
