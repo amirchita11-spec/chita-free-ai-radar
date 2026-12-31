@@ -934,6 +934,7 @@
 "togetherai:meta-models/Muse-Spark-Open-816B-A42B"
 "togetherai:moonshotai/Kimi-K3"
 "togetherai:moonshotai/Kimi-K3.1-Pro"
+"togetherai:moonshotai/Kimi-K3.1-Pro-spot"
 "togetherai:nvidia/NVIDIA-Nemotron-3.5-Super-VL"
 "togetherai:ricursive-ai/Ripple-65B-Preview"
 "togetherai:stepfun-ai/Step-5"
