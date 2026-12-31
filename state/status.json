@@ -12877,8 +12877,8 @@
             "calls": 360
           },
           "2026-12-31": {
-            "tokens": 383213,
-            "calls": 111
+            "tokens": 383587,
+            "calls": 112
           }
         },
         "groq": {
@@ -17426,6 +17426,10 @@
         "2026-12-29": {
           "gemini": 2,
           "runs": 1
+        },
+        "2026-12-31": {
+          "gemini": 1,
+          "runs": 1
         }
       },
       "search_hourly_usage": {
@@ -17701,28 +17705,28 @@
     "ai_calls": 8
   },
   "audit": {
-    "day": "2026-12-29",
-    "at": "2026-12-29T09:31:56.100Z",
+    "day": "2026-12-31",
+    "at": "2026-12-31T09:33:43.602Z",
     "inspectors": {
       "bench": 1,
       "extra": 6,
       "own": true
     },
-    "posts": 17,
-    "offers": 6,
-    "had": 5,
-    "late": 2,
-    "missed": 1,
+    "posts": 21,
+    "offers": 9,
+    "had": 9,
+    "late": 1,
+    "missed": 0,
     "miss_reasons": {
-      "no_source": 1,
+      "no_source": 0,
       "x_only": 0
     },
-    "late_read": 2,
-    "coverage_pct": 83.3,
-    "median_lead_h": 60.2,
-    "gemini": 2,
+    "late_read": 1,
+    "coverage_pct": 100,
+    "median_lead_h": 110.4,
+    "gemini": 1,
     "unclassified": 0,
-    "suggestions": 1,
+    "suggestions": 0,
     "web_pages": 11,
     "web_stopped": null,
     "history": [
@@ -17736,35 +17740,43 @@
         "day": "2026-12-27",
         "offers": 10,
         "coverage_pct": 70,
-        "median_lead_h": 128.4,
-        "recount": "s144"
+        "median_lead_h": 128.4
       },
       {
         "day": "2026-12-28",
         "offers": 8,
         "coverage_pct": 62.5,
-        "median_lead_h": 37.7,
-        "recount": "s144"
+        "median_lead_h": 37.7
       },
       {
         "day": "2026-12-29",
         "offers": 6,
         "coverage_pct": 83.3,
         "median_lead_h": 60.2
+      },
+      {
+        "day": "2026-12-31",
+        "offers": 9,
+        "coverage_pct": 100,
+        "median_lead_h": 110.4
       }
     ],
     "own_channel": {
-      "posts": 100,
-      "new_posts": 100,
-      "offers": 31,
-      "had": 8,
-      "missed": 23,
-      "x_links": 91,
+      "posts": 86,
+      "new_posts": 81,
+      "offers": 42,
+      "had": 16,
+      "missed": 26,
+      "x_links": 161,
       "x_read": 60,
-      "ig_links": 1,
+      "ig_links": 3,
       "ig_read": 0,
       "social_stopped": null,
-      "queued": 92
+      "queued": 64,
+      "waiting": 104,
+      "from_waiting": 62,
+      "given_up": 0,
+      "guarded_out": 0
     }
   }
 }
