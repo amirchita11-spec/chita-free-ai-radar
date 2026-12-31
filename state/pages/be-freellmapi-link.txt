@@ -4,6 +4,14 @@ Free LLM API Tokens
 What’s new
 This page lists providers added, changed or removed on the tracker, grouped by date. Later entries are computed from the git history of data.json . We never invent a date or an entry.
 Subscribe: RSS feed . Machine-readable copy: changes.json .
+Added SmartRouterAI .
+Added No Limit AI .
+Added Neuralwatt .
+Added Unisound Token Hub .
+Added SmartRouterAI: Free credit: official homepage says you can try all models free, worth $1, without paying, and lists DeepSeek V4.1 Flash Abliterated as free for every API key. Official pages describe the models as uncensored and abliterated. OpenAI-compatible base URL https://smartrouterai.com/v1.
+Added No Limit AI: Free credit: official developers page lists a Developer Trial at $0 on sign-up with 30 free credits included, no credit card required. Official developers page describes abliterated weights. OpenAI-compatible base URL https://api.nolimitaihub.com/v1.
+Added Neuralwatt: Free credit: official docs say adding a payment method unlocks $5.00 in free trial credit, no charge required, valid for 30 days. OpenAI-compatible base URL https://api.neuralwatt.com/v1.
+Added Unisound Token Hub: Free forever: official U Plan lists a Free tier with 2,500 points per week and 500 points per rolling 5-hour window, plus included speech and document packs. OpenAI-compatible base URL https://maas-api.unisound.com/v1.
 Added Dots API (Xiaohongshu Dots Studio) .
 Added Standard Compute .
 Added Gladia .
@@ -68,12 +76,12 @@ Added Architect Inference .
 Added VLM Run Gateway .
 Openference: official free list no longer includes Inkling-2-Mini-Uncensored-Free; 3 free models remain listed.
 OpenRouter: official models API on 23 Dec 2026 lists scaledown/toolcall:free and no longer lists scaledown/toolcall-fast:free; still 14 :free model ids.
+Earlier updates (36 days) 22 Dec 2026
 Added AblitLLM .
 Added deAPI .
 Added HiAPI .
 Removed SubQ Savant from the list.
 Removed SubQ Savant: its free period ended on 2026-12-21.
-Earlier updates (35 days) 21 Dec 2026
 SubQ Savant: official pricing page now states free until 2026-12-21T07:59:00Z, then 50% off; listing updated with the end time.
 Added Inferaft .
 Openference: official free list adds DeepSeek-V4.1-Flash-1214-Free through 31 Jan 2027 and lists DeepSeek-V4.1-Flash-1017-Free through 31 Dec 2026.

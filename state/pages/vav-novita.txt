@@ -11,7 +11,7 @@ Batch inference is available at an introductory 50% discount on input and output
 All LLM Image Audio Video AI Search Cache
 All
 DeepSeek
-Modelos avançados de IA da DeepSeek, oferecendo recursos de raciocínio de ponta e preços competitivos para aplicações empresariais e de pesquisa.
+Advanced AI models from DeepSeek, offering cutting-edge reasoning capabilities and competitive pricing for enterprise and research applications.
 Model Tier Context Input(/Mt) Cache Write(/Mt) Cache Read(/Mt) Output(/Mt) Actions
 DeepSeek V4.1 Flash 1214 - 1M $0.3
 - $0.006
@@ -38,7 +38,7 @@ DeepSeek V4 Pro - 1M $1.6
 $3.2
 Estimate More
 Z.ai
-Modelos da série GLM da Universidade Tsinghua, com compreensão avançada da língua chinesa e recursos de geração.
+GLM series models from Tsinghua University, featuring advanced Chinese language understanding and generation capabilities.
 Model Tier Context Input(/Mt) Cache Write(/Mt) Cache Read(/Mt) Output(/Mt) Actions
 GLM 5.4 - 1M $1.4
 - $0.26
@@ -102,7 +102,7 @@ Kimi K2.6 - 262K $0.8
 $3.4
 Estimate More
 Qwen
-Modelos da série Qwen que oferecem processamento de linguagem eficiente com vários tamanhos de parâmetros, desde soluções leves até soluções de nível empresarial.
+Qwen series models offering efficient language processing with various parameter sizes, from lightweight to enterprise-grade solutions.
 Model Tier Context Input(/Mt) Cache Write(/Mt) Cache Read(/Mt) Output(/Mt) Actions
 Qwen3.8 Flash - 1M $0.15
 $0.2(5m)
@@ -187,11 +187,8 @@ $1.15
 Estimate More
 Tencent
 Model Tier Context Input(/Mt) Cache Write(/Mt) Cache Read(/Mt) Output(/Mt) Actions
-Hy4 - 1M $0.417
-$0.834
-- $0.021
-$0.042
-$1.2505
+Hy4 - 1M $0.834
+- $0.042
 $2.501
 Estimate More
 Hy4 Flash - 1M $0.07

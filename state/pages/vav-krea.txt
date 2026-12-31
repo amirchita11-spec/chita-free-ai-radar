@@ -476,7 +476,7 @@ GPT Image 2.6 Sunburst
 ~39 images
 ~157 images
 ~314 images
-View 49 more
+View 50 more
 svg]:-rotate-45 focus-visible:border-action focus-visible:ring-action text-primary-900 min-h-0 items-center gap-4 rounded-md py-0 text-base leading-6 font-medium shadow-none transition-opacity hover:no-underline focus-visible:ring-[3px] dark:text-white [&[data-state=open]_.comparison-mobile-accordion-chevron]:rotate-180" id="bits-s417" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> Features & Access
 Access to Krea 3 svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted inline-flex h-[18px] items-center justify-center rounded-sm border-0 bg-emerald-500/10 px-1.5 py-0 text-[10px] leading-none font-semibold text-emerald-400"> NEW
 Access to Krea Agent svg]:pointer-events-none gap-1 has-data-[icon=inline-end]:pr-[2.5px] has-data-[icon=inline-end]:pl-[5.5px] has-data-[icon=inline-start]:pr-[5.5px] has-data-[icon=inline-start]:pl-[2.5px] [&>svg]:size-3 border-border [a&]:hover:bg-muted inline-flex h-[18px] items-center justify-center rounded-sm border-0 bg-emerald-500/10 px-1.5 py-0 text-[10px] leading-none font-semibold text-emerald-400"> NEW
@@ -624,7 +624,7 @@ GPT Image 2.6 Sunburst
 ~314 images
 ~157 images
 Custom
-View 49 more
+View 50 more
 Features & Access
 Other Models
 Usage & Compute Units

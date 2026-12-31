@@ -184,6 +184,8 @@ Nano Banana 2 1 image · 1K 7 85 371 1,221 +
 GPT Image 2.6 (Quality) 1 image · 1K · Medium 5 120 520 1,710 +
 GPT 2.5 Sunburst (Quality) 1 image · 1K · Medium 2 300 1,300 4,275 +
 Seedream 5.0 Lite 1 image 3 200 866 2,850 +
+Muse Image 2 1 image 2 300 1,300 4,275 +
+SAM 3.1 1 input image 1 600 2,600 8,550 +
 Ideogram 4.5 1 image 9 66 288 950 +
 Audio
 ElevenLabs v4 1,000 characters 9 66 288 950 +
