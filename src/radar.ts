@@ -8,6 +8,7 @@ import { appendRaw, GROUPS_PATH, pruneRaw, readJson, readPages, SEEN_PATH, write
 import type { Ladder } from "./bypass/index.js";
 import { collectAll, pruneGroups, pruneSeen, type GroupIndex, type SeenIndex } from "./collectors/index.js";
 import { countOutcome, countScreen, emptyAiState, QUARANTINE_DAYS, runAi, UNFINISHED_FA, type Quarantined } from "./ai/index.js";
+import { markCards, prefilter, PREFILTER_DAYS, PREFILTER_FA, type SeenPrint, type SetAside } from "./ai/prefilter.js";
 import { gateMissing, INCOMPLETE_FA, manualValue, MANUAL_TEST_FA, weeklyPicks, type ManualTest, type PageReader, type WeeklyPicks } from "./ai/depth.js";
 import { join as join2 } from "node:path";
 import { createOfficialSearch, SEARCH_DAILY_CAP } from "./ai/search.js";
@@ -279,6 +280,16 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
           arch.items.push(...b.archived.map((i) => ({ id: i.id, source_id: i.source_id, source_kind: i.source_kind, published_at: i.published_at, collected_at: i.collected_at, archived_at: start.toISOString(), reason: "older than backlog_archive_days (S-099)" })));
           await writeJsonSorted(o.dataDir, AI_ARCHIVE_PATH, arch as Record<string, unknown>);
         }
+        // س-۱۵۱ (manager 2026-12-31, 1-a): copies of a post that is already a card and short posts with no link are set
+        // aside before Gemini (never the manager's channel, official sources, machine feeds or lists); kept sealed 8 days
+        let prints: SeenPrint[] = [];
+        let pre: { duplicate: number; short_no_link: number; exempt: number } | null = null;
+        if (o.chain.prefilter_enabled && hasVaultKey(secret)) {
+          prints = (await readJson<{ prints: SeenPrint[] }>(o.dataDir, AI_SEEN_PATH, { prints: [] })).prints ?? [];
+          const pf = prefilter(queue, prints, start);
+          queue = pf.keep; prints = pf.prints; pre = pf.counts;
+          await keepSetAside(o.dataDir, pf.aside, secret!, start);
+        }
         const officialHosts = [...new Set(o.cfg.sources.filter((x) => x.group === "vav").flatMap((x) => [x.provider ?? "", hostOf(x.url) ?? ""]).filter(Boolean))];
         const itemById = new Map(queue.map((i) => [i.id, i]));
         // س-۱۲۰ (Q78, manager's yes 2026-12-23): stored cards read deeply, at most 30 a day inside the 360 stop, only after
@@ -310,7 +321,14 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
         for (const k of Object.keys(storedUsage)) if (k < tehranDay(new Date(start.getTime() - 7 * 86_400_000))) delete storedUsage[k];
         if (res.summary.reserve_stop) countReserveStop(aiState, res.summary.reserve_stop.left_in_queue, start);
         queue = res.queue;
-        last = { ...res.summary, dropped_old: q.dropped_old, archived_old: b.archived.length };
+        last = { ...res.summary, dropped_old: q.dropped_old, archived_old: b.archived.length, ...(pre ? { prefilter: pre } : {}) };
+        if (pre) {
+          markCards(prints, res.candidates.map((c) => c.item_id));
+          await writeJsonSorted(o.dataDir, AI_SEEN_PATH, { days: PREFILTER_DAYS, prints } as Record<string, unknown>);
+          const pu = ((aiState as { prefilter_usage?: Record<string, { duplicate: number; short_no_link: number }> }).prefilter_usage ??= {});
+          const pd = (pu[day] ??= { duplicate: 0, short_no_link: 0 }); pd.duplicate += pre.duplicate; pd.short_no_link += pre.short_no_link;
+          for (const k of Object.keys(pu)) if (k < tehranDay(new Date(start.getTime() - 30 * 86_400_000))) delete pu[k];
+        }
         // س-۱۰۹ (manager, 2026-12-20): the first review_only_hours (24) after switching on, every card goes only to the
         // private review list; afterwards a card the output guard rejects goes there too, never to the public data file.
         const reviewOnly = start.getTime() - Date.parse(aiState.enabled_at) < (o.chain.review_only_hours ?? 24) * 3_600_000;
@@ -395,6 +413,24 @@ export async function runRadar(o: RadarOptions): Promise<RadarOutcome> {
   else status = applyRun(status, run);
   if (!dry) await writeStatus(o.dataDir, status);
   return { run, status, wrote: !dry };
+}
+
+/** س-۱۵۱ (1-a): posts the pre-filter set aside, whole (keys masked), sealed; deleted automatically after PREFILTER_DAYS. */
+export const AI_SEEN_PATH = "state/ai-seen.json";
+export const AI_PREFILTER_PATH = "state/review/prefilter.enc";
+export async function keepSetAside(dataDir: string, add: SetAside[], secret: string, now: Date): Promise<{ kept: number; expired: number }> {
+  const { readFile, writeFile, mkdir } = await import("node:fs/promises");
+  const { dirname, join } = await import("node:path");
+  const file = join(dataDir, AI_PREFILTER_PATH);
+  let items: SetAside[] = [];
+  try { const l = (await readFile(file, "utf8")).trim(); if (l) items = unseal<{ items: SetAside[] }>(l, secret).items ?? []; } catch { /* first time */ }
+  const cut = now.getTime() - PREFILTER_DAYS * 86_400_000;
+  const keep = items.filter((q) => Date.parse(q.at) >= cut);
+  const expired = items.length - keep.length;
+  const have = new Set(keep.map((q) => q.item_id));
+  for (const q of add) if (!have.has(q.item_id)) { keep.push({ ...q, title: mask(q.title).slice(0, 300), text: mask(q.text).slice(0, 6000) }); have.add(q.item_id); }
+  if (add.length || expired) { await mkdir(dirname(file), { recursive: true }); await writeFile(file, seal({ at: now.toISOString(), label: PREFILTER_FA, days: PREFILTER_DAYS, items: keep }, secret) + "\n", "utf8"); }
+  return { kept: keep.length, expired };
 }
 
 /** س-۱۴۶ (3-b): adds this run's quarantined posts to the sealed list and lets go of those older than QUARANTINE_DAYS. */

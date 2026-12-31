@@ -224,7 +224,9 @@
       "enabled": true,
       "needs_bypass": false,
       "max_items": 300,
-      "repo": "CYBIRD-D/FREE-LLM-API-Provider"
+      "repo": "CYBIRD-D/FREE-LLM-API-Provider",
+      "schedule": "daily",
+      "slowed": "s151"
     },
     {
       "id": "gh-peter123023-awesome-free-llm-api",
@@ -321,7 +323,9 @@
         "^https://llmfinder\\.ru/(subscriptions|m)/.+/$",
         "external"
       ],
-      "watch_instability": true
+      "watch_instability": true,
+      "schedule": "daily",
+      "slowed": "s151"
     },
     {
       "id": "jim-linuxdo",
@@ -413,7 +417,9 @@
       "link_patterns": [
         "external"
       ],
-      "max_items": 100
+      "max_items": 100,
+      "schedule": "daily",
+      "slowed": "s151"
     },
     {
       "id": "tg-m4tinbeigi",
@@ -569,7 +575,9 @@
       "url": "https://hnrss.org/newest?q=free+API",
       "weight": 1,
       "enabled": true,
-      "needs_bypass": false
+      "needs_bypass": false,
+      "schedule": "daily",
+      "slowed": "s151"
     },
     {
       "id": "feed-producthunt",
@@ -766,7 +774,8 @@
       "weight": 5,
       "enabled": true,
       "needs_bypass": false,
-      "provider": "github.com"
+      "provider": "github.com",
+      "schedule": "hourly"
     },
     {
       "id": "mach-openrouter-models",
@@ -1248,11 +1257,12 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
       "data_format": "json",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "be-llmperks",
@@ -1420,10 +1430,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "be-inferencehub-alerts",
@@ -1434,10 +1445,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "be-aiworkhard",
@@ -1463,11 +1475,12 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
       "data_format": "json",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "be-agentgid",
@@ -1988,10 +2001,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_items": 30
+      "max_items": 30,
+      "slowed": "s151"
     },
     {
       "id": "tg-ai_tv",
@@ -2213,10 +2227,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_items": 30
+      "max_items": 30,
+      "slowed": "s151"
     },
     {
       "id": "he-bensbites",
@@ -2240,10 +2255,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "he-therundown",
@@ -2254,10 +2270,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "he-alphasignal",
@@ -2282,10 +2299,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "he-simonwillison",
@@ -2338,10 +2356,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "he-google-ai-blog",
@@ -2352,10 +2371,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "he-huggingface-blog",
@@ -2366,10 +2386,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "he-cloudflare-workers-ai",
@@ -2380,10 +2401,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "he-github-changelog",
@@ -2408,10 +2430,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "he-bsky-emollick",
@@ -2422,10 +2445,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "he-bsky-mattwolfe",
@@ -2436,10 +2460,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "he-yt-uc2wmubufq6gl08qyg-jjxkw",
@@ -2450,10 +2475,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "he-yt-uc0m81bquthaqzmfbxey9qsw",
@@ -2464,10 +2490,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "he-yt-uchplebmo18p08akcigti38g",
@@ -2478,10 +2505,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "he-yt-uck9e3mqggq2vtfq5sorfipg",
@@ -2492,10 +2520,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "he-yt-uc2oeyphtsj5c6ulz9swtg8w",
@@ -2506,10 +2535,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "he-yt-uc7lbfyhq35tn7j4vjidvmna",
@@ -2520,10 +2550,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "he-yt-ucq-4hc3msvrerwtzpqioo_q",
@@ -2534,10 +2565,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "he-yt-ucr-9zhfv8a5xdv1_ev7n91q",
@@ -2668,12 +2700,13 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
       "data_format": "json",
       "line_filter": "\"tier\":\"anonymous\"",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "mach-novita",
@@ -2684,12 +2717,13 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
       "data_format": "json",
       "line_filter": "\"(input|output)_token_price_per_m\":0[,}]|origin_price",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "mach-deepinfra",
@@ -2807,11 +2841,12 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
       "data_format": "json",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "mach-hf-new-models",
@@ -2895,10 +2930,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "rel-kilocode",
@@ -2909,10 +2945,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "rel-cline",
@@ -2937,10 +2974,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "rel-qwen-code",
@@ -2964,10 +3002,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "rel-ollama",
@@ -2978,10 +3017,11 @@
       "weight": 2,
       "enabled": true,
       "needs_bypass": false,
-      "schedule": "hourly",
+      "schedule": "daily",
       "trial": true,
       "trial_since": "2026-12-19",
-      "max_bytes": 500000
+      "max_bytes": 500000,
+      "slowed": "s151"
     },
     {
       "id": "vav-sambanova",

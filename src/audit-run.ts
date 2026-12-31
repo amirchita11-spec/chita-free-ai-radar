@@ -15,7 +15,7 @@ import { Chain, parseJsonAnswer } from "./ai/chain.js";
 import { emptyAiState, type AiState } from "./ai/index.js";
 import { parseTelegramPreview } from "./collectors/telegram.js";
 import { isAvoided, opaqueUrl, parseSensitive } from "./lib/sensitive.js";
-import { OWN_ID, enrich, ownQueueItems, readSocial, settleSocial, socialQueue, socialRefs, type OwnPost, type PendingPost } from "./own-channel.js";
+import { OWN_ID, socialCap, enrich, ownQueueItems, readSocial, settleSocial, socialQueue, socialRefs, type OwnPost, type PendingPost } from "./own-channel.js";
 import { updateQueue } from "./ai/queue.js";
 import { AI_QUEUE_PATH, AI_UNFINISHED_PATH } from "./radar.js";
 import { appendFile } from "node:fs/promises";
@@ -27,7 +27,7 @@ import { AUDIT_LIST_PATH, AUDIT_PATH, auditDomain, extraHandles, listHandles, ty
 const dataDir = process.env.RADAR_DATA_DIR ?? "data-branch";
 const secret = process.env.RADAR_SENSITIVE;
 if (!hasVaultKey(secret)) throw new Error("vault key missing: nothing can be stored privately");
-const cfgAll = JSON.parse(await readFile(new URL("../../config/audit.json", import.meta.url), "utf8")) as { enabled: boolean; gemini_per_day: number; gemini_under: number; window_hours: number; pages_per_channel: number; pause_ms: [number, number]; keep_days: number; own_channel?: boolean; own_window_hours?: number; own_pages?: number; social_pause_ms?: [number, number]; social_max?: number };
+const cfgAll = JSON.parse(await readFile(new URL("../../config/audit.json", import.meta.url), "utf8")) as { enabled: boolean; gemini_per_day: number; gemini_under: number; window_hours: number; pages_per_channel: number; pause_ms: [number, number]; keep_days: number; own_channel?: boolean; own_window_hours?: number; own_pages?: number; social_pause_ms?: [number, number]; social_max?: number; social_trial?: { max: number; until: string } };
 if (!cfgAll.enabled) { console.log("audit: switched off in config"); process.exit(0); }
 const now = new Date();
 const day = tehranDay(now);
@@ -127,7 +127,9 @@ const socialFetch = async (url: string) => {
   try { const r = await fetch(url, { signal: ctl.signal, headers: { "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36" } }); return { status: r.status, body: await r.text() }; }
   finally { clearTimeout(t); }
 };
-const social = refs.length ? await readSocial(refs, socialFetch, { pause: cfgAll.social_pause_ms ?? [2000, 9000], max: cfgAll.social_max ?? 60, sleep }) : { reads: [], stopped: null, x: 0, ig: 0 };
+// س-۱۵۱ (manager 2026-12-31, item 2): 120 a day for 3 days, then back to social_max (60) by itself; the first limit or
+// challenge still stops the reading (readSocial)
+const social = refs.length ? await readSocial(refs, socialFetch, { pause: cfgAll.social_pause_ms ?? [2000, 9000], max: socialCap(cfgAll, new Date()), sleep }) : { reads: [], stopped: null, x: 0, ig: 0 };
 const settled = settleSocial([...pendingPrev, ...ownNew], social.reads, now.toISOString());
 // a waiting post older than keep_days is given up too (never sent to the gate empty)
 const tooOld = now.getTime() - cfgAll.keep_days * 86_400_000;

@@ -18,5 +18,10 @@
     9000
   ],
   "social_max": 60,
-  "_note_s146": "س-۱۴۶: the manager's channel is read over 50 hours (8 pages) so one failed day loses nothing (posts already handled are skipped by own_seen). X/Instagram links not read wait in own_pending and are read first the next days (cap social_max stays 60)."
+  "_note_s146": "س-۱۴۶: the manager's channel is read over 50 hours (8 pages) so one failed day loses nothing (posts already handled are skipped by own_seen). X/Instagram links not read wait in own_pending and are read first the next days (cap social_max stays 60).",
+  "social_trial": {
+    "max": 120,
+    "until": "2027-01-03T20:30:00Z"
+  },
+  "_note_s151": "س-۱۵۱ (manager 2026-12-31 16:58, item 2): X/Instagram cap 120 a day for 3 days (runs of 1, 2 and 3 January) to empty the manager's channel link queue, stopping at the first limit or challenge; after 2027-01-04 00:00 Tehran the cap is social_max (60) again by itself."
 }

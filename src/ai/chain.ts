@@ -58,6 +58,8 @@ export interface ChainCfg {
   /** س-۱۰۹ (manager, 2026-12-20): the whole AI step stops for the day when a free service reaches this share of the
    * lower of its two caps (official free limit read that day, our own daily_request_cap). 0.8 = 80 %. */
   daily_stop_ratio?: number;
+  /** س-۱۵۱ (1-a): code pre-filter before the AI (src/ai/prefilter.ts) */
+  prefilter_enabled?: boolean;
   /** س-۱۰۹: hours after switching on during which cards go only to the private (encrypted) review list. */
   review_only_hours?: number;
   /** س-۱۱۴: official terms/FAQ reads per run for new cards (each is one AI request in the daily cap) */

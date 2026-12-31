@@ -152,3 +152,10 @@ export function settleSocial(posts: (OwnPost & Partial<PendingPost>)[], reads: S
   }
   return { ready, waiting, given_up };
 }
+
+/** س-۱۵۱ (item 2): the X/Instagram cap of the day: social_trial.max until social_trial.until, then social_max (60). */
+export function socialCap(cfg: { social_max?: number; social_trial?: { max: number; until: string } }, now: Date): number {
+  const base = cfg.social_max ?? 60;
+  const t = cfg.social_trial;
+  return t && Number.isFinite(Date.parse(t.until)) && now.getTime() < Date.parse(t.until) ? t.max : base;
+}
