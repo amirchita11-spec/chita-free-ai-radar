@@ -1,0 +1,78 @@
+Pricing & Plans - Fish Audio
+Fish Audio
+Products
+Solutions
+Resources
+Developers
+Enterprise
+Pricing
+Contact Sales
+Log in Sign up free Sign up free
+Open App
+Choose Your Plan
+Plans for creators, teams, and developers.
+Creative API Enterprise
+3 months off when billed yearly + limited time 50% off
+USD $
+Free Tier
+Experience realistic AI voice technology.
+$ 0 / month
+No credit card needed
+Sign up for free
+8,000 credits monthly
+Up to 7 minutes of generation
+Up to 500 characters per generation
+3 public voice slots
+Standard generation speed
+Enhanced voice cloning
+Commercial use
+Plus
+You save $114
+For creators and professionals.
+$ 5.50 $ 15 / month
+First year 50% off · $66 billed yearly
+Upgrade to Plus
+250,000 credits monthly
+Up to 200 minutes of generation
+Up to 15,000 characters per generation
+Unlimited public + 10 private voice slots
+Priority generation on our latest models
+Access to Voice Design
+1 professional voice slot
+Enhanced voice cloning
+Commercial use allowed
+Most Popular Pro
+You save $750
+For power users and businesses.
+$ 37.50 $ 100 / month
+First year 50% off · $450 billed yearly
+Upgrade to Pro
+2,000,000 credits monthly
+Up to 1,620 minutes of generation
+3 team seats included
+Up to 30,000 characters per generation
+Unlimited voice slots
+5 professional voice slots
+7 days money back guarantee
+And everything in Plus
+Max
+You save $7,494
+For teams with large-scale production needs.
+$ 374.50 $ 999 / month
+First year 50% off · $4,494 billed yearly
+Upgrade to Max
+25,000,000 credits monthly
+Up to 20,000 minutes of generation
+10 team seats included
+15 professional voice slots
+And everything in Pro
+Looking for API pricing? ElevenLabs pricing, explained · ElevenLabs vs Fish Audio
+Frequently Asked Questions
+How many credits does each minute of generation cost? Each minute of generation costs about 1,250 credits: speech uses 1 credit per UTF-8 byte of text, and a minute of English speech is about 1,250 bytes.
+What's the difference between Free and Plus plans? The Free plan gives you free generations per month while Plus provides credits for up to 200 minutes of highest quality speech generation.
+Can I switch between monthly and yearly billing? Yes, you can switch between monthly and yearly billing at any time. When switching to yearly, you'll save at least 25% compared to monthly billing. Changes take effect at your next billing cycle.
+What payment methods do you accept? We accept all major credit cards (Visa, MasterCard, American Express), debit cards, and various regional payment methods through our secure payment processor.
+When do my credits reset? Credits get replenished and reset each month. See your remaining credits at text to speech page.
+What happens to my unused minutes? Monthly quotas reset at the beginning of each billing cycle. Unused minutes do not roll over to the next month. We recommend using your allocated minutes within your billing period.
+Do you offer API access? Yes, and you don't need a subscription for it. The API is billed separately from subscription plans, with pay-as-you-go API credit. You can find documentation and pricing on our developers page .
+Can I use generated voices for commercial purposes? Yes, on a paid plan, if you have the rights to the voice. Every paid plan includes a commercial license for the audio you make. You don't need to credit Fish Audio for audio you make during your paid subscription, and that audio stays licensed after you cancel. A plan doesn't give you rights to a voice someone else made: use your own voices, voices marked "Safe to use", or voices whose owner allows it. Audio made on the free plan is for personal, non-commercial projects only. See our terms of service for details.

@@ -1,0 +1,135 @@
+Pricing: plans and usage rates - Mixedbread
+Mixedbread Search Ctrl K Dashboard
+Search Open menu
+Pricing
+Start free, then pay for what you use. Every plan is billed at the same usage rates; plans differ in credits, limits and support.
+Plans
+Starter
+Free
+Try Mixedbread with $5 in one-time credits. No card required.
+$5 one-time credits
+3 workspace users
+3 stores
+100 queries/min, 6,000 uploads/min
+Community Slack support
+Get started
+Scale
+Most popular
+$20 / month
+$20 a month, included as $20 of credits, then pay-as-you-go at the rates below. Higher limits, more seats, priority support.
+$20 of credits included every month
+Unlimited workspace users
+10,000 stores
+2,400 queries/min, 12,000 uploads/min
+Toast 1 agent model
+Automatic backups
+Priority Slack support (same-day SLA)
+Upgrade now
+Enterprise
+Custom
+Custom contract with volume discounts, dedicated infrastructure, and white-glove support.
+Volume-based discounts
+Unlimited workspace users
+Unlimited stores
+Custom rate limits & SLA
+Toast 1 agent model
+Automatic backups, point-in-time recovery
+Dedicated support team
+Bring Your Own Bucket (BYOB)
+Bring Your Own Cloud (BYOC)
+Contact us
+Compare plans in detail Feature Starter Scale Enterprise
+Workspace
+Workspace users 3 Unlimited Unlimited
+Stores 3 10,000 Unlimited
+Chunks per store 100M 100M Unlimited
+Agent
+Toast 1 (Chat Completions and Responses APIs) — Not included Included Included
+Rate limits
+Ingestion 6,000 req / min 12,000 req / min Custom
+Query 100 req / min 2,400 req / min Custom
+Processing priority Standard Priority Dedicated
+Reliability & data
+Automatic backups — Not included Included Included
+Point-in-time recovery — Not included — Not included Included
+Custom SLA — Not included — Not included Included
+Bring Your Own Bucket (BYOB) — Not included — Not included Included
+Bring Your Own Cloud (BYOC) — Not included — Not included Included
+Plan & support All usage is billed at the standard rates above. Plans differ in credits, limits, and support, not per-unit pricing.
+Included credits $5 one-time $20 / month, then pay-as-you-go Custom
+Volume discounts — Not included — Not included Included
+Slack support Community Priority (same-day SLA) Dedicated team
+Mixedbread for Startups: up to $250 in credits
+Qualified startups get $250 in one-time credits to build on Mixedbread, with more available case by case. If you're a fit, a member of our team reaches out within the week.
+Apply now
+Who qualifies
+Existing paying users of Mixedbread
+Raised from institutional venture capital firms
+Raised up to $20M in venture funding
+Questions? Write to support@mixedbread.com .
+Usage pricing
+Pay only for what you use, on every plan. Bandwidth and egress are included.
+Agent
+Mixedbread specialized agents for knowledge tasks.
+Toast 1
+40% off
+Specialized search model for knowledge-intensive tasks. Available on Scale and Enterprise. Search usage is billed separately.
+Type Cost / 1M LLM tokens
+Input Regular price: $0.50 Launch price: $0.30
+Cached input Regular price: $0.06 Launch price: $0.036
+Cache writes are free
+Output Regular price: $1.20 Launch price: $0.72
+Search
+Mixedbread managed search stack for knowledge retrieval.
+Index
+Turn raw data into searchable knowledge.
+Mode Description Cost / 1M content tokens
+Fast Content-aware indexing $0.25
+High Quality OCR, transcription, summaries, multimodal enrichment $0.50
+Search
+Find the most relevant information from your data.
+Mode Description Cost / 1K queries
+Grep Exact & regex matching $0.10
+Semantic Fine-grained semantic retrieval $4
++$3.50 with rerank
+Toast 1 rate $1
++$1.50 with rerank
+Storage
+Keep your indexed data ready for retrieval.
+Mode Description Cost / 1M content tokens / month
+Data Storage Per-token monthly storage $0.10
+Estimate your cost
+Each content type maps to content tokens. Move the sliders to see what ingesting and storing your data costs per month.
+Content tokens
+High Quality
+Fast
+Content type Conversion High Quality processing
+Text Text tokens (~1.4 per word) Generated summaries for text chunks
+Documents (PDF, DOCX, etc.) 1 page = 2,000 tokens SOTA OCR with layout preservation
+Images (JPG, PNG, etc.) 1 image = 2,000 tokens AI-powered image description
+Video (MP4, MOV, etc.) 1 minute = 24,000 tokens Transcription and AI-generated description
+Audio (MP3, WAV, etc.) 1 minute = 12,000 tokens Transcription and AI-generated description
+Frequently asked questions
+Still unsure? Contact us or read the billing docs .
+Do per-unit prices change between plans?
+No. Every plan is billed at the same usage rates listed above. Plans differ in included credits, rate limits, seats, backups, support and access to Toast 1, not in what a query or a token costs.
+What are content tokens?
+Content tokens measure the data Mixedbread processes and stores. Text is about 1.4 tokens per word, a document page is 2,000 tokens, an image is 2,000, a minute of video is 24,000 and a minute of audio is 12,000. They are separate from the LLM tokens Toast 1 uses for inference.
+What is the difference between Fast and High Quality indexing?
+Fast, at $0.25 per million content tokens, does content-aware indexing with basic OCR. High Quality, at $0.50, adds state-of-the-art OCR with layout preservation, AI-generated descriptions for images, transcription for audio and video, and summaries for text chunks.
+How is search billed?
+Per thousand queries: $0.10 for grep, $4 for semantic search, or $7.50 for semantic search with reranking. Searches issued by Toast 1 are billed at the Toast 1 rate of $1 per thousand, or $2.50 with reranking.
+What does storage cost, and is bandwidth extra?
+Indexed data costs $0.10 per million content tokens per month. Bandwidth and egress are included on every plan.
+How does the Starter plan work?
+Starter is free and comes with $5 in one-time credits, no card required. It includes 3 workspace users, 3 stores, 100 queries and 6,000 upload requests per minute. Toast 1 needs Scale or Enterprise. When the credits are used up, upgrade to Scale to keep going.
+What do I get with Scale?
+Scale is $20 a month, and that $20 comes back as credits every month; usage beyond it is pay-as-you-go at the standard rates. It raises the limits to unlimited workspace users, 10,000 stores, 2,400 queries and 12,000 upload requests per minute, and adds Toast 1, automatic backups and priority Slack support with a same-day SLA.
+How do credits work?
+Your balance is shown in billing settings. Credits come from plan allowances, promo codes, or directly from Mixedbread, and promo codes are redeemed in billing settings. Usage metrics can lag by up to ten minutes, and small overdrafts are allowed to avoid interruptions during spikes.
+Is the Toast 1 discount permanent?
+Toast 1 currently runs at a 40% launch discount: $0.30 per million input tokens instead of $0.50, $0.036 for cached input instead of $0.06, and $0.72 per million output tokens instead of $1.20. Cache writes are free. The searches Toast 1 makes are billed separately at the Toast 1 search rate.
+Can I keep my data in my own storage or cloud?
+On Enterprise, yes. Bring Your Own Bucket keeps your content in object storage you control, such as S3, while Mixedbread indexes and searches it without retaining it. Bring Your Own Cloud runs Mixedbread inside your own cloud account, keeping data and compute there.
+How does billing work through the Vercel integration?
+Organizations managed through the Vercel integration are billed by Vercel rather than by Mixedbread. Usage appears in both dashboards; invoices and payments live in Vercel's billing dashboard.

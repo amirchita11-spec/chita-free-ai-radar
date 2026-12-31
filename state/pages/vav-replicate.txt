@@ -1,0 +1,252 @@
+Billing - Replicate
+Docs
+Docs
+Get started
+Collapse sidebar
+Run a model from Node.js
+Run a model from Google Colab
+Run a model from Python
+Fine-tune an image model
+Deploy a custom model
+Guides
+Run models
+Build a website with vinext
+Build a website with Next.js
+Build a Discord bot with Python
+Build an app with SwiftUI
+Make art with Stable Diffusion
+Upscale images with AI models
+Build models
+Publish using GitHub Actions
+Set up a CI/CD pipeline
+Push your own model
+Push a Transformers model
+Push a Diffusers model
+Optimize models with Pruna
+Get a GPU on Brev
+Get a GPU on Lambda Labs
+Best practices for Replicate models
+Optimize with torch.compile
+Go deeper
+Cache images with Cloudflare
+Get started with ComfyUI
+Use realtime speech with OpenAI
+Handle webhooks with Val Town
+Working with LoRAs
+Topics
+Models
+About models
+Run a model
+Create a model
+Publish a model
+Model versions
+Model hardware
+Official models
+Community models
+Private and public models
+Training destinations
+Delete a model
+Secrets
+Predictions
+About predictions
+Create a prediction
+Input files
+Output files
+Prediction lifecycle
+Share a prediction
+Rate limits
+Safety checking
+Data retention
+Secrets
+Streaming output
+Deployments
+About deployments
+Create a deployment
+View deployments
+Monitor a deployment
+Delete a deployment
+Webhooks
+About webhooks
+Set up webhooks
+Receive webhooks
+Verify webhooks
+Test your webhook code
+Organizations
+About organizations
+Security
+API tokens
+Billing
+About billing
+Prepaid credit
+Site policy
+About subprocessors
+Reference
+How does Replicate work?
+Agent skills
+MCP server
+Client libraries
+HTTP API
+OpenAPI schema
+llms.txt
+Error codes
+Open source
+Search documentation
+Get started
+Collapse sidebar
+Run a model from Node.js
+Run a model from Google Colab
+Run a model from Python
+Fine-tune an image model
+Deploy a custom model
+Guides
+Run models
+Build a website with vinext
+Build a website with Next.js
+Build a Discord bot with Python
+Build an app with SwiftUI
+Make art with Stable Diffusion
+Upscale images with AI models
+Build models
+Publish using GitHub Actions
+Set up a CI/CD pipeline
+Push your own model
+Push a Transformers model
+Push a Diffusers model
+Optimize models with Pruna
+Get a GPU on Brev
+Get a GPU on Lambda Labs
+Best practices for Replicate models
+Optimize with torch.compile
+Go deeper
+Cache images with Cloudflare
+Get started with ComfyUI
+Use realtime speech with OpenAI
+Handle webhooks with Val Town
+Working with LoRAs
+Topics
+Models
+About models
+Run a model
+Create a model
+Publish a model
+Model versions
+Model hardware
+Official models
+Community models
+Private and public models
+Training destinations
+Delete a model
+Secrets
+Predictions
+About predictions
+Create a prediction
+Input files
+Output files
+Prediction lifecycle
+Share a prediction
+Rate limits
+Safety checking
+Data retention
+Secrets
+Streaming output
+Deployments
+About deployments
+Create a deployment
+View deployments
+Monitor a deployment
+Delete a deployment
+Webhooks
+About webhooks
+Set up webhooks
+Receive webhooks
+Verify webhooks
+Test your webhook code
+Organizations
+About organizations
+Security
+API tokens
+Billing
+About billing
+Prepaid credit
+Site policy
+About subprocessors
+Reference
+How does Replicate work?
+Agent skills
+MCP server
+Client libraries
+HTTP API
+OpenAPI schema
+llms.txt
+Error codes
+Open source
+Close
+Popular searches on Replicate
+Run a model from Node.js
+Deploy a custom model
+How does Replicate work?
+Showing results
+Home / Topics Billing
+Replicate is a pay-as-you-go platform. You are billed for the compute time used to run your models.
+Copy page View as Markdown Open in ChatGPT Open in Claude
+Table of contents
+Billing
+For accounts that are billed via prepaid credit, you’ll first purchase credit and any usage deducts from your credit balance. To learn more, see our page on prepaid credit .
+For accounts that are billed in arrears, at the beginning of the month we’ll charge you for your usage from the previous month.
+Sometimes, if your usage crosses certain limits for the first time, we’ll charge you early. This helps us catch fraud before it becomes a problem. If that happens, we’ll email you a receipt right away using the email address configured when you set up billing. The amount will show up as a credit on your next invoice.
+To view and configure your billing email address, go to the billing settings page and click Manage billing .
+You can find your current usage and manage your billing settings on your account page .
+Lifecycle of an instance
+Offline
+Type Duration
+Setup time
+0.0 s
+Active time
+0.0 s
+Idle time
+0.0 s
+Offline When a model isn’t under demand, we scale it down to the minimum number of instances set (0 by default - you can customize this for deployments).
+Setting up When requests start to come in for a model, or the request volume is too high for the model's current scale to cope with, we set up an instance (up to a maximum - you can customize this for deployments). This can take a few seconds as we perform setup work like downloading weights.
+Active Once the model instance has finished setting up, it can start processing the queue of requests.
+Idle When there's a gap in requests, the instance will go idle for a few minutes rather than shutting down immediately, so it can stay responsive and avoid needing to set up from scratch every time.
+Public models
+When you use a public model on Replicate, you only pay for the time it’s active processing your requests. Setup and idle time for the model is free.
+By default, you share a hardware pool with other customers, meaning your requests enter a shared queue alongside other customer requests. This means you will sometimes encounter cold boots or scaling limits depending on how other customers are using the model.
+If you would like more control over how the model is run, you can use a deployment and have your own
+instances and request queue.
+Private models
+Unlike public models, most private models (with the exception of fast booting fine-tunes ) run on dedicated hardware and you don’t have to share a queue with anyone else. This means you pay for all the time instances of the model are online: the time they spend setting up; the time they spend idle, waiting for requests; and the time they spend active, processing your requests.
+As with public models, if you would like more control over how a private model is run, you can use a deployment .
+Here’s an example using Meta’s Llama 3.1 405B Instruct :
+Tokens Count Price
+Input Write a lim er ick about llam as 8 $0.0000760
+Output There once was a ll ama named Sue , \n
+Wh ose favorite color was blue , \n
+She lived in the And es , \n
+With her friends e ating cand ies \n
+And together they all played k az oo . 43 $0.0004085
+Total 51 $0.0004845
+Models that call other models
+When you run a model that calls other models, you’re billed for the compute time of the root model and for any downstream models it calls. You can view the list of downstream models in the model’s Pricing section.
+If the model fails, you will be billed for the duration of the run, plus the cost of the downstream models that were called before the failure occurred.
+Fast booting fine-tunes
+Sometimes, we’re able to optimize how a trained model is run so it boots fast. This works by using a common, shared pool of hardware running a base model. In these cases, we only ever charge you for the time the model is active and processing your requests, regardless of whether or not it’s public or private.
+Fast booting fine-tunes are labeled as such in the model’s version list. You can also see which versions support the creation of fast booting models when training.
+Deployments
+Deployments are a feature that allow you to, among other things, control the hardware and scaling parameters of any model. Like with private models, we charge for all the time deployment instances are online: the time they spend setting up; the time they spend idle, waiting for requests; and the time they spend active, processing your requests.
+In addition to the benefits of having a stable endpoint and graceful rollouts of versions, you might want to use a deployment if, for example:
+you want to configure a public model owned by someone else to run on different hardware
+you have steady use of a model and want to avoid being impacted by other customers using it
+you know your expected request rate and want to avoid cold boots
+you have a private model with a consistent, predictable request rate
+Note that well-tuned deployments are usually only marginally more expensive than public models, because, despite paying for setup and idle time for deployment instances, when configured correctly, they should only be setting up or idle for a fraction of the time they’re active.
+Failed and canceled runs
+For all models, if a run fails, we don’t charge you. If you cancel a run for an official model, you may still be charged. For models that charge based on time, we charge you for the time it ran up until that point.
+For private models and deployments, failed and canceled runs are billed for the time the instances they ran on were active, as normal.
+Hardware
+Different models run on different hardware. You’ll find the hardware specifications under the “Run time and cost” heading on each model’s page. Check out stability-ai/sdxl for an example.
+If a model is one you created on Replicate, you can adjust which hardware to use in the model’s settings. You can also specify hardware for a deployment.
+Free limits
+You can run select models on Replicate for free, but after a bit you’ll be asked to set up billing.
+Some features are only available to customers with billing set up.
+Next: Prepaid credit

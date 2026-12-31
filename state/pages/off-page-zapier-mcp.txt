@@ -1,0 +1,284 @@
+Connect AI agents to 10,000+ apps with Zapier MCP
+Zapier MCP
+Go from AI chat
+to AI action
+Connect Zapier to the AI agent you already use. Take action across your apps and build automations directly from the chat—all with managed OAuth and permissions you control.
+Connect Zapier
+Talk to Sales
+Trusted by teams at
+Nvidia, Meta, Lowe’s, Cursor, Samsung, Okta, Mastercard, Dropbox, Shopify
+Meet Zapier MCP
+Zapier MCP is how you bring the power of Zapier into the agent interface you already use. Connect it once, then tell your agent what you want done.
+Behind the scenes, Zapier MCP finds the right tools across 10,000+ apps and 90,000+ triggers and actions, and runs them. Use it in Claude, ChatGPT, or any AI agent you like, with your credentials managed by Zapier and kept out of the model. And if no standard action fits, your agent writes and runs code to cover it.
+MCP
+Install Zapier MCP
+Pick your AI agent
+Claude Add connector Connected
+ChatGPT Add app
+Grok Build (Cursor) Install
+Claude Code claude mcp add zapier
+>_ Codex codex mcp add zapier
+Your apps
+Pick the apps your agent can use
+Gmail Send email · Find email · Create draft
+Slack Send channel message · Find user
+Google Sheets Add row · Look up row
+Salesforce Create lead · Update record
+Notion Not connected yet Add app
+Connected apps show up automatically 4 of 5 on
+Claude Zapier MCP Connected
+When someone books a demo, can you tell the sales team and add them to Salesforce?
+Sure. Which Slack channel should I post to, and who should own new leads?
+#sales-demos, and assign them to Priya.
+Got it. Here's the workflow I built:
+When a demo form is submitted HubSpot · Trigger
+Create lead, owner: Priya Salesforce
+Post to #sales-demos Slack
+Test run Deploy
+Demo request follow-up
+Runs when a HubSpot demo form is submitted
+On
+3 steps · Deployed by Claude
+Recent runs 142 runs this week
+Maya Chen · Northwind 3 of 3 steps succeeded 2 min ago
+Leo Martins · Brightwave 3 of 3 steps succeeded 18 min ago
+Aisha Patel · Fernhill 3 of 3 steps succeeded 1 hr ago
+Sam Ortiz · Lumen Labs 3 of 3 steps succeeded 3 hr ago
+Every run is recorded, step by step View history
+How it works
+Same four steps, in any AI agent
+1 Connect Zapier
+Add Zapier MCP in Claude, Claude Code, ChatGPT, Codex, Cursor, or another supported agent interface.
+2 Use your connected apps
+Start with the apps already connected to your Zapier account (they show up automatically). Or add new ones for your agent to use—like Gmail, Slack, and Salesforce—anytime.
+3 Think out loud with your agent
+Bring a goal, even a fuzzy one. Your agent asks questions, fills in the missing details, discovers the right actions, and builds the workflow for you.
+4 Keep what works running
+Ask your agent to deploy approved workflows. Zapier takes it from there, running each Zap on your trigger or schedule and recording every run step by step—even after you close the chat.
+Install Zapier MCP
+Pick your AI agent
+Claude Add connector Connected
+ChatGPT Add app
+Grok Build (Cursor) Install
+Claude Code claude mcp add zapier
+>_ Codex codex mcp add zapier
+1 Connect Zapier
+Add Zapier MCP in Claude, Claude Code, ChatGPT, Codex, Cursor, or another supported agent interface.
+Your apps
+Pick the apps your agent can use
+Gmail Send email · Find email · Create draft
+Slack Send channel message · Find user
+Google Sheets Add row · Look up row
+Salesforce Create lead · Update record
+Notion Not connected yet Add app
+Connected apps show up automatically 4 of 5 on
+2 Use your connected apps
+Start with the apps already connected to your Zapier account (they show up automatically). Or add new ones for your agent to use—like Gmail, Slack, and Salesforce—anytime.
+Claude Zapier MCP Connected
+When someone books a demo, can you tell the sales team and add them to Salesforce?
+Sure. Which Slack channel should I post to, and who should own new leads?
+#sales-demos, and assign them to Priya.
+Got it. Here's the workflow I built:
+When a demo form is submitted HubSpot · Trigger
+Create lead, owner: Priya Salesforce
+Post to #sales-demos Slack
+Test run Deploy
+3 Think out loud with your agent
+Bring a goal, even a fuzzy one. Your agent asks questions, fills in the missing details, discovers the right actions, and builds the workflow for you.
+Demo request follow-up
+Runs when a HubSpot demo form is submitted
+On
+3 steps · Deployed by Claude
+Recent runs 142 runs this week
+Maya Chen · Northwind 3 of 3 steps succeeded 2 min ago
+Leo Martins · Brightwave 3 of 3 steps succeeded 18 min ago
+Aisha Patel · Fernhill 3 of 3 steps succeeded 1 hr ago
+Sam Ortiz · Lumen Labs 3 of 3 steps succeeded 3 hr ago
+Every run is recorded, step by step View history
+4 Keep what works running
+Ask your agent to deploy approved workflows. Zapier takes it from there, running each Zap on your trigger or schedule and recording every run step by step—even after you close the chat.
+Connect Zapier
+Pick your AI agent
+Claude Add the Zapier connector ChatGPT Add the Zapier app Grok Build (Cursor) Install in Cursor Claude Code claude mcp add zapier Copy
+>_ Codex codex mcp add zapier Copy
+Using another AI agent? Go to mcp.zapier.com
+Join the builders already putting Zapier MCP to work
+Zaps built with AI
+Builders
+Actions completed by AI
+Get started
+Automation for enterprise needs
+Built for companies where every team builds
+Most platforms assume a small circle of trusted builders. Zapier is designed to govern builders who aren't security experts. You set the guardrails; teams build within them.
+Contain team info. Workspaces keep each team’s work separate and scoped.
+Control which apps run, and what they can do. Allow or block any app, then restrict which teams or individuals can do what with it by endpoint.
+Lock sensitive apps to company connections. Managed connections: For designated apps, teams build only on connections you own and control.
+Nothing ships without signoff. Pause changes to Classic Zaps until designated approvers say yes.
+Explore Zapier Enterprise
+R RevOps Members AO JL DM + 23 Usage limit 1,200,000 tasks Managed apps Allowed apps + 5
+S Sales Members RC TN BW + 210 Usage limit 600,000 tasks Managed apps Allowed apps + 9
+M Marketing Members KP SV HG + 85 Usage limit 720,000 tasks Managed apps Allowed apps + 8
+E Engineering Members FD MI CA + 298 Usage limit No limit Managed apps Allowed apps + 15
+P Product Members EV NB LS + 40 Usage limit 360,000 tasks Managed apps Allowed apps + 13
+Swipe to see every team
+Use cases
+What will you build with Zapier MCP?
+Copy a prompt into your agent interface once Zapier MCP is connected. Each one uses apps you already have.
+Cross-app catch-up
+Check Slack, Gmail, and my calendar for what needs a reply today. Draft each reply and show me before anything sends.
+Meeting prep
+Prep me for today’s customer call using Calendar, Gmail, and Salesforce.
+Reach an internal API
+Enrich these contacts from our internal API and update HubSpot.
+Save what works
+Save this meeting-prep workflow as a Skill you can reuse or deploy it as a Zap .
+Run this prompt in Claude
+Claude ChatGPT Cursor Claude Code Codex
+1 Install Zapier in Claude
+First time
+Setup prompt
+Connect to Zapier MCP for me. If I haven't already connected to Zapier, prompt me to install the connector. After the connector is installed, use the Zapier MCP list skills tool to find the onboarding skill, then run it to set me up in a flash!
+Copy setup prompt Copied Open Claude
+Details Paste the setup prompt into a Claude chat.
+Click Connect on the Zapier card. On Zapier’s screen, click Copy prompt , then Continue and Allow .
+Back in Claude, paste the prompt you copied, which runs Zapier’s onboarding.
+2 Ask it to take an action
+Prompt
+Check Slack, Gmail, and my calendar for what needs a reply today. Draft each reply and show me before anything sends.
+Copy prompt Copied Open Claude
+Claude asks for your approval before it uses Zapier. If Slack, Gmail, or your calendar isn’t connected to Zapier yet, Claude gives you a sign-in link first.
+1 Install Zapier in ChatGPT
+First time
+Server URL
+https://mcp.zapier.com/api/v1/connect
+Copy server URL Copied Open ChatGPT
+Details In ChatGPT, click Plugins in the sidebar, then Add , then Create custom MCP server .
+Name the server Zapier MCP and paste the server URL in the Connection field. Leave Authentication set to OAuth .
+Check “I understand and want to continue,” click Create as a plugin , then click Continue to Zapier MCP and sign in.
+2 Ask it to take an action
+Prompt
+Check Slack, Gmail, and my calendar for what needs a reply today. Draft each reply and show me before anything sends.
+Copy prompt Copied Open ChatGPT
+ChatGPT asks for your approval before it uses Zapier. If your Slack, Gmail, or your calendar isn’t connected to Zapier yet, ChatGPT gives you a sign-in link first.
+1 Install Zapier in Cursor
+First time
+Setup prompt
+Set up Zapier MCP for me. Call list_zapier_skills to find the onboarding skill, load it with get_zapier_skill, and follow its instructions. If authentication is needed, help me through it, then retry.
+Copy setup prompt Copied
+Details Install the Zapier plugin from the Cursor marketplace.
+Open a new Agent chat and paste the setup prompt.
+Sign in to your Zapier account when Cursor asks.
+2 Ask it to take an action
+Prompt
+Check Slack, Gmail, and my calendar for what needs a reply today. Draft each reply and show me before anything sends.
+Copy prompt Copied
+Cursor asks for your approval before it uses Zapier. If your Slack, Gmail, or your calendar isn’t connected to Zapier yet, Cursor gives you a sign-in link first.
+1 Install Zapier in Claude Code
+First time
+Command
+claude mcp add --transport http "Zapier-MCP" https://mcp.zapier.com/api/v1/connect
+Copy command Copied Open Claude Code
+Details Paste the command into Claude Code.
+Restart Claude Code. Type /exit , then run claude in your terminal.
+Type /mcp , select Zapier-MCP , and choose to sign in. A browser window opens.
+In your browser, sign into Zapier. Click Copy prompt , then Continue and Allow .
+Go back to Claude Code and paste the prompt.
+2 Ask it to take an action
+Prompt
+Check Slack, Gmail, and my calendar for what needs a reply today. Draft each reply and show me before anything sends.
+Copy prompt Copied
+Claude Code asks for your approval before it uses Zapier. If your Slack, Gmail, or your calendar isn’t connected to Zapier yet, Claude Code gives you a sign-in link first.
+1 Install Zapier in Codex
+First time
+Command
+codex mcp add zapier --url https://mcp.zapier.com/api/v1/connect
+Copy command Copied Open Codex
+Details Open Codex in your terminal and paste the command.
+If no browser window opens to sign in, run codex mcp login zapier .
+Sign in to your Zapier account, then run /mcp and check that Zapier is listed.
+2 Ask it to take an action
+Prompt
+Check Slack, Gmail, and my calendar for what needs a reply today. Draft each reply and show me before anything sends.
+Copy prompt Copied
+Codex asks for your approval before it uses Zapier. If your Slack, Gmail, or your calendar isn’t connected to Zapier yet, Codex gives you a sign-in link first.
+Using a different AI agent? Tell your AI tool: Install Zapier by following https://docs.zapier.com/install.md —it reads the guide and picks the right path for where it runs.
+See what builders are doing with Zapier MCP
+In the past, with any automation tool, unless you had sophisticated dev skills, you could only do what was already built. With Zapier MCP, as long as I have the API docs, I can build exactly what I want. We're not limited to a trigger anymore. — Marcus Rush, Founder & Team Leader at Rush Home
+11k leads scored continuously
+~22k MCP tasks per month
+Read full story
+See more customer stories
+Features
+AI that works with you
+Stay in control
+Connect only the apps you want your agent to use, review what it did in History, and remove access anytime.
+Keep credentials safe
+Let Zapier manage the connection to each app. Your credentials stay out of the model, and you never paste an API key.
+Work with your go-to AI agent
+Move seamlessly between agents without starting over. Your skills, connections, and history stay in Zapier, so they’re available wherever you build.
+Let AI choose from 90,000+ triggers and actions
+Describe the job, and your agent finds the action that fits, then runs it. Skip preloading or configuring individual actions.
+Create custom actions
+Have your agent write and run code when no standard action covers what you need, like calling an internal API or reformatting data.
+Save workflows as agent skills
+Turn what worked into a skill you can share with your team and reuse in Claude, ChatGPT, Cursor, or any supported agent interface.
+Zapier MCP guide
+Perform tens of thousands of actions in your AI tool
+Learn more
+Zapier MCP technical documentation
+See examples, and references for configuring servers, enabling MCP clients, and orchestrating workflows across 10,000 apps.
+Learn more
+What is Zapier MCP?
+Learn more about how to get started building with Zapier MCP.
+Learn more
+Resources
+Zapier MCP guide
+Discover what you can do with Zapier MCP and how to set it up.
+Learn more
+Zapier MCP technical documentation
+See examples and references for configuring servers, enabling MCP clients, and orchestrating workflows across 10,000+ apps.
+Learn more
+What is Zapier MCP?
+Learn more about how to get started building with Zapier MCP.
+Learn more
+FAQ
+What is Zapier MCP?
+Zapier MCP is a secure way to connect AI agents such as Claude, ChatGPT, and Cursor to the apps you use through Zapier. Your agent can discover and run actions while Zapier manages the connections and access controls. If you're already on Zapier, you already have access.
+Which AI agents work with Zapier MCP?
+Zapier MCP works with Claude, Claude Code, ChatGPT, Codex, Cursor, and any other client that supports MCP. Add it to the agent interface you already use, and switch whenever you like without setting up your apps again.
+My AI tool already connects to my apps. Why add Zapier MCP?
+Your AI agent’s built-in connectors cover a limited set of popular apps. Zapier reaches 10,000+ apps and has 90,000+ triggers and actions. Zapier also gives you one place to manage logins and credentials, workflows that keep running after the chat closes, and the freedom to switch agent interfaces without starting over.
+Why not have my AI agent run the automation for me?
+It can, and the first version will probably work. The trouble comes later: an automated workflow needs somewhere to run after the chat closes, a way to hear about events, and someone to keep it going.
+With Zapier MCP, your agent builds the workflow and deploys it as a Zap. Zapier hosts it, handles your logins and credentials, and records every run. If a run fails, Zapier diagnoses what went wrong and prepares a fix you can review. You decide which fixes Zapier can apply on its own.
+Can I use Zapier MCP in more than one AI agent?
+Yes. Add Zapier MCP to Claude, ChatGPT, Cursor, Claude Code, and other MCP clients, and use them at the same time. Your apps, skills, and history stay in Zapier, so a new AI agent picks up where the last one left off. Your credentials stay out of the model, too.
+Do I need to be technical to use Zapier MCP?
+No. Most people can get started in just a few minutes. All you have to do is install Zapier MCP, use your connected apps (or add new ones your agent can use), and ask for the outcome you want.
+Can I connect my personal and work accounts?
+Yes. Zapier MCP supports multiple accounts per app, so you can connect your personal and work Gmail (or Outlook) side by side. The same goes for apps like Slack, which lets you add more than one workspace. Zapier manages your logins and credentials, so you never have to re-authenticate mid-task.
+How does my agent find the right action?
+Zapier MCP gives the agent discovery tools instead of loading every action into the conversation. The agent searches for the capability it needs, gathers missing details, and runs the selected action.
+What are Skills?
+Skills are reusable workflows created in chat. Save a process that worked, share it, and use it across supported AI clients.
+Is Zapier MCP secure?
+Zapier manages app credentials outside the model and lets you control which apps and actions the agent can use. MCP action History gives you a record of what ran.
+How is Zapier MCP different from Zaps?
+Zapier MCP and Zaps work together. Zapier MCP is where work starts: your AI agent discovers and runs actions across your apps. When that work needs to keep running, you turn it into a Zap with a trigger, an owner, and a record of every run. Building and deploying Zaps from supported AI clients is now available in Open Beta.
+Can my AI agent build a Zap?
+Yes. Ask your agent to build the workflow and deploy it as a Zap. Zapier runs it on the trigger or schedule you set, and you can review, test, and edit it anytime.
+How does pricing work?
+Next Gen Zaps use tasks at the same rates as Classic Zaps. Most app actions cost 1 task, and a few, like AI by Zapier , have their own rates. Building, testing, and publishing a Next Gen Zap doesn't use tasks. Learn more about how Zap runs are counted .
+Starting at 12 p.m. ET Jan. 5, 2027, successful Zapier MCP tool calls will use 1 task from your plan's allowance. Zapier MCP tool calls are free until then.
+Can developers build with Zapier MCP?
+Yes. Zapier MCP gives developers access to 90,000+ triggers and actions across 10,000+ apps via the MCP standard. Refer to our technical documentation for setup examples, an API reference, and framework integrations.
+Does Zapier MCP work for Enterprise?
+Yes. Zapier MCP respects all account-level restrictions: action restrictions, managed connections, app access controls, and workspace scoping. IT can enable or disable MCP per workspace.
+What does it cost to build a Zap from my AI tool?
+Building is free from any surface, including Zapier MCP. Next Gen Zaps use tasks at the same rates as Classic Zaps: most app actions cost one task.
+Put your AI to work
+Connect with one prompt and take real action in minutes.
+Get started
+Talk to Sales
+For agents: this page as Markdown at /mcp.md , plus /llms.txt , /AGENTS.md , /.well-known/mcp/server-card.json , and docs.zapier.com/install.md .
+Copy page as Markdown

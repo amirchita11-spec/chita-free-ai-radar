@@ -1,0 +1,78 @@
+Pricing | v0 Docs
+Search… ⌘K Ask AI Ask AI
+Search… ⌘K
+Menu
+Pricing
+Copy page
+Copy for LLM View Markdown Ask AI about this page
+v0 offers 5 plans:
+Free : No cost. For people looking to explore.
+Premium : $20/month. For higher limits and power users.
+Plus : $30/user/month. For fast moving teams and collaboration.
+Business : $100/user/month. For privacy conscious teams.
+Enterprise : For large companies that require additional security.
+The Premium plan is in the process of being sunsetted and is no longer
+available to new users.
+Plan comparison
+Feature Free Premium Plus Business Enterprise
+Price $0/month $20/month $30/user/month $100/user/month Custom
+Included Credits Current offer $20/month $30 per user/month $30 per user/month Custom
+Daily Message Limit 7 messages Credit-based Credit-based Credit-based Credit-based
+Team Features No No Yes Yes Advanced controls
+Shared Projects No No Yes Yes Yes
+Shared Credit Pool No No Yes Yes Yes
+Access Controls No No Basic Basic RBAC
+Centralized Billing No No Yes Yes Yes
+Usage Analytics Basic Basic Team-wide Team-wide Advanced
+Data Opt-out No No No Yes Yes
+SAML SSO No No No No Yes
+Priority Access No No No No Yes
+Choose your plan →
+How do credits work?
+Credits function like a prepaid balance:
+Premium, Plus, and Business plans include a monthly credit allowance. Free credits follow the offer that applies to your account.
+Generations billed to v0 credits draw from your credit balance.
+When credits are used up, generation pauses.
+You can buy more credits any time (Premium, Plus, and Business plans).
+On a paid plan, unused monthly credits roll over to the next billing cycle and expire after 65 days. See what happens when you move to Free .
+Daily login credits expire at the end of the day they're granted and don't roll over.
+Moving to Free
+If your paid plan ends and your account moves to Free, unused monthly plan credits don't carry over to Free. If you receive a Free credit grant, it can replace remaining monthly plan credits before their listed expiration date.
+Purchased credits are separate. They remain in your balance when your subscription expires, expire one year after purchase, and require an active paid plan to use.
+Free credits
+New users who sign up under the one-time Free credit offer receive $5 once per user in each personal or team account. Existing Free users keep their $5 monthly allowance. The pricing page shows the current signup offer, and your billing settings show the allowance that applies to your account.
+A one-time allowance does not renew. Credits already issued keep their existing expiration dates. Check your billing settings for the exact expiration dates.
+Daily login credits
+Premium, Plus, and Business plans include $2 in daily login credits. They're added to your balance the first time you use v0 each day (UTC).
+Daily login credits expire at the end of that day (00:00 UTC) and don't accrue: unused daily credits don't carry over to the next day or add up over the month. Free and Enterprise plans don't include daily login credits.
+Using a ChatGPT subscription
+ChatGPT Plus, Pro, and Business users can connect their ChatGPT account to cover eligible AI responses from supported OpenAI models with their ChatGPT plan. A v0 credit balance is still required: each AI request carries a small platform fee in v0 credits, and image generation and editing, delegated subagents, and additional supporting agent work also use v0 credits.
+You can switch back to v0 credits at any time. If you reach your ChatGPT usage limit, v0 pauses generation and saves your progress. It does not automatically switch AI responses to v0 credits.
+Learn how to connect and use your ChatGPT plan
+Shared Credit Pool (Plus, Business, and Enterprise)
+On Plus, Business, and Enterprise plans, Shared Credit Pool credits are shared among all team members:
+Monthly credits are still individual per user
+Shared Credit Pool credits are shared across the team
+Shared Credit Pool credits are used after individual monthly credits are exhausted
+Shared Credit Pool credits expire one year after purchase
+What are tokens?
+Tokens are the units used to measure how much text is processed:
+Input tokens come from your prompt or uploaded content.
+Output tokens are what v0 generates in response.
+Each time you use v0, your input and the generated output are split into tokens and counted. Token usage varies based on the length of your input and the size of the output. Longer prompts or more detailed responses will use more tokens.
+v0 also includes all relevant context like chat history, source files, and Vercel-specific knowledge when generating responses. This context is counted as input, and higher-quality responses may use more tokens as a result.
+Model Pricing
+The number of tokens per credit used depends on the model. You can view model costs by hovering each in the model selector or from the pricing page .
+Usage and billing
+You can monitor your usage and manage billing in your v0 dashboard:
+Usage : Your credit consumption and activity, grouped by project or chat. On eligible team plans, Owners and members with the Billing role can also review team-wide credit and activity data by member or project.
+Billing : Your current plan, credit balances and expiry dates, payment method, and invoices.
+Learn more about the Usage & Activity dashboard
+Credit purchase options
+Premium, Plus, and Business plans can purchase additional credits at any time. Enterprise accounts should contact their Account Executive to organise additional credit purchases.
+Best practices
+Be specific in your prompts to reduce iterations. See our prompting guide for tips.
+Break large projects into smaller components.
+Use server components for better performance.
+Monitor your credit usage regularly.
+Previous Projects Next ChatGPT

@@ -1,0 +1,31 @@
+Blog — OpenRouter Blog OpenRouter Blog
+Scaling Batch API: reliable and half-price inference at scale
+Since our September beta, the OpenRouter Batch API has grown to 984.6M requests and 3.10T tokens across 137 models, with webhooks, paginated results, image generation, multimodal inputs, and large-scale BYOK support. Across 434,687 recent Gemini batch jobs, 99.2% finished in under an hour.
+OpenRouter is Joining Stripe
+Surpassing Frontier Performance with Fusion
+Securing the inference supply chain: how OpenRouter tests and audits providers
+Introducing stronger safeguards for your data on OpenRouter. We now test every endpoint for signs of prompt retention and model swaps. Our new Verified ZDR tier adds independent verification of providers' data retention practices, and trusted execution environment (TEE) endpoints let you run models on hardware where the provider can't read your prompts.
+Provider canary testing
+Zero data retention and data policies are set out in our provider agreements. We also test whether providers adhere to them, with canary probes and fingerprinting on every endpoint, ZDR or not.
+Provider security transparency on OpenRouter
+See the security posture of every provider before you route to it. The providers page now shows subprocessor regions, data center regions, last pen test date, and security audits for every provider in one table.
+Encrypted inference on OpenRouter: add :tee and your provider can't read your prompts
+Add :tee to a model slug, and OpenRouter routes your request only to providers running the model inside a Trusted Execution Environment: hardware-isolated CPUs and GPUs whose memory the provider's own operators can't read.
+Introducing Verified ZDR
+Verified ZDR is a new tier of Zero Data Retention for providers that meet a higher bar than our standard ZDR requirements. Turn it on, and your requests only go to those providers.
+Decisions API v1: Decisions and Extractions, one endpoint
+Decisions API v1 unifies calibrated judgments and typed extractions behind a single endpoint: one keyed questions map, sixteen question types, one generation, and one bill.
+How to Build an AI 2D Game Generator with Nano Banana 3 and OpenRouter MCP
+Most AI image models output flat pictures that are hard to use in a 2D game. Here is how we chained Gemini 4 Neon, Nano Banana 3, Lyria 3, and Qwen TTS through OpenRouter MCP to turn a single sentence into a playable 2D runner with transparent sprites, parallax layers, music, and voice.
+Pairing Gemini 4 Neon, Nano Banana 3, and Claude Fable 5.2 for Better Landing Pages
+When you ask one model to build a landing page, you usually get performative AI slop and generic layouts. Here is how we paired Gemini 4 Neon, Nano Banana 3, and Claude Fable 5.2 inside one agent via OpenRouter MCP, the prompt we used for a physical product, and how to iterate on it with your own taste.
+Subagents: How They Work and When They Save Money
+If your agent reads a lot of pages or calls a lot of tools, all of that text ends up in your main model's context. You pay the main model's price for every token of it. Subagents help by letting your main model hand that reading to a cheaper model. The cheaper model, called the worker, does the job in its own context and sends back only the answer. Your main model, called the orchestrator, never reads the pages.
+View all posts RSS
+OpenRouter is Joining Stripe
+Surpassing Frontier Performance with Fusion
+Recent Product Announcements
+View all announcements &rarr;
+Email address
+Subscribe
+By subscribing you agree to receive the OpenRouter newsletter: model usage data, product updates, and research reports, about one email a week. Unsubscribe anytime via the link in every email. See our Privacy Policy .

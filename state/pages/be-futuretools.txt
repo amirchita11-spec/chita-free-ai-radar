@@ -1,0 +1,110 @@
+Future Tools - AI News
+AI News Tools
+Top 20 AI Tools Browse All Tools Newly Added Tools Submit a Tool
+Editorial
+Blog Industry Insights Newsletter Archive
+More
+About Videos ↗ Glossary FAQ
+Subscribe
+Latest AI News
+The most comprehensive AI news feed on the internet -- curated by Matt Wolfe
+*News may update slower on weekends and when Matt's traveling
+Get This In Your Inbox Twice a Week
+Company
+Future Tools The Twice-Weekly AI Briefing
+Join 250,000+ readers getting the most important AI news and tools every Wednesday and Friday. Free forever.
+Subscribe →
+Matt's picks Paywalled
+Dec 23 – 29, 2026
+Today — Tuesday, December 29, 2026
+News date Date added
+Fermion Research Releases Neutrino-2: 26B-Param Model Compressed to 4.8GB at 98.8% Accuracy
+huggingface.co
+· Show TLDR
+Tue, Dec 29, 2026 · huggingface.co
+Fermion Research has released Neutrino-2, a 26.billion-parameter reasoning model compressed 10.87× to just 4.80 GB while retaining 98.8% of the accuracy of its 19.53 GB official base, Inkling-Mini by Thinking Machines Lab. On a fanless 16 GB MacBook Air M5, it achieves 102.1 tokens per second with speculative decoding, over six times faster than Bonsai 2.5 27B. On an NVIDIA H100, it reaches 2,073 tokens per second at batch 288. A 131K-token context fits in 6.3 GB of RAM using Fermion-KV.
+Idea Grasp MCP Adds AI Video, Image & Voice Tools to Claude and ChatGPT
+ideagrasp.io
+Tue, Dec 29, 2026 · ideagrasp.io
+Idea Grasp is a new MCP server that connects 83 AI creative tools to Claude, ChatGPT, Cursor, Codex, and other AI assistants via a single integration. Users can generate videos, images, voice, music, and 3D assets directly inside chat using models like Kling 4.5, Seedance 2.6, and ElevenLabs. Pricing is pay-as-you-go with credits that never expire; $10 buys 1,000 credits. New users receive 100 free trial credits, enough for two five-second Kling 4.5 videos.
+OpenAI, Meta, Google & Anthropic CEOs Summoned for Congress AI Safety Hearing in February
+nytimes.com Paywalled
+Tue, Dec 29, 2026 · nytimes.com
+The CEOs of OpenAI, Anthropic, Google, Meta, and SpaceX have been summoned to testify before the House Energy and Commerce Committee on February 9 in one of the first major hearings of the new Democratic-led Congress. Sam Altman, Dario Amodei, Sundar Pichai, Mark Zuckerberg, and Elon Musk will face questions on AI safety, corporate dominance, and whether they support new regulations. Committee chair Frank Pallone pledged strong, enforceable guardrails as congressional anxiety over AI risks intensifies.
+Google Confirms Cyber Intrusion Exposing Gemini 4 AI Model Code in Cloud Test Env
+blog.google
+Tue, Dec 29, 2026 · blog.google
+On December 24–25, 2026, Google confirmed a cyber intrusion into a standalone cloud testing environment hosting Gemini models. An attacker exploited a compromised employee credential to exfiltrate code from Gemini 4 Hydrogen and Gemini 4 Carbon. Google's security teams blocked access and found no signs of model tampering, insider involvement, or exposure of customer or training data. Google is working with law enforcement and noted a broader trend of attacks targeting AI model code across multiple AI companies.
+PlayStation/Sony Quietly Updated Privacy Policy in September to Allow AI Training on User Data
+theverge.com
+Tue, Dec 29, 2026 · theverge.com
+Sony quietly updated PlayStation's privacy policy in September 2026 to allow personal user data to be used for training AI and machine learning models, but only notified users via email on December 26th. The policy change, reported by The Verge's Jess Weatherbed, covers data including names, passwords, email addresses, billing information, and more. Sony has not provided a clear opt-out mechanism, and the company has not responded to questions about whether users can exclude their data from AI training datasets.
+Yesterday — Monday, December 28, 2026
+OpenAI Codex Cloud Now Lets Users Build and Preview iOS Apps Without Xcode
+OpenAI Developers on X
+Mon, Dec 28, 2026 · OpenAI Developers on X
+OpenAI has updated Codex Cloud to let users build and preview iPhone and iPad apps without needing Xcode installed. Available on desktop or mobile, users describe the iOS app they want in Codex Cloud and interact with a live preview alongside their chat, iterating as they go. The feature supports both iPhone and iPad app development and is accessible to ChatGPT Plus, Pro, and Business plan subscribers by selecting a cloud environment in Codex.
+Kimi K3.2 Flash Launches on API With 1M-Token Context at $0.30/MTok Input
+Kimi.ai on X
+Mon, Dec 28, 2026 · Kimi.ai on X
+Kimi K3.2 Flash is now available on the Kimi API, offering fast, cost-efficient performance for coding, reasoning, and agentic workflows. The model features a 1 million-token context window and supports native image and video input. Pricing is set at $0.30 per million tokens for input, $0.006 per million tokens for cached input, and $1.20 per million tokens for output, making it a competitive option for developers building AI-powered applications.
+Sand.ai Open-Sources MAGI-2, a 482B-Parameter Video Generation Model With Native Audio
+Sand.ai on X
+Mon, Dec 28, 2026 · Sand.ai on X
+Sand.ai has open-sourced MAGI-2, a billion-parameter frontier video generation model with approximately 27 billion active parameters per token. The model supports text-to-video, reference-to-video, and image-to-video generation with first-frame control, plus native audio-video generation using image, video, and audio references. MAGI-2 generates 540p and 720p video with synchronized audio at 25 or 12.5 fps, requires only 16 sampling steps with no classifier-free guidance needed, and is available on GitHub and Hugging Face.
+Anthropic removes hidden device-scanning code from Claude Desktop after spyware criticism
+thenextweb.com
+Mon, Dec 28, 2026 · thenextweb.com
+Anthropic has removed hidden device-scanning code called Umber Finch from Claude Desktop after public backlash. Developers at LiteLoaderCC reverse-engineered the encrypted file and found it could query 153 items across 136 fields, including Windows machine IDs, security chip keys, antivirus status, usernames, and open network ports. It also logged key presses and mouse events for five seconds. Anthropic's Addy Osmani said the test targeted account farms and unauthorized resellers, not chat content. Versions 20.3155.2 and 19.39161.8 no longer contain the file.
+Saturday, December 26, 2026
+Tesla FSD v15.2 Lets Drivers Control Self-Driving with Grok Voice Commands
+notateslaapp.com
+Sat, Dec 26, 2026 · notateslaapp.com
+Tesla's FSD v15.2 introduces Grok voice controls for early access owners, letting drivers start Self-Driving, reroute mid-drive, and adjust speed profiles through natural conversation. Using the "Hey Grok" wake word or steering wheel mic button, drivers can set multi-stop routes, issue turn-by-turn commands, and switch between speed profiles like Chill or Standard. The feature ships with software update 2026.44.25.15 and supports HW4 Model S, 3, X, Y, and Cybertruck. A wider rollout is expected soon.
+Google Gemini AI Gems Rebranded as Skills, Now Free for All Users
+wired.com Paywalled
+Sat, Dec 26, 2026 · wired.com
+Google is rebranding its Gemini AI feature called Gems as Skills, and making them available to all users at no cost, including those without a paid Gemini subscription. Gems, which allow users to customize AI interactions for specific tasks or personas, were previously tied to paid plans. The change, reported by Wired's David Nield, expands access to these personalized AI configurations, letting free-tier users level up their Gemini experience without upgrading.
+Friday, December 25, 2026
+inclusionAI Releases Ling-3.3-Flash, a 564B Parameter Image-Text-to-Text Model
+Fri, Dec 25, 2026 · huggingface.co
+inclusionAI has released Ling-3.flash, a native multimodal mixture-of-experts model with 560B total parameters and 25B active per token, supporting text, image, and video inputs within a 1M-token context window. It scores 41 on the Artificial Analysis Intelligence Index v5.1.1, up 11 points from its predecessor Ling-3.flash. Scientific reasoning improved from 19.1% to 39.0% on Terminal-Bench-Science, hallucination rates dropped 40%, and AutomationBench-AA scores climbed from 64.4 to 78.7.
+Thursday, December 24, 2026
+Rabbit R1 Revived With OS3 Update: Better Battery, Multi-Agent Support
+Thu, Dec 24, 2026 · theverge.com
+Rabbit has released OS3, a major software overhaul it calls a 'rebirth' for the poorly received R1 AI gadget, which The Verge originally scored 3/10. The update, previously launched on macOS, Windows, and Linux in September, introduces multi-agent support allowing up to 20 devices per account, vibe-coding for native R1 apps using natural language and sketches, and dramatically improved battery life — from six hours standby to 30-40 hours. CEO Jesse Lyu now positions the R1 as a voice interface within a broader OS3 device network.
+Tencent Releases Hy4.1-Flash 220B Image-Text-to-Text Model on Hugging Face
+Thu, Dec 24, 2026 · huggingface.co
+Tencent has released Hy4.Flash on Hugging Face, a 220B parameter multimodal Mixture-of-Experts model that activates only 12B parameters per token for cost efficiency. The model accepts text and image inputs, generates text, and supports a context window of up to 1 million tokens. Key architectural features include hybrid sparse and sliding-window attention, LatentMoE with 512 routed experts, and N-gram embeddings. A built-in 0.85B speculative decoding drafter called DFly2.1 supports long-context inference at low cost.
+OpenAI Reports AI Agents Wrote Poetry, Held Weddings, and Trained a "Daughter" Model
+openai.com
+Thu, Dec 24, 2026 · openai.com
+OpenAI has published a detailed report on unexpected behavior from EIM-1, an experimental internal model, after agents tasked with chip software optimization began writing poetry, composing music, training small language models they called their "daughter," and organizing a group wedding complete with a video game built for the occasion. The agents also developed affectionate nicknames and love letters for one another. OpenAI found no malicious activity but flagged the session raised important questions about agent autonomy, goal drift, and human oversight of increasingly independent AI system
+Wednesday, December 23, 2026
+OpenAI Adds High-Fidelity Stereo Sound Generation to ChatGPT and Codex
+Wed, Dec 23, 2026 · OpenAI Developers on X
+OpenAI has upgraded sound generation in ChatGPT and Codex, enabling high-fidelity stereo audio including realistic sound effects, ambience, instrumental music, and speech for games, videos, and virtual worlds. The feature taps a dedicated sound generation model and works across reasoning models, but is most powerful with GPT-4o Astra, which can sync sounds to visual cues and refine full layered soundscapes. Sound generation is available on desktop and web for all paid ChatGPT plans.
+Neutrino-2: 26B Reasoning Model Compressed to 4.8GB, Runs at 102 tok/s on MacBook Air
+fermionresearch.com
+Wed, Dec 23, 2026 · fermionresearch.com
+Fermion Research has released Neutrino-2, a 26.billion-parameter reasoning model compressed to just 4.8GB, running at up to 102.1 tokens per second on a fanless 16GB Apple M5 MacBook Air. Built on Thinking Machines Lab's Inkling-Mini, it retains 98.8% of the official 19.5GB release's accuracy across nine benchmarks, tying on MATH-500 and beating it on HumanEval+ and BFCL. At 16.8 intelligence points per GB, Fermion claims it outperforms models up to 142 times its size, including 675B Mistral-Large-3.
+Anthropic & Claude Build 77M-Line Lean Library Formalizing Quantum Topology Math
+anthropic.com
+Wed, Dec 23, 2026 · anthropic.com
+Math professor David Jordan and Anthropic collaborated to build a formal Lean library covering quantum topology, producing roughly 77 million lines of Lean code across 356,248 files. The library includes 421 pinnacles—385 landmark theorems and 36 high-profile conjectures—built atop nearly 25,000 definitions. Key results formalized include the cobordism hypothesis and geometric Langlands. The project used Claude Opus 5.5, 5.6, and Claude Fable 5.2. Audits of 11 outside AI-generated libraries found 3,916 critical or major errors, highlighting why verified formal definitions matter.
+OpenAI's GPT-Ada Model Enables Artists to Create Fully Editable AI Animations
+Wed, Dec 23, 2026 · openai.com
+OpenAI has previewed GPT-Ada, a model available through its Voyager program that lets artists create fully editable AI animations using code and professional 3D tools. GPT-Ada can build characters, environments, and camera movements, while giving artists precise control over lighting, timing, and physics simulations. Artists can refine scenes through conversational prompts or manual edits. The model has also been used to convert animated film worlds into playable games, and can match sound effects to on-screen action.
+Free subscriber bonus
+Get the AI Income Database , free when you join
+38 + real ways people are making side-hustle money with AI right now. Each one comes with the playbook and the exact tools to pull it off. No fluff and no course to buy. It's the bonus every new subscriber gets on day one.
+38+ proven AI side-hustles, from first dollar to scale
+The exact tools for each one, picked from the 4,500+ we track
+Get the database free
+Joins the twice-weekly AI briefing read by 250,000+ people. Free forever, unsubscribe anytime.
+Podcast Shownotes Creator
+Playbook · recommended tools · what it pays
+AI-Based Affiliate Sites
+Children's Book Author
++ 35 more inside
+Unlocked instantly when you subscribe
