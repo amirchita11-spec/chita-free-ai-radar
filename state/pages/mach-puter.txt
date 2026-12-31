@@ -887,6 +887,7 @@
 "openrouter:z-ai/glm-5.3:free"
 "openrouter:z-ai/glm-5.3:tee"
 "openrouter:z-ai/glm-5.4"
+"openrouter:z-ai/glm-5.4:tee"
 "openrouter:z-ai/glm-5v-turbo"
 "openrouter:~anthropic/claude-fable-latest"
 "openrouter:~anthropic/claude-haiku-latest"
