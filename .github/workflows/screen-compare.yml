@@ -1,0 +1,33 @@
+name: screen-compare
+# س-۱۵۱ (1-c): manual only. Groq beside Gemini on 30 recent real posts; counts in the log, per-post result sealed.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: radar-data
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: scripts/data-branch.sh checkout
+      - run: node dist/src/screen-compare.js
+        env:
+          RADAR_DATA_DIR: data-branch
+          RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      - if: always()
+        run: scripts/data-branch.sh commit "screen-compare run ${{ github.run_id }}"
+        env:
+          RADAR_SENSITIVE: ${{ secrets.RADAR_SENSITIVE }}
