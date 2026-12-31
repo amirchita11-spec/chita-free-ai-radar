@@ -362,7 +362,6 @@
 "infron:prism-ml/ternary-bonsai-2-27b"
 "infron:qwen/qwen-flash"
 "infron:qwen/qwen-mt-lite"
-"infron:qwen/qwen-mt-plus"
 "infron:qwen/qwen-plus"
 "infron:qwen/qwen-plus-character"
 "infron:qwen/qwen3-14b"
