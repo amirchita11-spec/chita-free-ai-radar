@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:23:51.851Z",
+  "updated_at": "2027-01-01T02:08:44.623Z",
   "last_run": {
     "radar": {
       "workflow": "radar",
@@ -12,10 +12,10 @@
     },
     "scout": {
       "workflow": "scout",
-      "started_at": "2026-12-30T01:56:12.103Z",
-      "finished_at": "2026-12-30T02:05:31.989Z",
+      "started_at": "2027-01-01T01:59:55.956Z",
+      "finished_at": "2027-01-01T02:08:44.623Z",
       "trigger": "schedule",
-      "run_id": "52658414322",
+      "run_id": "53072641475",
       "result": "success"
     },
     "keepalive": {
@@ -29,6 +29,14 @@
   },
   "consecutive_failures": 0,
   "history": [
+    {
+      "workflow": "scout",
+      "started_at": "2027-01-01T01:59:55.956Z",
+      "finished_at": "2027-01-01T02:08:44.623Z",
+      "trigger": "schedule",
+      "run_id": "53072641475",
+      "result": "success"
+    },
     {
       "workflow": "radar",
       "started_at": "2027-01-01T01:19:08.567Z",
@@ -1619,14 +1627,6 @@
       "finished_at": "2026-12-23T05:04:16.367Z",
       "trigger": "schedule",
       "run_id": "51251863488",
-      "result": "success"
-    },
-    {
-      "workflow": "radar",
-      "started_at": "2026-12-23T03:59:14.759Z",
-      "finished_at": "2026-12-23T04:04:59.453Z",
-      "trigger": "schedule",
-      "run_id": "51242478522",
       "result": "success"
     }
   ],
@@ -17727,7 +17727,7 @@
     }
   },
   "hunt": {
-    "at": "2026-12-30T01:56:12.106Z",
+    "at": "2027-01-01T01:59:55.958Z",
     "secret": true,
     "secret_ready": true,
     "state_readable": true,
@@ -17735,7 +17735,7 @@
       {
         "id": "hunt-search-free-llm",
         "ok": true,
-        "found": 10
+        "found": 9
       },
       {
         "id": "hunt-search-llm-gateway",
@@ -17745,12 +17745,12 @@
       {
         "id": "hunt-search-openai-proxy",
         "ok": true,
-        "found": 16
+        "found": 19
       },
       {
         "id": "hunt-search-free-api",
         "ok": true,
-        "found": 16
+        "found": 30
       },
       {
         "id": "hunt-trendshift",
@@ -17765,33 +17765,33 @@
       {
         "id": "hunt-github-trending-zh",
         "ok": true,
-        "found": 22
+        "found": 21
       },
       {
         "id": "hunt-inbox",
         "ok": true,
-        "found": 1
+        "found": 2
       }
     ],
     "searches": 4,
-    "inbox_refs": 1,
-    "candidates_new": 51,
+    "inbox_refs": 2,
+    "candidates_new": 82,
     "known_skipped": 0,
-    "checked": 22,
-    "check_failed": 3,
-    "pending_left": 525,
+    "checked": 21,
+    "check_failed": 4,
+    "pending_left": 586,
     "verdicts": {
       "avoid": 0,
-      "suspicious": 4,
-      "clean": 18
+      "suspicious": 1,
+      "clean": 20
     },
     "signals": {
       "no_code": 0,
-      "fake_fork": 0,
-      "official_has_it": 2,
-      "stars_mismatch": 1,
+      "fake_fork": 1,
+      "official_has_it": 0,
+      "stars_mismatch": 0,
       "windows_clones": 0,
-      "readme_dates": 1
+      "readme_dates": 0
     },
     "auto_avoid_total": 2,
     "can_card": 0,
@@ -17805,9 +17805,9 @@
           ]
         }
       ],
-      "suspicious": 13,
-      "clean": 116,
-      "checked": 130,
+      "suspicious": 8,
+      "clean": 74,
+      "checked": 83,
       "restored": 0,
       "owner_has_source": 0,
       "warn_third": false
