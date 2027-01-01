@@ -28,6 +28,7 @@ Data Opt-out No No No Yes Yes
 SAML SSO No No No No Yes
 Priority Access No No No No Yes
 Choose your plan →
+On the Free plan, the daily message limit applies in two ways: members of a free team share 7 messages a day, and each person can send at most 7 messages a day across all their free teams and personal account. Sending stops when either is reached, and both reset at 00:00 UTC.
 How do credits work?
 Credits function like a prepaid balance:
 Premium, Plus, and Business plans include a monthly credit allowance. Free credits follow the offer that applies to your account.

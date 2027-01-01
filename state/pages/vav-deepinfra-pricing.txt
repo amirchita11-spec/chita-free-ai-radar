@@ -1,16 +1,4 @@
-Simple Pricing | Machine Learning Infrastructure | DeepInfra Models
-Automatic Speech Recognition Other Decision Embeddings Reranker Text Generation Text To Image Text To Music Text To Speech Text To Video World Model Zero Shot Image Classification
-Docs
-Pricing
-GPUs
-Sandboxes
-Chat
-DeepStart
-DeepCluster
-Blog
-Feedback
-Contact sales
-Log in
+Simple Pricing | Machine Learning Infrastructure | DeepInfra
 Simple Pricing, Deep Infrastructure
 Most language models are priced per token, and many have a lower rate for cached input tokens. Other models are mostly billed for inference execution time, and dedicated GPUs for your own models are billed by the minute. You only pay for what you use, with no long-term contracts or upfront costs for pay-as-you-go use. Enterprise teams can ask for monthly invoicing.
 Contact sales
@@ -226,7 +214,7 @@ Gemini
 Developed by Google DeepMind, Gemini is a family of state-of-the-art thinking models with native multimodal capabilities
 Model Context $ per 1M input tokens $ per 1M output tokens Actions
 gemini-3.7-flash
-976k $0.75 $3.75 View more
+976k $1.50 $7.50 View more
 gemini-3.5-flash
 976k $1.50 $9.00 View more
 gemini-3.1-flash-lite
@@ -239,7 +227,7 @@ gemini-2.5-flash
 976k $0.30 $2.50 View more
 Model Context $ per 1M input tokens $ per 1M output tokens Actions
 gemini-3.7-flash
-976k $0.75 $3.75 View more
+976k $1.50 $7.50 View more
 gemini-3.5-flash
 976k $1.50 $9.00 View more
 gemini-3.1-flash-lite
@@ -489,6 +477,7 @@ Hosted agents
 About
 Careers
 Contact us
+Feedback
 Media Center
 Trust Center
 Status
@@ -496,6 +485,6 @@ DeepGPT
 Latest Models
 salesforce-sovereign-intelligence / SOV-Omni-1-Mini salesforce-sovereign-intelligence / SOV-Transcribe-1 inclusionAI / Ling-3.3-flash tencent / Hy4.1-flash zai-org / GLM-5.4
 Featured Models
-deepseek-ai / DeepSeek-V4-Pro-0813 black-forest-labs / FLUX-2-klein-9b zai-org / GLM-5.4 tencent / Hy4.1-flash moonshotai / Kimi-K3.1-Pro
-© 2026 DeepInfra. All rights reserved.
+Qwen / Qwen4-35B-A3B Qwen / Qwen3-TTS zai-org / GLM-5.4 tencent / Hy4 nvidia / NVIDIA-Nemotron-3.5-Super-VL
+© 2027 DeepInfra. All rights reserved.
 Privacy Policy Terms of Service

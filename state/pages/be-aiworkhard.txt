@@ -10,7 +10,7 @@
 {"card":"免卡","checked":"2026-11-14","guide":"https://www.aiworkhard.com/a/43","limits":"免费名单随官方调整","name":"智谱 BigModel","openai_compatible":"是","phone":"需手机号","quota":"新用户 2,000 万 token 体验包 + 免费模型","term":"体验包到期看控制台"}
 {"card":"免卡","checked":"2026-11-09","guide":"https://www.aiworkhard.com/a/42","limits":"到期继续调用按量扣费","name":"阿里云百炼","openai_compatible":"是","phone":"需实名","quota":"新人各模型免费额度（单模型约 100 万 token 级）","term":"开通起 90 天"}
 {"card":"免卡","checked":"2026-11-23","guide":"https://www.aiworkhard.com/a/147","limits":"别勾“额度用尽自动按量计费”","name":"讯飞星辰 Spark-X2.6","openai_compatible":"是","phone":"需手机号+实名","quota":"10 亿 token，仅限 X2.6 一个模型","term":"领取起 31 天"}
-{"card":"免卡","checked":"2026-11-23","guide":"https://www.aiworkhard.com/a/146","limits":"未实名额度为 0；用完当天报错不扣费","name":"七牛云 Conatus","openai_compatible":"是","phone":"需实名","quota":"实名后每天 1 亿 token","term":"活动延至 2026-12-31（官网活动页复核）"}
+{"card":"免卡","checked":"2027-01-01","guide":"https://www.aiworkhard.com/a/146","limits":"未实名额度为 0；用完当天报错不扣费","name":"七牛云 Conatus","openai_compatible":"是","phone":"需实名","quota":"实名后每天 1 亿 token","term":"活动延至 2026-12-31（官网活动页复核）"}
 {"card":"免卡","checked":"2026-11-09","guide":"https://www.aiworkhard.com/a/47","limits":"缓存输入也计额度","name":"Inception Labs","openai_compatible":"是","phone":"免","quota":"新账号一次性 1 亿 token","term":"一次性，用完即止"}
 {"card":"免卡","checked":"2026-11-23","guide":"https://www.aiworkhard.com/a/148","limits":"旗舰模型扣得更多，别按 1 亿 token 理解","name":"AnyAPI.ai","openai_compatible":"是","phone":"免","quota":"每天 100K AnyTokens（内部计价单位）","term":"每天 UTC 午夜重置"}
 {"card":"免卡","checked":"2026-11-23","guide":"https://www.aiworkhard.com/a/149","limits":"小站，充值别囤大钱","name":"One AI API Key","openai_compatible":"是","phone":"免","quota":"注册送 $10 额度 + :free 通道 100 次/天","term":"$10 一次性"}

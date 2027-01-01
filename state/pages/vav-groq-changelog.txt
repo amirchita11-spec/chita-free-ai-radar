@@ -20,7 +20,6 @@ Search
 Docs API Reference
 Changelog
 RSS Get Email Updates
-Sep 21
 Deprecated Qwen 3.6 27B
 qwen/qwen3.6-27b is deprecated, with a shutdown date of September 14, 2026 . We recommend migrating to qwen/qwen3.8-27b , the direct successor: a 27B multimodal model with the same 131K-token context window, thinking and instruct modes, tunable reasoning effort, tool use, and JSON mode. This deprecation applies to free and developer-tier usage; enterprise customers with a committed-spend contract are not affected. See the deprecations page for details.
 Removed Compound and Compound Mini
@@ -32,7 +31,6 @@ Python SDK ( v1.7.0 )
 v1.7.0 — Qwen 3.8 reasoning guidance for chat completions; dependency lock-file updates for known vulnerabilities.
 TypeScript SDK ( v1.6.0 )
 v1.6.0 — Qwen 3.8 reasoning guidance for chat completions.
-Aug 10
 Added MiniMax M2.7 (Enterprise)
 minimaxai/minimax-m2.7 is now available on GroqCloud for Enterprise customers. MiniMax M2.7 is a 229-billion-parameter Mixture-of-Experts model (~10B active per token) with interleaved thinking, built for agentic workflows, tool use, and coding, with a 196K-token context window on Groq. Contact sales for access.
 Added Qwen 3.6 27B
@@ -58,7 +56,6 @@ v1.2.1 — Upgraded tsc-multi for Node 26 compatibility.
 v1.3.0 — API spec updates; send content-type header for requests with an omitted optional body.
 v1.4.0 / v1.4.1 — CI workflows run on Node 24; dependency updates.
 v1.5.0 — API spec updates.
-Apr 18
 Added MiniMax M2.5 and Qwen3-VL 32B Instruct (Enterprise)
 minimaxai/minimax-m2.5 and qwen/qwen3-vl-32b-instruct are now available on GroqCloud for Enterprise customers.
 minimaxai/minimax-m2.5 — MiniMax's latest general-purpose model, available for Enterprise workloads.
@@ -78,7 +75,6 @@ v1.1.0 — Added support for binary request streaming and a custom JSON encoder 
 TypeScript SDK ( v1.1.2 )
 v1.1.1 — Restored streaming support in defaultParseResponse ; fixed an abort-signal memory leak and avoided removing abort listeners too early; preserve URL params already embedded in path; pinned patched minimatch versions to address CVE-2026-27….
 v1.1.2 — GitHub Actions OIDC token migration; dependency updates.
-Jan 30
 Changed Platform-wide Migration from PlayAI to Orpheus TTS
 Following the December 2025 deprecation announcement for playai-tts and playai-tts-arabic , text-to-speech has been migrated platform-wide to the Orpheus models from Canopy Labs. The newer Orpheus models deliver enhanced expressiveness with vocal direction controls, faster inference, and improved audio quality.
 Groq Chat is now using Orpheus, with the following voices available in chat settings:

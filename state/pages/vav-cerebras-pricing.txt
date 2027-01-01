@@ -51,5 +51,5 @@ Performance comparisons are based on third-party benchmarking or internal testin
 info@cerebras.ai Your Privacy Choices
 1237 E. Arques Ave
 Sunnyvale, CA 94085
-© 2026 Cerebras.
+© 2027 Cerebras.
 All rights reserved.

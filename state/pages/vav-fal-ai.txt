@@ -420,7 +420,7 @@ Playgrounds
 fal Agent Sandbox Workflows Training Free Tools Background Remover Image Upscaler Image Extender Grok Imagine Free
 Social
 Discord Github Reddit X LinkedIn YouTube Instagram TikTok
-features and labels, 2026 . All Rights Reserved. Terms of Service and Privacy Policy .
+features and labels, 2027 . All Rights Reserved. Terms of Service and Privacy Policy .
 Model APIs Pricing
 Video Models
 Video models are billed by output unit — per second or per video — depending on the model. The values shown represent output-based pricing.

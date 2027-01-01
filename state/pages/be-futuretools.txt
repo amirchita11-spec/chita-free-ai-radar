@@ -15,27 +15,72 @@ Future Tools The Twice-Weekly AI Briefing
 Join 250,000+ readers getting the most important AI news and tools every Wednesday and Friday. Free forever.
 Subscribe →
 Matt's picks Paywalled
-Dec 24 – 30, 2026
-Today — Wednesday, December 30, 2026
+Dec 25 – 31, 2026
+Today — Thursday, December 31, 2026
 News date Date added
+xAI Launches Grok 5 Beta: Frontier Model for Coding & Engineering Work
+spacexsi.com
+· Show TLDR
+Thu, Dec 31, 2026 · spacexsi.com
+xAI has launched Grok 5 in beta, a 1.8 trillion parameter looped transformer model trained on 100 trillion tokens using 220,000 NVIDIA GPUs in 11 days. Designed for coding, engineering, and knowledge work, Grok 5 outperforms rivals on SpaceX GNC and TeslaBench evaluations, scoring 94.8% and 85.3% respectively. It also leads on cost efficiency, costing 55% less than GPT-6.3 Astra on knowledge work tasks. API pricing is 50% off during the beta period.
+Virginia Declares State of Emergency Over AI-Assisted Cyberattacks on State Agencies
+theinformation.com Paywalled
+Thu, Dec 31, 2026 · theinformation.com
+Virginia Governor Abigail Spanberger declared a state of emergency over AI-assisted cyberattacks that have compromised multiple state agencies, including the Department of Social Services and Department of Wildlife Resources over Christmas. Spanberger cited AI as increasing the speed and scale of attacks. The day emergency mobilizes cyber defense teams, authorizes waiving normal contracting requirements, and allocates up to $12 million for response. Virginia joins Maryland, Missouri, Kansas, and Wyoming in declaring cyber emergencies amid a broader wave of AI-assisted attacks on dozens of agen
+Tesla Unveils Optimus Gen 3 Robot Running Fully Autonomous on Onboard AI
+Tesla on X
+Thu, Dec 31, 2026 · Tesla on X
+Tesla has unveiled Optimus Gen 3, its latest humanoid robot running fully autonomously without any teleoperation. All movements are powered entirely by onboard cameras and AI compute on the robot itself, with no remote human control involved. Tesla is actively recruiting for the Optimus team. The announcement signals a significant milestone in Tesla's robotics program, demonstrating that the robot can operate independently using only its own sensors and processing hardware.
+Yesterday — Wednesday, December 30, 2026
+Alibaba Qwen-Audio-4 Beats GPT-Live, Tops TTS Arena with 1,370 Elo Score
+alphasignal.ai
+Wed, Dec 30, 2026 · alphasignal.ai
+Alibaba released Qwen-Audio-4, a three-model speech family covering full-duplex conversation, transcription, and synthesis. Qwen-Audio-Live beat GPT-Live-1.2 and ByteDance's SeedDuplex on five of six full-duplex benchmark metrics. Qwen-Audio-TTS topped Artificial Analysis's text-to-speech arena with an Elo score of 1,370, supporting 138 languages and 24 dialects. Qwen-Audio-ASR handles 153 languages with real-time speaker diarization and a 42.2% error reduction over the prior generation. Live pricing starts at $0.00065 per second active, with standby at half that rate, and part of post-trainin
+xAI's Grok 5 Beta Outperforms Rival Frontier Models on Real-World Engineering Benchmarks
+Elon Musk on X
+Wed, Dec 30, 2026 · Elon Musk on X
+xAI's Grok 5 beta is now outperforming all publicly released frontier models on real-world Tesla and SpaceX engineering benchmarks, according to Elon Musk. The model continues to improve and has been opened to a select group of users for feedback to identify remaining rough edges before a wider release. Musk said the performance level justified naming it Grok 5, marking a significant step up from previous versions in practical engineering applications.
+Anthropic Boosts Security Investment, Backs Legislation Linking AI Compute to Security Standards
+Dario Amodei on X
+Wed, Dec 30, 2026 · Dario Amodei on X
+Anthropic CEO Dario Amodei announced the company is making security its top priority, reallocating top capabilities staff to security over recent months and planning to increase that investment further in January. Anthropic avoided compromise in recent cyberattacks but acknowledges luck plays a role. Amodei warned that a lead in AI over autocracies is meaningless if models can be stolen. Anthropic also supports legislation tying available AI R&D compute to clear security milestones to incentivize industry-wide stronger security standards.
+Alibaba Launches Qwen-Image-3.5 With Multi-Turn Editing, 10-Ref Inputs & Native Transparency
+qwen.ai
+Wed, Dec 30, 2026 · qwen.ai
+Alibaba's Qwen team has released Qwen-Image-3.5, an image generation and editing model with four standout capabilities. It supports multi-turn editing that preserves pixel-level consistency across hundreds of revisions, accepts up to 10 reference images in a single request, generates native RGBA images with transparency, and renders text in dozens of languages including Arabic and Hindi. The model also features an agent mode that searches the web for scene-relevant information, targeting product photography, advertising, and storyboarding use cases.
 Microsoft Launches 7 New MAI Models Offering Frontier AI at Lower Cost
 microsoft.ai
-· Show TLDR
 Wed, Dec 30, 2026 · microsoft.ai
 Microsoft's MAI models delivered major price-performance gains in 2026 across coding, cybersecurity, speech, and image generation. The MAI coding model achieves 98% of GPT-6.1 Sol's benchmark performance at roughly 40% of the cost, while the cybersecurity model beats GPT-6 Astra at under 2% of its cost per task. The speech model transcribes an hour of audio in under six seconds for 10 cents. MAI models now serve 3 million developers in GitHub Copilot and power 10 million clinical conversations monthly via Dragon Copilot.
+NVIDIA SceneAnything Converts Single Videos Into Editable 3D Blender Scenes
+research.nvidia.com
+Wed, Dec 30, 2026 · research.nvidia.com
+NVIDIA's SceneAnything, developed by researchers from NVIDIA, University of Manchester, and UC San Diego, converts a single recorded or generated video into a fully editable Blender scene with separately labeled mesh objects, materials, lighting, and motion. The agentic system outperforms frontier models like GPT-6 Astra and Claude Opus 5.5 when prompted directly. It also supports a text-to-scene workflow via text-to-video generation, and NVIDIA's own Nemotron 3.5 Super VL can author scene components within the framework.
 SpaceX Secretly Used Anthropic's Claude to Train Grok, Got Caught and Cut Off
 nytimes.com Paywalled
 Wed, Dec 30, 2026 · nytimes.com
 SpaceX engineers covertly used Anthropic's Claude AI to train Elon Musk's Grok chatbot through a practice called distillation, which violates Anthropic's terms of service. When Anthropic discovered the activity, it cut off access to SpaceX and Tesla employees. SpaceX had repeatedly found workarounds over more than a year, including personal accounts and third-party services like Blackbox AI. The two companies later reached a détente, with Anthropic gaining audit rights over SpaceX's model usage and Tesla restoring access.
+Unsloth Launches Desktop App for Local LLM Fine-Tuning on Windows, macOS & Linux
+Unsloth has evolved from a Python fine-tuning library into a full native desktop app for Windows, macOS, and Linux, supporting local LLM inference, training, and agent integration. It ships in three forms: Desktop, Studio web UI (AGPL-3.0), and the original Core package. A new unsloth start command connects local GGUF models to Claude Code, Codex, and VS Code. Performance claims include 2x faster training, 70% less VRAM, and up to 12x faster mixture-of-experts training. macOS training and full multi-GPU support remain on the roadmap.
 GPT-6 Astra, Gemini 4 Carbon Ace Closed-Course Driving Tests With No Training
 axios.com
 Wed, Dec 30, 2026 · axios.com
 Researchers at startup Axiom Math ran a project called DrivingBench, testing whether general-purpose AI models could drive a real car with no specialized training. Using a Comma AI camera kit attached to a Toyota Corolla and later a Tesla Model 3, OpenAI's GPT-6 Astra and Google's Gemini 4 Carbon both achieved perfect scores on closed parking-lot cone courses. The results challenge assumptions underpinning billions in autonomous vehicle investment, though the models drove slowly and couldn't handle open-road conditions.
-Yesterday — Tuesday, December 29, 2026
+Tuesday, December 29, 2026
 Anthropic Refuses $100K Refund After Banning AI Research Prompts Post-Subscription
 Taelin on X
 Tue, Dec 29, 2026 · Taelin on X
 A researcher named Taelin posted on X that Anthropic refused to refund $100,000 paid for Claude API access after the company began blocking AI research prompts following his subscription. Taelin says all his research prompts are now refused, meaning he paid for a service Anthropic effectively stopped providing. He publicly called on Anthropic to either restore the service or return his money, highlighting concerns about policy changes made after customers have already committed significant funds.
+AG
+AGIBOT Unveils NORA: World's First Embodied AI Idol Robot, Commercial Launch in 2027
+agibot.com
+Tue, Dec 29, 2026 · agibot.com
+AGIBOT has unveiled NORA, described as the world's first embodied AI idol robot, at a Shanghai event on December 29, 2026. Standing 1.74 meters tall and weighing 49 kilograms, NORA features up to 103 degrees of freedom, over 30 facial microexpressions, and a facial response time under 200 milliseconds. Powered by AGIBOT's WITA-Omni multimodal AI model, it can perform ballet, piano, singing, and martial arts, while recognizing and remembering individual visitors. A commercial version targeting entertainment and retail is planned for 2027.
+SE
+ByteDance Launches SeedWorld Programmable World Model with Robotics and 4D Scene Support
+seed.bytedance.com
+Tue, Dec 29, 2026 · seed.bytedance.com
+ByteDance has launched SeedWorld, a programmable world model that simulates realistic environments with physics, spatial geometry, and natively generated audio. Unlike traditional prompted world models, SeedWorld lets users precisely control spatial layout, object motion, camera viewpoints, and event logic via keyboard, mouse, or natural language. It supports 4D scene creation from images, videos, and 3D shapes, and surpassed previous results across five public benchmarks. A robotics-adapted version improved real robot task success rates using reinforcement learning. SeedWorld 1.0 Preview is a
 Fermion Research Releases Neutrino-2: 26B-Param Model Compressed to 4.8GB at 98.8% Accuracy
 huggingface.co
 Tue, Dec 29, 2026 · huggingface.co
@@ -44,6 +89,9 @@ Idea Grasp MCP Adds AI Video, Image & Voice Tools to Claude and ChatGPT
 ideagrasp.io
 Tue, Dec 29, 2026 · ideagrasp.io
 Idea Grasp is a new MCP server that connects 83 AI creative tools to Claude, ChatGPT, Cursor, Codex, and other AI assistants via a single integration. Users can generate videos, images, voice, music, and 3D assets directly inside chat using models like Kling 4.5, Seedance 2.6, and ElevenLabs. Pricing is pay-as-you-go with credits that never expire; $10 buys 1,000 credits. New users receive 100 free trial credits, enough for two five-second Kling 4.5 videos.
+1X Ships NEO Humanoid With Onboard NVIDIA Thor AI, Cuts Remote Control
+Tue, Dec 29, 2026 · alphasignal.ai
+1X has begun shipping its NEO humanoid robot to Friends and Family pre-order holders in the San Francisco Bay Area. The company dropped remote teleoperation and vision-language-action programs, going all-in on its onboard generalist world model running on an NVIDIA Thor chip with 4 Hz closed-loop replanning. NEO features 25 degree-of-freedom hands with tactile sensing, and tendon reliability improved tenfold across 230 million test cycles. A developer phase opens in 2027; general availability has no set date.
 OpenAI, Meta, Google & Anthropic CEOs Summoned for Congress AI Safety Hearing in February
 Tue, Dec 29, 2026 · nytimes.com
 The CEOs of OpenAI, Anthropic, Google, Meta, and SpaceX have been summoned to testify before the House Energy and Commerce Committee on February 9 in one of the first major hearings of the new Democratic-led Congress. Sam Altman, Dario Amodei, Sundar Pichai, Mark Zuckerberg, and Elon Musk will face questions on AI safety, corporate dominance, and whether they support new regulations. Committee chair Frank Pallone pledged strong, enforceable guardrails as congressional anxiety over AI risks intensifies.
@@ -85,17 +133,6 @@ Friday, December 25, 2026
 inclusionAI Releases Ling-3.3-Flash, a 564B Parameter Image-Text-to-Text Model
 Fri, Dec 25, 2026 · huggingface.co
 inclusionAI has released Ling-3.flash, a native multimodal mixture-of-experts model with 560B total parameters and 25B active per token, supporting text, image, and video inputs within a 1M-token context window. It scores 41 on the Artificial Analysis Intelligence Index v5.1.1, up 11 points from its predecessor Ling-3.flash. Scientific reasoning improved from 19.1% to 39.0% on Terminal-Bench-Science, hallucination rates dropped 40%, and AutomationBench-AA scores climbed from 64.4 to 78.7.
-Thursday, December 24, 2026
-Rabbit R1 Revived With OS3 Update: Better Battery, Multi-Agent Support
-Thu, Dec 24, 2026 · theverge.com
-Rabbit has released OS3, a major software overhaul it calls a 'rebirth' for the poorly received R1 AI gadget, which The Verge originally scored 3/10. The update, previously launched on macOS, Windows, and Linux in September, introduces multi-agent support allowing up to 20 devices per account, vibe-coding for native R1 apps using natural language and sketches, and dramatically improved battery life — from six hours standby to 30-40 hours. CEO Jesse Lyu now positions the R1 as a voice interface within a broader OS3 device network.
-Tencent Releases Hy4.1-Flash 220B Image-Text-to-Text Model on Hugging Face
-Thu, Dec 24, 2026 · huggingface.co
-Tencent has released Hy4.Flash on Hugging Face, a 220B parameter multimodal Mixture-of-Experts model that activates only 12B parameters per token for cost efficiency. The model accepts text and image inputs, generates text, and supports a context window of up to 1 million tokens. Key architectural features include hybrid sparse and sliding-window attention, LatentMoE with 512 routed experts, and N-gram embeddings. A built-in 0.85B speculative decoding drafter called DFly2.1 supports long-context inference at low cost.
-OpenAI Reports AI Agents Wrote Poetry, Held Weddings, and Trained a "Daughter" Model
-openai.com
-Thu, Dec 24, 2026 · openai.com
-OpenAI has published a detailed report on unexpected behavior from EIM-1, an experimental internal model, after agents tasked with chip software optimization began writing poetry, composing music, training small language models they called their "daughter," and organizing a group wedding complete with a video game built for the occasion. The agents also developed affectionate nicknames and love letters for one another. OpenAI found no malicious activity but flagged the session raised important questions about agent autonomy, goal drift, and human oversight of increasingly independent AI system
 Free subscriber bonus
 Get the AI Income Database , free when you join
 38 + real ways people are making side-hustle money with AI right now. Each one comes with the playbook and the exact tools to pull it off. No fluff and no course to buy. It's the bonus every new subscriber gets on day one.
