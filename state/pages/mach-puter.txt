@@ -822,6 +822,7 @@
 "openrouter:relace/relace-apply-3"
 "openrouter:relace/relace-search"
 "openrouter:ricursiveai/ripple-65b-preview"
+"openrouter:river/river-1-base"
 "openrouter:sakana/fugu-max"
 "openrouter:sakana/fugu-ultra"
 "openrouter:sakana/fugu-ultra-v2"
