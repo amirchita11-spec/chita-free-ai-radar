@@ -13014,8 +13014,8 @@
             "calls": 360
           },
           "2027-01-01": {
-            "tokens": 391949,
-            "calls": 108
+            "tokens": 392172,
+            "calls": 109
           }
         },
         "groq": {
@@ -17628,6 +17628,10 @@
         "2026-12-31": {
           "gemini": 1,
           "runs": 1
+        },
+        "2027-01-01": {
+          "gemini": 1,
+          "runs": 1
         }
       },
       "search_hourly_usage": {
@@ -17933,29 +17937,29 @@
     "ai_calls": 8
   },
   "audit": {
-    "day": "2026-12-31",
-    "at": "2026-12-31T09:33:43.602Z",
+    "day": "2027-01-01",
+    "at": "2027-01-01T09:33:27.554Z",
     "inspectors": {
       "bench": 1,
       "extra": 6,
       "own": true
     },
-    "posts": 21,
-    "offers": 9,
-    "had": 9,
+    "posts": 12,
+    "offers": 4,
+    "had": 3,
     "late": 1,
-    "missed": 0,
+    "missed": 1,
     "miss_reasons": {
-      "no_source": 0,
+      "no_source": 1,
       "x_only": 0
     },
     "late_read": 1,
-    "coverage_pct": 100,
-    "median_lead_h": 110.4,
+    "coverage_pct": 75,
+    "median_lead_h": 72.3,
     "gemini": 1,
     "unclassified": 0,
-    "suggestions": 0,
-    "web_pages": 11,
+    "suggestions": 1,
+    "web_pages": 8,
     "web_stopped": null,
     "history": [
       {
@@ -17987,22 +17991,28 @@
         "offers": 9,
         "coverage_pct": 100,
         "median_lead_h": 110.4
+      },
+      {
+        "day": "2027-01-01",
+        "offers": 4,
+        "coverage_pct": 75,
+        "median_lead_h": 72.3
       }
     ],
     "own_channel": {
-      "posts": 86,
-      "new_posts": 81,
-      "offers": 42,
-      "had": 16,
-      "missed": 26,
-      "x_links": 161,
-      "x_read": 60,
-      "ig_links": 3,
+      "posts": 39,
+      "new_posts": 26,
+      "offers": 25,
+      "had": 10,
+      "missed": 15,
+      "x_links": 117,
+      "x_read": 51,
+      "ig_links": 5,
       "ig_read": 0,
-      "social_stopped": null,
-      "queued": 64,
-      "waiting": 104,
-      "from_waiting": 62,
+      "social_stopped": "ig challenge",
+      "queued": 49,
+      "waiting": 71,
+      "from_waiting": 51,
       "given_up": 0,
       "guarded_out": 0
     }
