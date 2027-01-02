@@ -853,6 +853,7 @@
 "openrouter:tngtech/deepseek-r1t2-chimera"
 "openrouter:typesafe/jev-router"
 "openrouter:upstage/solar-mini-4-5"
+"openrouter:upstage/solar-mini4"
 "openrouter:upstage/solar-pro-4-contributor"
 "openrouter:upstage/solar-pro4"
 "openrouter:writer/palmyra-x5"
