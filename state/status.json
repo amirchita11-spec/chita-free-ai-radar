@@ -12992,8 +12992,8 @@
             "calls": 360
           },
           "2027-01-02": {
-            "tokens": 359982,
-            "calls": 103
+            "tokens": 389673,
+            "calls": 112
           }
         },
         "groq": {
@@ -17416,7 +17416,7 @@
         "2026-12-30": 18,
         "2026-12-31": 21,
         "2027-01-01": 24,
-        "2027-01-02": 8
+        "2027-01-02": 9
       },
       "stored_depth_usage": {
         "2026-12-27": 6,
@@ -17623,23 +17623,23 @@
           }
         },
         "2027-01-02": {
-          "runs": 1,
-          "tried": 8,
-          "completed": 5,
-          "gemini": 9,
-          "searches": 8,
+          "runs": 2,
+          "tried": 16,
+          "completed": 12,
+          "gemini": 18,
+          "searches": 9,
           "by_type": {
             "app_or_site": {
-              "tried": 8,
-              "completed": 5
+              "tried": 16,
+              "completed": 12
             }
           },
           "find": {
-            "tried": 25,
-            "by_link": 8,
+            "tried": 50,
+            "by_link": 26,
             "by_search": 5,
             "searches": 5,
-            "not_found": 12
+            "not_found": 19
           }
         }
       },
@@ -17706,6 +17706,10 @@
         "2027-01-01": {
           "gemini": 27,
           "runs": 3
+        },
+        "2027-01-02": {
+          "gemini": 9,
+          "runs": 1
         }
       },
       "reserve_stops": {
@@ -17902,64 +17906,64 @@
     }
   },
   "complete": {
-    "at": "2027-01-02T00:57:52.514Z",
+    "at": "2027-01-02T08:46:06.716Z",
     "tried": 8,
     "find_run": {
       "tried": 25,
-      "by_link": 8,
-      "by_search": 5,
-      "searches": 5,
-      "not_found": 12
+      "by_link": 18,
+      "by_search": 0,
+      "searches": 0,
+      "not_found": 7
     },
     "find_stopped": null,
     "stopped": null,
     "today": {
-      "runs": 1,
-      "tried": 8,
-      "completed": 5,
-      "gemini": 9,
-      "searches": 8,
+      "runs": 2,
+      "tried": 16,
+      "completed": 12,
+      "gemini": 18,
+      "searches": 9,
       "by_type": {
         "app_or_site": {
-          "tried": 8,
-          "completed": 5
+          "tried": 16,
+          "completed": 12
         }
       },
       "find": {
-        "tried": 25,
-        "by_link": 8,
+        "tried": 50,
+        "by_link": 26,
         "by_search": 5,
         "searches": 5,
-        "not_found": 12
+        "not_found": 19
       }
     },
     "gate_before": {
-      "passed": 144,
-      "one_missing": 383
+      "passed": 149,
+      "one_missing": 394
     },
     "gate_after": {
-      "live": 2311,
-      "passed": 150,
-      "one_missing": 386,
+      "live": 2374,
+      "passed": 156,
+      "one_missing": 393,
       "by_type": {
         "media": {
-          "live": 220,
+          "live": 227,
           "passed": 7
         },
         "app_or_site": {
-          "live": 792,
-          "passed": 118
+          "live": 810,
+          "passed": 124
         },
         "warning": {
-          "live": 284,
+          "live": 291,
           "passed": 6
         },
         "key": {
-          "live": 398,
+          "live": 421,
           "passed": 4
         },
         "cloud_hosting": {
-          "live": 248,
+          "live": 253,
           "passed": 9
         },
         "untyped": {
@@ -17971,18 +17975,18 @@
           "passed": 2
         },
         "plan": {
-          "live": 207,
+          "live": 210,
           "passed": 3
         }
       }
     },
     "search_yield": {
       "what_you_get": {
-        "asked": 3,
-        "filled": 1
+        "asked": 1,
+        "filled": 0
       }
     },
-    "pages_read": 24,
+    "pages_read": 31,
     "ai_calls": 9
   },
   "audit": {
