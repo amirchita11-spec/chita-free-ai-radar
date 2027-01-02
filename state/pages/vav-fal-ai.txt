@@ -444,34 +444,39 @@ Per $1
 5.88 seconds · 720p
 H3 Max Reference to Video
 Price
-$0.05 / second
+$0.08 / second
 Example run
+$0.40 · 5 seconds · 768p
 Per $1
-20 seconds
+12.5 seconds · 768p
 H3 Max Image to Video
 Price
-$0.05 / second
+$0.08 / second
 Example run
+$0.40 · 5 seconds · 768p
 Per $1
-20 seconds
+12.5 seconds · 768p
 H3 Max Text to Video
 Price
-$0.05 / second
+$0.08 / second
 Example run
+$0.40 · 5 seconds · 768p
 Per $1
-20 seconds
+12.5 seconds · 768p
 H3 Max Turbo Image to Video
 Price
-$0.025 / second
+$0.04 / second
 Example run
+$0.20 · 5 seconds · 768p
 Per $1
-40 seconds
+25 seconds · 768p
 H3 Max Turbo Text to Video
 Price
-$0.025 / second
+$0.04 / second
 Example run
+$0.20 · 5 seconds · 768p
 Per $1
-40 seconds
+25 seconds · 768p
 Kling Video
 Price
 $0.07 / second

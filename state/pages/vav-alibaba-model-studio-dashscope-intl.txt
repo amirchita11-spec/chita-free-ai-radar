@@ -47,7 +47,7 @@ After you activate the service, it may take some time for your free quota to tak
 The first time you activate Alibaba Cloud Model Studio, the system automatically grants your free quota — you do not need to manually claim it or purchase any product.
 View remaining quota
 You can view a model's free quota in the following three ways.
-You can check the free quota for your models in three ways.
+Input and output tokens share a single free quota. For each request, the console deducts both input and output tokens from the same balance and displays the remaining total.
 Method 1: From the model usage page
 On the Free quota page in the console, view the remaining free quota and expiration time of all models. You can filter by model type or search for a model.
 Method 2: From the Model Gallery page
@@ -136,5 +136,5 @@ To view the call records of OAuth authentication, log in to the Model Studio con
 What is the relationship between the new-user free quota and savings plans?
 The new-user free quota and savings plans are independent of each other; purchasing a savings plan does not grant additional free quota. Each model has its own free quota (usually 1 million tokens), which cannot be merged across models or transferred.
 Is it normal for large model calls to be slow or have latency?
-No. The new user free quota is independent of savings plans. Purchasing a savings plan does not grant any additional free quota. Each model has its own independent free quota (typically 1,000,000 tokens), and this amount is not affected by any savings plan you purchase.
+Yes. Response latency depends on network conditions and how long the model takes to run inference. Using your free quota does not affect response time.
 Thank you! We've received your feedback.

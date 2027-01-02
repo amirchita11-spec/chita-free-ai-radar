@@ -174,14 +174,6 @@ EMNLP 2023, July 20, 2023
 Jina Embeddings: A Novel Set of High-Performance Sentence Embedding Models
 25 publications in total.
 Learning about embeddings
-December 19, 2026 10 min read
-jina-embeddings-v5.1-omni: Stronger Image, Audio and Video Embeddings at the Same Size
-arXiv December 18, 2026
-jina-embeddings-v5.1-omni: Improving Embeddings Across Tasks and Modalities
-October 11, 2026 3 min read
-EMNLP 2026 BoF on Embeddings, Rerankers and Small LMs for Better Search
-May 12, 2026 7 min read
-jina-embeddings-v5-omni: Embeddings for Text, Image, Audio and Video
 More
 Decision Model, Reranker, Vector Search, and BM25
 Four tools, from first-stage recall to calibrated decisions.

@@ -15,23 +15,44 @@ Future Tools The Twice-Weekly AI Briefing
 Join 250,000+ readers getting the most important AI news and tools every Wednesday and Friday. Free forever.
 Subscribe →
 Matt's picks Paywalled
-Dec 25 – 31, 2026
-Today — Thursday, December 31, 2026
+Dec 26, 2026 – Jan 1, 2027
+Today — Friday, January 1, 2027
 News date Date added
+The Entire AI News Picture For The Past 2-Weeks - Full Breakdown
+Matt Wolfe on YouTube
+· Show TLDR
+Fri, Jan 1, 2027 · Matt Wolfe on YouTube
+Watch Matt Wolfe's latest YouTube video where he breaks down all of the most important AI news from the past 2-weeks. (He took Christmas off)
+Anthropic Accidentally Sent Claude Chat Titles & Location Data to Third Party Sift for 2+ Years
+theverge.com
+Fri, Jan 1, 2027 · theverge.com
+Anthropic admitted it unintentionally sent Claude chat titles and location data to third-party fraud prevention platform Sift for over two years, affecting users on all plans from June 2024 to December 2026. Chat titles, which can quote user prompts word-for-word, were shared from Claude's web and desktop apps. Location data from the mobile app was also shared between September 2025 and July 2026. Anthropic CTO Rahul Patil acknowledged mistakes and said the company will publish privacy principles and audit vendor relationships.
+Inkling-2-Mini Learns to Write Animation Shaders via Reinforcement Learning
+huggingface.co
+Fri, Jan 1, 2027 · huggingface.co
+Harness Hub used reinforcement learning with GRPO to train a shader adapter for Inkling-Mini, an open coding model, enabling it to generate GLSL fragment shaders that animate four-second video clips from text descriptions. Training on two datasets, Natural Scenes Shader and Natural Scenes Shader Hard, pushed working animation rates from 54% to 96%. Scenes passing every checklist detail rose from 34% to 62%. The reward combined a Gemma 4 checklist score with pairwise comparison scoring to distinguish between similarly performing outputs.
+Yesterday — Thursday, December 31, 2026
 xAI Launches Grok 5 Beta: Frontier Model for Coding & Engineering Work
 spacexsi.com
-· Show TLDR
 Thu, Dec 31, 2026 · spacexsi.com
 xAI has launched Grok 5 in beta, a 1.8 trillion parameter looped transformer model trained on 100 trillion tokens using 220,000 NVIDIA GPUs in 11 days. Designed for coding, engineering, and knowledge work, Grok 5 outperforms rivals on SpaceX GNC and TeslaBench evaluations, scoring 94.8% and 85.3% respectively. It also leads on cost efficiency, costing 55% less than GPT-6.3 Astra on knowledge work tasks. API pricing is 50% off during the beta period.
 Virginia Declares State of Emergency Over AI-Assisted Cyberattacks on State Agencies
 theinformation.com Paywalled
 Thu, Dec 31, 2026 · theinformation.com
 Virginia Governor Abigail Spanberger declared a state of emergency over AI-assisted cyberattacks that have compromised multiple state agencies, including the Department of Social Services and Department of Wildlife Resources over Christmas. Spanberger cited AI as increasing the speed and scale of attacks. The day emergency mobilizes cyber defense teams, authorizes waiving normal contracting requirements, and allocates up to $12 million for response. Virginia joins Maryland, Missouri, Kansas, and Wyoming in declaring cyber emergencies amid a broader wave of AI-assisted attacks on dozens of agen
+FCC Approves Starcloud's 88,000-Satellite AI Data Center Constellation
+geekwire.com
+Thu, Dec 31, 2026 · geekwire.com
+The FCC has authorized Redmond, Washington-based Starcloud to deploy up to 88,000 AI data-processing satellites, following last month's approval of SpaceX's one-million-satellite Starmind network. Starcloud's large-scale Starcloud-3 constellation would deliver over 20 gigawatts of computing power, with deployment required by 2033 and completion by 2040. The company, founded in 2024 and backed by $450 million in funding, targets 2028 for its first Starcloud-3 launch aboard SpaceX's Starship.
 Tesla Unveils Optimus Gen 3 Robot Running Fully Autonomous on Onboard AI
 Tesla on X
 Thu, Dec 31, 2026 · Tesla on X
 Tesla has unveiled Optimus Gen 3, its latest humanoid robot running fully autonomously without any teleoperation. All movements are powered entirely by onboard cameras and AI compute on the robot itself, with no remote human control involved. Tesla is actively recruiting for the Optimus team. The announcement signals a significant milestone in Tesla's robotics program, demonstrating that the robot can operate independently using only its own sensors and processing hardware.
-Yesterday — Wednesday, December 30, 2026
+Google Doubles Gemini Flash API Prices to $1.50/M Tokens Starting Jan 1, 2027
+aiweekly.co
+Thu, Dec 31, 2026 · aiweekly.co
+Google is doubling API prices for Gemini 3.8 Flash and 3.6 Flash starting January 1, 2027. Standard-tier input rates rise from $0.75 to $1.50 per million tokens, while output jumps from $3.75 to $7.50. The Batch tier and Gemini 3.8 Flash TTS see identical doublings, with TTS audio output rising from $9.00 to $18.00 per million tokens. Flash-Lite pricing remains unchanged. Google had listed the changes on its pricing page months in advance, framing the current rates as a promotional price expiring.
+Wednesday, December 30, 2026
 Alibaba Qwen-Audio-4 Beats GPT-Live, Tops TTS Arena with 1,370 Elo Score
 alphasignal.ai
 Wed, Dec 30, 2026 · alphasignal.ai
@@ -82,7 +103,6 @@ seed.bytedance.com
 Tue, Dec 29, 2026 · seed.bytedance.com
 ByteDance has launched SeedWorld, a programmable world model that simulates realistic environments with physics, spatial geometry, and natively generated audio. Unlike traditional prompted world models, SeedWorld lets users precisely control spatial layout, object motion, camera viewpoints, and event logic via keyboard, mouse, or natural language. It supports 4D scene creation from images, videos, and 3D shapes, and surpassed previous results across five public benchmarks. A robotics-adapted version improved real robot task success rates using reinforcement learning. SeedWorld 1.0 Preview is a
 Fermion Research Releases Neutrino-2: 26B-Param Model Compressed to 4.8GB at 98.8% Accuracy
-huggingface.co
 Tue, Dec 29, 2026 · huggingface.co
 Fermion Research has released Neutrino-2, a 26.billion-parameter reasoning model compressed 10.87× to just 4.80 GB while retaining 98.8% of the accuracy of its 19.53 GB official base, Inkling-Mini by Thinking Machines Lab. On a fanless 16 GB MacBook Air M5, it achieves 102.1 tokens per second with speculative decoding, over six times faster than Bonsai 2.5 27B. On an NVIDIA H100, it reaches 2,073 tokens per second at batch 288. A 131K-token context fits in 6.3 GB of RAM using Fermion-KV.
 Idea Grasp MCP Adds AI Video, Image & Voice Tools to Claude and ChatGPT
@@ -100,7 +120,6 @@ blog.google
 Tue, Dec 29, 2026 · blog.google
 On December 24–25, 2026, Google confirmed a cyber intrusion into a standalone cloud testing environment hosting Gemini models. An attacker exploited a compromised employee credential to exfiltrate code from Gemini 4 Hydrogen and Gemini 4 Carbon. Google's security teams blocked access and found no signs of model tampering, insider involvement, or exposure of customer or training data. Google is working with law enforcement and noted a broader trend of attacks targeting AI model code across multiple AI companies.
 PlayStation/Sony Quietly Updated Privacy Policy in September to Allow AI Training on User Data
-theverge.com
 Tue, Dec 29, 2026 · theverge.com
 Sony quietly updated PlayStation's privacy policy in September 2026 to allow personal user data to be used for training AI and machine learning models, but only notified users via email on December 26th. The policy change, reported by The Verge's Jess Weatherbed, covers data including names, passwords, email addresses, billing information, and more. Sony has not provided a clear opt-out mechanism, and the company has not responded to questions about whether users can exclude their data from AI training datasets.
 Monday, December 28, 2026
@@ -129,10 +148,6 @@ Google Gemini AI Gems Rebranded as Skills, Now Free for All Users
 wired.com Paywalled
 Sat, Dec 26, 2026 · wired.com
 Google is rebranding its Gemini AI feature called Gems as Skills, and making them available to all users at no cost, including those without a paid Gemini subscription. Gems, which allow users to customize AI interactions for specific tasks or personas, were previously tied to paid plans. The change, reported by Wired's David Nield, expands access to these personalized AI configurations, letting free-tier users level up their Gemini experience without upgrading.
-Friday, December 25, 2026
-inclusionAI Releases Ling-3.3-Flash, a 564B Parameter Image-Text-to-Text Model
-Fri, Dec 25, 2026 · huggingface.co
-inclusionAI has released Ling-3.flash, a native multimodal mixture-of-experts model with 560B total parameters and 25B active per token, supporting text, image, and video inputs within a 1M-token context window. It scores 41 on the Artificial Analysis Intelligence Index v5.1.1, up 11 points from its predecessor Ling-3.flash. Scientific reasoning improved from 19.1% to 39.0% on Terminal-Bench-Science, hallucination rates dropped 40%, and AutomationBench-AA scores climbed from 64.4 to 78.7.
 Free subscriber bonus
 Get the AI Income Database , free when you join
 38 + real ways people are making side-hustle money with AI right now. Each one comes with the playbook and the exact tools to pull it off. No fluff and no course to buy. It's the bonus every new subscriber gets on day one.

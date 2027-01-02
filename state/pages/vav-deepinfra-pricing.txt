@@ -75,10 +75,10 @@ GLM model family by Z.ai
 Model Context $ per 1M input tokens $ per 1M output tokens Actions
 GLM-5.3
 1024k $0.5625 / $0.125 cached $2.50 View more
-GLM-5.3-Flash
-1024k $0.15 / $0.03 cached $0.50 View more
 GLM-5.4
 976k $1.19 / $0.221 cached $3.74 View more
+GLM-5.3-Flash
+1024k $0.15 / $0.03 cached $0.50 View more
 GLM-5.2
 1024k $0.5625 / $0.105 cached $1.80 View more
 GLM-4.7
@@ -88,10 +88,10 @@ GLM-4.6
 Model Context $ per 1M input tokens $ per 1M output tokens Actions
 GLM-5.3
 1024k $0.5625 / $0.125 cached $2.50 View more
-GLM-5.3-Flash
-1024k $0.15 / $0.03 cached $0.50 View more
 GLM-5.4
 976k $1.19 / $0.221 cached $3.74 View more
+GLM-5.3-Flash
+1024k $0.15 / $0.03 cached $0.50 View more
 GLM-5.2
 1024k $0.5625 / $0.105 cached $1.80 View more
 GLM-4.7
@@ -485,6 +485,6 @@ DeepGPT
 Latest Models
 salesforce-sovereign-intelligence / SOV-Omni-1-Mini salesforce-sovereign-intelligence / SOV-Transcribe-1 inclusionAI / Ling-3.3-flash tencent / Hy4.1-flash zai-org / GLM-5.4
 Featured Models
-Qwen / Qwen4-35B-A3B Qwen / Qwen3-TTS zai-org / GLM-5.4 tencent / Hy4 nvidia / NVIDIA-Nemotron-3.5-Super-VL
+nvidia / NVIDIA-Nemotron-3-Super-120B-A12B deepseek-ai / DeepSeek-V4-Pro-0813 black-forest-labs / FLUX-2-klein-9b deepseek-ai / DeepSeek-V4.1-Flash-1017 deepseek-ai / DeepSeek-V4.1-Flash
 © 2027 DeepInfra. All rights reserved.
 Privacy Policy Terms of Service
