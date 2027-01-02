@@ -17733,6 +17733,10 @@
         "2027-01-01": {
           "gemini": 1,
           "runs": 1
+        },
+        "2027-01-02": {
+          "gemini": 0,
+          "runs": 1
         }
       },
       "search_hourly_usage": {
@@ -18056,28 +18060,28 @@
     "ai_calls": 9
   },
   "audit": {
-    "day": "2027-01-01",
-    "at": "2027-01-01T09:33:27.554Z",
+    "day": "2027-01-02",
+    "at": "2027-01-02T09:20:08.384Z",
     "inspectors": {
       "bench": 1,
       "extra": 6,
       "own": true
     },
-    "posts": 12,
-    "offers": 4,
-    "had": 3,
-    "late": 1,
-    "missed": 1,
+    "posts": 32,
+    "offers": 6,
+    "had": 6,
+    "late": 0,
+    "missed": 0,
     "miss_reasons": {
-      "no_source": 1,
+      "no_source": 0,
       "x_only": 0
     },
-    "late_read": 1,
-    "coverage_pct": 75,
-    "median_lead_h": 72.3,
-    "gemini": 1,
+    "late_read": 0,
+    "coverage_pct": 100,
+    "median_lead_h": 212.1,
+    "gemini": 0,
     "unclassified": 0,
-    "suggestions": 1,
+    "suggestions": 0,
     "web_pages": 8,
     "web_stopped": null,
     "history": [
@@ -18116,22 +18120,28 @@
         "offers": 4,
         "coverage_pct": 75,
         "median_lead_h": 72.3
+      },
+      {
+        "day": "2027-01-02",
+        "offers": 6,
+        "coverage_pct": 100,
+        "median_lead_h": 212.1
       }
     ],
     "own_channel": {
-      "posts": 39,
-      "new_posts": 26,
-      "offers": 25,
-      "had": 10,
-      "missed": 15,
-      "x_links": 117,
-      "x_read": 51,
+      "posts": 32,
+      "new_posts": 6,
+      "offers": 2,
+      "had": 2,
+      "missed": 0,
+      "x_links": 69,
+      "x_read": 0,
       "ig_links": 5,
       "ig_read": 0,
       "social_stopped": "ig challenge",
-      "queued": 49,
-      "waiting": 71,
-      "from_waiting": 51,
+      "queued": 1,
+      "waiting": 74,
+      "from_waiting": 0,
       "given_up": 0,
       "guarded_out": 0
     }
