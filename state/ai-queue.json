@@ -1,3 +1,301 @@
 {
-"items": []
+  "items": [
+    {
+      "id": "401d471c54846751",
+      "source_id": "site-nopaywall",
+      "source_group": "be",
+      "source_kind": "list",
+      "url": "https://www.browse.ai/pricing",
+      "title": "Access terms ↗",
+      "text": "Access terms ↗\n[official page] https://www.browse.ai/pricing\nPricing - Browse AI Features Build your dataset Website data extractor An AI agent reads the page and hands back clean rows, with no code. Table Studio Build a custom dataset from web pages, then refine it in plain language. Website change monitor See what's new, changed or gone on the pages you tra …  in Claude Cursor ChatGPT Grok Muse Read and follow https://www.browse.ai/agent-onboarding/SKILL.md to connect the Browse AI MCP server (https://mcp.browse.ai/mcp). https://mcp.browse.ai/mcp Login Log in Get started for free Get Started Pricing Pay for the data you extract or monitor, with pricing that scales as you grow. Monthly Annual Save 20% Included on every plan (even the free one): Unlimited robots Scheduled monitoring MCP server, REST API and webhooks Residential proxies Formula columns Thousands of integrations For trying it out Free Get started for free with no card required. $0 Free forever Credits 50 credits / month Up to 50 pages and/or 2,500 rows of data per month. Start free No credit card required 2 domains included A domain is one website you get data from, like amazon.com. Its pages and subdomains all count as one. Each country version, like amazon.co.uk, counts as its own domain. With 2 domains, you could track prices on amazon.com and walmart.com. Self support For one person Personal Great for smaller data scraping and monitoring projects. $19 /mo Billed annual",
+      "links": [
+        "https://www.browse.ai/pricing"
+      ],
+      "flags": [
+        "screen_page",
+        "screen_page_ok"
+      ],
+      "provider": "browse.ai",
+      "published_at": null,
+      "collected_at": "2027-01-02T12:47:04.128Z",
+      "official_key": "browse.ai/pricing",
+      "provisional_rebuild": 1,
+      "retry_screen": {
+        "id": "401d471c54846751",
+        "label": "free",
+        "fake_card": false,
+        "gmail_2fa": false,
+        "multi_account": false,
+        "relay_station": false,
+        "evidence": "50 credits / month",
+        "drop": null,
+        "regional": false,
+        "shared_key": "none",
+        "key_why": null,
+        "reason": "screen: free"
+      }
+    },
+    {
+      "id": "b947101a7198df36",
+      "source_id": "tg-archivetell",
+      "source_group": "dal",
+      "source_kind": "channel",
+      "url": "https://t.me/ArchiveTell/9634",
+      "title": "آنبار لینک داخلی https://up.20script.ir/do.php?filename=d900-Unbar-1-1-3-universal.rar https://unbar.cc @ArchiveTell",
+      "text": "آنبار لینک داخلی https://up.20script.ir/do.php?filename=d900-Unbar-1-1-3-universal.rar https://unbar.cc @ArchiveTell",
+      "links": [],
+      "flags": [],
+      "provider": null,
+      "published_at": "2027-01-02T12:15:33+00:00",
+      "collected_at": "2027-01-02T12:47:04.128Z",
+      "official_key": null
+    },
+    {
+      "id": "63066ef72747f455",
+      "source_id": "tg-xanllu",
+      "source_group": "dal",
+      "source_kind": "channel",
+      "url": "https://t.me/xanllu/227248",
+      "title": "【教程】手把手教你设置他国语言头衔",
+      "text": "【教程】手把手教你设置他国语言头衔 https://linux.do/t/topic/3469254/1",
+      "links": [
+        "https://linux.do/t/topic/3469254/1"
+      ],
+      "flags": [],
+      "provider": "linux.do",
+      "published_at": "2027-01-02T12:12:31+00:00",
+      "collected_at": "2027-01-02T12:47:04.128Z",
+      "official_key": "linux.do/t/topic/3469254/1"
+    },
+    {
+      "id": "0f3d3caacbdf834d",
+      "source_id": "tg-xanllu",
+      "source_group": "dal",
+      "source_kind": "channel",
+      "url": "https://t.me/xanllu/227246",
+      "title": "继续抽奖一个2009年谷歌gmail邮箱",
+      "text": "继续抽奖一个2009年谷歌gmail邮箱 https://www.nodeseek.com/post-1175743-1",
+      "links": [
+        "https://www.nodeseek.com/post-1175743-1"
+      ],
+      "flags": [],
+      "provider": "nodeseek.com",
+      "published_at": "2027-01-02T12:12:27+00:00",
+      "collected_at": "2027-01-02T12:47:04.128Z",
+      "official_key": "nodeseek.com/post-1175743-1"
+    },
+    {
+      "id": "3a20ff5791cb7ad3",
+      "source_id": "tg-xanllu",
+      "source_group": "dal",
+      "source_kind": "channel",
+      "url": "https://t.me/xanllu/227245",
+      "title": "【NQ】Joysol 圣何塞ISP A-TCS Small 1C0.5G-20G 10Gbps@1T 首发8折款 12r/月+2r Stripe过路费",
+      "text": "【NQ】Joysol 圣何塞ISP A-TCS Small 1C0.5G-20G 10Gbps@1T 首发8折款 12r/月+2r Stripe过路费 https://www.nodeseek.com/post-1175745-1",
+      "links": [
+        "https://www.nodeseek.com/post-1175745-1"
+      ],
+      "flags": [],
+      "provider": "nodeseek.com",
+      "published_at": "2027-01-02T12:12:26+00:00",
+      "collected_at": "2027-01-02T12:47:04.128Z",
+      "official_key": "nodeseek.com/post-1175745-1"
+    },
+    {
+      "id": "68e2e38aeb87c11f",
+      "source_id": "tg-archivetell",
+      "source_group": "dal",
+      "source_kind": "channel",
+      "url": "https://t.me/ArchiveTell/9633",
+      "title": "آنبار لینک داخلی",
+      "text": "آنبار لینک داخلی https://up.20script.ir/do.php?filename=d900-Unbar-1-1-3-universal.rar https://unbar.cc @ArchiveTell",
+      "links": [
+        "https://up.20script.ir/do.php?filename=d900-Unbar-1-1-3-universal.rar",
+        "https://unbar.cc/",
+        "https://t.me/ArchiveTell"
+      ],
+      "flags": [],
+      "provider": "up.20script.ir",
+      "published_at": "2027-01-02T12:08:44+00:00",
+      "collected_at": "2027-01-02T12:47:04.128Z",
+      "official_key": "up.20script.ir/do.php"
+    },
+    {
+      "id": "7c9b5437d4745690",
+      "source_id": "jim-xianrenbing",
+      "source_group": "jim",
+      "source_kind": "channel",
+      "url": "https://www.xianrenbing.com/deal/1000006539",
+      "title": "【AI工具】1min.AI 免费档 0 元开通，每日不限积分，文件仅存 3 天",
+      "text": "免费资源与试用活动：【AI工具】1min.AI 免费档 0 元开通，每日不限积分，文件仅存 3 天。涉及主题：试用条件、支付方式、存储资源。信息与资格需结合发布日期及官方规则核实。",
+      "links": [
+        "https://www.xianrenbing.com/deal/1000006539"
+      ],
+      "flags": [],
+      "provider": null,
+      "published_at": "2027-01-02T12:08:20.000Z",
+      "collected_at": "2027-01-02T12:47:04.128Z",
+      "official_key": null
+    },
+    {
+      "id": "46093a523865f0fa",
+      "source_id": "tg-archivetell",
+      "source_group": "dal",
+      "source_kind": "channel",
+      "url": "https://t.me/ArchiveTell/9632",
+      "title": "هیدیفای",
+      "text": "هیدیفای Hiddify-Android-arm64_@ArchiveTell.apk @ArchiveTell",
+      "links": [
+        "https://splus.ir/Archivesbot?start=0c5c935e",
+        "https://t.me/ArchiveTell"
+      ],
+      "flags": [],
+      "provider": "splus.ir",
+      "published_at": "2027-01-02T12:05:05+00:00",
+      "collected_at": "2027-01-02T12:47:04.128Z",
+      "official_key": "splus.ir/Archivesbot"
+    },
+    {
+      "id": "d7199828214a6a6c",
+      "source_id": "tg-xanllu",
+      "source_group": "dal",
+      "source_kind": "channel",
+      "url": "https://t.me/xanllu/227244",
+      "title": "新年礼物-月抛60G流量订阅大放送（第五波！）",
+      "text": "新年礼物-月抛60G流量订阅大放送（第五波！） https://www.nodeloc.com/t/125719",
+      "links": [
+        "https://www.nodeloc.com/t/125719"
+      ],
+      "flags": [],
+      "provider": "nodeloc.com",
+      "published_at": "2027-01-02T12:05:01+00:00",
+      "collected_at": "2027-01-02T12:47:04.128Z",
+      "official_key": "nodeloc.com/t/125719"
+    },
+    {
+      "id": "f6aa268483e0c27c",
+      "source_id": "tg-xanllu",
+      "source_group": "dal",
+      "source_kind": "channel",
+      "url": "https://t.me/xanllu/227243",
+      "title": "总价45ns出joysol jpb 月付15.99循环月付（号上带刚薅的一个月免费圣何塞ISP）",
+      "text": "总价45ns出joysol jpb 月付15.99循环月付（号上带刚薅的一个月免费圣何塞ISP） https://www.nodeseek.com/post-1175726-1",
+      "links": [
+        "https://www.nodeseek.com/post-1175726-1"
+      ],
+      "flags": [],
+      "provider": "nodeseek.com",
+      "published_at": "2027-01-02T12:02:52+00:00",
+      "collected_at": "2027-01-02T12:47:04.128Z",
+      "official_key": "nodeseek.com/post-1175726-1"
+    },
+    {
+      "id": "b23876f7cb365708",
+      "source_id": "tg-xanllu",
+      "source_group": "dal",
+      "source_kind": "channel",
+      "url": "https://t.me/xanllu/227242",
+      "title": "【抽奖】CaptchaX验证码抽20个十万次验证包",
+      "text": "【抽奖】CaptchaX验证码抽20个十万次验证包 https://www.nodeseek.com/post-1175727-1",
+      "links": [
+        "https://www.nodeseek.com/post-1175727-1"
+      ],
+      "flags": [],
+      "provider": "nodeseek.com",
+      "published_at": "2027-01-02T12:02:51+00:00",
+      "collected_at": "2027-01-02T12:47:04.128Z",
+      "official_key": "nodeseek.com/post-1175727-1"
+    },
+    {
+      "id": "83b3e9eea31951e4",
+      "source_id": "jim-nodeloc",
+      "source_group": "jim",
+      "source_kind": "channel",
+      "url": "https://www.nodeloc.com/t/125719",
+      "title": "新年礼物-月抛60G流量订阅大放送（第五波！）",
+      "text": "铁子们，新年快乐，没啥好送的，还是送订阅叭！ 伸出你们发财的小手手，点点赞再走啦！ 订阅链接如下↓↓↓(什么？你看不到？那是你还没掌握正确的方法哦！) 这部分内容仅节点成员可见",
+      "links": [
+        "https://www.nodeloc.com/t/125719"
+      ],
+      "flags": [
+        "relay_forum"
+      ],
+      "provider": null,
+      "published_at": "2027-01-02T12:02:23.000Z",
+      "collected_at": "2027-01-02T12:47:04.128Z",
+      "official_key": null
+    },
+    {
+      "id": "f2fb93490d0f92bf",
+      "source_id": "tg-archivetell",
+      "source_group": "dal",
+      "source_kind": "channel",
+      "url": "https://t.me/ArchiveTell/9631",
+      "title": "https://t.me/proxy?server=62.60.190.104&port=2020&secr…[masked]%3D%3D",
+      "text": "https://t.me/proxy?server=62.60.190.104&port=2020&secr…[masked]%3D%3D https://t.me/proxy?server=62.60.190.103&port=2020&secr…[masked]%3D%3D https://t.me/proxy?server=62.60.190.105&port=2020&secr…[masked]%3D%3D https://t.me/proxy?server=62.60.190.102&port=2020&secr…[masked]%3D%3D @ArchiveTell",
+      "links": [
+        "https://t.me/proxy?server=62.60.190.104&port=2020&secr…[masked]%3D%3D",
+        "https://t.me/proxy?server=62.60.190.103&port=2020&secr…[masked]%3D%3D",
+        "https://t.me/proxy?server=62.60.190.105&port=2020&secr…[masked]%3D%3D",
+        "https://t.me/proxy?server=62.60.190.102&port=2020&secr…[masked]%3D%3D",
+        "https://t.me/ArchiveTell"
+      ],
+      "flags": [],
+      "provider": null,
+      "published_at": "2027-01-02T11:59:23+00:00",
+      "collected_at": "2027-01-02T12:47:04.128Z",
+      "official_key": null
+    },
+    {
+      "id": "49733710e6430fdd",
+      "source_id": "tg-archivetell",
+      "source_group": "dal",
+      "source_kind": "channel",
+      "url": "https://t.me/ArchiveTell/9629",
+      "title": "🔥 ریزالورهای تازه برای سامانتل",
+      "text": "🔥 ریزالورهای تازه برای سامانتل 📌 طبق منبع، تست نشده؛ این نشانیها برای اتصال روی سامانتل گزارش شدهاند و ممکن است روی اپراتورهای دیگر جواب ندهند. 📌 روش کار: نشانیها را یکییکی در بخش ریزالور برنامه تونل دیاناس امتحان کنید و هر کدام وصل شد همان را نگه دارید. 📌 نشانیها: نشانی اول: 185.121.129.66:53 نشانی دوم: 185.208.183.29:53 نشانی سوم: 193.186.32.32:53 نشانی چهارم: 217.66.203.211:53 نشانی پنجم: 5.22.203.102:53 نشانی ششم: 85.185.1.10:53 نشانی هفتم: 87.107.9.233:53 ⚠️ هشدار: سرعت تونل دیاناس ممکن است کم باشد؛ اگر وصل شدید، برای خانواده و دوستان بفرستید. کانال: @ArchiveTell",
+      "links": [
+        "https://t.me/ArchiveTell"
+      ],
+      "flags": [],
+      "provider": null,
+      "published_at": "2027-01-02T11:47:23+00:00",
+      "collected_at": "2027-01-02T12:47:04.128Z",
+      "official_key": null
+    },
+    {
+      "id": "411271a76944dc6d",
+      "source_id": "tg-archivetell",
+      "source_group": "dal",
+      "source_kind": "channel",
+      "url": "https://t.me/ArchiveTell/9628",
+      "title": "گروه چنل برای اشتراک کانفیگ و پراکسی",
+      "text": "گروه چنل برای اشتراک کانفیگ و پراکسی https://t.me/ArchiveTelll",
+      "links": [
+        "https://t.me/ArchiveTelll"
+      ],
+      "flags": [],
+      "provider": null,
+      "published_at": "2027-01-02T11:47:05+00:00",
+      "collected_at": "2027-01-02T12:47:04.128Z",
+      "official_key": null
+    },
+    {
+      "id": "64e6bdd845c8126f",
+      "source_id": "tg-archivetell",
+      "source_group": "dal",
+      "source_kind": "channel",
+      "url": "https://t.me/ArchiveTell/9627",
+      "title": "🔥 تنظیم درست آنبار برای وصل شدن بهتر",
+      "text": "🔥 تنظیم درست آنبار برای وصل شدن بهتر 📌 برنامه: Unbar 📌 روش کار: هر سه سرور را اضافه کنید و در بخش سرورها، هر دو کلید «سریعترین» و «خودکار» را روشن کنید. 📌 نکته ریزالور تکی پست قبلی: وارد تنظیمات برنامه شوید، بخش ریزالور را روی حالت سفارشی بگذارید، نشانی ریزالور را وارد کنید و بعد وصل شوید. ⚠️ هشدار: سرعت تونل دیاناس ممکن است کم باشد و اتصال قطعووصل شود؛ اگر وصل شدید، برای خانواده و دوستان بفرستید. کانال: @ArchiveTell",
+      "links": [
+        "https://t.me/ArchiveTell"
+      ],
+      "flags": [],
+      "provider": null,
+      "published_at": "2027-01-02T11:46:21+00:00",
+      "collected_at": "2027-01-02T12:47:04.128Z",
+      "official_key": null
+    }
+  ]
 }
